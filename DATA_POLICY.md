@@ -1,0 +1,43 @@
+# DATA_POLICY：数据口径与收录政策
+
+## 1. 范围
+
+全国其他医学院校（首批 12 所：协和、北医、复旦上医、上交医、浙大医、中山医、华西、湘雅、同济医、首医、中国医大、南方医大）的公开师资名册与其公开论文。
+
+## 2. 名册口径
+
+- 来源：院校/学院/附属医院官网公开的师资队伍、教师名录、导师名单、专家介绍页面。
+- 字段：name、institution、unit、department、title、role、is_graduate_supervisor、research_area、source_url、source_type、accessed_date、notes。
+- 页面未标教学职称的临床医生记 `role=clinician`，不臆断。
+- 同名保留原条目并标 `possible_duplicate`，不擅自合并。
+- 不采集手机号、身份证号、私人邮箱；官方办公邮箱如确有必要另列，默认留空。
+
+## 3. 论文口径
+
+- 检索：Europe PMC 作者级单位串（各校英文名与附属医院别名），OpenAlex 仅用于补机构 ID。
+- 匹配：先按单位串反查候选作者，再与名册姓名求交；置信度 high / medium / low，只有 high/medium 进 `papers.jsonl`。
+- 每篇记录 DOI、PMID、PMCID、题名、期刊、年份、作者、单位、OA 状态、许可、来源 URL、本地路径、sha256。
+
+## 4. 全文口径
+
+- 只取开放获取：PMC、DOAJ、OpenAlex `best_oa_location`、Unpaywall。
+- 付费墙：只留元数据，标 `access=paywalled`、`redistributable=no`，`papers/other/` 仅放说明文件。
+- 不碰 Sci-Hub。
+- 每批 200 篇 / ≤650 MB，校验 `%PDF` 头与 SHA-256，失败分类存档，支持断点续跑。
+
+## 5. 版本口径
+
+- `peer_reviewed` 取 `true` / `false` / `unknown`：DOI 前缀或平台名属预印本服务器、全文出现预印本版式（如 Research Square）判 `false`；有 PMID/PMCID 且无相反证据判 `true`；其余 `unknown`。
+
+## 6. 批判口径
+
+- 每篇三遍独立成文：pass1 方法与统计；pass2 证据强度与结论边界；pass3 写作、报告规范与可复现性；`verdict.md` 汇总并给结论。
+- 仅摘要者必须在首行标注「非全文批判（仅摘要+元数据）」，不得冒充全文。
+- 无法核实的事项逐条列出；不虚构数据、文献、伦理批号。
+- 全部批判文件末行单独标注 `DeepSeek`。
+
+## 7. 已知边界
+
+- 名册不声称完整；对动态加载、需登录、页面缺失的单位记录在 `reports/coverage.md`。
+- 期刊分区与影响因子未接入 JCR/中科院分区，**无法核实**；画像只给期刊数与 Top 期刊集中度。
+- 姓名+单位为启发式匹配，不等同作者身份确证。
