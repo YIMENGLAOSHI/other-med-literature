@@ -1,11 +1,38 @@
-请直接输出中文批判正文，不要复述摘要，不要输出思考过程。
-论文标题：Mesenchymal marker expression is elevated in Müller cells exposed to high glucose and in animal models of diabetic retin
-期刊：Oncotarget()
-DOI：10.18632/oncotarget.13945
-作者单位：中山大学中山医学院
-论文正文摘录：Abstract Müller cells are retinal glial cells and exhibit a fibroblast-like phenotype and ability to migrate in diabetic retinopathy (DR). However, expression of mesenchymal markers, which promote fibrosis in various organs, has not been characterized in the diabetic retina. We examined changes in the expression of these markers in Müller cells exposed to high glucose and in animal models of diabetic retinopathy. High glucose conditions increased mesenchymal marker expression and migration in Müller cells. Snail, N-cadherin, Vimentin, β-catenin, and α-smooth muscle actin (α-SMA) levels were all dramatically increased in retinas from humans with diabetic retinopathy (DR) and from DR mouse models. In addition, Snail overexpression increased the expression of connective tissue growth factor (CTGF) and fibronectin, while Snail knockdown attenuated high glucose-induced increases in fibronectin and CT
+# 高糖与糖尿病视网膜病变中 Müller 细胞间充质标志物的表达（Oncotarget，年份未在元数据中给出）
+证据基础：全文（PMC 正文；DOI: 10.18632/oncotarget.13945）
 
-## 版本与同行评审状态
-本文本仅含论文正文，无法确认所用版本及同行评审状态；需以期刊官网记录为准。
+## 一、文章骨架与章节分配
+
+全文由"人源 ERM 免疫组化—STZ 小鼠—db/db 小鼠—高糖细胞—Snail 过表达—Snail 敲低—讨论"七段推进，每段对应一组图。这个顺序是典型的结果驱动式叙事：从最接近临床的表型开始，逐级下移到可操作的分子。优点是与临床读者熟悉的逻辑一致；代价是第一段（人源）的证据最弱却占据了立论位置，而读者往往在读完第一段后就已经接受了"糖尿病视网膜存在间充质转变"这个前提，后面三段只被当作补充。
+
+讨论部分的结构也值得注意：将近三分之二的篇幅用于铺陈"EMT 在其他器官纤维化中的作用"，用来解释本文结果的意义；对本研究自身的局限只用两三句带过，没有讨论 ERM 作为终末期组织的代表性、没有讨论 α-SMA 的细胞来源歧义、没有讨论 30 mM 葡萄糖的超生理性。综述式讨论挤压了自我批评的空间，是这类论文常见的写作失衡。
+
+## 二、术语与命题的一致性
+
+标题用 "mesenchymal marker expression is elevated"，是稳的；摘要却写成 "mesenchymal maker expression"（拼写错误，marker 误作 maker）、"exhibit a fibroblast-like phenotype and ability to migrate"，把标志物表达直接等同于表型与功能。一处明显的拼写错误出现在摘要首句，属于校对层面的硬伤；而"表型=标志物"的等式则是概念层面的滑动。文中同时混用 EMT、mesenchymal transition、fibroblast-like phenotype、fibrogenic 四个词，没有给出各自的判定标准。术语不统一会让读者误以为作者已在多个层面做了独立验证。
+
+另有一处编号引用错误：讨论中出现 "Figure" 后缺图号（讲人 ERM 时指向的图与正文图序不匹配）。这类细节不影响结论，但反映校样阶段的粗糙。
+
+## 三、可复现性：材料写得够不够
+
+值得肯定的部分：MIO-M1 细胞来源与培养条件、STZ 剂量与给药方式、血糖入选阈值（>350 mg/dL）、取材时间（16 周）、db/db 周龄（16 周）、抗体货号与稀释比（α-SMA A2547、N-cadherin 610920、Snail 3879S、CTGF ab6922、GS ab176562 与 MAB302 等）、siRNA 转染浓度（100 nM）与试剂（HiPerFect），都写得足够细，同行可以照着搭起来。
+
+不足：动物品系背景、每组只数、随机化与盲法、Western 上样量、曝光条件、灰度定量软件与归一化方式（只用 β-actin？是否有总蛋白染色复核？）均缺。人源样本的伦理批件只写了"经中山大学医学伦理委员会批准"，没有编号；患者知情同意写了"书面知情同意"，但没有说明样本是否去标识化、是否涉及二次使用审批。这些是可复现性与合规性的基本项，缺失后读者只能"大体重复"，无法"精确复现"。
+
+## 四、图像呈现的可核查性
+
+Western 图以"representative of three independent experiments"标注，但没有提供未裁剪的原始膜图，也没有标注同一张膜上不同蛋白之间的剥离-再孵育顺序。多个蛋白（波形蛋白、N-cadherin、β-catenin、α-SMA、Snail、纤连蛋白、CTGF）分子量相近，若在同一张胶上跑，条带归属需要原始图佐证；若分批跑，各批之间的上样一致性需要内参在同一张膜上的证据。免疫荧光图没有给出曝光参数一致性声明，不同分组间的荧光强度比较因此缺少技术前提。
+
+## 五、版本与同行评审状态
+
+本文发表于 Oncotarget（ISSN 1949-2553），本批判仅基于 PMC 提供的全文文本，无法核实：投稿与修回轮次、审稿意见是否涉及人源样本量与对照、期刊在本文发表年度的收录与分区状态、是否存在预印本版本及其与终稿的差异。元数据年份字段为空，因此发表年份亦无法从文本确定。凡涉及"该刊当时的影响因子与分区"的判断，本文一律不作推测——期刊层级不构成放宽或收紧标准的理由，标准在本文中保持一致。
+
+## 六、伦理与利益冲突
+
+动物实验引用 ARVO 声明与中山大学动物管理委员会批准，人源样本引用第二附属医院与中山大学伦理委员会批准并取得书面知情同意，程序表述完整。利益冲突声明与基金资助信息在正文中未见明确段落（是否列于文末脚注无法核实）。考虑到本文使用的 MIO-M1 细胞系与多个抗体均来自商业供应商，无异常。
+
+## 七、归属层级的限定
+
+署名单位为中山大学中山医学院生物化学系（Department of Biochemistry），署名文本中未出现教研室一级单位，元数据所记科室为空。因此本批判的机构归属仅到院系/医院级，科室层面无法由署名独立核实。
 
 DeepSeek

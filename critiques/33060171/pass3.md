@@ -1,10 +1,36 @@
-必须包含小节标题「版本与同行评审状态」，说明预印本/期刊版本与同行评审状态无法从全文单独核实。不要重复 pass1 的统计细节。
-必须包含小节标题「版本与同行评审状态」，说明预印本/期刊版本与同行评审状态无法从全文单独核实。不要重复 pass1 的统计细节。
-请直接输出中文批判正文，不要复述摘要，不要输出思考过程。
-论文标题：Ultrafast and scalable variant annotation and prioritization with big functional genomics data.
-期刊：Genome research ()
-DOI：10.1101/gr.267997.120
-作者单位：中山大学中山医学院 / 医学信息学教研室
-论文正文摘录：Abstract The advances of large-scale genomics studies have enabled compilation of cell type–specific, genome-wide DNA functional elements at high resolution. With the growing volume of functional annotation data and sequencing variants, existing variant annotation algorithms lack the efficiency and scalability to process big genomic data, particularly when annotating whole-genome sequencing variants against a huge database with billions of genomic features. Here, we develop VarNote to rapidly annotate genome-scale variants in large and complex functional annotation resources. Equipped with a novel index system and a parallel random-sweep searching algorithm, VarNote shows substantial performance improvements (two to three
+# 大规模功能基因组数据下的变异注释与优先级排序（Genome Research，年份未在元数据中给出）
+证据基础：全文（PMC 正文；DOI: 10.1101/gr.267997.120）
+
+## 一、正文的信息组织：算法章节远强于评测章节
+
+全文的叙述重心明显偏在方法一侧。索引策略与随机扫描算法写得细：虚拟块的位编码、全局链表的缓存回收、文件指针的推进、跳过无关块的判据，读者可以照着重实现一个近似系统。但一旦进入评测，叙述密度骤降：24 组测试的构成、每组的查询规模与注释库规模，被压缩进补充表；正文只剩下"更快""显著更优"这类判断词。对一篇以性能为核心卖点的论文，评测部分的写法应当与算法部分同等密实，否则读者无法自行判断加速比在什么条件下成立。
+
+图注的质量也不均衡。算法示意图（图 1）给了完整的字段级说明，可以独立读懂；性能图的图注则依赖"其他组"这种含混指代，读者需要来回对照正文才能确定每个面板比较的是哪两个工具、在哪个数据规模上。
+
+## 二、术语的一致性
+
+"注释"（annotation）在文中至少承担三种含义：区间相交（intersection）、字段抽取（extraction）、以及优先级排序（prioritization）。区间相交与字段抽取在实现层面确实共用同一套索引，混用尚可接受；但把排序也叫"注释"，会让读者误以为排序的正确性已经被注释的正确性覆盖。类似地，"scalable"在文中时而指"能处理更大的注释库"，时而指"能处理更多的查询变异"，时而指"支持多线程"。这三个维度的增长曲线并不相同（本文数据也显示小注释库+大查询时 VarNote 反而不占优），建议在术语层面拆开。
+
+## 三、图表与数字的自洽性
+
+正文报告 135/144（93.75%）胜出、BEDOPS 69.44%，另有 65.98%、32.64%、18.06% 三档加速分布。这些比例的分母在正文与补充表中是否完全一致，仅凭正文无法全部核对：144 次比较与 24 组测试、每组 6 个对照这一结构对不上（24×6=144，恰好成立），但正文另处又提到"24 组基准""若干补充测试"，若补充测试被计入分母则总数会变。这类分母口径必须在图注中一次讲清，否则百分比的可比性会被读者质疑。
+
+## 四、可复现性的实际可达程度
+
+优点要说清楚：代码托管在 GitHub，评测脚本随文提供补充代码，注释库版本号标注到位，三条管线各有在线服务入口，硬件配置写到了 CPU 型号与磁盘阵列级别。这在同类工具论文里属于中上水平。
+
+不足同样具体。第一，没有版本化发布：文中没有给出与论文对应的 commit 或 release tag，GitHub 仓库随时间演进后，读者无法确定复现的是哪一版。第二，没有容器化：依赖 Intel Genomics Kernel Library，安装门槛不低，缺一个 Dockerfile 意味着"能装起来"这件事本身就是筛选器。第三，没有单元测试或回归测试的说明：对以"位编码正确性"为命脉的工具，缺失针对边界记录（间距超界、跨染色体、多等位、零长度区间）的测试用例，是最需要补的工程证据。第四，基准数据的获取路径依赖第三方 FTP，344 GB 的 CADD 库在数年后未必还能按原样下载，缺一个校验和清单（checksum manifest），复现会退化为"尽力而为"。
+
+## 五、版本与同行评审状态
+
+本文发表于同行评审期刊 Genome Research，但本批判仅基于 PMC 提供的全文文本，无法核实：投稿与修回的轮次、审稿人是否要求过一致性检验、预印本（如 bioRxiv）版本与最终版的差异（尤其是加速比数字是否在修回中调整过）、以及补充材料是否随版本更新。元数据中的年份字段为空，因此本文所依据的版本年份亦无法从文本确定；DOI 指向的应是正式发表版，但正式版与 PMC 排版版在图表编号上可能存在偏移。凡涉及"作者是否已经回应过某条批评"的判断，本文一律不作推断。
+
+## 六、引用与归属
+
+引用规范总体合格：工具、数据库、方法原始文献均有对应引用，自引（cepip、regBase、wKGGSeq）也如实标注。需要指出的是，自引方法同时被用作比较基线并被报告为最优，这种安排在写作上应当显式声明利益关系，而不是留待读者从作者名单里自己发现。竞争利益声明给出了，但未提及这些自研分数与商业服务之间的关系。
+
+## 七、归属层级的限定
+
+本文署名单位为中山大学中山医学院的基因组研究中心的精准医学中心，并涉及附属医院；署名信息中未出现教研室一级的单位。因此本批判的机构归属仅到院系/医院级，科室层面（元数据所记"医学信息学教研室"）无法由署名文本独立核实。
 
 DeepSeek

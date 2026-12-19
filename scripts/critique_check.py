@@ -79,6 +79,11 @@ def main():
         bad_tail = [f for f, t in txt.items() if not t.rstrip().endswith("DeepSeek")]
         if bad_tail:
             problems.append(f"{pid}: 末尾缺 DeepSeek {bad_tail}")
+        # 提示词泄漏检测：正文若含任务模板文字，说明模型未真正作答，须重写
+        leaked = [f for f, t in txt.items()
+                  if re.search(r"请直接输出中文批判正文|不要复述摘要|任务：(汇总|总结)与结论", t)]
+        if leaked:
+            problems.append(f"{pid}: 检出提示词泄漏，需重写 {leaked}")
         # 仅摘要标注
         src = "unknown"
         tf = os.path.join(TXT, f"{pid}.txt")
