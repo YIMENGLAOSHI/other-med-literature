@@ -59,8 +59,23 @@ def pmcids(pmids, s):
     return out
 
 
-EBIFLAG = {"fail": 0, "off": False, "until": 0.0}
 COOL = 1800  # EBI 冷却 30 分钟
+EBIF = os.path.join(ROOT, ".work", "ebi_cooldown.json")
+
+
+def load_cool():
+    try:
+        return json.load(open(EBIF, encoding="utf-8"))
+    except Exception:
+        return {"until": 0.0, "fails": 0, "last_probe": 0.0}
+
+
+def save_cool(d):
+    os.makedirs(os.path.dirname(EBIF), exist_ok=True)
+    json.dump(d, open(EBIF, "w", encoding="utf-8"), ensure_ascii=False)
+
+
+EBIFLAG = {"probe": False}
 EMAIL = "research@example.org"
 
 
@@ -75,14 +90,20 @@ def fetch_one(p, pmcid, d):
         return {"pid": pid, "status": "no_fulltext", "reason": "no_pmcid"}
     s = sess()
     u = f"{EPMC}/{pmcid}/fullTextXML"
-    if EBIFLAG["off"] or time.time() < EBIFLAG["until"]:
-        attempt_range = []
+    st_cool = load_cool()
+    cooling = time.time() < st_cool.get("until", 0)
+    if cooling:
+        attempt_range = []          # 冷却期内一个请求都不发
+    elif st_cool.get("fails", 0) >= 3 and not EBIFLAG["probe"]:
+        EBIFLAG["probe"] = True     # 冷却到期：只放行一次单篇探测
+        attempt_range = range(1)
     else:
         attempt_range = range(3)
     for attempt in attempt_range:
         try:
             r = s.get(u, timeout=15)
             if r.status_code == 200 and b"<article" in r.content[:4000]:
+                save_cool({"until": 0.0, "fails": 0, "last_probe": time.time()})
                 fp = os.path.join(d, pid + ".xml")
                 open(fp, "wb").write(r.content)
                 return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "xml",
@@ -92,12 +113,13 @@ def fetch_one(p, pmcid, d):
             if r.status_code == 404:
                 break
         except Exception:
-            EBIFLAG["fail"] += 1
-            if EBIFLAG["fail"] >= 3:
-                EBIFLAG["off"] = True
-                EBIFLAG["until"] = time.time() + COOL  # 冷却 30 分钟
-        if EBIFLAG["off"]:
-            break
+            st_cool["fails"] = st_cool.get("fails", 0) + 1
+            st_cool["last_probe"] = time.time()
+            if st_cool["fails"] >= 3:
+                st_cool["until"] = time.time() + COOL
+            save_cool(st_cool)
+            if st_cool.get("until", 0) > time.time():
+                break
         time.sleep(3 if attempt == 0 else (6 if attempt == 1 else 12))
     # 通道 2/3：Unpaywall → OpenAlex（机构仓库、Zenodo、Figshare 等）
     for fn, ch in ((unpaywall, "unpaywall"), (openalex, "openalex")):
@@ -293,6 +315,10 @@ def main():
     ok = [x for x in man if x.get("path")]
     from collections import Counter
     c = Counter(x["status"] for x in man)
+    ch = Counter(x.get("source_channel", "none") for x in ok)
+    cool = load_cool()
+    print(f'CHANNELS {dict(ch)} NOFULL {c["no_fulltext"]} FAIL {len(man)-len(ok)-c["no_fulltext"]} '
+          f'COOL {"yes" if time.time() < cool.get("until", 0) else "no"}')
     print(f'{key}: 目标 {len(papers)}，成功 {len(ok)}（pdf {sum(1 for x in ok if x["content_type"]=="pdf")} /'
           f' xml {sum(1 for x in ok if x["content_type"]=="xml")}），no_fulltext {c["no_fulltext"]}，'
           f'其他失败 {len(man)-len(ok)-c["no_fulltext"]}，文本 {len(texts)}，'

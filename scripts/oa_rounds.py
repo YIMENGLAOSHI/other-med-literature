@@ -62,7 +62,9 @@ def main():
                                    cwd=ROOT, capture_output=True, text=True)
                 after = rebuild(key)
                 tail = (p.stdout or "").strip().splitlines()
-                line = (f"{key} round{r}: {tail[-1] if tail else 'no-output'} | 累计 {before}→{after}")
+                ch = next((x for x in tail if x.startswith("CHANNELS")), "")
+                ebi = "ebi_skipped_cooldown" if "COOL yes" in ch else "ebi_tried"
+                line = (f"{key} round{r} {ebi}: {ch or 'no-channel-stats'} | 累计 {before}→{after}")
                 lf.write(line + "\n")
                 lf.flush()
                 print(line, flush=True)
