@@ -8,6 +8,7 @@
 用法：python scripts/critique_check.py [--pids a,b,c]
 """
 import argparse
+import glob
 import json
 import os
 import re
@@ -16,6 +17,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRIT = os.path.join(ROOT, "critiques")
 TXT = os.path.join(CRIT, "_texts")
+META_DIR = os.path.join(ROOT, "metadata")
 FILES = ("pass1.md", "pass2.md", "pass3.md", "verdict.md")
 
 
@@ -32,13 +34,21 @@ def sim(a, b):
 
 
 def load_meta():
-    fp = os.path.join(ROOT, "metadata", "papers_北医.jsonl")
     out = {}
-    if os.path.exists(fp):
+    # 跨三校 metadata 文件合并，pid 为键，每篇保留 school 字段
+    for fp in sorted(glob.glob(os.path.join(META_DIR, "papers_*.jsonl"))):
+        school = os.path.basename(fp).replace("papers_", "").replace(".jsonl", "")
         for l in open(fp, encoding="utf-8"):
-            if l.strip():
+            if not l.strip():
+                continue
+            try:
                 d = json.loads(l)
-                out[str(d.get("pid"))] = d
+            except json.JSONDecodeError:
+                continue
+            pid = str(d.get("pid") or d.get("pmid") or "")
+            if pid.isdigit():
+                d["school"] = school
+                out[pid] = d
     return out
 
 
