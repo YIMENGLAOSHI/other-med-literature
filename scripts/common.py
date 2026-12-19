@@ -1,3 +1,8 @@
+"""共用请求封装。
+
+注意：本环境出网走本地代理，**不要用 getent/nslookup 判断域名可用性**，
+只以 requests/curl 的实际状态码为准（详见 reports/method_network.md）。
+"""
 """通用抓取工具：限速、快照、文本清洗。仅访问公开页面，不登录、不绕验证码。"""
 import hashlib
 import os

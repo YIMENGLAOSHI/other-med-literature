@@ -40,6 +40,10 @@ SCHOOL = {
                         "School of Nursing", "Peking University Health Science Center"],
         "broad": ["Peking University"],
     },
+    "河北医科大学": {
+        "unit_tokens": ["Hebei Medical University", "Hebei Medical University, Shijiazhuang"],
+        "broad": ["Hebei Medical University"],
+    },
     "中山大学中山医学院": {
         "unit_tokens": ["Zhongshan School of Medicine"],
         "broad": ["Sun Yat-sen University"],
@@ -84,6 +88,17 @@ DEPT_TOKENS = {
     "法医病理学教研室": ["Forensic"],
     "法医精神病学教研室": ["Forensic"],
     "护理学院": ["Nursing"],
+    "生理学": ["Physiology"], "神经生物学": ["Neurobiology", "Neuroscience"],
+    "遗传学": ["Genetics"], "免疫学": ["Immunology"], "生物化学与分子生物学": ["Biochemistry", "Molecular Biology"],
+    "人体解剖与组织胚胎学": ["Anatomy", "Histology", "Embryology"], "病理学与病理生理学": ["Pathology", "Pathophysiology"],
+    "药理学": ["Pharmacology"], "内科学": ["Internal Medicine"], "外科学": ["Surgery"],
+    "妇产科学": ["Obstetrics", "Gynecology"], "儿科学": ["Pediatrics"], "神经病学": ["Neurology"],
+    "影像医学与核医学": ["Radiology", "Nuclear Medicine"], "临床检验诊断学": ["Clinical Laboratory"],
+    "麻醉学": ["Anesthesiology"], "眼科学": ["Ophthalmology"], "耳鼻咽喉科学": ["Otolaryngology"],
+    "肿瘤学": ["Oncology"], "康复医学与理疗学": ["Rehabilitation"], "口腔医学": ["Stomatology", "Oral"],
+    "公共卫生与预防医学": ["Public Health", "Preventive Medicine"], "药学": ["Pharmacy", "Pharmaceutical"],
+    "护理学": ["Nursing"], "中医学": ["Traditional Chinese Medicine"], "急诊医学": ["Emergency"],
+    "皮肤病与性病学": ["Dermatology"], "精神病与精神卫生学": ["Psychiatry"], "全科医学": ["General Practice"],
 }
 
 
@@ -268,8 +283,13 @@ def main():
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 50
     shard = int(sys.argv[3]) if len(sys.argv) > 3 else 0
     shards = int(sys.argv[4]) if len(sys.argv) > 4 else 1
-    inst = "北京大学医学部" if key == "北医" else "中山大学中山医学院"
-    rows = [json.loads(l) for l in open(os.path.join(ROOT, "roster/roster.jsonl"), encoding="utf-8")]
+    inst = {"北医": "北京大学医学部", "中山医": "中山大学中山医学院",
+            "河北医科": "河北医科大学"}.get(key, key)
+    rows = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, "roster"))):
+        if fn.endswith(".jsonl"):
+            rows += [json.loads(l) for l in open(os.path.join(ROOT, "roster", fn), encoding="utf-8")
+                     if l.strip()]
     rows = [r for r in rows if r["institution"] == inst]
     dup = {}
     for r in rows:
