@@ -30,6 +30,7 @@ BATCH = os.path.join(ROOT, "critiques", "_batches")
 OA = os.path.join(ROOT, "papers", "oa")
 DOI_RE = re.compile(r"10\.\d{4,9}/[^\s\"<>;,)]+", re.I)
 EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+ABS_SRC = "abstract（PubMed 摘要，无全文）｜非全文批判（仅摘要+元数据）"
 
 
 def norm_doi(d):
@@ -189,7 +190,7 @@ def main():
         else:
             a = absmap.get(pid) or {}
             body, year, got = a.get("text", ""), a.get("year", ""), a.get("doi", "")
-            src = "abstract（PubMed 摘要，无全文）"
+            src = ABS_SRC
         if not want or not got or got != want:
             bad.append({"pid": pid, "want": want, "got": got, "src": src})
             print(f"  {pid} DOI 回验不符（元数据 {want} / 文件 {got}），跳过")
@@ -204,6 +205,7 @@ def main():
             f.write(body + "\n")
         print(f"  {pid} {len(body):7} chars {src}")
         manifest.append({"pid": pid, "source": src, "chars": len(body), "year": year,
+                         "evidence_level": "fulltext" if src in ("xml", "pdf") else "abstract_only",
                          "name": r.get("name"), "unit": r.get("unit"),
                          "department": r.get("department"),
                          "attribution_level": r.get("attribution_level"),
@@ -212,6 +214,7 @@ def main():
     rep = {"school": args.school, "batch": no, "n": len(manifest),
            "fulltext": sum(1 for m in manifest if m["source"] in ("xml", "pdf")),
            "abstract": sum(1 for m in manifest if m["source"].startswith("abstract")),
+           "evidence_note": "摘要级文本仅支持『非全文批判（仅摘要+元数据）』，不得升级为全文批判",
            "rejected": bad, "items": manifest}
     out = os.path.join(ROOT, "reports", f"text_supply_{args.school}_batch{no}.json")
     json.dump(rep, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
