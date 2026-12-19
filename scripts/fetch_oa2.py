@@ -59,7 +59,9 @@ def pmcids(pmids, s):
     return out
 
 
-EBIFLAG = {"fail": 0, "off": False}
+EBIFLAG = {"fail": 0, "off": False, "until": 0.0}
+COOL = 1800  # EBI 冷却 30 分钟
+EMAIL = "research@example.org"
 
 
 def fetch_one(p, pmcid, d):
@@ -73,7 +75,7 @@ def fetch_one(p, pmcid, d):
         return {"pid": pid, "status": "no_fulltext", "reason": "no_pmcid"}
     s = sess()
     u = f"{EPMC}/{pmcid}/fullTextXML"
-    if EBIFLAG["off"]:
+    if EBIFLAG["off"] or time.time() < EBIFLAG["until"]:
         attempt_range = []
     else:
         attempt_range = range(3)
@@ -92,11 +94,19 @@ def fetch_one(p, pmcid, d):
         except Exception:
             EBIFLAG["fail"] += 1
             if EBIFLAG["fail"] >= 3:
-                EBIFLAG["off"] = True  # 熔断：本轮不再试 ebi
+                EBIFLAG["off"] = True
+                EBIFLAG["until"] = time.time() + COOL  # 冷却 30 分钟
         if EBIFLAG["off"]:
             break
         time.sleep(3 if attempt == 0 else (6 if attempt == 1 else 12))
-    # 通道 2：PMC OA Service
+    # 通道 2/3：Unpaywall → OpenAlex（机构仓库、Zenodo、Figshare 等）
+    for fn, ch in ((unpaywall, "unpaywall"), (openalex, "openalex")):
+        got = fn((p.get("doi") or "").strip(), pid, d, s)
+        if got and got[1]:
+            kind, fp, data = got[1]
+            return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": kind,
+                    "bytes": len(data), "status": "ok", "src": got[0], "channel": ch}
+    # 通道 4：PMC OA Service
     got, st, why = fetch_pmc_oa(pmcid, pid, d)
     if got:
         kind, fp, data, href = got
@@ -115,6 +125,52 @@ def fetch_one(p, pmcid, d):
                 "reason": f"pdf http {r.status_code}"}
     except Exception as e:
         return {"pid": pid, "status": st or "throttled", "reason": why}
+
+
+def try_url(url, pid, d, s):
+    """下载原件，命中返回 (kind, path, bytes)；否则 None。"""
+    try:
+        r = s.get(url, timeout=20, allow_redirects=True)
+    except Exception:
+        return None
+    if r.status_code != 200 or len(r.content) < 1024:
+        return None
+    if r.content[:5] == b"%PDF-":
+        fp = os.path.join(d, pid + ".pdf")
+        open(fp, "wb").write(r.content)
+        return ("pdf", fp, r.content)
+    if b"<article" in r.content[:4000]:
+        fp = os.path.join(d, pid + ".xml")
+        open(fp, "wb").write(r.content)
+        return ("xml", fp, r.content)
+    return None
+
+
+def unpaywall(doi, pid, d, s):
+    if not doi:
+        return None
+    try:
+        r = s.get(f"https://api.unpaywall.org/v2/{doi}", params={"email": EMAIL}, timeout=12)
+        if r.status_code != 200:
+            return None
+        best = r.json().get("best_oa_location") or {}
+        u = best.get("url_for_pdf") or best.get("url")
+        return (u, try_url(u, pid, d, s)) if u else None
+    except Exception:
+        return None
+
+
+def openalex(doi, pid, d, s):
+    if not doi:
+        return None
+    try:
+        r = s.get(f"https://api.openalex.org/works/doi:{doi}", timeout=12)
+        if r.status_code != 200:
+            return None
+        u = ((r.json().get("best_oa_location") or {}).get("pdf_url"))
+        return (u, try_url(u, pid, d, s)) if u else None
+    except Exception:
+        return None
 
 
 def fetch_pmc_oa(pmcid, pid, d):
