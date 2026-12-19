@@ -41,8 +41,15 @@
 | pid | 原因 | 文件内 DOI |
 |---|---|---|
 
+## 批判文本回查
+
+`critiques/_texts/` 共 4 篇（仅 XML 来源会生成文本），逐篇比对 DOI 行与元数据：
+一致 4、`text_mismatch` 0、无法判定 0。
+
+原因：其余 58 篇为 PDF 来源，未生成批判文本；PDF 篇的完整性由 `papers/oa` 的 DOI 回验覆盖。
+
 ## 后续（`critique/bjmu-batch01`）
 
-上表 24 篇中有 18 篇已在该分支按 DOI 重新抓取并复核（DOI → EPMC `fullTextXML`，落盘前用 XML 内 `pub-id-type` 复核；EPMC 500/503 者改走 NCBI eutils），正确全文已回填 `papers/oa/`，本目录保留审计时的原始错文件作为证据；逐篇清单见 `reports/oa_repair_北医.json`。
+上表 24 篇中有 18 篇已在该分支按 DOI 重新抓取并复核（DOI → EPMC `fullTextXML`，落盘前用 XML 内 `pub-id-type` 复核；EPMC 500/503 者改走 NCBI eutils），正确全文已回填 `papers/oa/`，`papers/_quarantine/` 保留审计时的原始错文件作为证据；逐篇清单见 `reports/oa_repair_北医.json`。
 
-仍待重抓：`26130661`、`26540345`、`30005964`（batch01）、`31970415`、`32483447`、`32587768`（batch02）。在这 6 篇补齐前，相关批次不进入批判。
+仍待重抓：`26130661`、`26540345`、`30005964`（batch01）、`31970415`、`32483447`、`32587768`（batch02）。这 6 篇补齐前，相关批次不进入批判。
