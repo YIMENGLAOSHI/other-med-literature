@@ -39,6 +39,8 @@
 - 仅摘要者必须在首行标注「非全文批判（仅摘要+元数据）」，不得冒充全文。
 - 无法核实的事项逐条列出；不虚构数据、文献、伦理批号。
 - 全部批判文件末行单独标注 `DeepSeek`。
+- **先验 DOI，再写批判**：任何一期（中山医、河北医科及其后各校）在进入批判前，必须逐篇用元数据 DOI 与全文内 DOI 比对（XML 取 `pub-id-type="doi"`，PDF 取首页/次页文本），不一致者移入 `papers/_quarantine/` 并按 DOI 重抓、复核后才可进入批次；清单与结论写入 `reports/oa_integrity_audit.md`。未通过校验的篇目不得出现在批判目录中。
+- 批次自检统一跑 `scripts/critique_check.py`，`problems` 必须为空：三遍 3-gram 相似度 <0.32、末行 `DeepSeek`、仅摘要标注、`peer_reviewed` 非 true 时 pass3 带「版本与同行评审状态」、`attribution_level` 非 `department` 时 verdict 带「归属仅到院系/医院级」、verdict 带「无法核实」清单。
 
 ## 7. 已知边界
 
