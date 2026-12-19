@@ -116,10 +116,15 @@ def main():
     with open(os.path.join(ROOT, f"metadata/papers_{key}.jsonl"), "w", encoding="utf-8") as f:
         for r in pl:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    # 代表作只收归属明确的论文：同校同名的教师整体不进代表作；优先 department 级
+    cal_dup = {r["name"] for r in cal if r.get("name_dup")}
     byname = {}
     for r in pl:
+        if r["name"] in cal_dup:
+            continue
         byname.setdefault(r["name"], []).append(r)
     for name, lst in byname.items():
+        lst = sorted(lst, key=lambda x: (not x["dept_level"], -x["cites"]))
         for r in lst[:3]:
             reps.append({**r, "rank": lst.index(r) + 1})
     with open(os.path.join(ROOT, f"metadata/representatives_{key}.jsonl"), "w", encoding="utf-8") as f:
