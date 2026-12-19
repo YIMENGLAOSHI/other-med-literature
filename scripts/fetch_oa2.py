@@ -244,6 +244,52 @@ def fetch_pmc_oa(pmcid, pid, d):
     return None, "no_fulltext", "oa_no_file"
 
 
+DOIRE = re.compile(r"10\.\d{4,9}/[0-9a-z.\-_/]+", re.I)
+
+
+def norm_doi(d):
+    d = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", (d or "").strip().lower())
+    return d.strip(" .,;:)]}）】｜")
+
+
+def file_doi(fp):
+    if fp.endswith(".xml"):
+        t = open(fp, "rb").read().decode("utf-8", "ignore")[:200000]
+        m = re.search(r'pub-id-type="doi"[^>]*>\s*([^<\s]+)', t)
+        if m:
+            return norm_doi(m.group(1))
+        m = DOIRE.search(t)
+        return norm_doi(m.group(0)) if m else ""
+    try:
+        t = subprocess.run(["pdftotext", "-f", "1", "-l", "2", fp, "-"],
+                           capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return ""
+    m = DOIRE.search(t)
+    return norm_doi(m.group(0)) if m else ""
+
+
+def verify(fp, want_doi, want_title):
+    """DOI 回验；无 DOI 时用标题前 40 字比对，均不符则丢弃。"""
+    got = file_doi(fp)
+    want = norm_doi(want_doi)
+    if got and want:
+        if got == want:
+            return True, ""
+        os.remove(fp)
+        return False, f"doi_mismatch:{got}"
+    head = ""
+    try:
+        head = open(fp, "rb").read().decode("utf-8", "ignore")[:20000].lower()
+    except Exception:
+        pass
+    frag = re.sub(r"[^a-z0-9 ]", " ", (want_title or "").lower())[:40].strip()
+    if frag and frag in re.sub(r"[^a-z0-9 ]", " ", head):
+        return True, ""
+    os.remove(fp)
+    return False, "title_mismatch"
+
+
 def plain(xml_bytes):
     try:
         sp = BeautifulSoup(xml_bytes.decode("utf-8", "ignore"), "lxml")
@@ -283,6 +329,15 @@ def main():
                 res.append(fu.result(timeout=45))
             except Exception:
                 res.append({"pid": str(p["pid"]), "status": "throttled", "reason": "future_timeout"})
+    for r in res:
+        if r.get("status") == "ok" and r.get("src") != "resume":
+            fp = os.path.join(ROOT, r["path"])
+            pm = next((x for x in papers if str(x["pid"]) == r["pid"]), {})
+            good, why = verify(fp, pm.get("doi", ""), pm.get("title", ""))
+            if not good:
+                r["status"] = "doi_mismatch"
+                r["reason"] = why
+                r.pop("path", None)
     man, texts, total = [], [], 0
     for p, r in zip(papers, res):
         if r["status"] != "ok":
