@@ -70,17 +70,19 @@ def fetch_one(p, pmcid, d):
     u = f"{EPMC}/{pmcid}/fullTextXML"
     for attempt in range(3):
         try:
-            r = s.get(u, timeout=25)
+            r = s.get(u, timeout=15)
             if r.status_code == 200 and b"<article" in r.content[:4000]:
                 fp = os.path.join(d, pid + ".xml")
                 open(fp, "wb").write(r.content)
                 return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "xml",
                         "bytes": len(r.content), "status": "ok", "src": u}
+            if r.status_code == 403:
+                return {"pid": pid, "status": "http_403", "reason": u}
             if r.status_code == 404:
                 break
         except Exception:
             pass
-        time.sleep(0.8 * (attempt + 1))
+        time.sleep(3 if attempt == 0 else (6 if attempt == 1 else 12))
     # PDF 兜底，8 秒超时
     try:
         u2 = f"https://europepmc.org/articles/{pmcid}?pdf=render"
@@ -90,9 +92,10 @@ def fetch_one(p, pmcid, d):
             open(fp, "wb").write(r.content)
             return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "pdf",
                     "bytes": len(r.content), "status": "ok", "src": u2}
-        return {"pid": pid, "status": "pdf_not_pdf", "reason": f"http {r.status_code}"}
+        return {"pid": pid, "status": ("bad_bytes" if r.status_code == 200 else "throttled"),
+                "reason": f"pdf http {r.status_code}"}
     except Exception as e:
-        return {"pid": pid, "status": "timeout", "reason": type(e).__name__}
+        return {"pid": pid, "status": "throttled", "reason": type(e).__name__}
 
 
 def plain(xml_bytes):
@@ -108,6 +111,15 @@ def plain(xml_bytes):
 def main():
     key = sys.argv[1]
     papers = [p for p in load(f"metadata/papers_{key}.jsonl") if p["access"] == "oa"]
+    done = set()
+    prev = os.path.join(ROOT, f"metadata/oa_manifest_{key}.jsonl")
+    if os.path.exists(prev):
+        pm = load(f"metadata/oa_manifest_{key}.jsonl")
+        done = {x["pid"] for x in pm if x.get("path")}
+        thr = {x["pid"] for x in pm if x.get("status") == "throttled"}
+        papers = [p for p in papers if str(p["pid"]) not in done]
+        papers.sort(key=lambda p: 0 if str(p["pid"]) in thr else 1)
+    papers = papers[:60]
     d = os.path.join(ROOT, "papers", "oa")
     os.makedirs(d, exist_ok=True)
     os.makedirs(os.path.join(ROOT, "critiques", "_texts"), exist_ok=True)
@@ -117,8 +129,14 @@ def main():
     mp = pmcids([str(p["pid"]) for p in papers], s)
     t_pm = time.time() - t0
     print(f"pmcid 批量完成：{len(mp)}/{len(papers)} 有 PMC 记录，耗时 {t_pm:.1f}s", flush=True)
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        res = list(ex.map(lambda p: fetch_one(p, mp.get(str(p["pid"]), ""), d), papers))
+    res = []
+    with ThreadPoolExecutor(max_workers=3) as ex:
+        futs = {ex.submit(fetch_one, p, mp.get(str(p["pid"]), ""), d): p for p in papers}
+        for fu, p in futs.items():
+            try:
+                res.append(fu.result(timeout=45))
+            except Exception:
+                res.append({"pid": str(p["pid"]), "status": "throttled", "reason": "future_timeout"})
     man, texts, total = [], [], 0
     for p, r in zip(papers, res):
         if r["status"] != "ok":
