@@ -143,6 +143,9 @@ def fetch_one(p, pmcid, d):
             open(fp, "wb").write(r.content)
             return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "pdf",
                     "bytes": len(r.content), "status": "ok", "src": u2}
+        if r.status_code == 403:
+            # 出版社拒绝：不伪造 Referer/Cookie 硬绕，如实记 http_403，等 EBI 恢复后补
+            return {"pid": pid, "status": "http_403", "reason": u2}
         return {"pid": pid, "status": ("bad_bytes" if r.status_code == 200 else "throttled"),
                 "reason": f"pdf http {r.status_code}"}
     except Exception as e:
@@ -276,6 +279,15 @@ def verify(fp, want_doi, want_title):
     if got and want:
         if got == want:
             return True, ""
+        # DOI 被换行截断时，去掉全部空白后按原串再比一次（不放松判定，只是补回被截断的字符）
+        try:
+            t = (subprocess.run(["pdftotext", "-f", "1", "-l", "2", fp, "-"],
+                                capture_output=True, timeout=20).stdout.decode("utf-8", "ignore")
+                 if fp.endswith(".pdf") else open(fp, "rb").read().decode("utf-8", "ignore"))
+            if want in re.sub(r"\s+", "", t).lower():
+                return True, ""
+        except Exception:
+            pass
         os.remove(fp)
         return False, f"doi_mismatch:{got}"
     head = ""
@@ -329,8 +341,23 @@ def main():
                 res.append(fu.result(timeout=45))
             except Exception:
                 res.append({"pid": str(p["pid"]), "status": "throttled", "reason": "future_timeout"})
+    # 收尾对账：被判 future_timeout 的线程可能在超时后仍写盘，逐篇回验，通过才计入
+    for i, (p, r) in enumerate(zip(papers, res)):
+        if r.get("status") == "ok":
+            continue
+        pid = str(p["pid"])
+        for ext in ("xml", "pdf"):
+            fp = os.path.join(d, f"{pid}.{ext}")
+            if not os.path.exists(fp):
+                continue
+            good, why = verify(fp, p.get("doi", ""), p.get("title", ""))
+            if good:
+                data = open(fp, "rb").read()
+                res[i] = {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": ext,
+                          "bytes": len(data), "status": "ok", "src": "late", "channel": "late"}
+            break
     for r in res:
-        if r.get("status") == "ok" and r.get("src") != "resume":
+        if r.get("status") == "ok" and r.get("src") not in ("resume", "late"):
             fp = os.path.join(ROOT, r["path"])
             pm = next((x for x in papers if str(x["pid"]) == r["pid"]), {})
             good, why = verify(fp, pm.get("doi", ""), pm.get("title", ""))
