@@ -19,13 +19,14 @@
 
 ## 文档
 
+- **当前有效参考**：[reports/work_status_2026-12-19.md](reports/work_status_2026-12-19.md)（基线 `main @ 9d2fc0f`，2026-12-20 更新；三校 455 / 455 manifest、批判 455、画像 3 单位/49 科室/87 署名，缺口 29 篇）
 - 隔离规则：[ISOLATION.md](ISOLATION.md)
 - 数据口径：[DATA_POLICY.md](DATA_POLICY.md)
 - 权利与许可：[RIGHTS.md](RIGHTS.md)
 - 脱敏记录：[REDACTION_LOG.md](REDACTION_LOG.md)
-- 工作情况说明（现状与下一步，2026-12-19）：[reports/work_status_2026-12-19.md](reports/work_status_2026-12-19.md)
-- OA 缺口收口（52 篇补齐与 PMCID 错位更正）：[reports/oa_gap_closure_2026-12-19.md](reports/oa_gap_closure_2026-12-19.md)
-- 工作情况说明（晚间续报：DeepSeek 批判与交接）：[reports/work_status_2026-12-19_evening.md](reports/work_status_2026-12-19_evening.md)
+- 历史报告（基线各异，数字已过期，只读存档）：
+  - [reports/oa_gap_closure_2026-12-19.md](reports/oa_gap_closure_2026-12-19.md)（基线 `cf95d6a`，PR #20 合入后；52 篇缺口补齐）
+  - [reports/work_status_2026-12-19_evening.md](reports/work_status_2026-12-19_evening.md)（基线 `903defe`，PR #22 合入后；manifest 186 / 批判 133，均已推进）
 - 逐文件登记：`PROVENANCE.csv`
 
 ## 目录
@@ -47,11 +48,11 @@ snapshots/       页面 HTML 快照
 | 阶段 | 状态 |
 |---|---|
 | 1. 骨架 | 已完成 |
-| 2. 试点 12 所院校名册 + 校准 | 进行中，见 `reports/pilot_report.md` |
-| 3. 名册全量 + 论文元数据 | 进行中：3 校 928 篇；全国 126 所名录已分批 20 所 |
-| 4. OA 全文分批下载 | 抓取清单篇目 186/186 有实体文件（PDF 106 / XML 29 / HTML 51）；`access=oa` 未入册 298 篇另需排期，见 `reports/oa_gap_closure_2026-12-19.md` |
-| 5. 批判（每人 2–3 篇代表作） | 全局 133 篇四件套通过检查；51 篇新入库全文中 batch03 已批 31 篇（本地 DeepSeek 生成、末行标注）、3 篇因相似度塌缩隔离、20 篇未做，详见 `reports/work_status_2026-12-19_evening.md` |
-| 6. 三级画像 | 未开始 |
+| 2. 试点 12 所院校名册 + 校准 | 北医、中山医、河北医科三校已过校准；b01、b02 十所未达密度 |
+| 3. 名册全量 + 论文元数据 | 三校 928 篇；全国 126 所名录已分批 20 所，其余 106 所未动 |
+| 4. OA 全文分批下载 | manifest 455/455 有实体文件（PDF 106 / XML 29 / HTML 320）；缺口 29 篇（28 篇 BioC 无记录新文 + 1 篇无 PMCID）；`access=oa` 但从未入 manifest 另有 444 篇付费墙 |
+| 5. 批判（每人 2–3 篇代表作） | 三校 455 篇四件套全部通过 `critique_check`（`problems: []`）；全文级 425 / 摘要级 30；5 组 20 个文件曾发生提示词泄漏，已重写并加检测 |
+| 6. 三级画像 | 已产出 3 单位 / 49 科室 / 87 署名，评级高 36 / 中偏高 1 / 中 260 / 中偏低 14 / 低 144，逐档对账通过 |
 
 ## 口径摘要
 
