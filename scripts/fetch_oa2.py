@@ -5,6 +5,8 @@
 失败分类：no_fulltext / xml_http_404 / pdf_not_pdf / timeout / other
 """
 import hashlib
+import io
+import tarfile
 import json
 import os
 import re
@@ -57,6 +59,9 @@ def pmcids(pmids, s):
     return out
 
 
+EBIFLAG = {"fail": 0, "off": False}
+
+
 def fetch_one(p, pmcid, d):
     pid = str(p["pid"])
     for ext in ("xml", "pdf"):
@@ -68,22 +73,36 @@ def fetch_one(p, pmcid, d):
         return {"pid": pid, "status": "no_fulltext", "reason": "no_pmcid"}
     s = sess()
     u = f"{EPMC}/{pmcid}/fullTextXML"
-    for attempt in range(3):
+    if EBIFLAG["off"]:
+        attempt_range = []
+    else:
+        attempt_range = range(3)
+    for attempt in attempt_range:
         try:
             r = s.get(u, timeout=15)
             if r.status_code == 200 and b"<article" in r.content[:4000]:
                 fp = os.path.join(d, pid + ".xml")
                 open(fp, "wb").write(r.content)
                 return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "xml",
-                        "bytes": len(r.content), "status": "ok", "src": u}
+                        "bytes": len(r.content), "status": "ok", "src": u, "channel": "ebi"}
             if r.status_code == 403:
                 return {"pid": pid, "status": "http_403", "reason": u}
             if r.status_code == 404:
                 break
         except Exception:
-            pass
+            EBIFLAG["fail"] += 1
+            if EBIFLAG["fail"] >= 3:
+                EBIFLAG["off"] = True  # 熔断：本轮不再试 ebi
+        if EBIFLAG["off"]:
+            break
         time.sleep(3 if attempt == 0 else (6 if attempt == 1 else 12))
-    # PDF 兜底，8 秒超时
+    # 通道 2：PMC OA Service
+    got, st, why = fetch_pmc_oa(pmcid, pid, d)
+    if got:
+        kind, fp, data, href = got
+        return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": kind,
+                "bytes": len(data), "status": "ok", "src": href, "channel": "pmc_oa"}
+    # 通道 3：出版社 PDF 兜底，8 秒超时
     try:
         u2 = f"https://europepmc.org/articles/{pmcid}?pdf=render"
         r = s.get(u2, timeout=8)
@@ -95,7 +114,56 @@ def fetch_one(p, pmcid, d):
         return {"pid": pid, "status": ("bad_bytes" if r.status_code == 200 else "throttled"),
                 "reason": f"pdf http {r.status_code}"}
     except Exception as e:
-        return {"pid": pid, "status": "throttled", "reason": type(e).__name__}
+        return {"pid": pid, "status": st or "throttled", "reason": why}
+
+
+def fetch_pmc_oa(pmcid, pid, d):
+    """PMC OA Service：拿 tgz/pdf 链接并下载，返回 (kind, path, bytes, url) 或 (None, status, reason)."""
+    s = sess()
+    u = f"https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id={pmcid}"
+    try:
+        r = s.get(u, timeout=15)
+    except Exception as e:
+        return None, "throttled", type(e).__name__
+    if r.status_code == 403:
+        return None, "http_403", u
+    if r.status_code != 200:
+        return None, "throttled", f"http {r.status_code}"
+    links = re.findall(r'href="([^"]+)"[^>]*format="(pdf|tgz)"', r.text)
+    if not links:
+        links = re.findall(r'format="(pdf|tgz)"[^>]*href="([^"]+)"', r.text)
+        links = [(b, a) for a, b in links]
+    for href, fmt in links:
+        if href.startswith("ftp://"):
+            href = href.replace("ftp://ftp.ncbi.nlm.nih.gov", "https://ftp.ncbi.nlm.nih.gov")
+        try:
+            rr = s.get(href, timeout=25)
+        except Exception:
+            continue
+        if rr.status_code != 200 or len(rr.content) < 1024:
+            continue
+        if fmt == "pdf" and rr.content[:5] == b"%PDF-":
+            fp = os.path.join(d, pid + ".pdf")
+            open(fp, "wb").write(rr.content)
+            return ("pdf", fp, rr.content, href), None, None
+        if fmt == "tgz":
+            try:
+                tf = tarfile.open(fileobj=io.BytesIO(rr.content), mode="r:gz")
+                pdfs = [m for m in tf.getmembers() if m.name.lower().endswith(".pdf")]
+                xmls = [m for m in tf.getmembers() if m.name.lower().endswith(".xml")]
+                if pdfs:
+                    data = tf.extractfile(pdfs[0]).read()
+                    fp = os.path.join(d, pid + ".pdf")
+                    open(fp, "wb").write(data)
+                    return ("pdf", fp, data, href), None, None
+                if xmls:
+                    data = tf.extractfile(xmls[0]).read()
+                    fp = os.path.join(d, pid + ".xml")
+                    open(fp, "wb").write(data)
+                    return ("xml", fp, data, href), None, None
+            except Exception:
+                continue
+    return None, "no_fulltext", "oa_no_file"
 
 
 def plain(xml_bytes):
@@ -150,7 +218,8 @@ def main():
                     "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "source_url": r.get("src", ""),
                     "access": "oa", "redistributable": "unknown",
                     "redaction": "source-pdf-unmodified" if r["content_type"] == "pdf" else "source-unmodified",
-                    "batch": "oa-batch01", "accessed_date": "2026-12-19"})
+                    "source_channel": r.get("channel", "none"), "batch": "oa-batch01",
+                    "accessed_date": "2026-12-19"})
         if r["content_type"] == "xml":
             body = plain(data)
             if body:
