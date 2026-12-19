@@ -92,22 +92,29 @@ def count_local_files(school=None, done=None):
                 r["_school"] = s
                 rows.append(r)
 
+    # 同一 pid 在 manifest 里可能有多行（多轮抓取），按“篇目”去重后再计数
+    by_pid = {}
+    for r in rows:
+        pid = str(r.get("pid") or "")
+        if pid:
+            by_pid.setdefault(pid, []).append(r)
+
     out = {"total": 0, "local": 0, "missing": 0, "by_status": {},
            "paths": {}, "no_file": []}
     if done is not None:
         out["todo_local"] = 0
-    for r in rows:
-        pid = str(r.get("pid") or "")
-        if not pid:
-            continue
+    for pid, group in by_pid.items():
         out["total"] += 1
         cands = []
-        if r.get("path"):
-            cands.append(r["path"])
+        for r in group:
+            if r.get("path"):
+                cands.append(r["path"])
         for ext in ("pdf", "xml"):
             cands.append(os.path.join("papers", "oa", f"{pid}.{ext}"))
         hit = next((c for c in cands if os.path.exists(os.path.join(ROOT, c))), None)
-        st = r.get("status") or "ok"
+        # 状态取该 pid 最“坏”的一行（有失败原因就记失败原因），便于看卡在哪
+        st = next((r.get("status") for r in group
+                   if r.get("status") and r.get("status") != "ok"), "ok")
         out["by_status"][st] = out["by_status"].get(st, 0) + 1
         if hit:
             out["local"] += 1
