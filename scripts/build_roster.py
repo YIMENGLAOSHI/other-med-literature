@@ -17,7 +17,7 @@ ROSTER = os.path.join(ROOT, "roster")
 
 COLS = ["name", "institution", "institution_en", "unit", "department", "title",
         "role", "is_graduate_supervisor", "research_area", "source_url",
-        "source_type", "accessed_date", "notes"]
+        "source_type", "accessed_date", "match_confidence", "evidence", "notes"]
 
 INST_EN = {
     "北京大学医学部": "Peking University Health Science Center",
@@ -124,6 +124,25 @@ def main():
     rows = [norm_bjmu(r) for r in load("bjmu_roster.jsonl")]
     rows += [norm_zssom(r) for r in load("zssom_roster.jsonl")]
     rows = merge(rows)
+    # 校准结论回填：match_confidence / evidence；low 与 ambiguous 不参与论文归属统计
+    cal = {}
+    for k in ("北医", "中山医"):
+        fp = os.path.join(ROOT, "metadata", f"calibration_{k}.jsonl")
+        if not os.path.exists(fp):
+            continue
+        for line in open(fp, encoding="utf-8"):
+            d = json.loads(line)
+            cal[(d["institution"], d["name"])] = d
+    for r in rows:
+        d = cal.get((r["institution"], r["name"]))
+        if not d:
+            r["match_confidence"] = ""
+            r["evidence"] = ""
+            continue
+        r["match_confidence"] = d.get("confidence") or ""
+        ev = d.get("evidence") or []
+        r["evidence"] = " | ".join(
+            f'{e["pmid"]}:{e["author"]}@{e["aff"][:60]}({e["confidence"]})' for e in ev[:2])
     rows.sort(key=lambda r: (r["institution"], r["unit"], r["department"], r["name"]))
     os.makedirs(ROSTER, exist_ok=True)
     with open(os.path.join(ROSTER, "roster.csv"), "w", encoding="utf-8-sig", newline="") as f:

@@ -1,13 +1,20 @@
-"""名册校准：拼音变体 + 作者级单位核对（PubMed E-utilities）。
+"""名册校准（严格版）：拼音变体 + 作者级单位核对到院系/附属医院层级。
 
-口径
-  1. 变体：全拼连写（Gao Guoquan）、分写（Gao Guo Quan）、缩写（Gao GQ）；
-  2. 检索用 AUTH + AFF 双条件；命中后必须 efetch 逐作者读 AffiliationInfo 才算“确认”；
-  3. 单字母缩写（如 Wang X、Gao G）撞名率高，一律标 ambiguous，不计入确认召回；
-  4. 每例留证据：变体、命中 PMID 数、确认数、样本作者串与单位串。
+收紧点（对应 2026-12-19 复核结论）：
+  1. 只认该作者自己的 AffiliationInfo，不认论文整体单位；
+  2. 单位串必须落到院系/教研室/附属医院层级，只匹配到校名一律不算 high；
+  3. 姓名比对用全拼精确比对（ForeName 完整时）或首字母串全等，不再允许单字母前缀放宽；
+  4. 同校同名、或缩写仅“姓+单字母”的变体，一律 ambiguous，排除出可用集，不计入召回；
+  5. 作者单位落在同校**其他**院系关键词上时，判 ambiguous（跨院系同名）。
 
-用法：python scripts/calibrate.py [北医|中山医] [样本量]
-输出：metadata/calibration_<机构>.jsonl（断点续跑，已存在的姓名跳过）
+confidence：
+  high     全拼变体 + 院系/科室命中
+  medium   全拼变体 + 学院命中且无冲突科室
+  low      双字母缩写变体命中
+  ambiguous 单字母缩写 / 同校同名 / 院系冲突
+
+用法：python scripts/calibrate.py 北医|中山医 [样本量]
+输出：metadata/calibration_<机构>.jsonl（断点续跑）
 """
 import json
 import os
@@ -25,13 +32,59 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from common import UA  # noqa: E402
 
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
-AFF_TOKENS = {
-    "北京大学医学部": ["Peking University Health Science Center", "Peking University"],
-    "中山大学中山医学院": ["Zhongshan School of Medicine", "Sun Yat-sen University"],
-}
-BROAD = {"Peking University", "Sun Yat-sen University"}
-META = os.path.join(ROOT, "metadata")
 SEED = 20261219
+
+SCHOOL = {
+    "北京大学医学部": {
+        "unit_tokens": ["School of Basic Medical Sciences", "School of Pharmaceutical Sciences",
+                        "School of Nursing", "Peking University Health Science Center"],
+        "broad": ["Peking University"],
+    },
+    "中山大学中山医学院": {
+        "unit_tokens": ["Zhongshan School of Medicine"],
+        "broad": ["Sun Yat-sen University"],
+    },
+}
+
+# 中文科室 → 英文单位串关键词（用于院系级核对）
+DEPT_TOKENS = {
+    "生理学与病理生理学系": ["Physiology"],
+    "病原生物学系": ["Microbiology", "Pathogen"],
+    "中西医结合教研室": ["Integrative", "Chinese and Western"],
+    "生物化学与分子生物学系": ["Biochemistry", "Molecular Biology"],
+    "神经生物学系": ["Neurobiology", "Neuroscience"],
+    "人体解剖与组织胚胎学系": ["Anatomy", "Histology", "Embryology"],
+    "细胞生物学系": ["Cell Biology"],
+    "心血管研究所": ["Cardiovascular"],
+    "医学遗传学系": ["Medical Genetics", "Genetics"],
+    "免疫学系": ["Immunology"],
+    "病理学系": ["Pathology"],
+    "医学生物信息学系": ["Biomedical Informatics", "Medical Informatics"],
+    "药理学系": ["Pharmacology"],
+    "药理学教研室": ["Pharmacology"],
+    "药物化学": ["Medicinal Chemistry"],
+    "化学生物学": ["Chemical Biology"],
+    "药剂学": ["Pharmaceutics", "Pharmaceutical"],
+    "生药学": ["Pharmacognosy", "Natural Medicines"],
+    "药物分析学": ["Pharmaceutical Analysis"],
+    "临床药学": ["Clinical Pharmacy", "Pharmacy Practice"],
+    "人体解剖学教研室": ["Anatomy"],
+    "组织胚胎学教研室": ["Histology", "Embryology"],
+    "生物化学与分子生物学教研室": ["Biochemistry"],
+    "生理学教研室": ["Physiology"],
+    "病理生理学教研室": ["Pathophysiology"],
+    "细胞生物学教研室": ["Cell Biology"],
+    "遗传学教研室": ["Genetics"],
+    "微生物学教研室": ["Microbiology"],
+    "免疫学教研室": ["Immunology"],
+    "寄生虫学教研室": ["Parasitology"],
+    "医学信息学教研室": ["Medical Informatics", "Biomedical Informatics"],
+    "医学英语教研室": ["Medical English"],
+    "法医物证学教研室": ["Forensic"],
+    "法医病理学教研室": ["Forensic"],
+    "法医精神病学教研室": ["Forensic"],
+    "护理学院": ["Nursing"],
+}
 
 
 def sess():
@@ -40,43 +93,50 @@ def sess():
     return s
 
 
-def esearch(s, term, retmax=30):
-    r = s.get(f"{EUTILS}/esearch.fcgi", params={
-        "db": "pubmed", "term": term, "retmax": retmax,
-        "retmode": "json", "sort": "relevance"}, timeout=30)
-    if r.status_code != 200:
-        return []
-    try:
-        return r.json()["esearchresult"].get("idlist", [])
-    except Exception:
-        return []
+def esearch(s, term, retmax=10):
+    for _ in range(3):
+        try:
+            r = s.get(f"{EUTILS}/esearch.fcgi", params={
+                "db": "pubmed", "term": term, "retmax": retmax,
+                "retmode": "json", "sort": "relevance"}, timeout=30)
+            if r.status_code == 200:
+                return r.json()["esearchresult"].get("idlist", [])
+        except Exception:
+            pass
+        time.sleep(1.5)
+    return []
 
 
 def efetch(s, pmids):
     if not pmids:
         return None
-    r = s.get(f"{EUTILS}/efetch.fcgi", params={
-        "db": "pubmed", "id": ",".join(pmids), "retmode": "xml"}, timeout=60)
-    if r.status_code != 200:
-        return None
-    try:
-        return ET.fromstring(r.content)
-    except Exception:
-        return None
+    for _ in range(3):
+        try:
+            r = s.get(f"{EUTILS}/efetch.fcgi", params={
+                "db": "pubmed", "id": ",".join(pmids), "retmode": "xml"}, timeout=60)
+            if r.status_code == 200:
+                return ET.fromstring(r.content)
+        except Exception:
+            pass
+        time.sleep(1.5)
+    return None
 
 
 def authors(root):
     out = []
+    if root is None:
+        return out
     for art in root.iter("PubmedArticle"):
         pmid = art.findtext(".//PMID") or ""
         title = art.findtext(".//ArticleTitle") or ""
         for a in art.iter("Author"):
-            ln = a.findtext("LastName") or ""
-            fn = a.findtext("ForeName") or ""
-            ini = a.findtext("Initials") or ""
-            affs = [x.findtext("Affiliation") or "" for x in a.iter("AffiliationInfo")]
-            out.append({"pmid": pmid, "title": title[:120], "last": ln,
-                        "fore": fn, "initials": ini, "affs": affs})
+            out.append({
+                "pmid": pmid, "title": title[:120],
+                "last": a.findtext("LastName") or "",
+                "fore": a.findtext("ForeName") or "",
+                "initials": a.findtext("Initials") or "",
+                "affs": [x.findtext("Affiliation") or "" for x in a.iter("AffiliationInfo")],
+            })
     return out
 
 
@@ -86,45 +146,74 @@ def variants(name):
         return []
     sur = py[0].capitalize()
     given = [p.capitalize() for p in py[1:]]
-    # PubMed 姓名串惯例：首音节首字母大写、其余小写（Li Zhixin），不是 Li ZhiXin
-    given_concat = given[0] + "".join(g.lower() for g in given[1:])
-    full_concat = sur + " " + given_concat
-    full_space = sur + " " + " ".join(given)   # Li Zhi Xin
-    initials = sur + " " + "".join(p[0].upper() for p in given)
-    vs = [{"q": full_concat, "kind": "full_concat"}]
-    if full_space != full_concat:
-        vs.append({"q": full_space, "kind": "full_space"})
-    # 单字母缩写单独标记，不参与确认召回
-    if len(initials.split()[1]) == 1:
-        vs.append({"q": initials, "kind": "initial_1", "ambiguous": True})
+    concat = given[0] + "".join(g.lower() for g in given[1:])
+    space = " ".join(given)
+    ini = "".join(p[0].upper() for p in py[1:])
+    vs = [{"q": f"{sur} {concat}", "kind": "full_concat", "ambiguous": False},
+          {"q": f"{sur} {space}", "kind": "full_space", "ambiguous": False}]
+    if len(ini) == 1:
+        vs.append({"q": f"{sur} {ini}", "kind": "initial_1", "ambiguous": True})
     else:
-        vs.append({"q": initials, "kind": "initial_2"})
+        vs.append({"q": f"{sur} {ini}", "kind": "initial_2", "ambiguous": False})
     return vs
 
 
-def aff_ok(rec, tokens):
-    for t in tokens:
-        for a in rec["affs"]:
-            if t.lower() in a.lower():
-                return t
-    return None
-
-
-def name_ok(rec, sur, given_initials):
-    if rec["last"].lower() != sur.lower():
+def name_ok(a, sur, concat, space, ini):
+    if a["last"].lower() != sur.lower():
         return False
-    if not rec["fore"]:
-        return True
-    fi = "".join(w[0] for w in re.split(r"[\s-]+", rec["fore"]) if w).upper()
-    return fi.startswith(given_initials) or given_initials.startswith(fi)
+    fore = (a["fore"] or "").strip()
+    if len(fore) >= 3:  # 完整名，精确比对全拼
+        f = re.sub(r"[^a-z]", "", fore.lower())
+        return f == re.sub(r"[^a-z]", "", concat.lower()) or f == re.sub(r"[^a-z]", "", space.lower())
+    fi = (a["initials"] or fore).upper().replace(" ", "")
+    return fi == ini.upper()
+
+
+def dept_of(text):
+    hits = []
+    low = text.lower()
+    for dept, toks in DEPT_TOKENS.items():
+        for t in toks:
+            if t.lower() in low:
+                hits.append(dept)
+                break
+    return hits
+
+
+def grade(p, a, kind, ambiguous_var, school):
+    """返回 (confidence, reason)。院系核对以作者本人 affiliation 为准。"""
+    affs = a["affs"]
+    if not affs:
+        return None, "无作者级单位"
+    all_text = " ".join(affs).lower()
+    unit_hit = any(t.lower() in all_text for t in school["unit_tokens"])
+    mine = DEPT_TOKENS.get(p.get("department") or "", [])
+    dept_hit = any(t.lower() in all_text for t in mine)
+    others = []
+    for dept, toks in DEPT_TOKENS.items():
+        if dept == p.get("department"):
+            continue
+        if any(t.lower() in all_text for t in toks):
+            others.append(dept)
+    if ambiguous_var:
+        return "ambiguous", "单字母缩写变体"
+    if p.get("name_dup"):
+        return "ambiguous", "同校同名"
+    if others and not dept_hit:
+        return "ambiguous", "院系冲突：" + "/".join(others[:2])
+    if not unit_hit:
+        return None, "单位未落到院系/学院层级"
+    if kind.startswith("full") and dept_hit:
+        return "high", "全拼+院系命中"
+    if kind.startswith("full"):
+        return "medium", "全拼+学院命中（科室未命中）"
+    return "low", "缩写+单位命中"
 
 
 def sample_people(rows, n):
-    """按 (unit, department) 分层轮转取样，保证院系均衡。"""
     buckets = {}
     for r in rows:
-        key = (r["unit"], r["department"])
-        buckets.setdefault(key, []).append(r)
+        buckets.setdefault((r["unit"], r["department"]), []).append(r)
     rnd = random.Random(SEED)
     for k in buckets:
         rnd.shuffle(buckets[k])
@@ -139,73 +228,90 @@ def sample_people(rows, n):
 
 
 def main():
-    inst_key = sys.argv[1] if len(sys.argv) > 1 else "北医"
+    key = sys.argv[1] if len(sys.argv) > 1 else "北医"
     n = int(sys.argv[2]) if len(sys.argv) > 2 else 50
-    inst = "北京大学医学部" if inst_key == "北医" else "中山大学中山医学院"
+    shard = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+    shards = int(sys.argv[4]) if len(sys.argv) > 4 else 1
+    inst = "北京大学医学部" if key == "北医" else "中山大学中山医学院"
     rows = [json.loads(l) for l in open(os.path.join(ROOT, "roster/roster.jsonl"), encoding="utf-8")]
     rows = [r for r in rows if r["institution"] == inst]
+    dup = {}
+    for r in rows:
+        dup[r["name"]] = dup.get(r["name"], 0) + 1
     people = sample_people(rows, n)
-    os.makedirs(META, exist_ok=True)
-    out = os.path.join(META, f"calibration_{inst_key}.jsonl")
+    if shards > 1:
+        people = [p for i, p in enumerate(people) if i % shards == shard]
+    os.makedirs(os.path.join(ROOT, "metadata"), exist_ok=True)
+    out = os.path.join(ROOT, "metadata", f"calibration_{key}.jsonl")
     done = set()
     if os.path.exists(out):
         for line in open(out, encoding="utf-8"):
             if line.strip():
                 done.add(json.loads(line)["name"])
     s = sess()
-    tokens = AFF_TOKENS[inst]
+    school = SCHOOL[inst]
     fh = open(out, "a", encoding="utf-8")
     for p in people:
         if p["name"] in done:
             continue
+        py = lazy_pinyin(p["name"])
+        sur = py[0].capitalize()
+        concat = py[1].capitalize() + "".join(x.lower() for x in py[2:])
+        space = " ".join(x.capitalize() for x in py[1:])
+        ini = "".join(x[0].upper() for x in py[1:])
         rec = {"name": p["name"], "institution": inst, "unit": p["unit"],
                "department": p["department"], "title": p["title"],
-               "tries": [], "confirmed": 0, "ambiguous": 0, "status": "not_found",
-               "evidence": []}
+               "name_dup": dup.get(p["name"], 0) > 1,
+               "tries": [], "confidence": None, "reason": "", "evidence": [],
+               "usable": False, "status": "not_found"}
+        best = None
         for v in variants(p["name"]):
-            term_parts = [f'"{v["q"]}"[Author]']
-            pmids = []
-            for t in tokens:
-                pmids = esearch(s, " AND ".join(term_parts + [f'"{t}"[Affiliation]']))
-                if pmids:
-                    rec["tries"].append({"q": v["q"], "kind": v["kind"],
-                                         "aff": t, "ambiguous": bool(v.get("ambiguous")),
-                                         "pmids": len(pmids)})
-                    break
-                time.sleep(0.36)
-            if not pmids:
+            if v.get("ambiguous"):
                 rec["tries"].append({"q": v["q"], "kind": v["kind"], "aff": "",
-                                     "ambiguous": bool(v.get("ambiguous")), "pmids": 0})
+                                     "pmids": 0, "graded": 0})
                 continue
-            root = efetch(s, pmids[:20])
-            time.sleep(0.36)
-            sur = lazy_pinyin(p["name"])[0].capitalize()
-            gi = "".join(x[0].upper() for x in lazy_pinyin(p["name"])[1:])
-            conf = []
-            for a in authors(root) if root is not None else []:
-                tok = aff_ok(a, tokens)
-                if tok and name_ok(a, sur, gi):
-                    conf.append({"pmid": a["pmid"], "author": f'{a["last"]} {a["fore"] or a["initials"]}',
-                                 "aff": next((x for x in a["affs"] if tok.lower() in x.lower()), "")[:180],
-                                 "aff_token": tok, "title": a["title"],
-                                 "ambiguous": bool(v.get("ambiguous"))})
-            rec["tries"][-1]["confirmed"] = len(conf)
-            if conf:
-                rec["evidence"].extend(conf[:3])
-                if v.get("ambiguous"):
-                    rec["ambiguous"] += len(conf)
-                else:
-                    rec["confirmed"] += len(conf)
-        if rec["confirmed"] > 0:
-            rec["status"] = "confirmed"
-        elif rec["ambiguous"] > 0:
-            rec["status"] = "ambiguous_only"
-        elif any(t["pmids"] for t in rec["tries"]):
-            rec["status"] = "search_hit_unverified"
+            # 检索只用宽单位串；院系层级由作者本人 affiliation 在 grade() 里核对
+            for t in school["broad"]:
+                term = f'"{v["q"]}"[Author] AND "{t}"[Affiliation]'
+                pmids = esearch(s, term)
+                time.sleep(0.9)
+                if not pmids:
+                    rec["tries"].append({"q": v["q"], "kind": v["kind"], "aff": t, "pmids": 0})
+                    continue
+                root = efetch(s, pmids[:10])
+                time.sleep(0.9)
+                confs = []
+                for a in authors(root):
+                    if not name_ok(a, sur, concat, space, ini):
+                        continue
+                    c, why = grade(p, a, v["kind"], v.get("ambiguous"), school)
+                    if not c:
+                        continue
+                    confs.append({"pmid": a["pmid"], "author": f'{a["last"]} {a["fore"] or a["initials"]}',
+                                  "aff": next((x for x in a["affs"] if t.lower() in x.lower()), "")[:200],
+                                  "title": a["title"], "confidence": c, "reason": why})
+                rec["tries"].append({"q": v["q"], "kind": v["kind"], "aff": t,
+                                     "pmids": len(pmids), "graded": len(confs)})
+                if confs:
+                    rank = {"high": 3, "medium": 2, "low": 1, "ambiguous": 0}
+                    top = max(confs, key=lambda x: rank[x["confidence"]])
+                    if not best or rank[top["confidence"]] > rank[best["confidence"]]:
+                        best = top
+                        rec["evidence"] = confs[:3]
+                if best and best["confidence"] == "high":
+                    break
+            if best and best["confidence"] == "high":
+                break
+        if best:
+            rec["confidence"] = best["confidence"]
+            rec["reason"] = best["reason"]
+            rec["usable"] = best["confidence"] in ("high", "medium")
+            rec["status"] = ("confirmed" if rec["usable"] else
+                             "ambiguous" if best["confidence"] == "ambiguous" else "low_only")
         fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
         fh.flush()
-        print(f'{p["name"]:4} {rec["status"]:22} confirmed={rec["confirmed"]} '
-              f'amb={rec["ambiguous"]} tries={[t["q"] for t in rec["tries"]]}')
+        print(f'{p["name"]:4} {rec["status"]:10} {rec["confidence"] or "-":9} '
+              f'{[t["q"] for t in rec["tries"]][:3]}')
     fh.close()
 
 
