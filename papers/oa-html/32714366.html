@@ -1,0 +1,794 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="citation_doi" content="10.3389/fgene.2020.00583"><meta name="pmcid" content="PMC7344331"><title>The Construction and Comprehensive Prognostic Analysis of the LncRNA-Associated Competitive Endogenous RNAs Network in Colorectal Cancer - PMC</title></head><body><section class="body main-article-body"><section class="abstract" id="abstract1"><h2>Abstract</h2>
+<p>Competing endogenous RNAs (ceRNAs) are a newly proposed RNA interaction mechanism that has been associated with the tumorigenesis, metastasis, diagnosis, and predicting survival of various cancers. In this study, we constructed a ceRNA network in colorectal cancer (CRC). Then, we sought to develop and validate a composite clinicopathologic–genomic nomogram using The Cancer Genome Atlas (TCGA) database. To construct the ceRNA network in CRC, we analyzed the mRNAseq, miRNAseq data, and clinical information from TCGA database. LncRNA, miRNA, and mRNA signatures were identified to construct risk score as independent indicators of the prognostic value in CRC patients. A composite clinicopathologic–genomic nomogram was developed to predict the overall survival (OS). One hundred sixty-one CRC-specific lncRNAs, 97 miRNAs, and 161 mRNAs were identified to construct the ceRNA network. Multivariate Cox proportional hazards regression analysis indicated that nine-lncRNA signatures, eight-miRNA signatures, and five-mRNA signatures showed a significant prognostic value for CRC. Furthermore, a clinicopathologic–genomic nomogram was constructed in the primary cohort, which performed well in both the primary and validation sets. This study presents a nomogram that incorporates the CRC-specific ceRNA expression profile, clinical features, and pathological factors, which demonstrate its excellent differentiation and risk stratification in predicting OS in CRC patients.</p>
+<section class="kwd-group" id="kwd-group1"><p><strong>Keywords:</strong> colorectal cancer, differentially expressed RNAs, ceRNA network, overall survival, nomogram</p></section></section><section id="S1"><h2 class="pmc_sec_title">Introduction</h2>
+<p>The third most common type of cancer is colorectal cancer (CRC), which is also ranked as the second most frequent cause of cancer-related death worldwide (<a aria-describedby="B4" class="usa-link" href="#B4">Bray et al., 2018</a>). In 2018, more than 1.8 million patients are diagnosed with CRC where at least 881,000 of them die of the complications brought upon by the disease (<a aria-describedby="B4" class="usa-link" href="#B4">Bray et al., 2018</a>). The pathogenesis of CRC involves multiple factors, including genetic and environmental factors (<a aria-describedby="B19" class="usa-link" href="#B19">Jeon et al., 2018</a>). Colorectal cancer remains a global health concern because it is highly prevalent, and its prognosis remains poor despite the rapid emergence of tools for diagnosis and treatments (<a aria-describedby="B5" class="usa-link" href="#B5">Camp and Ellis, 2015</a>; <a aria-describedby="B23" class="usa-link" href="#B23">Li et al., 2018</a>). As a result, it is imperative to improve the diagnostic approach, prognostic prediction, and survival outcomes by identifying novel therapeutic targets in CRC.</p>
+<p>Medical literature has highlighted the important and active roles of different types of RNAs in the cancer’s progression and development (<a aria-describedby="B22" class="usa-link" href="#B22">Lee et al., 2017</a>; <a aria-describedby="B39" class="usa-link" href="#B39">Wu et al., 2017</a>). In the human genome sequence, more than 90% could be transcribed but could not code for proteins (<a aria-describedby="B40" class="usa-link" href="#B40">Xiao et al., 2016</a>). The majority of the transcriptome is accounted for by non-coding RNAs or ncRNAs. Continuous discovery has emerged on the different regulative RNA classes with vital biological functions (<a aria-describedby="B2" class="usa-link" href="#B2">Baltimore, 2001</a>). Non-coding RNAs of more than 200 bp are classified as the long non-coding RNAs (lncRNAs) (<a aria-describedby="B32" class="usa-link" href="#B32">St Laurent et al., 2015</a>). Recent research highlights the key functions of lncRNAs in the regulation of biological processes. These include genomic imprinting, immune response, cell cycle and apoptosis, immune response, and different types of cancer (<a aria-describedby="B3" class="usa-link" href="#B3">Beermann et al., 2016</a>; <a aria-describedby="B12" class="usa-link" href="#B12">Fang and Fullwood, 2016</a>). In CRC, lncRNAs have been known with the possibility to suppress tumors or function as oncogenes (<a aria-describedby="B9" class="usa-link" href="#B9">Di et al., 2019</a>). Current research indicates the function of lncRNAs as miRNA sponges and competing endogenous RNAs (ceRNAs). This reduces the availability of miRNAs for mRNA target binding (<a aria-describedby="B29" class="usa-link" href="#B29">Salmena et al., 2011</a>; <a aria-describedby="B34" class="usa-link" href="#B34">Tay et al., 2014</a>). The ceRNA hypothesis underlines the interaction of the RNA with miRNA response elements (MREs). This type of crosstalk and competition in the RNA also occurs among mRNAs and lncRNAs (<a aria-describedby="B49" class="usa-link" href="#B49">Zhang et al., 2016a</a>). Further research is recommended on lncRNAs’ function as ceRNAs. Additionally, studies with larger sample sizes should be conducted on CRC’s association with lncRNA-mediated ceRNA network in a whole-genome sequence.</p>
+<p>Nomogram is a statistical prediction model that combines multiple prognostic factors to make intuitive graphical and individualized predictions (<a aria-describedby="B16" class="usa-link" href="#B16">Iasonos et al., 2008</a>). Up to date, various kinds of prognostic models were reported in CRC (<a aria-describedby="B35" class="usa-link" href="#B35">Tian et al., 2017</a>; <a aria-describedby="B41" class="usa-link" href="#B41">Xiong et al., 2018</a>; <a aria-describedby="B52" class="usa-link" href="#B52">Zhu et al., 2018</a>). Although doubts about the predictive value of clinicopathological features are increasing, they still provide the most reliable guidelines for the prognostication and treatment of CRC (<a aria-describedby="B50" class="usa-link" href="#B50">Zhang et al., 2016b</a>). Thus, we deduced that integrating genomic signatures with clinicopathological features in a model would yield a predictive accuracy exceeding that of the currently available prognostic system. Here, we aimed to apply a systematic approach to evaluate the clinical usefulness of CRC-related signatures and then construct a composite clinicopathologic–genomic nomogram by integrating factors with potential prognostic value based on TCGA database.</p></section><section id="S2"><h2 class="pmc_sec_title">Materials and Methods</h2>
+<section id="S2.SS1"><h3 class="pmc_sec_title">Data Collection</h3>
+<p>We generated data on CRC from TCGA. Through the GDC apps, we downloaded the gene expression data of the mRNAseq (level 3) through the Data Transfer Tool. Also, we downloaded the clinical information of CRC patients and the samples of miRNAseq<sup><a class="usa-link" href="#footnote1">1</a></sup>. To achieve an accurate and completely annotated lncRNA and mRNA datasets, we compared the level 3 mRNAseq gene expression data with the annotation information of the Ensembl Genome Browser 99(GRCh38.p13) database<sup><a class="usa-link" href="#footnote2">2</a></sup> (<a aria-describedby="B7" class="usa-link" href="#B7">Cunningham et al., 2019</a>). The data used in this study met the following criteria: (a) CRC patients with complete information on age, gender, tumor location, tumor recurrence, neoplasm cancer, residual tumor, tumor stage, T stage, N stage, and M stage; (b) patients with complete lncRNAseq, mRNAseq, and miRNAseq data. Finally, 335 CRC samples and 51 normal control samples were collected in our study. Our research meets the publication guidelines provided by TCGA<sup><a class="usa-link" href="#footnote3">3</a></sup>.</p></section><section id="S2.SS2"><h3 class="pmc_sec_title">Differentially Expressed Analysis</h3>
+<p>We applied the “edgeR” package in R to identify differentially expressed lncRNAs (DElncRNAs), miRNAs (DEmiRNAs), and mRNAs (DEmRNAs) between CRC and adjacent normal tissues (<a aria-describedby="B28" class="usa-link" href="#B28">Robinson et al., 2010</a>). Thresholds for the screening of differentially expressed RNAs were adjusted <em>P</em> &lt; 0.05 and |log<sub>2</sub>fold change (FC)| &gt; 2.</p></section><section id="S2.SS3"><h3 class="pmc_sec_title">Functional Annotation</h3>
+<p>We performed analyses on the functional and pathway enrichment of DEmRNAs with the use of a R package called “clusterprofiler” (<a aria-describedby="B44" class="usa-link" href="#B44">Yu et al., 2012</a>) that includes the pathway enrichment analyses of the Kyoto Encyclopedia of Genes and Genomes (KEGG) (<a aria-describedby="B20" class="usa-link" href="#B20">Kanehisa et al., 2004</a>) and the Gene Ontology (GO) (<a aria-describedby="B1" class="usa-link" href="#B1">Ashburner et al., 2000</a>). Statistical significance of functional categories, visualized using R, is set at a false discovery rate (FDR) of &lt; 0.05.</p></section><section id="S2.SS4"><h3 class="pmc_sec_title">Construct the ceRNA Network</h3>
+<p>We created a ceRNA network that was built on the hypotheses that the potential impact of lncRNAs on miRNAs is evident, and it could also carry out the behaviors of miRNA sponges for more enhanced regulation of mRNAs. The ENCORI forecasted the lncRNA–miRNA interactions<sup><a class="usa-link" href="#footnote4">4</a></sup>. These interactions were founded on specific CRC miRNAs. Through miRDB<sup><a class="usa-link" href="#footnote5">5</a></sup>, TargetScan<sup><a class="usa-link" href="#footnote6">6</a></sup>, and miRTarBase<sup><a class="usa-link" href="#footnote7">7</a></sup>, our team predicted the miRNA-targeted mRNAs. Only mRNAs recognized by all three databases were considered candidate targets and overlapping with the identified DEmRNAs to screen out the DEmRNAs that were targeted by the DEmiRNAs. A careful cross-matching was executed between the predicted results and the results of the DEmiRNAs, DElncRNAs, and DEmRNAs. We accessed the visual overview of the results through Cytoscape 3.7.0 (Cytoscape Consortium, San Diego, CA, United States) from these networks (<a aria-describedby="B30" class="usa-link" href="#B30">Shannon et al., 2003</a>).</p></section><section id="S2.SS5"><h3 class="pmc_sec_title">Survival Analysis</h3>
+<p>With the use of the survival package in R, we plotted the Kaplan–Meier curves of the lncRNAs, miRNAs, and mRNAs in the ceRNA network along with the combination of the CRC patients’ clinical data in TCGA. The optimal cutoff values for RNA expression were determined by X-tile software (version 3.6.1; Yale University, New Haven, CT, United States) (<a aria-describedby="B6" class="usa-link" href="#B6">Camp et al., 2004</a>). Using univariate Cox regression, the associations between overall survival (OS) and the lncRNAs, miRNAs, and mRNAs in the ceRNA network were assessed. Genes with a <em>P</em> &lt; 0.05 in the univariate Cox regression analysis were included into the stepwise multivariate Cox regression analysis. The inclusion of these values generated a formula of the risk score. Ultimately, utilizing the median of the risk scores of lncRNA, miRNA, and mRNA as the threshold, we classified the risk into high and low to group the patients accordingly. We assessed the variations in OS among the patients who are grouped as low and high risk through the log-rank tests and Kaplan–Meier survival plots. Additionally, we adopted the analysis of the receiver operating characteristic (ROC) curve, along with the area under the ROC curve (AUC) to evaluate the survival prediction.</p></section><section id="S2.SS6"><h3 class="pmc_sec_title">Construction of Nomogram</h3>
+<p>There were 335 patients included in the nomogram, and the whole enrolled cohort was considered as the primary cohort. Fifty percent, 70%, and 90% of patients from the primary cohort were randomly selected as validation sets. An assessment was conducted on the associations of relevant clinical features and ceRNAs risk score with OS using Cox proportional hazards regression models. For the multivariable Cox proportional hazards regression models, variables were identified using both the Akaike Information Criterion (AIC) and the concordance index (C-index). To predict the probability of 1-, 3-, and 5-year OS, selected variables were incorporated in the nomogram using the statistical software, known as the rms in R, version 3.0.3 (<a aria-describedby="B37" class="usa-link" href="#B37">Wang et al., 2013</a>). Two indicators, namely the decision curve analysis (DCA) and the calibration curve, measured its predictive performance. The designs and details of the lncRNA–miRNA–mRNA ceRNA network analysis are displayed in the flowchart of <a class="usa-link" href="#F1">Figure 1</a>. Using the SPSS 21.0 statistical package (IBM Corporation, Armonk, NY, United States) and R project version 3.5.1<sup><a class="usa-link" href="#footnote8">8</a></sup> for Windows, we performed all the statistical analyses and random allocation. Finally, we set the <em>P</em> &lt; 0.05 to determine the statistical significance of the difference.</p>
+<figure class="fig xbox font-sm" id="F1"><h4 class="obj_head">FIGURE 1.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g001.jpg" target="_blank"><img alt="FIGURE 1" class="graphic zoom-in" height="948" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/097df3c59ea8/fgene-11-00583-g001.jpg" width="746"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>The flowchart of the designs and details of the lncRNA–miRNA–mRNA ceRNA network analysis.</p></figcaption></figure></section></section><section id="S3"><h2 class="pmc_sec_title">Results</h2>
+<section id="S3.SS1"><h3 class="pmc_sec_title">Identifying DElncRNAs, DEmiRNAs, and DEmRNAs</h3>
+<p>Expression data of RNAs and miRNAs were collected from 386 specimens, which were composed of 335 CRC samples and 51 normal samples. After the RNAseq data were mapped to the human reference genome, we obtained a total of 14,080 lncRNAs, 1,881 miRNAs, and 19,600 mRNAs. By comparing the CRC group with the normal group, we identified the significant DElncRNAs, DEmiRNAs, and DEmRNAs using the edgeR package in R software. As a result, 830 DElncRNAs, 289 DEmiRNAs, and 2,086 DEmRNAs were confirmed by the edgeR package in R software. Of these, we inferred 529 upregulated DElncRNAs and 301 downregulated differential lncRNAs, 208 upregulated differential miRNAs and 81 downregulated miRNAs, and 1,041 upregulated differential mRNAs and 1,045 downregulated differential mRNAs, respectively (<a class="usa-link" href="#F2">Figure 2</a>).</p>
+<figure class="fig xbox font-sm" id="F2"><h4 class="obj_head">FIGURE 2.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g002.jpg" target="_blank"><img alt="FIGURE 2" class="graphic zoom-in" height="250" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/163c739c60f6/fgene-11-00583-g002.jpg" width="777"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F2/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Volcano plot of differentially expressed lncRNAs (DElncRNAs), differentially expressed miRNAs (DEmiRNAs), and differentially expressed mRNAs (DEmRNAs) in colorectal cancer (CRC) and non-tumorous adjacent-normal samples. <strong>(A)</strong> Volcano plot of differentially expressed lncRNAs (DElncRNAs). <strong>(B)</strong> Volcano plot of differentially expressed miRNAs (DEmiRNAs). <strong>(C)</strong> Volcano plot of differentially expressed mRNAs (DEmRNAs). Log<sub>2</sub>fold change (log<sub>2</sub>FC) &gt; 2 was labeled in red; log<sub>2</sub>FC &lt; -2 was in green (<em>P</em> &lt; 0.01).</p></figcaption></figure></section><section id="S3.SS2"><h3 class="pmc_sec_title">Functional Annotation</h3>
+<p>We analyzed these mRNAs using the R software package clusterprofiler to identify the functions linked to the DEmRNAs. This evaluation revealed the enrichment of 921 GO terms along with 55 KEGG pathways (FDR &lt; 0.05). We chose to show the top 20 GO terms and 20 KEGG pathways of the DEmRNAs based on the gene count (<a class="usa-link" href="#F3">Figure 3</a> and <a class="usa-link" href="#TS1">Supplementary Table S1</a>). Biological processes of GO analyses were suggested to focus on muscle contraction (GO:0006936) and muscle system process (GO:0003012). The cellular component process found that the target genes are mainly clustered into the apical plasma membrane (GO:0016324) and apical part of cell (GO:0045177). Regarding the molecular functions process, the target genes are significantly related to receptor ligand activity (GO:0048018) and receptor regulator activity (GO:0030545). The KEGG pathways showed significant enrichment of the following pathways, such as neuroactive ligand–receptor interaction (hsa04080), drug metabolism–cytochrome P450 (hsa00982), salivary secretion (hsa04970), and cAMP signaling pathway (hsa04024).</p>
+<figure class="fig xbox font-sm" id="F3"><h4 class="obj_head">FIGURE 3.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g003.jpg" target="_blank"><img alt="FIGURE 3" class="graphic zoom-in" height="283" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/8d8436719871/fgene-11-00583-g003.jpg" width="777"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F3/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Gene ontology and KEGG pathway functional enrichment analyses of the differentially expressed mRNAs (DEmRNAs). <strong>(A)</strong> The biological function category of GO classification. <strong>(B)</strong> The cell component category of GO classification. <strong>(C)</strong> The molecular function category of GO classification. <strong>(D)</strong> KEGG pathway functional classification and annotation.</p></figcaption></figure></section><section id="S3.SS3"><h3 class="pmc_sec_title">Construction of a ceRNA Network</h3>
+<p>The construction of a ceRNA network graph that is built on these data provides comprehensive information on how lncRNA mediates mRNA through the combination of miRNA in CRC. Cytoscape v 3.7.0 provides a visual overview (<a class="usa-link" href="#F4">Figure 4</a>). We investigated the interactions between the DEmiRNAs and the DElncRNAs based on ENCORI, and 661 interactions between the DEmiRNAs and the DElncRNAs were predicted, which include 161 lncRNAs and 97 miRNAs. Next, the miRNA–mRNA target regulation network was further assessed using TargetScan, miRDB, and miRTarBase. Moving forward, these 97 miRNAs were found to interact with the 161 of the DEmRNAs. Ultimately, we selected 161 DElncRNAs, 97 DEmiRNAs, and 161 DEmRNAs for the construction of the ceRNA network (<a class="usa-link" href="#TS2">Supplementary Table S2</a>).</p>
+<figure class="fig xbox font-sm" id="F4"><h4 class="obj_head">FIGURE 4.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g004.jpg" target="_blank"><img alt="FIGURE 4" class="graphic zoom-in" height="528" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/1390e713e84f/fgene-11-00583-g004.jpg" width="800"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F4/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>The lncRNA–miRNA–mRNA ceRNA network in colorectal cancer (CRC). <strong>(A)</strong> A global view of the ceRNA network in CRC. <strong>(B–I)</strong> hsa-mir-20a, hsa-mir-126, hsa-mir-144, hsa-mir-186, hsa-mir-301a, hsa-mir-376b, hsa-mir-526b, and hsa-mir-3942 mediated lncRNA-mRNA ceRNA network.</p></figcaption></figure></section><section id="S3.SS4"><h3 class="pmc_sec_title">Survival Analysis for the ceRNAs</h3>
+<p>The univariate Cox regression identified the significant prognostic value of 14 lncRNAs (<a class="usa-link" href="#TS3">Supplementary Table S3</a>), 11 miRNAs (<a class="usa-link" href="#TS4">Supplementary Table S4</a>), and seven mRNAs (<a class="usa-link" href="#TS5">Supplementary Table S5</a>) in the ceRNA network. Using a stepwise multivariate Cox proportional hazards regression analysis, we indicated that nine-lncRNA (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC103740.1" rel="noopener noreferrer" target="_blank">AC103740.1</a>, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC069120.1" rel="noopener noreferrer" target="_blank">AC069120.1</a>, CASC11, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC016027.1" rel="noopener noreferrer" target="_blank">AC016027.1</a>, ST8SIA6-AS1, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AL109615.3" rel="noopener noreferrer" target="_blank">AL109615.3</a>, H19, MIR17HG, and TSPEAR-AS2) signatures, eight-miRNA (hsa-mir-20a, hsa-mir-376b, hsa-mir-526b, hsa-mir-126, hsa-mir-301a, hsa-mir-186, hsa-mir-3942, and hsa-mir-144) signatures, and five-mRNA (HIF3A, SPTBN2, DACH1, EREG, and FOXG1) signatures showed a significant prognostic value for CRC. <a class="usa-link" href="#F5">Figure 5</a> presents the risk scores and survival status of patients’ distribution in these three ceRNAs. The risk score model attained the AUC values of 0.739, 0.736, and 0.674 from the nine-lncRNA, eight-miRNA, and five-mRNA signatures accordingly. More specifically, the positive correlation of low risk with OS (<em>P</em> &lt; 0.001, <a class="usa-link" href="#F6">Figure 6</a>) was confirmed by the Kaplan–Meier curves of these three signatures.</p>
+<figure class="fig xbox font-sm" id="F5"><h4 class="obj_head">FIGURE 5.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g005.jpg" target="_blank"><img alt="FIGURE 5" class="graphic zoom-in" height="754" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/fc2856350cd9/fgene-11-00583-g005.jpg" width="800"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F5/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Risk score analysis of the nine-lncRNA, eight-miRNA, and five-mRNA signatures of CRC. <strong>(A)</strong> Risk score analysis, receiver operating characteristic (ROC) curve analysis, and risk heatmap of the nine-lncRNA signature expression profiles. <strong>(B)</strong> Risk score analysis, ROC curve analysis, and risk heatmap of the eight-miRNA signature expression profiles. <strong>(C)</strong> Risk score analysis, ROC curve analysis, and risk heatmap of the five-mRNA signature expression profiles.</p></figcaption></figure><figure class="fig xbox font-sm" id="F6"><h4 class="obj_head">FIGURE 6.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g006.jpg" target="_blank"><img alt="FIGURE 6" class="graphic zoom-in" height="188" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/e30cb79734ff/fgene-11-00583-g006.jpg" width="777"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F6/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Kaplan–Meier survival curves for the nine lncRNAs, eight miRNAs, and five mRNAs in the ceRNA network related to overall survival. <strong>(A)</strong> Kaplan–Meier survival curves for the nine lncRNAs. <strong>(B)</strong> Kaplan–Meier survival curves for the eight miRNAs. <strong>(C)</strong> Kaplan–Meier survival curves for the five mRNAs.</p></figcaption></figure><p>To further clarify their expression and prognostic value, we performed Kaplan–Meier survival analysis for the lncRNAs, miRNAs, and mRNAs in these three RNA signatures in patients with CRC from TCGA (<a class="usa-link" href="#F7">Figure 7</a>). The results showed that six lncRNAs (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC069120.1" rel="noopener noreferrer" target="_blank">AC069120.1</a>, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC103740.1" rel="noopener noreferrer" target="_blank">AC103740.1</a>, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AL109615.3" rel="noopener noreferrer" target="_blank">AL109615.3</a>, H19, ST8SIA6-AS1, and TSPEAR-AS2), three mRNAs (FOXG1, HIF3A, and SPTBN2), and five miRNAs (hsa-mir-126, hsa-mir-186, hsa-mir-301a, hsa-mir-526b, and hsa-mir-3942) were identified as cancer-promoting factors because of their high expression correlation with shorter OS in patients with CRC. In contrast, another three lncRNAs (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC016027.1" rel="noopener noreferrer" target="_blank">AC016027.1</a>, CASC11, and MIR17HG), two mRNAs (DACH1, and EREG), and three miRNAs (hsa-mir-20a, hsa-mir-144, and hsa-mir-376b) showed high expression correlated with longer OS, implying that these RNAs might be protective factors in CRC.</p>
+<figure class="fig xbox font-sm" id="F7"><h4 class="obj_head">FIGURE 7.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g007.jpg" target="_blank"><img alt="FIGURE 7" class="graphic zoom-in" height="715" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/e73af6b0e2f3/fgene-11-00583-g007.jpg" width="758"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F7/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Kaplan–Meier survival curves for the nine-lncRNA, eight-miRNA, and five-mRNA signatures. <strong>(A)</strong> Kaplan–Meier survival curves for the nine-lncRNA signature. <strong>(B)</strong> Kaplan–Meier survival curves for the eight-miRNA signature. <strong>(C)</strong> Kaplan–Meier survival curves for the five-mRNA signature.</p></figcaption></figure></section><section id="S3.SS5"><h3 class="pmc_sec_title">Establishment and Internal Validation of the Nomogram</h3>
+<p>To establish the nomogram, we evaluated the prognostic value of distinct clinical features. <a class="usa-link" href="#T1">Table 1</a> demonstrates the correlation between eight of 13 evaluated clinical features and OS, which was verified through the univariate Cox proportional hazards regression. The independent prognostic indicators of CRC include the age, N stage, M stage, lncRNA risk score, and miRNA risk score. The smallest AIC value and highest C-index occurred when we incorporated five variables (age, tumor stage, lncRNA risk score, miRNA risk score, and mRNA risk score) into the multivariate Cox regression model for OS [AIC = 462.82, C-index = 0.838 (95% CI, 0.785–0.891)]. <a class="usa-link" href="#F8">Figure 8A</a> illustrates how nomogram predicted the OS of the CRC patients in the TCGA database. We predicted the survival probabilities of the CRC patients in three different timelines, at 1, 3, and 5 years using the nomogram. <a class="usa-link" href="#F8">Figure 8B</a> shows the calibration plot for the 3-year prediction of OS, which demonstrated a good overall prediction. For the estimation of OS risk, the nomogram displayed C-index of 0.822 (95% CI = 0.749–0.895), 0.845 (95% CI = 0.816–0.903), and 0.842 (95% CI = 0.787–0.897) in the 50, 70, and 90% validation cohort, respectively. As <a class="usa-link" href="#F8">Figure 8C</a> illustrates, the nomogram demonstrated a better net benefit that had a wider range of threshold probability on the DCA for predicting the corresponding 1-, 3-, and 5-year OS. <a class="usa-link" href="#F8">Figure 8D</a> represents how the DCA confirmed the higher net clinical benefit of the nomogram in contrast with the lncRNA risk score + miRNA risk score + mRNA risk score and age + tumor stage. This analysis took into account a wide selection of threshold probabilities that could predict the 3-year OS. Furthermore, at higher threshold probability levels, this is a representation of an exceptional estimation of decision outcomes.</p>
+<section class="tw xbox font-sm" id="T1"><h4 class="obj_head">TABLE 1.</h4>
+<div class="caption p"><p>Cox proportional hazards regression model showing the association of variables with overall survival.</p></div>
+<div class="tbl-box p" tabindex="0"><table cellpadding="5" cellspacing="5" class="content" frame="hsides" rules="groups">
+<thead>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Variables</td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Patient <em>N</em> = 335</td>
+<td align="center" colspan="2" rowspan="1" valign="top">Univariate analysis</td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="2" rowspan="1" valign="top">Multivariate analysis</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="center" colspan="1" rowspan="1" valign="top"></td>
+<td align="center" colspan="1" rowspan="1" valign="top"></td>
+<td align="center" colspan="1" rowspan="1" valign="top"></td>
+<td align="center" colspan="2" rowspan="1" valign="top"><hr/></td>
+<td align="center" colspan="1" rowspan="1" valign="top"></td>
+<td align="center" colspan="2" rowspan="1" valign="top"><hr/></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">HR</td>
+<td align="center" colspan="1" rowspan="1" valign="top">95% CI</td>
+<td align="center" colspan="1" rowspan="1" valign="top"><em>P</em></td>
+<td align="center" colspan="1" rowspan="1" valign="top">HR</td>
+<td align="center" colspan="1" rowspan="1" valign="top">95% CI</td>
+<td align="center" colspan="1" rowspan="1" valign="top"><em>P</em></td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Age</td>
+<td align="left" colspan="1" rowspan="1" valign="top">≤65</td>
+<td align="center" colspan="1" rowspan="1" valign="top">152</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">&gt;65</td>
+<td align="center" colspan="1" rowspan="1" valign="top">183</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.815</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.010–3.261</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.046</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.944</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.074–3.518</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.028</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Gender</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Male</td>
+<td align="center" colspan="1" rowspan="1" valign="top">162</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">Female</td>
+<td align="center" colspan="1" rowspan="1" valign="top">173</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.013</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.775–1.324</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.924</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Tumor location</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Right</td>
+<td align="center" colspan="1" rowspan="1" valign="top">147</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">Left</td>
+<td align="center" colspan="1" rowspan="1" valign="top">188</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.967</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.566–1.652</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.903</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Tumor recurrence</td>
+<td align="left" colspan="1" rowspan="1" valign="top">No</td>
+<td align="center" colspan="1" rowspan="1" valign="top">261</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">Yes</td>
+<td align="center" colspan="1" rowspan="1" valign="top">74</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.740</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.348–1.572</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.434</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Neoplasm cancer</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Tumor free</td>
+<td align="center" colspan="1" rowspan="1" valign="top">153</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">With tumor</td>
+<td align="center" colspan="1" rowspan="1" valign="top">182</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.924</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.541–1.578</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.771</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Residual tumor</td>
+<td align="left" colspan="1" rowspan="1" valign="top">R0</td>
+<td align="center" colspan="1" rowspan="1" valign="top">280</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">R1 + R2</td>
+<td align="center" colspan="1" rowspan="1" valign="top">55</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.948</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.693- 5.133</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Tumor stage</td>
+<td align="left" colspan="1" rowspan="1" valign="top">I</td>
+<td align="center" colspan="1" rowspan="1" valign="top">58</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">II</td>
+<td align="center" colspan="1" rowspan="1" valign="top">125</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.209</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.331–4.410</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.774</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">III</td>
+<td align="center" colspan="1" rowspan="1" valign="top">102</td>
+<td align="center" colspan="1" rowspan="1" valign="top">3.149</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.932–10.647</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.065</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">IV</td>
+<td align="center" colspan="1" rowspan="1" valign="top">50</td>
+<td align="center" colspan="1" rowspan="1" valign="top">7.806</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.325–26.207</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.001</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">T stage</td>
+<td align="left" colspan="1" rowspan="1" valign="top">T1</td>
+<td align="center" colspan="1" rowspan="1" valign="top">12</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">T2</td>
+<td align="center" colspan="1" rowspan="1" valign="top">57</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.644</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.067–6.192</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.703</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">T3</td>
+<td align="center" colspan="1" rowspan="1" valign="top">233</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.827</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.250–13.320</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.522</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">T4</td>
+<td align="center" colspan="1" rowspan="1" valign="top">33</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.379</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.554–37.600</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.161</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">N stage</td>
+<td align="left" colspan="1" rowspan="1" valign="top">N0</td>
+<td align="center" colspan="1" rowspan="1" valign="top">188</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">N1</td>
+<td align="center" colspan="1" rowspan="1" valign="top">88</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.498</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.259–4.958</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.009</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.771</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.331–5.766</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.006</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">N2</td>
+<td align="center" colspan="1" rowspan="1" valign="top">59</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.923</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.522–9.609</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.116</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.960–8.643</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">M stage</td>
+<td align="left" colspan="1" rowspan="1" valign="top">M0</td>
+<td align="center" colspan="1" rowspan="1" valign="top">285</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">M1</td>
+<td align="center" colspan="1" rowspan="1" valign="top">50</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.178</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.413–7.234</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+<td align="center" colspan="1" rowspan="1" valign="top">3.280</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.791–6.005</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">lncRNA risk</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Low</td>
+<td align="center" colspan="1" rowspan="1" valign="top">168</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">High</td>
+<td align="center" colspan="1" rowspan="1" valign="top">167</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.004</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.100–7.633</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.900</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.485–9.662</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">miRNA risk</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Low</td>
+<td align="center" colspan="1" rowspan="1" valign="top">168</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">High</td>
+<td align="center" colspan="1" rowspan="1" valign="top">167</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.853</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.370–2.506</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+<td align="center" colspan="1" rowspan="1" valign="top">4.027</td>
+<td align="center" colspan="1" rowspan="1" valign="top">2.155–7.524</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.001</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">mRNA risk</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Low</td>
+<td align="center" colspan="1" rowspan="1" valign="top">168</td>
+<td align="center" colspan="1" rowspan="1" valign="top">Reference</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1"></td>
+<td align="left" colspan="1" rowspan="1" valign="top">High</td>
+<td align="center" colspan="1" rowspan="1" valign="top">167</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.670</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.239–2.251</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.001</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/T1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p"><div class="fn" id="attrib1"><p><em>HR, hazard ratio; CI, confidence interval.</em></p></div></div></section><figure class="fig xbox font-sm" id="F8"><h4 class="obj_head">FIGURE 8.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g008.jpg" target="_blank"><img alt="FIGURE 8" class="graphic zoom-in" height="503" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/121bc6850eaa/fgene-11-00583-g008.jpg" width="758"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F8/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Nomogram, calibration plots, and decision curve analysis for the prediction of overall survival (OS) in patients with CRC. <strong>(A)</strong> Nomogram predicting 1-, 3-, and 5-year OS for CRC patients. <strong>(B)</strong> Calibration plot for nomogram predicted and observed 3-year overall survival rate. <strong>(C)</strong> Decision curve analysis for 1-, 3-, and 5-year overall survival predictions. <strong>(D)</strong> Decision curve analysis comparing nomogram with the lncRNA risk score + miRNA risk score + mRNA risk score model and the age + tumor stage.</p></figcaption></figure><p>To provide more plausible classifications of OS, patients were stratified into two groups that were based on an NTP’s optimal cutoff value identified by the median. Based on <a class="usa-link" href="#F9">Figure 9A</a>, the results suggest that patients from the high-risk group had significantly worse outcomes compared to the low-risk group (<em>P</em> &lt; 0.001). Using the cohorts for validation, we verified the same results, as demonstrated by <a class="usa-link" href="#F9">Figures 9B–D</a>.</p>
+<figure class="fig xbox font-sm" id="F9"><h4 class="obj_head">FIGURE 9.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=7344331_fgene-11-00583-g009.jpg" target="_blank"><img alt="FIGURE 9" class="graphic zoom-in" height="561" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/418f/7344331/2bf289b8cfdb/fgene-11-00583-g009.jpg" width="777"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/F9/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Kaplan–Meier analysis according to nomogram total points (NTP). <strong>(A)</strong> Kaplan–Meier survival curves for the primary cohort. <strong>(B)</strong> Kaplan–Meier survival curves for the 50% validation cohort. <strong>(C)</strong> Kaplan–Meier survival curves for the 70% validation cohort. <strong>(D)</strong> Kaplan–Meier survival curves for the 90% validation cohort.</p></figcaption></figure></section></section><section id="S4"><h2 class="pmc_sec_title">Discussion</h2>
+<p>Globally, CRC is known for being one of the most frequently occurring malignancies, ranking second in women and third in men (<a aria-describedby="B13" class="usa-link" href="#B13">Ferlay et al., 2015</a>). Although great progress in the treatment, prognosis, and diagnosis of CRC, its mortality still remains high. The further study of efficient biomarkers and underlying mechanisms will drive the development of CRC diagnosis and treatment. We explored the CRC’s pathogenic mechanism in our study and identified a new prognostic predictor model for it.</p>
+<p>The interaction of different RNA transcripts through shared MREs has been introduced in recent years through what is known as the ceRNA hypothesis (<a aria-describedby="B29" class="usa-link" href="#B29">Salmena et al., 2011</a>). Competitors that bind the common miRNA have been identified in many human ceRNAs in RNA regulatory networks (<a aria-describedby="B8" class="usa-link" href="#B8">Denzler et al., 2014</a>; <a aria-describedby="B34" class="usa-link" href="#B34">Tay et al., 2014</a>). Using the TCGA database, we utilized a broad cohort in this study to identify DElncRNAs, DEmiRNAs, and DEmRNAs between tissues that are normal and are of CRC. Eventually, we obtained a cohesive view of the ceRNA regulatory crosstalk between the RNA transcripts of these CRC-specific through the construction of the lncRNA–miRNA–mRNA ceRNA network. Many studies have been focused on the roles of lncRNAs in cancer initiation and progression (<a aria-describedby="B17" class="usa-link" href="#B17">Iguchi et al., 2015</a>; <a aria-describedby="B27" class="usa-link" href="#B27">Raveh et al., 2015</a>). In the ceRNA network, lncRNAs, miRNAs, and mRNAs are significantly linked to the CRC patients’ survival and clinical features. This study analyzes the regulatory interaction between RNAs that are non-coding and protein-coding. The results attempt to primarily define the ceRNA-mediated molecular mechanism that operates in the colorectal tumorigenesis at the level of transcription.</p>
+<p>In various cancers, the evident presence of dysregulated lncRNAs demonstrated an association with patient survival (<a aria-describedby="B14" class="usa-link" href="#B14">Gao et al., 2017</a>; <a aria-describedby="B33" class="usa-link" href="#B33">Sun et al., 2017</a>; <a aria-describedby="B45" class="usa-link" href="#B45">Zhang et al., 2017</a>). Furthermore, the development of numerous lncRNA signatures improves the prognosis prediction of cancers that includes glioblastoma multiforme (<a aria-describedby="B48" class="usa-link" href="#B48">Zhang et al., 2013</a>), breast cancer (<a aria-describedby="B25" class="usa-link" href="#B25">Meng et al., 2014</a>), and lung cancer (<a aria-describedby="B51" class="usa-link" href="#B51">Zhou et al., 2015</a>). Recently, <a aria-describedby="B38" class="usa-link" href="#B38">Wang et al. (2018)</a> and <a aria-describedby="B10" class="usa-link" href="#B10">Fan and Liu (2018)</a> identified lncRNA signatures to prognosis prediction of CRC using Cox regression analysis. According to the expression values of nine DElncRNAs in the ceRNA network of patients, we generated a risk score model. We also found that, based on varied expression profiles of patients, nine-lncRNA signature differentiates CRC patients between poor and good prognoses. The nine-lncRNA signature is as follows: <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC103740.1" rel="noopener noreferrer" target="_blank">AC103740.1</a>, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC069120.1" rel="noopener noreferrer" target="_blank">AC069120.1</a>, CASC11, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AC016027.1" rel="noopener noreferrer" target="_blank">AC016027.1</a>, ST8SIA6-AS1, <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/nuccore/AL109615.3" rel="noopener noreferrer" target="_blank">AL109615.3</a>, H19, MIR17HG, and TSPEAR-AS2. A potential prognostic lncRNA, known as the ST8SIA6-AS1 from the nine lncRNAs, is recommended to become a tumor progression indicator that is applicable in different types of cancers (<a aria-describedby="B11" class="usa-link" href="#B11">Fang et al., 2019</a>; <a aria-describedby="B24" class="usa-link" href="#B24">Luo et al., 2019</a>). In the context of CRC, our findings confirmed ST8SIA6-AS1’s important role in CRC’s progression and supported existing reports by presenting consistent results. Nevertheless, more experimental evidence is required to verify the role of ST8SIA6-AS1 in the development of CRC.</p>
+<p>In the instances where the components of various RNA transcripts affect each other, the miRNAs presented their key roles as the hub elements of the ceRNA network. Mediated by hsa-mir-301a, CASC19, H19, HAGLR, HOTAIR, MIR17HG, and TMEM132D-AS1 interacted with CFL2, RBM20, and SALL3 in the present CRC-specific ceRNA network. Consistent with our results, hsa-mir-301a was demonstrated to be involved in the pathogenesis of CRC, and high expression of hsa-mir-301a indicated an unfavorable clinical outcome (<a aria-describedby="B47" class="usa-link" href="#B47">Zhang et al., 2014</a>, <a aria-describedby="B46" class="usa-link" href="#B46">2019</a>). Hence, we combined eight miRNAs, namely hsa-mir-20a, hsa-mir-376b, hsa-mir-526b, hsa-mir-126, hsa-mir-301a, hsa-mir-186, hsa-mir-3942, and hsa-mir-144, to develop a risk score. From this, we deduced the independent prediction of OS by this eight-miRNA signature in CRC patients. From our understanding, our study is the first that combines a ceRNA network with TCGA data and constructs a miRNA-related risk score to evaluate the OS of CRC patients.</p>
+<p>An association was also found between some mRNAs in the ceRNA network and the survival of CRC patients, which is similar to lncRNAs and miRNAs. These mRNAs are the protective mRNA, such as DACH1 and EREG, and the risky mRNA, such as FOXG1, HIF3A, and SPTBN2. In many studies, the DACH1 has been involved in the prognosis of CRC (<a aria-describedby="B42" class="usa-link" href="#B42">Yan et al., 2013</a>; <a aria-describedby="B36" class="usa-link" href="#B36">Wang, 2015</a>). More specifically, reports showed that loss of DACH1 expression results in increased CRC cell growth, motility, and invasiveness through transforming growth factor β-mediated Epithelial-Mesenchymal Transition (EMT), and downregulation of DACH1 has important therapeutic implications for targeted therapies of CRC (<a aria-describedby="B36" class="usa-link" href="#B36">Wang, 2015</a>). In our ceRNA network, DACH1 could interact with hsa-mir-217, and many lncRNAs such as HOTAIR, LINC01748, and MIR17HG could function as molecular sponge to regulate hsa-mir-217. However, these lncRNA–miRNA–mRNA novel potential interaction hypotheses require further investigation and experimental confirmation. The establishment of a five-mRNA signature-based prognostic prediction system based on the mRNAs in the ceRNA network includes HIF3A, SPTBN2, DACH1, EREG, and FOXG1. As presented by the results of the Kaplan–Meier survival analysis, this system classified patients in the TCGA dataset into good, bad, and significantly different prognoses. In a univariable Cox regression model, we found a significantly shorter OS for patients with high-risk scores. This directly corresponds to an increase in CRC-related deaths. Overall, these results suggest that, in molecular pathogenesis, progression, and the prognosis of CRC, these mRNAs could play a fundamental role.</p>
+<p>As far as we know, this is the first nomogram to combine clinicopathological data with lncRNA, miRNA, and mRNA signatures. In predicting the OS of CRC patients, the sufficient clarity and adequate calibration of the nomogram’s C-index were at 0.838. To further investigate the predictive ability of the nomogram, we reviewed some published nomograms for prognosis prediction in CRC, which were contained RNA signatures and clinical features (<a aria-describedby="B18" class="usa-link" href="#B18">Jacob et al., 2018</a>; <a aria-describedby="B41" class="usa-link" href="#B41">Xiong et al., 2018</a>; <a aria-describedby="B15" class="usa-link" href="#B15">Huang et al., 2019</a>; <a aria-describedby="B21" class="usa-link" href="#B21">Lee et al., 2019</a>; <a aria-describedby="B26" class="usa-link" href="#B26">Mo et al., 2019</a>; <a aria-describedby="B31" class="usa-link" href="#B31">Song and Fu, 2019</a>; <a aria-describedby="B43" class="usa-link" href="#B43">Yang et al., 2020</a>). We found that the C-index of our nomogram was significantly greater than that of other nomograms. Additionally, our recently completed nomogram model had a significantly higher level of net benefit, as demonstrated by the DCA results.</p>
+<p>Despite our nomogram’s supportive role in the prediction of OS in CRC patients by the physicians, our research has several limitations. First, although the data of this study were all from the TCGA database, they were retrospective essentially, so a large-scale and multicenter prospective study should be launched to prove our results and eliminate the selective bias. Second, in our study, we used the mRNAseq, miRNAseq data, and clinicopathological data in the TCGA database to construct the nomogram. It is difficult to find a suitable similar dataset in other databases for external validation of this nomogram. However, the risk-prediction model presents optimal predictive power. Third, one final step still needs to be completed before clinical application. In large prospective trials, polymerase chain reaction–based validations would be of great significance in the clinical setting. Finally, to expound upon the inherent association between these RNA signatures and CRC prognosis, increase in experimental data on these RNAs is mandatory.</p></section><section id="S5"><h2 class="pmc_sec_title">Conclusion</h2>
+<p>In conclusion, with the use of bioinformatics analysis, our study revealed the CRC-specific ceRNA network. Using the information from the TCGA database, we also investigated their associations with clinical features. Furthermore, our research specifies that tumorigenesis occurs through the dysregulation of ceRNA network. We established a nomogram based on gene expression profile, clinical features, and pathological factors for predicting OS in CRC patients. Ultimately, the excellent discrimination and risk stratification of the formulated nomogram obtain the prediction OS in CRC patients.</p></section><section id="S6"><h2 class="pmc_sec_title">Data Availability Statement</h2>
+<p>Publicly available datasets were analyzed in this study. These data can be found in the Cancer Genome Atlas (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://tcga-data.nci.nih.gov/" rel="noopener noreferrer" target="_blank">https://tcga-data.nci.nih.gov/</a>).</p></section><section id="S7"><h2 class="pmc_sec_title">Author Contributions</h2>
+<p>ZZ, YL, and XJia contributed to the planning of the study. WL and XJin conducted data analysis. WL, WY, GW, and XJia drafted the manuscript and revised the manuscript. XJia verified the numerical results by an independent implementation. WL, XJin, and GW prepared all the figures and tables. XJia, YL, and ZZ contributed to interpretation of data and review of the manuscript. All the authors reviewed and approved the final manuscript.</p></section><section id="conf1"><h2 class="pmc_sec_title">Conflict of Interest</h2>
+<p>The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</p></section><section class="ack" id="ack1"><h2 class="pmc_sec_title">Acknowledgments</h2>
+<p>The results published here are in whole or part based upon the data generated by the Cancer Genome Atlas managed by the NCI and NHGRI. Information about TCGA can be found at <a class="usa-link" data-ga-action="click_feat_suppl" href="http://cancergenome.nih.gov" rel="noopener noreferrer" target="_blank">http://cancergenome.nih.gov</a>.</p></section><section class="fn-group" id="fn-group1"><div class="fn-group p font-secondary-light font-sm"><div class="fn p" id="fn4"><p><strong>Funding.</strong> The study was supported by the National Natural Science Foundation of China (No. 81572758), Natural Science Foundation of Hebei Province (No. H2017206286), Young Top-Notch Talent Foundation of Hebei Province Office of Education (No. BJ2018042), International Science and Technology Cooperation Program of Hebei (Nos. YZ201802 and 2019YX006A), other foundation from Hebei Province (Nos. LNB201911, zh2018002, 162777271, 20180222, and 18277741D), and Spark Program of the First Hospital of Hebei Medical University.</p></div></div></section><section class="fn-group" id="fn-group2"><div class="fn-group p font-secondary-light font-sm">
+<div class="fn p" id="footnote1">
+<sup>1</sup><p class="display-inline"><a class="usa-link" data-ga-action="click_feat_suppl" href="https://tcga-data.nci.nih.gov/" rel="noopener noreferrer" target="_blank">https://tcga-data.nci.nih.gov/</a></p>
+</div>
+<div class="fn p" id="footnote2">
+<sup>2</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.ensembl.org/" rel="noopener noreferrer" target="_blank">http://www.ensembl.org/</a></p>
+</div>
+<div class="fn p" id="footnote3">
+<sup>3</sup><p class="display-inline"><a class="usa-link" data-ga-action="click_feat_suppl" href="http://cancergenome.nih.gov/publications/publicationguidelines" rel="noopener noreferrer" target="_blank">http://cancergenome.nih.gov/publications/publicationguidelines</a></p>
+</div>
+<div class="fn p" id="footnote4">
+<sup>4</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://starbase.sysu.edu.cn/" rel="noopener noreferrer" target="_blank">http://starbase.sysu.edu.cn/</a></p>
+</div>
+<div class="fn p" id="footnote5">
+<sup>5</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.mirdb.org/" rel="noopener noreferrer" target="_blank">http://www.mirdb.org/</a></p>
+</div>
+<div class="fn p" id="footnote6">
+<sup>6</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.targetscan.org/" rel="noopener noreferrer" target="_blank">http://www.targetscan.org/</a></p>
+</div>
+<div class="fn p" id="footnote7">
+<sup>7</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://mirtarbase.mbc.nctu.edu.tw/" rel="noopener noreferrer" target="_blank">http://mirtarbase.mbc.nctu.edu.tw/</a></p>
+</div>
+<div class="fn p" id="footnote8">
+<sup>8</sup><p class="display-inline"><a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.r-project.org/" rel="noopener noreferrer" target="_blank">http://www.r-project.org/</a></p>
+</div>
+</div></section><section id="S10"><h2 class="pmc_sec_title">Supplementary Material</h2>
+<p>The Supplementary Material for this article can be found online at: <a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.frontiersin.org/articles/10.3389/fgene.2020.00583/full#supplementary-material" rel="noopener noreferrer" target="_blank">https://www.frontiersin.org/articles/10.3389/fgene.2020.00583/full#supplementary-material</a></p>
+<section class="sm xbox font-sm" id="TS1"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_1.DOCX">Click here for additional data file.</a><sup> (27.7KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="TS2"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_2.DOCX">Click here for additional data file.</a><sup> (39.1KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="TS3"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_3.DOCX">Click here for additional data file.</a><sup> (16.2KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="TS4"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_4.DOCX">Click here for additional data file.</a><sup> (15.9KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="TS5"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_5.DOCX">Click here for additional data file.</a><sup> (15.4KB, DOCX) </sup>
+</div></div></section></section><section class="ref-list" id="ref-list1"><h2 class="pmc_sec_title">References</h2>
+<section id="ref-list1_sec2"><ol class="ref-list font-sm">
+<li id="B1">
+<cite>Ashburner M., Ball C. A., Blake J. A., Botstein D., Butler H., Cherry J. M., et al.  (2000). Gene ontology: tool for the unification of biology.
+<em>Nat. Genet.</em>
+25
+25–29. 10.1038/75556
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/75556" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3037419/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/10802651/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat.%20Genet.&amp;title=Gene%20ontology:%20tool%20for%20the%20unification%20of%20biology.&amp;author=M.%20Ashburner&amp;author=C.%20A.%20Ball&amp;author=J.%20A.%20Blake&amp;author=D.%20Botstein&amp;author=H.%20Butler&amp;volume=25&amp;publication_year=2000&amp;pages=25-29&amp;pmid=10802651&amp;doi=10.1038/75556&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B2">
+<cite>Baltimore D. (2001). Our genome unveiled.
+<em>Nature</em>
+409
+814–816. 10.1038/35057267
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/35057267" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/11236992/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nature&amp;title=Our%20genome%20unveiled.&amp;author=D.%20Baltimore&amp;volume=409&amp;publication_year=2001&amp;pages=814-816&amp;pmid=11236992&amp;doi=10.1038/35057267&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B3">
+<cite>Beermann J., Piccoli M. T., Viereck J., Thum T. (2016). Non-coding RNAs in development and disease: background, mechanisms, and therapeutic approaches.
+<em>Physiol. Rev.</em>
+96
+1297–1325. 10.1152/physrev.00041.2015
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1152/physrev.00041.2015" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27535639/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Physiol.%20Rev.&amp;title=Non-coding%20RNAs%20in%20development%20and%20disease:%20background,%20mechanisms,%20and%20therapeutic%20approaches.&amp;author=J.%20Beermann&amp;author=M.%20T.%20Piccoli&amp;author=J.%20Viereck&amp;author=T.%20Thum&amp;volume=96&amp;publication_year=2016&amp;pages=1297-1325&amp;pmid=27535639&amp;doi=10.1152/physrev.00041.2015&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B4">
+<cite>Bray F., Ferlay J., Soerjomataram I., Siegel R. L., Torre L. A., Jemal A. (2018). Global cancer statistics 2018: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries.
+<em>CA Cancer J. Clin.</em>
+68
+394–424. 10.3322/caac.21492
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3322/caac.21492" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30207593/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=CA%20Cancer%20J.%20Clin.&amp;title=Global%20cancer%20statistics%202018:%20GLOBOCAN%20estimates%20of%20incidence%20and%20mortality%20worldwide%20for%2036%20cancers%20in%20185%20countries.&amp;author=F.%20Bray&amp;author=J.%20Ferlay&amp;author=I.%20Soerjomataram&amp;author=R.%20L.%20Siegel&amp;author=L.%20A.%20Torre&amp;volume=68&amp;publication_year=2018&amp;pages=394-424&amp;pmid=30207593&amp;doi=10.3322/caac.21492&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B5">
+<cite>Camp E. R., Ellis L. M. (2015). CCR 20th anniversary commentary: RAS as a biomarker for EGFR–targeted therapy for colorectal cancer-from concept to practice.
+<em>Clin. Cancer Res.</em>
+21
+3578–3580. 10.1158/1078-0432.ccr-14-2900
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1158/1078-0432.ccr-14-2900" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4538994/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26275951/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Clin.%20Cancer%20Res.&amp;title=CCR%2020th%20anniversary%20commentary:%20RAS%20as%20a%20biomarker%20for%20EGFR%E2%80%93targeted%20therapy%20for%20colorectal%20cancer-from%20concept%20to%20practice.&amp;author=E.%20R.%20Camp&amp;author=L.%20M.%20Ellis&amp;volume=21&amp;publication_year=2015&amp;pages=3578-3580&amp;pmid=26275951&amp;doi=10.1158/1078-0432.ccr-14-2900&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B6">
+<cite>Camp R. L., Dolled-Filhart M., Rimm D. L. (2004). X-tile: a new bio-informatics tool for biomarker assessment and outcome-based cut-point optimization.
+<em>Clin. Cancer Res.</em>
+10
+7252–7259. 10.1158/1078-0432.ccr-04-0713
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1158/1078-0432.ccr-04-0713" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/15534099/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Clin.%20Cancer%20Res.&amp;title=X-tile:%20a%20new%20bio-informatics%20tool%20for%20biomarker%20assessment%20and%20outcome-based%20cut-point%20optimization.&amp;author=R.%20L.%20Camp&amp;author=M.%20Dolled-Filhart&amp;author=D.%20L.%20Rimm&amp;volume=10&amp;publication_year=2004&amp;pages=7252-7259&amp;pmid=15534099&amp;doi=10.1158/1078-0432.ccr-04-0713&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B7">
+<cite>Cunningham F., Achuthan P., Akanni W., Allen J., Amode M. R., Armean I. M., et al.  (2019). Ensembl 2019.
+<em>Nucleic Acids Res.</em>
+47
+D745–D751. 10.1093/nar/gky1113
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/nar/gky1113" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6323964/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30407521/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nucleic%20Acids%20Res.&amp;title=Ensembl%202019.&amp;author=F.%20Cunningham&amp;author=P.%20Achuthan&amp;author=W.%20Akanni&amp;author=J.%20Allen&amp;author=M.%20R.%20Amode&amp;volume=47&amp;publication_year=2019&amp;pages=D745-D751&amp;pmid=30407521&amp;doi=10.1093/nar/gky1113&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B8">
+<cite>Denzler R., Agarwal V., Stefano J., Bartel D. P., Stoffel M. (2014). Assessing the ceRNA hypothesis with quantitative measurements of miRNA and target abundance.
+<em>Mol. Cell</em>
+54
+766–776. 10.1016/j.molcel.2014.03.045
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.molcel.2014.03.045" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4267251/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/24793693/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol.%20Cell&amp;title=Assessing%20the%20ceRNA%20hypothesis%20with%20quantitative%20measurements%20of%20miRNA%20and%20target%20abundance.&amp;author=R.%20Denzler&amp;author=V.%20Agarwal&amp;author=J.%20Stefano&amp;author=D.%20P.%20Bartel&amp;author=M.%20Stoffel&amp;volume=54&amp;publication_year=2014&amp;pages=766-776&amp;pmid=24793693&amp;doi=10.1016/j.molcel.2014.03.045&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B9">
+<cite>Di W., Weinan X., Xin L., Zhiwei Y., Xinyue G., Jinxue T., et al.  (2019). Long noncoding RNA SNHG14 facilitates colorectal cancer metastasis through targeting EZH2-regulated EPHA7.
+<em>Cell Death Dis.</em>
+10:514. 10.1038/s41419-019-1707-x
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41419-019-1707-x" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6609685/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31273190/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cell%20Death%20Dis.&amp;title=Long%20noncoding%20RNA%20SNHG14%20facilitates%20colorectal%20cancer%20metastasis%20through%20targeting%20EZH2-regulated%20EPHA7.&amp;author=W.%20Di&amp;author=X.%20Weinan&amp;author=L.%20Xin&amp;author=Y.%20Zhiwei&amp;author=G.%20Xinyue&amp;volume=10&amp;issue=514&amp;publication_year=2019&amp;pmid=31273190&amp;doi=10.1038/s41419-019-1707-x&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B10">
+<cite>Fan Q., Liu B. (2018). Discovery of a novel six-long non-coding RNA signature predicting survival of colorectal cancer patients.
+<em>J. Cell Biochem.</em>
+119
+3574–3585. 10.1002/jcb.26548
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/jcb.26548" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29227531/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Cell%20Biochem.&amp;title=Discovery%20of%20a%20novel%20six-long%20non-coding%20RNA%20signature%20predicting%20survival%20of%20colorectal%20cancer%20patients.&amp;author=Q.%20Fan&amp;author=B.%20Liu&amp;volume=119&amp;publication_year=2018&amp;pages=3574-3585&amp;pmid=29227531&amp;doi=10.1002/jcb.26548&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B11">
+<cite>Fang K., Hu C., Zhang X., Hou Y., Gao D., Guo Z., et al.  (2019). LncRNA ST8SIA6-AS1 promotes proliferation, migration and invasion in breast cancer through the p38 MAPK ssignalling pathway.
+<em>Carcinogenesis</em>
+30:bgz19. 10.1093/carcin/bgz197
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/carcin/bgz197" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31784750/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Carcinogenesis&amp;title=LncRNA%20ST8SIA6-AS1%20promotes%20proliferation,%20migration%20and%20invasion%20in%20breast%20cancer%20through%20the%20p38%20MAPK%20ssignalling%20pathway.&amp;author=K.%20Fang&amp;author=C.%20Hu&amp;author=X.%20Zhang&amp;author=Y.%20Hou&amp;author=D.%20Gao&amp;volume=30&amp;issue=bgz19&amp;publication_year=2019&amp;pmid=31784750&amp;doi=10.1093/carcin/bgz197&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B12">
+<cite>Fang Y., Fullwood M. J. (2016). Roles, functions, and mechanisms of Long Non-coding RNAs in Cancer.
+<em>Genomics Proteomics Bioinformatics</em>
+14
+42–54. 10.1016/j.gpb.2015.09.006
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.gpb.2015.09.006" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4792843/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26883671/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Genomics%20Proteomics%20Bioinformatics&amp;title=Roles,%20functions,%20and%20mechanisms%20of%20Long%20Non-coding%20RNAs%20in%20Cancer.&amp;author=Y.%20Fang&amp;author=M.%20J.%20Fullwood&amp;volume=14&amp;publication_year=2016&amp;pages=42-54&amp;pmid=26883671&amp;doi=10.1016/j.gpb.2015.09.006&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B13">
+<cite>Ferlay J., Soerjomataram I., Dikshit R., Eser S., Mathers C., Rebelo M., et al.  (2015). Cancer incidence and mortality worldwide: sources, methods and major patterns in GLOBOCAN 2012.
+<em>Int. J. Cancer</em>
+136
+E359–E386. 10.1002/ijc.29210
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/ijc.29210" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25220842/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int.%20J.%20Cancer&amp;title=Cancer%20incidence%20and%20mortality%20worldwide:%20sources,%20methods%20and%20major%20patterns%20in%20GLOBOCAN%202012.&amp;author=J.%20Ferlay&amp;author=I.%20Soerjomataram&amp;author=R.%20Dikshit&amp;author=S.%20Eser&amp;author=C.%20Mathers&amp;volume=136&amp;publication_year=2015&amp;pages=E359-E386&amp;pmid=25220842&amp;doi=10.1002/ijc.29210&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B14">
+<cite>Gao X., Wen J., Gao P., Zhang G., Zhang G. (2017). Overexpression of the long non-coding RNA, linc-UBC1, is associated with poor prognosis and facilitates cell proliferation, migration, and invasion in colorectal cancer.
+<em>Onco Targets Ther.</em>
+10
+1017–1026. 10.2147/ott.s129343
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.2147/ott.s129343" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5328601/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28260919/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Onco%20Targets%20Ther.&amp;title=Overexpression%20of%20the%20long%20non-coding%20RNA,%20linc-UBC1,%20is%20associated%20with%20poor%20prognosis%20and%20facilitates%20cell%20proliferation,%20migration,%20and%20invasion%20in%20colorectal%20cancer.&amp;author=X.%20Gao&amp;author=J.%20Wen&amp;author=P.%20Gao&amp;author=G.%20Zhang&amp;author=G.%20Zhang&amp;volume=10&amp;publication_year=2017&amp;pages=1017-1026&amp;pmid=28260919&amp;doi=10.2147/ott.s129343&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B15">
+<cite>Huang Z., Liu J., Luo L., Sheng P., Wang B., Zhang J., et al.  (2019). Genome-wide identification of a novel autophagy-related signature for colorectal cancer.
+<em>Dose Response</em>
+17:1559325819894179. 10.1177/1559325819894179
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1177/1559325819894179" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6906358/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31853237/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Dose%20Response&amp;title=Genome-wide%20identification%20of%20a%20novel%20autophagy-related%20signature%20for%20colorectal%20cancer.&amp;author=Z.%20Huang&amp;author=J.%20Liu&amp;author=L.%20Luo&amp;author=P.%20Sheng&amp;author=B.%20Wang&amp;volume=17&amp;issue=1559325819894179&amp;publication_year=2019&amp;pmid=31853237&amp;doi=10.1177/1559325819894179&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B16">
+<cite>Iasonos A., Schrag D., Raj G. V., Panageas K. S. (2008). How to build and interpret a nomogram for cancer prognosis.
+<em>J. Clin. Oncol.</em>
+26
+1364–1370. 10.1200/jco.2007.12.9791
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1200/jco.2007.12.9791" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/18323559/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Clin.%20Oncol.&amp;title=How%20to%20build%20and%20interpret%20a%20nomogram%20for%20cancer%20prognosis.&amp;author=A.%20Iasonos&amp;author=D.%20Schrag&amp;author=G.%20V.%20Raj&amp;author=K.%20S.%20Panageas&amp;volume=26&amp;publication_year=2008&amp;pages=1364-1370&amp;pmid=18323559&amp;doi=10.1200/jco.2007.12.9791&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B17">
+<cite>Iguchi T., Uchi R., Nambara S., Saito T., Komatsu H., Hirata H., et al.  (2015). A long noncoding RNA, lncRNA-ATB, is involved in the progression and prognosis of colorectal cancer.
+<em>Anticancer Res.</em>
+35
+1385–1388.</cite> [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25750289/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Anticancer%20Res.&amp;title=A%20long%20noncoding%20RNA,%20lncRNA-ATB,%20is%20involved%20in%20the%20progression%20and%20prognosis%20of%20colorectal%20cancer.&amp;author=T.%20Iguchi&amp;author=R.%20Uchi&amp;author=S.%20Nambara&amp;author=T.%20Saito&amp;author=H.%20Komatsu&amp;volume=35&amp;publication_year=2015&amp;pages=1385-1388&amp;pmid=25750289&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B18">
+<cite>Jacob H., Stanisavljevic L., Storli K. E., Hestetun K. E., Dahl O., Myklebust M. P. (2018). A four-microRNA classifier as a novel prognostic marker for tumor recurrence in stage II colon cancer.
+<em>Sci. Rep.</em>
+8:6157. 10.1038/s41598-018-24519-4
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41598-018-24519-4" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5906690/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29670141/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Sci.%20Rep.&amp;title=A%20four-microRNA%20classifier%20as%20a%20novel%20prognostic%20marker%20for%20tumor%20recurrence%20in%20stage%20II%20colon%20cancer.&amp;author=H.%20Jacob&amp;author=L.%20Stanisavljevic&amp;author=K.%20E.%20Storli&amp;author=K.%20E.%20Hestetun&amp;author=O.%20Dahl&amp;volume=8&amp;issue=6157&amp;publication_year=2018&amp;pmid=29670141&amp;doi=10.1038/s41598-018-24519-4&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B19">
+<cite>Jeon J., Du M., Schoen R. E., Hoffmeister M., Newcomb P. A., Berndt S. I., et al.  (2018). Determining risk of colorectal cancer and starting age of screening based on lifestyle.environmental, and genetic factors.
+<em>Gastroenterology</em>
+154
+2152.e19–2164.e19. 10.1053/j.gastro.2018.02.021
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1053/j.gastro.2018.02.021" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5985207/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29458155/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Gastroenterology&amp;title=Determining%20risk%20of%20colorectal%20cancer%20and%20starting%20age%20of%20screening%20based%20on%20lifestyle.environmental,%20and%20genetic%20factors.&amp;author=J.%20Jeon&amp;author=M.%20Du&amp;author=R.%20E.%20Schoen&amp;author=M.%20Hoffmeister&amp;author=P.%20A.%20Newcomb&amp;volume=154&amp;publication_year=2018&amp;pages=2152.e19-2164.e19&amp;pmid=29458155&amp;doi=10.1053/j.gastro.2018.02.021&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B20">
+<cite>Kanehisa M., Goto S., Kawashima S., Okuno Y., Hattori M. (2004). The KEGG resource for deciphering the genome.
+<em>Nucleic Acids Res.</em>
+32
+D277–D280. 10.1093/nar/gkh063
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/nar/gkh063" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC308797/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/14681412/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nucleic%20Acids%20Res.&amp;title=The%20KEGG%20resource%20for%20deciphering%20the%20genome.&amp;author=M.%20Kanehisa&amp;author=S.%20Goto&amp;author=S.%20Kawashima&amp;author=Y.%20Okuno&amp;author=M.%20Hattori&amp;volume=32&amp;publication_year=2004&amp;pages=D277-D280&amp;pmid=14681412&amp;doi=10.1093/nar/gkh063&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B21">
+<cite>Lee J. H., Jung S., Park W. S., Choe E. K., Kim E., Shin R., et al.  (2019). Prognostic nomogram of hypoxia-related genes predicting overall survival of colorectal cancer-Analysis of TCGA database.
+<em>Sci. Rep.</em>
+9:1803. 10.1038/s41598-018-38116-y
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41598-018-38116-y" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6372658/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30755640/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Sci.%20Rep.&amp;title=Prognostic%20nomogram%20of%20hypoxia-related%20genes%20predicting%20overall%20survival%20of%20colorectal%20cancer-Analysis%20of%20TCGA%20database.&amp;author=J.%20H.%20Lee&amp;author=S.%20Jung&amp;author=W.%20S.%20Park&amp;author=E.%20K.%20Choe&amp;author=E.%20Kim&amp;volume=9&amp;issue=1803&amp;publication_year=2019&amp;pmid=30755640&amp;doi=10.1038/s41598-018-38116-y&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B22">
+<cite>Lee Y. J., Kang Y. R., Lee S. Y., Jin Y., Han D. C., Kwon B. M. (2017). Ginkgetin induces G2-phase arrest in HCT116 colon cancer cells through the modulation of bMyb and miRNA34a expression.
+<em>Int. J. Oncol.</em>
+51
+1331–1342. 10.3892/ijo.2017.4116
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3892/ijo.2017.4116" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28902363/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int.%20J.%20Oncol.&amp;title=Ginkgetin%20induces%20G2-phase%20arrest%20in%20HCT116%20colon%20cancer%20cells%20through%20the%20modulation%20of%20bMyb%20and%20miRNA34a%20expression.&amp;author=Y.%20J.%20Lee&amp;author=Y.%20R.%20Kang&amp;author=S.%20Y.%20Lee&amp;author=Y.%20Jin&amp;author=D.%20C.%20Han&amp;volume=51&amp;publication_year=2017&amp;pages=1331-1342&amp;pmid=28902363&amp;doi=10.3892/ijo.2017.4116&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B23">
+<cite>Li F., Li Q., Wu X. (2018). Construction and analysis for differentially expressed long non-coding RNAs and MicroRNAs mediated competing endogenous RNA network in colon cancer.
+<em>PLoS One</em>
+13:e0192494. 10.1371/journal.pone.0192494
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1371/journal.pone.0192494" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5805314/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29420609/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=PLoS%20One&amp;title=Construction%20and%20analysis%20for%20differentially%20expressed%20long%20non-coding%20RNAs%20and%20MicroRNAs%20mediated%20competing%20endogenous%20RNA%20network%20in%20colon%20cancer.&amp;author=F.%20Li&amp;author=Q.%20Li&amp;author=X.%20Wu&amp;volume=13&amp;issue=e0192494&amp;publication_year=2018&amp;pmid=29420609&amp;doi=10.1371/journal.pone.0192494&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B24">
+<cite>Luo M. L., Li J., Shen L., Chu J., Guo Q., Liang G., et al.  (2019). The Role of APAL/ST8SIA6-AS1 lncRNA in PLK1 activation and mitotic catastrophe of tumor cells.
+<em>J. Natl. Cancer Inst.</em>
+112
+356–368. 10.1093/jnci/djz134
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/jnci/djz134" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7156940/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31286138/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Natl.%20Cancer%20Inst.&amp;title=The%20Role%20of%20APAL/ST8SIA6-AS1%20lncRNA%20in%20PLK1%20activation%20and%20mitotic%20catastrophe%20of%20tumor%20cells.&amp;author=M.%20L.%20Luo&amp;author=J.%20Li&amp;author=L.%20Shen&amp;author=J.%20Chu&amp;author=Q.%20Guo&amp;volume=112&amp;publication_year=2019&amp;pages=356-368&amp;pmid=31286138&amp;doi=10.1093/jnci/djz134&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B25">
+<cite>Meng J., Li P., Zhang Q., Yang Z., Fu S. (2014). A four-long non-coding RNA signature in predicting breast cancer survival.
+<em>J. Exp. Clin. Cancer Res.</em>
+33:84. 10.1186/s13046-014-0084-7
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s13046-014-0084-7" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4198622/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25288503/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Exp.%20Clin.%20Cancer%20Res.&amp;title=A%20four-long%20non-coding%20RNA%20signature%20in%20predicting%20breast%20cancer%20survival.&amp;author=J.%20Meng&amp;author=P.%20Li&amp;author=Q.%20Zhang&amp;author=Z.%20Yang&amp;author=S.%20Fu&amp;volume=33&amp;issue=84&amp;publication_year=2014&amp;pmid=25288503&amp;doi=10.1186/s13046-014-0084-7&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B26">
+<cite>Mo S., Dai W., Xiang W., Li Y., Feng Y., Zhang L., et al.  (2019). Prognostic and predictive value of an autophagy-related signature for early relapse in stages I-III colon cancer.
+<em>Carcinogenesis</em>
+40
+861–870. 10.1093/carcin/bgz031
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/carcin/bgz031" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30933267/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Carcinogenesis&amp;title=Prognostic%20and%20predictive%20value%20of%20an%20autophagy-related%20signature%20for%20early%20relapse%20in%20stages%20I-III%20colon%20cancer.&amp;author=S.%20Mo&amp;author=W.%20Dai&amp;author=W.%20Xiang&amp;author=Y.%20Li&amp;author=Y.%20Feng&amp;volume=40&amp;publication_year=2019&amp;pages=861-870&amp;pmid=30933267&amp;doi=10.1093/carcin/bgz031&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B27">
+<cite>Raveh E., Matouk I. J., Gilon M., Hochberg A. (2015). The H19 Long non-coding RNA in cancer initiation, progression and metastasis - a proposed unifying theory.
+<em>Mol. Cancer</em>
+14:184. 10.1186/s12943-015-0458-2
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s12943-015-0458-2" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4632688/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26536864/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol.%20Cancer&amp;title=The%20H19%20Long%20non-coding%20RNA%20in%20cancer%20initiation,%20progression%20and%20metastasis%20-%20a%20proposed%20unifying%20theory.&amp;author=E.%20Raveh&amp;author=I.%20J.%20Matouk&amp;author=M.%20Gilon&amp;author=A.%20Hochberg&amp;volume=14&amp;issue=184&amp;publication_year=2015&amp;pmid=26536864&amp;doi=10.1186/s12943-015-0458-2&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B28">
+<cite>Robinson M. D., McCarthy D. J., Smyth G. K. (2010). edgeR: a Bioconductor package for differential expression analysis of digital gene expression data.
+<em>Bioinformatics</em>
+26
+139–140. 10.1093/bioinformatics/btp616
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/bioinformatics/btp616" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC2796818/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/19910308/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Bioinformatics&amp;title=edgeR:%20a%20Bioconductor%20package%20for%20differential%20expression%20analysis%20of%20digital%20gene%20expression%20data.&amp;author=M.%20D.%20Robinson&amp;author=D.%20J.%20McCarthy&amp;author=G.%20K.%20Smyth&amp;volume=26&amp;publication_year=2010&amp;pages=139-140&amp;pmid=19910308&amp;doi=10.1093/bioinformatics/btp616&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B29">
+<cite>Salmena L., Poliseno L., Tay Y., Kats L., Pandolfi P. P. (2011). A ceRNA hypothesis: the rosetta stone of a hidden RNA language?
+<em>Cell</em>
+146
+353–358. 10.1016/j.cell.2011.07.014
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.cell.2011.07.014" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3235919/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21802130/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cell&amp;title=A%20ceRNA%20hypothesis:%20the%20rosetta%20stone%20of%20a%20hidden%20RNA%20language?&amp;author=L.%20Salmena&amp;author=L.%20Poliseno&amp;author=Y.%20Tay&amp;author=L.%20Kats&amp;author=P.%20P.%20Pandolfi&amp;volume=146&amp;publication_year=2011&amp;pages=353-358&amp;pmid=21802130&amp;doi=10.1016/j.cell.2011.07.014&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B30">
+<cite>Shannon P., Markiel A., Ozier O., Baliga N. S., Wang J. T., Ramage D., et al.  (2003). Cytoscape: a software environment for integrated models of biomolecular interaction networks.
+<em>Genome Res.</em>
+13
+2498–2504. 10.1101/gr.1239303
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1101/gr.1239303" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC403769/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/14597658/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Genome%20Res.&amp;title=Cytoscape:%20a%20software%20environment%20for%20integrated%20models%20of%20biomolecular%20interaction%20networks.&amp;author=P.%20Shannon&amp;author=A.%20Markiel&amp;author=O.%20Ozier&amp;author=N.%20S.%20Baliga&amp;author=J.%20T.%20Wang&amp;volume=13&amp;publication_year=2003&amp;pages=2498-2504&amp;pmid=14597658&amp;doi=10.1101/gr.1239303&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B31">
+<cite>Song W., Fu T. (2019). Circular RNA-associated competing endogenous RNA network and prognostic nomogram for patients with colorectal cancer.
+<em>Front. Oncol.</em>
+9:1181. 10.3389/fonc.2019.01181
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3389/fonc.2019.01181" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6857072/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31781492/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Front.%20Oncol.&amp;title=Circular%20RNA-associated%20competing%20endogenous%20RNA%20network%20and%20prognostic%20nomogram%20for%20patients%20with%20colorectal%20cancer.&amp;author=W.%20Song&amp;author=T.%20Fu&amp;volume=9&amp;issue=1181&amp;publication_year=2019&amp;pmid=31781492&amp;doi=10.3389/fonc.2019.01181&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B32">
+<cite>St Laurent G., Wahlestedt C., Kapranov P. (2015). The landscape of long noncoding RNA classification.
+<em>Trends Genet.</em>
+31
+239–251. 10.1016/j.tig.2015.03.007
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.tig.2015.03.007" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4417002/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25869999/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Trends%20Genet.&amp;title=The%20landscape%20of%20long%20noncoding%20RNA%20classification.&amp;author=G.%20St%20Laurent&amp;author=C.%20Wahlestedt&amp;author=P.%20Kapranov&amp;volume=31&amp;publication_year=2015&amp;pages=239-251&amp;pmid=25869999&amp;doi=10.1016/j.tig.2015.03.007&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B33">
+<cite>Sun Y., Zhou Y., Bai Y., Wang Q., Bao J., Luo Y., et al.  (2017). A long non-coding RNA HOTTIP expression is associated with disease progression and predicts outcome in small cell lung cancer patients.
+<em>Mol. Cancer</em>
+16:162. 10.1186/s12943-017-0729-1
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s12943-017-0729-1" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5646126/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29041935/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol.%20Cancer&amp;title=A%20long%20non-coding%20RNA%20HOTTIP%20expression%20is%20associated%20with%20disease%20progression%20and%20predicts%20outcome%20in%20small%20cell%20lung%20cancer%20patients.&amp;author=Y.%20Sun&amp;author=Y.%20Zhou&amp;author=Y.%20Bai&amp;author=Q.%20Wang&amp;author=J.%20Bao&amp;volume=16&amp;issue=162&amp;publication_year=2017&amp;pmid=29041935&amp;doi=10.1186/s12943-017-0729-1&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B34">
+<cite>Tay Y., Rinn J., Pandolfi P. P. (2014). The multilayered complexity of ceRNA crosstalk and competition.
+<em>Nature</em>
+505
+344–352. 10.1038/nature12986
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/nature12986" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4113481/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/24429633/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nature&amp;title=The%20multilayered%20complexity%20of%20ceRNA%20crosstalk%20and%20competition.&amp;author=Y.%20Tay&amp;author=J.%20Rinn&amp;author=P.%20P.%20Pandolfi&amp;volume=505&amp;publication_year=2014&amp;pages=344-352&amp;pmid=24429633&amp;doi=10.1038/nature12986&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B35">
+<cite>Tian X., Zhu X., Yan T., Yu C., Shen C., Hu Y., et al.  (2017). Recurrence-associated gene signature optimizes recurrence-free survival prediction of colorectal cancer.
+<em>Mol. Oncol.</em>
+11
+1544–1560. 10.1002/1878-0261.12117
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/1878-0261.12117" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5664005/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28796930/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol.%20Oncol.&amp;title=Recurrence-associated%20gene%20signature%20optimizes%20recurrence-free%20survival%20prediction%20of%20colorectal%20cancer.&amp;author=X.%20Tian&amp;author=X.%20Zhu&amp;author=T.%20Yan&amp;author=C.%20Yu&amp;author=C.%20Shen&amp;volume=11&amp;publication_year=2017&amp;pages=1544-1560&amp;pmid=28796930&amp;doi=10.1002/1878-0261.12117&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B36">
+<cite>Wang P. (2015). Suppression of DACH1 promotes migration and invasion of colorectal cancer via activating TGF-beta-mediated epithelial-mesenchymal transition.
+<em>Biochem. Biophys. Res. Commun.</em>
+460
+314–319. 10.1016/j.bbrc.2015.03.032
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.bbrc.2015.03.032" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25778865/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Biochem.%20Biophys.%20Res.%20Commun.&amp;title=Suppression%20of%20DACH1%20promotes%20migration%20and%20invasion%20of%20colorectal%20cancer%20via%20activating%20TGF-beta-mediated%20epithelial-mesenchymal%20transition.&amp;author=P.%20Wang&amp;volume=460&amp;publication_year=2015&amp;pages=314-319&amp;pmid=25778865&amp;doi=10.1016/j.bbrc.2015.03.032&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B37">
+<cite>Wang Y., Li J., Xia Y., Gong R., Wang K., Yan Z., et al.  (2013). Prognostic nomogram for intrahepatic cholangiocarcinoma after partial hepatectomy.
+<em>J. Clin. Oncol.</em>
+31
+1188–1195. 10.1200/jco.2012.41.5984
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1200/jco.2012.41.5984" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/23358969/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Clin.%20Oncol.&amp;title=Prognostic%20nomogram%20for%20intrahepatic%20cholangiocarcinoma%20after%20partial%20hepatectomy.&amp;author=Y.%20Wang&amp;author=J.%20Li&amp;author=Y.%20Xia&amp;author=R.%20Gong&amp;author=K.%20Wang&amp;volume=31&amp;publication_year=2013&amp;pages=1188-1195&amp;pmid=23358969&amp;doi=10.1200/jco.2012.41.5984&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B38">
+<cite>Wang Y. L., Shao J., Wu X., Li T., Xu M., Shi D. (2018). A long non-coding RNA signature for predicting survival in patients with colorectal cancer.
+<em>Oncotarget</em>
+9
+21687–21695. 10.18632/oncotarget.23431
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.18632/oncotarget.23431" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5955136/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29774095/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Oncotarget&amp;title=A%20long%20non-coding%20RNA%20signature%20for%20predicting%20survival%20in%20patients%20with%20colorectal%20cancer.&amp;author=Y.%20L.%20Wang&amp;author=J.%20Shao&amp;author=X.%20Wu&amp;author=T.%20Li&amp;author=M.%20Xu&amp;volume=9&amp;publication_year=2018&amp;pages=21687-21695&amp;pmid=29774095&amp;doi=10.18632/oncotarget.23431&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B39">
+<cite>Wu S., Wu F., Jiang Z. (2017). Identification of hub genes, key miRNAs and potential molecular mechanisms of colorectal cancer.
+<em>Oncol. Rep.</em>
+38
+2043–2050. 10.3892/or.2017.5930
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3892/or.2017.5930" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5652954/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28902367/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Oncol.%20Rep.&amp;title=Identification%20of%20hub%20genes,%20key%20miRNAs%20and%20potential%20molecular%20mechanisms%20of%20colorectal%20cancer.&amp;author=S.%20Wu&amp;author=F.%20Wu&amp;author=Z.%20Jiang&amp;volume=38&amp;publication_year=2017&amp;pages=2043-2050&amp;pmid=28902367&amp;doi=10.3892/or.2017.5930&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B40">
+<cite>Xiao K., Yu Z., Li X., Li X., Tang K., Tu C., et al.  (2016). Genome-wide analysis of Epstein-Barr Virus (EBV) integration and strain in C666-1 and raji cells.
+<em>J. Cancer</em>
+7
+214–224. 10.7150/jca.13150
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.7150/jca.13150" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4716855/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26819646/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Cancer&amp;title=Genome-wide%20analysis%20of%20Epstein-Barr%20Virus%20(EBV)%20integration%20and%20strain%20in%20C666-1%20and%20raji%20cells.&amp;author=K.%20Xiao&amp;author=Z.%20Yu&amp;author=X.%20Li&amp;author=X.%20Li&amp;author=K.%20Tang&amp;volume=7&amp;publication_year=2016&amp;pages=214-224&amp;pmid=26819646&amp;doi=10.7150/jca.13150&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B41">
+<cite>Xiong Y., You W., Hou M., Peng L., Zhou H., Fu Z. (2018). Nomogram integrating genomics with clinicopathologic features improves prognosis prediction for colorectal cancer.
+<em>Mol. Cancer Res.</em>
+16
+1373–1384. 10.1158/1541-7786.MCR-18-0063
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1158/1541-7786.MCR-18-0063" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29784666/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol.%20Cancer%20Res.&amp;title=Nomogram%20integrating%20genomics%20with%20clinicopathologic%20features%20improves%20prognosis%20prediction%20for%20colorectal%20cancer.&amp;author=Y.%20Xiong&amp;author=W.%20You&amp;author=M.%20Hou&amp;author=L.%20Peng&amp;author=H.%20Zhou&amp;volume=16&amp;publication_year=2018&amp;pages=1373-1384&amp;pmid=29784666&amp;doi=10.1158/1541-7786.MCR-18-0063&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B42">
+<cite>Yan W., Wu K., Herman J. G., Brock M. V., Fuks F., Yang L., et al.  (2013). Epigenetic regulation of DACH1, a novel Wnt signaling component in colorectal cancer.
+<em>Epigenetics</em>
+8
+1373–1383. 10.4161/epi.26781
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.4161/epi.26781" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3933496/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/24149323/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Epigenetics&amp;title=Epigenetic%20regulation%20of%20DACH1,%20a%20novel%20Wnt%20signaling%20component%20in%20colorectal%20cancer.&amp;author=W.%20Yan&amp;author=K.%20Wu&amp;author=J.%20G.%20Herman&amp;author=M.%20V.%20Brock&amp;author=F.%20Fuks&amp;volume=8&amp;publication_year=2013&amp;pages=1373-1383&amp;pmid=24149323&amp;doi=10.4161/epi.26781&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B43">
+<cite>Yang Y., Qu A., Wu Q., Zhang X., Wang L., Li C., et al.  (2020). Prognostic value of a hypoxia-related microRNA signature in patients with colorectal cancer.
+<em>Aging</em>
+12
+35–52. 10.18632/aging.102228
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.18632/aging.102228" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6977676/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31926112/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Aging&amp;title=Prognostic%20value%20of%20a%20hypoxia-related%20microRNA%20signature%20in%20patients%20with%20colorectal%20cancer.&amp;author=Y.%20Yang&amp;author=A.%20Qu&amp;author=Q.%20Wu&amp;author=X.%20Zhang&amp;author=L.%20Wang&amp;volume=12&amp;publication_year=2020&amp;pages=35-52&amp;pmid=31926112&amp;doi=10.18632/aging.102228&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B44">
+<cite>Yu G., Wang L. G., Han Y., He Q. Y. (2012). clusterProfiler: an R package for comparing biological themes among gene clusters.
+<em>OMICS</em>
+16
+284–287. 10.1089/omi.2011.0118
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1089/omi.2011.0118" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3339379/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22455463/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=OMICS&amp;title=clusterProfiler:%20an%20R%20package%20for%20comparing%20biological%20themes%20among%20gene%20clusters.&amp;author=G.%20Yu&amp;author=L.%20G.%20Wang&amp;author=Y.%20Han&amp;author=Q.%20Y.%20He&amp;volume=16&amp;publication_year=2012&amp;pages=284-287&amp;pmid=22455463&amp;doi=10.1089/omi.2011.0118&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B45">
+<cite>Zhang J. H., Li A. Y., Wei N. (2017). Downregulation of long non-coding RNA LINC01133 is predictive of poor prognosis in colorectal cancer patients.
+<em>Eur. Rev. Med. Pharmacol. Sci.</em>
+21
+2103–2107.</cite> [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28537675/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Eur.%20Rev.%20Med.%20Pharmacol.%20Sci.&amp;title=Downregulation%20of%20long%20non-coding%20RNA%20LINC01133%20is%20predictive%20of%20poor%20prognosis%20in%20colorectal%20cancer%20patients.&amp;author=J.%20H.%20Zhang&amp;author=A.%20Y.%20Li&amp;author=N.%20Wei&amp;volume=21&amp;publication_year=2017&amp;pages=2103-2107&amp;pmid=28537675&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B46">
+<cite>Zhang L., Zhang Y., Zhu H., Sun X., Wang X., Wu P., et al.  (2019). Overexpression of miR-301a-3p promotes colorectal cancer cell proliferation and metastasis by targeting deleted in liver cancer-1 and runt-related transcription factor 3.
+<em>J. Cell Biochem.</em>
+120
+6078–6089. 10.1002/jcb.27894
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/jcb.27894" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30362160/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Cell%20Biochem.&amp;title=Overexpression%20of%20miR-301a-3p%20promotes%20colorectal%20cancer%20cell%20proliferation%20and%20metastasis%20by%20targeting%20deleted%20in%20liver%20cancer-1%20and%20runt-related%20transcription%20factor%203.&amp;author=L.%20Zhang&amp;author=Y.%20Zhang&amp;author=H.%20Zhu&amp;author=X.%20Sun&amp;author=X.%20Wang&amp;volume=120&amp;publication_year=2019&amp;pages=6078-6089&amp;pmid=30362160&amp;doi=10.1002/jcb.27894&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B47">
+<cite>Zhang W., Zhang T., Jin R., Zhao H., Hu J., Feng B., et al.  (2014). MicroRNA-301a promotes migration and invasion by targeting TGFBR2 in human colorectal cancer.
+<em>J. Exp. Clin. Cancer Res.</em>
+33:113. 10.1186/s13046-014-0113-6
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s13046-014-0113-6" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4304202/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25551793/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Exp.%20Clin.%20Cancer%20Res.&amp;title=MicroRNA-301a%20promotes%20migration%20and%20invasion%20by%20targeting%20TGFBR2%20in%20human%20colorectal%20cancer.&amp;author=W.%20Zhang&amp;author=T.%20Zhang&amp;author=R.%20Jin&amp;author=H.%20Zhao&amp;author=J.%20Hu&amp;volume=33&amp;issue=113&amp;publication_year=2014&amp;pmid=25551793&amp;doi=10.1186/s13046-014-0113-6&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B48">
+<cite>Zhang X. Q., Sun S., Lam K. F., Kiang K. M., Pu J. K., Ho A. S., et al.  (2013). A long non-coding RNA signature in glioblastoma multiforme predicts survival.
+<em>Neurobiol. Dis.</em>
+58
+123–131. 10.1016/j.nbd.2013.05.011
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.nbd.2013.05.011" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/23726844/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Neurobiol.%20Dis.&amp;title=A%20long%20non-coding%20RNA%20signature%20in%20glioblastoma%20multiforme%20predicts%20survival.&amp;author=X.%20Q.%20Zhang&amp;author=S.%20Sun&amp;author=K.%20F.%20Lam&amp;author=K.%20M.%20Kiang&amp;author=J.%20K.%20Pu&amp;volume=58&amp;publication_year=2013&amp;pages=123-131&amp;pmid=23726844&amp;doi=10.1016/j.nbd.2013.05.011&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B49">
+<cite>Zhang Y., Xu Y., Feng L., Li F., Sun Z., Wu T., et al.  (2016a). Comprehensive characterization of lncRNA-mRNA related ceRNA network across 12 major cancers.
+<em>Oncotarget</em>
+7
+64148–64167. 10.18632/oncotarget.11637
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.18632/oncotarget.11637" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5325432/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27580177/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Oncotarget&amp;title=Comprehensive%20characterization%20of%20lncRNA-mRNA%20related%20ceRNA%20network%20across%2012%20major%20cancers.&amp;author=Y.%20Zhang&amp;author=Y.%20Xu&amp;author=L.%20Feng&amp;author=F.%20Li&amp;author=Z.%20Sun&amp;volume=7&amp;publication_year=2016a&amp;pages=64148-64167&amp;pmid=27580177&amp;doi=10.18632/oncotarget.11637&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B50">
+<cite>Zhang Z. Y., Gao W., Luo Q. F., Yin X. W., Basnet S., Dai Z. L., et al.  (2016b). A nomogram improves AJCC stages for colorectal cancers by introducing CEA, modified lymph node ratio and negative lymph node count.
+<em>Sci. Rep.</em>
+6:39028. 10.1038/srep39028
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/srep39028" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5150581/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27941905/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Sci.%20Rep.&amp;title=A%20nomogram%20improves%20AJCC%20stages%20for%20colorectal%20cancers%20by%20introducing%20CEA,%20modified%20lymph%20node%20ratio%20and%20negative%20lymph%20node%20count.&amp;author=Z.%20Y.%20Zhang&amp;author=W.%20Gao&amp;author=Q.%20F.%20Luo&amp;author=X.%20W.%20Yin&amp;author=S.%20Basnet&amp;volume=6&amp;issue=39028&amp;publication_year=2016b&amp;pmid=27941905&amp;doi=10.1038/srep39028&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B51">
+<cite>Zhou M., Guo M., He D., Wang X., Cui Y., Yang H., et al.  (2015). A potential signature of eight long non-coding RNAs predicts survival in patients with non-small cell lung cancer.
+<em>J. Transl. Med.</em>
+13:231. 10.1186/s12967-015-0556-3
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s12967-015-0556-3" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4504221/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26183581/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J.%20Transl.%20Med.&amp;title=A%20potential%20signature%20of%20eight%20long%20non-coding%20RNAs%20predicts%20survival%20in%20patients%20with%20non-small%20cell%20lung%20cancer.&amp;author=M.%20Zhou&amp;author=M.%20Guo&amp;author=D.%20He&amp;author=X.%20Wang&amp;author=Y.%20Cui&amp;volume=13&amp;issue=231&amp;publication_year=2015&amp;pmid=26183581&amp;doi=10.1186/s12967-015-0556-3&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B52">
+<cite>Zhu B., Zhang P., Liu M., Jiang C., Liu H., Fu J. (2018). Prognostic significance of CSN2, CD8, and MMR Status-associated nomograms in patients with colorectal cancer.
+<em>Transl. Oncol.</em>
+11
+1202–1212. 10.1016/j.tranon.2018.07.006
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.tranon.2018.07.006" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6080638/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30075461/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Transl.%20Oncol.&amp;title=Prognostic%20significance%20of%20CSN2,%20CD8,%20and%20MMR%20Status-associated%20nomograms%20in%20patients%20with%20colorectal%20cancer.&amp;author=B.%20Zhu&amp;author=P.%20Zhang&amp;author=M.%20Liu&amp;author=C.%20Jiang&amp;author=H.%20Liu&amp;volume=11&amp;publication_year=2018&amp;pages=1202-1212&amp;pmid=30075461&amp;doi=10.1016/j.tranon.2018.07.006&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+</ol></section></section><section class="associated-data" id="_ad93_" lang="en"><h2 class="pmc_sec_title">Associated Data</h2>
+<p class="font-secondary"><em>This section collects any data citations, data availability statements, or supplementary materials included in this article.</em></p>
+<section class="supplementary-materials" id="_adsm93_" lang="en"><h3 class="pmc_sec_title">Supplementary Materials</h3>
+<section class="sm xbox font-sm" id="db_ds_supplementary-material1_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_1.DOCX">Click here for additional data file.</a><sup> (27.7KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material2_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_2.DOCX">Click here for additional data file.</a><sup> (39.1KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material3_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_3.DOCX">Click here for additional data file.</a><sup> (16.2KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material4_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_4.DOCX">Click here for additional data file.</a><sup> (15.9KB, DOCX) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material5_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/7344331/bin/Table_5.DOCX">Click here for additional data file.</a><sup> (15.4KB, DOCX) </sup>
+</div></div></section></section><section class="data-availability-statement" id="_adda93_" lang="en"><h3 class="pmc_sec_title">Data Availability Statement</h3>
+<p>Publicly available datasets were analyzed in this study. These data can be found in the Cancer Genome Atlas (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://tcga-data.nci.nih.gov/" rel="noopener noreferrer" target="_blank">https://tcga-data.nci.nih.gov/</a>).</p></section></section></section></body></html>

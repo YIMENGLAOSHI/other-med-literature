@@ -1,0 +1,703 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="citation_doi" content="10.3389/fonc.2021.682932"><meta name="pmcid" content="PMC8193723"><title>A Prognostic DNA Damage Repair Genes Signature and Its Impact on Immune Cell Infiltration in Glioma - PMC</title></head><body><section class="body main-article-body"><section class="abstract" id="abstract1"><h2>Abstract</h2>
+<section id="sec1"><h3 class="pmc_sec_title">Objective</h3>
+<p>Glioma is the most frequent type of malignant cerebral tumors. DNA damage repair genes (DDRGs) play a crucial role in the development of cancer. In this study, we constructed a DDRGs signature and investigated the potential mechanisms involved in this disease.</p></section><section id="sec2"><h3 class="pmc_sec_title">Methods</h3>
+<p>RNA sequence data, microarray data, and corresponding clinical information of gliomas were downloaded from The Cancer Genome Atlas (TCGA), Chinese Glioma Genome Atlas (CGGA), and Gene Expression Omnibus (GEO). Subsequently, we identified candidate genes by differential analysis and Cox regression analysis. The least absolute shrinkage and selection operator Cox regression model was utilized to construct a DDRGs signature using TCGA training dataset. According to this signature, patients with glioma were divided into low- and high-risk groups. The predictive ability of the signature was validated by prognostic analysis, receiver operating characteristic curves, principal component analysis, and stratification analysis in TCGA testing and CGGA verification datasets. CIBERSORT and single-sample gene set enrichment analysis (ssGSEA) were used to evaluate the immune microenvironment of glioma. Moreover, we conducted GSEA to determine the functions and pathways in the low- and high-risk groups. Finally, a nomogram was constructed by combining the signature and other clinical features.</p></section><section id="sec3"><h3 class="pmc_sec_title">Results</h3>
+<p>A total of 1,431 samples of glioma (592 from TCGA, 686 from the CGGA, and 153 from the GEO) and 23 samples of normal brain tissue from the GEO were analyzed in this study. There were 51 prognostic differentially expressed DDRGs. Additionally, five DDRGs (CDK4、HMGB2、WEE1、SMC3 and GADD45G) were selected to construct a DDRGs signature for glioma, stratifying patients into low- and high-risk groups. The survival analysis showed that the DDRGs signature could differentiate the outcome of the low- and high-risk groups, showing that high-risk gliomas were associated with shorter overall survival. The immune microenvironment analysis revealed that more immunosuppressive cells, such as tumor associated macrophages and regulatory T cells, were recruited in the high-risk group. GSEA also showed that high-risk glioma was correlated with the immune and extracellular matrix pathways.</p></section><section id="sec4"><h3 class="pmc_sec_title">Conclusion</h3>
+<p>The five DDRGs signature and its impact on the infiltration of immunosuppressive cells could precisely predict the prognosis and provide guidance on the treatment of glioma.</p></section><section class="kwd-group" id="kwd-group1"><p><strong>Keywords:</strong> glioma, DNA repair, tumor microenvironment, prognosis, immune cells</p></section></section><section id="s1"><h2 class="pmc_sec_title">Introduction</h2>
+<p>Glioma is the most common type of primary tumors of the central nervous system (CNS), accounting for approximately 70% of cases. It is also a major cause of death among patients with intracranial tumors (<a aria-describedby="B1" class="usa-link" href="#B1">1</a>). Patients with glioma are primarily treated with surgical resection, radiotherapy, chemotherapy, and a combination of different therapies. The National Comprehensive Cancer Network guideline recommends chemoradiation with or without tumor-treating fields (TTF) for the adjuvant treatment of primary glioblastoma (GBM). However, the prognosis of GBM remains poor, mainly due to the high risk of recurrence and resistance to chemoradiotherapy (<a aria-describedby="B2" class="usa-link" href="#B2">2</a>–<a aria-describedby="B4" class="usa-link" href="#B4">4</a>). In addition, gliomas do not have clear boundaries and are characterized by high degrees of infiltration <em>via</em> diffusion and a high proliferation rate, thereby complicating surgical resection (<a aria-describedby="B5" class="usa-link" href="#B5">5</a>). Recently, some new therapies have been proposed for numerous types of cancer, including immunotherapy and molecular targeted therapy. Randomized controlled clinical studies have shown that these treatments could significantly improve the survival of patients with lung cancer, colorectal cancer, and numerous other types of tumors (<a aria-describedby="B6" class="usa-link" href="#B6">6</a>–<a aria-describedby="B8" class="usa-link" href="#B8">8</a>). However, some clinical trials have found that these therapeutic modalities are not as effective in patients with glioma. Some researchers argued that this may be attributed to differences in the microenvironments of gliomas and other types of cancer (<a aria-describedby="B9" class="usa-link" href="#B9">9</a>).</p>
+<p>Radiotherapy and chemotherapy can cause DNA double-strand breaks in tumor cells, which in turn trigger cell apoptosis and death. The DNA damage repair mechanism of tumor cells is abnormally activated; it mainly repairs damaged DNA by homologous recombination and non-homologous end joining. Following DNA double-strand breakage, DNA damage receptors are activated and damage repair proteins, such as BRCA1 DNA repair associated (BRCA1), BRCA2, and RAD51 recombinase (RAD51), are recruited at the damaged sites to repair damaged DNA this process leads to complete resistance to the tumoricidal effect of chemoradiotherapy (<a aria-describedby="B10" class="usa-link" href="#B10">10</a>). The alkylating agent temozolomide (TMZ), which can induce DNA breaks in glioma cells and subsequently lead to cell death, is one of the major therapeutic approaches used in patients with glioma. O-6-methylguanine-DNA methyltransferase (MGMT) encodes a DNA damage repair protein that protects tumor cells against DNA double-strand breaks caused by alkylating agents, such as TMZ. Some researchers have demonstrated that the expression levels of MGMT could predict sensitivity to TMZ in patients with glioma (<a aria-describedby="B11" class="usa-link" href="#B11">11</a>). Therefore, DNA damage repair genes (DDRGs) play an important role in tumor resistance to chemoradiotherapy.</p>
+<p>DNA repair deficiency is also an emerging biomarker of response to immune checkpoint blockade (<a aria-describedby="B12" class="usa-link" href="#B12">12</a>). Alterations in DDRGs are associated with genomic instability and increased somatic tumor mutational burden, which in turn promote the generation of tumor-specific neoantigens. The continuous stimulation of the body by tumor antigens generates a persistent immune activation response. This effect depletes or remodels the related effector cells in the tumor microenvironment, thereby impairing their normal functions. In turn, an immunosuppressive microenvironment is generated that promotes tumorigenesis and progression (<a aria-describedby="B13" class="usa-link" href="#B13">13</a>). Thus, the tumor microenvironment contains more neoantigens and the function of immune cells of the tumor microenvironment becomes more complex, especially with regards to immunosuppressive cell infiltration. At present, there are few studies on the interaction between DDRGs and the tumor microenvironment of gliomas.</p>
+<p>In this study, we collected RNA sequencing data, microarray data, and corresponding clinical information of gliomas from The Cancer Genome Atlas (TCGA), Chinese Glioma Genome Atlas (CGGA), and Gene Expression Omnibus (GEO) databases. Next, we identified survival-related DDRGs by univariate regression analysis. Subsequently, a DDRGs signature for prognostic prediction was constructed using least absolute shrinkage and selection operator (LASSO) regression and Cox proportional hazards regression. The DDRGs signature composed of CDK4, HMBG2, WEE1, SMC3 and GADD45G could accurately predict the prognosis of gliomas. More importantly, we found that the DDRGs signature was strongly associated with immunosuppressive cell infiltration in the microenvironment of gliomas. Our results demonstrated that the DDRGs signature was closely related to prognosis and provided reliable clues for elucidating the microenvironment of glioma.</p></section><section id="s2"><h2 class="pmc_sec_title">Materials and Methods</h2>
+<section id="s2_1"><h3 class="pmc_sec_title">Data Acquisition and Identification of Candidate Genes</h3>
+<p>RNA sequencing data and corresponding clinical information from TCGA LGG and GBM datasets were downloaded from TCGA data portal (<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://portal.gdc.cancer.gov/" rel="noopener noreferrer" target="_blank">https://portal.gdc.cancer.gov/</a>) updated to July 19, 2019. Gene expression profiling and corresponding clinical features of gliomas were obtained from the CGGA database (<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.cgga.org.cn/" rel="noopener noreferrer" target="_blank">http://www.cgga.org.cn/</a>) up to May 6, 2020, including the datasets mRNAseq-693 and mRNAseq-325. The microarray dataset <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> for differential gene analysis was downloaded from the GEO database (<a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo" rel="noopener noreferrer" target="_blank">https://www.ncbi.nlm.nih.gov/geo</a>). RNA sequencing data from TCGA (LGG and GBM datasets) and CGGA (693 and 325 datasets) were normalized and batched using the limma R package. All data were screened to remove samples with missing clinical information. The clinicopathological characteristics of patients in this study are presented in <a class="usa-link" href="#T1">
+<strong>Table 1</strong>
+</a>. A total of 513 DDRGs were retrieved from the molecular signature database (MSigDB) (<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.gsea-msigdb.org/gsea/msigdb" rel="noopener noreferrer" target="_blank">https://www.gsea-msigdb.org/gsea/msigdb</a>) and previous literature (<a aria-describedby="B14" class="usa-link" href="#B14">14</a>) (<a class="usa-link" href="#ST1">
+<strong>Supplementary Table S1</strong>
+</a>). Differentially expressed DDRGs between gliomas and normal brain tissues the <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> dataset were identified using the limma R package and the following criteria: |logFC|&gt;1; false discovery rate &lt;0.05. Next, data from TCGA were randomly divided into the training and testing datasets. Candidate genes in TCGA training dataset were identified through univariate Cox analysis with cut-off values of P&lt;0.001. An interaction network of candidate genes was constructed using the Search Tool for the Retrieval of Interacting Genes (STRING) database (version 11.0) (<a aria-describedby="B15" class="usa-link" href="#B15">15</a>).</p>
+<section class="tw xbox font-sm" id="T1"><h4 class="obj_head">Table 1.</h4>
+<div class="caption p"><p>Clinicopathological characteristics of glioma patients from the TCGA, CGGA and GEO databases.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<thead>
+<tr>
+<th align="left" colspan="1" rowspan="1" valign="top"></th>
+<th align="center" colspan="1" rowspan="1" valign="top">TCGA-Training cohort</th>
+<th align="center" colspan="1" rowspan="1" valign="top">TCGA-Testing cohort</th>
+<th align="center" colspan="1" rowspan="1" valign="top">CGGA validation cohort</th>
+<th align="center" colspan="1" rowspan="1" valign="top"><a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a></th>
+</tr>
+<tr>
+<th align="left" colspan="1" rowspan="1" valign="top"></th>
+<th align="center" colspan="1" rowspan="1" valign="top">N = 294</th>
+<th align="center" colspan="1" rowspan="1" valign="top">N = 298</th>
+<th align="center" colspan="1" rowspan="1" valign="top">N = 686</th>
+<th align="center" colspan="1" rowspan="1" valign="top">N = 176</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Age</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> &lt;42</td>
+<td align="center" colspan="1" rowspan="1" valign="top">114</td>
+<td align="center" colspan="1" rowspan="1" valign="top">129</td>
+<td align="center" colspan="1" rowspan="1" valign="top">307</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> ≥42</td>
+<td align="center" colspan="1" rowspan="1" valign="top">180</td>
+<td align="center" colspan="1" rowspan="1" valign="top">169</td>
+<td align="center" colspan="1" rowspan="1" valign="top">379</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Gender</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Male</td>
+<td align="center" colspan="1" rowspan="1" valign="top">173</td>
+<td align="center" colspan="1" rowspan="1" valign="top">171</td>
+<td align="center" colspan="1" rowspan="1" valign="top">399</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Female</td>
+<td align="center" colspan="1" rowspan="1" valign="top">121</td>
+<td align="center" colspan="1" rowspan="1" valign="top">127</td>
+<td align="center" colspan="1" rowspan="1" valign="top">287</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Normal Tissue</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">23</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Grade</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> II</td>
+<td align="center" colspan="1" rowspan="1" valign="top">101</td>
+<td align="center" colspan="1" rowspan="1" valign="top">110</td>
+<td align="center" colspan="1" rowspan="1" valign="top">177</td>
+<td align="center" colspan="1" rowspan="1" valign="top">45</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> III</td>
+<td align="center" colspan="1" rowspan="1" valign="top">116</td>
+<td align="center" colspan="1" rowspan="1" valign="top">122</td>
+<td align="center" colspan="1" rowspan="1" valign="top">226</td>
+<td align="center" colspan="1" rowspan="1" valign="top">31</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> IV</td>
+<td align="center" colspan="1" rowspan="1" valign="top">77</td>
+<td align="center" colspan="1" rowspan="1" valign="top">66</td>
+<td align="center" colspan="1" rowspan="1" valign="top">283</td>
+<td align="center" colspan="1" rowspan="1" valign="top">77</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">IDH</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Wild</td>
+<td align="center" colspan="1" rowspan="1" valign="top">116</td>
+<td align="center" colspan="1" rowspan="1" valign="top">104</td>
+<td align="center" colspan="1" rowspan="1" valign="top">315</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Mutation</td>
+<td align="center" colspan="1" rowspan="1" valign="top">178</td>
+<td align="center" colspan="1" rowspan="1" valign="top">194</td>
+<td align="center" colspan="1" rowspan="1" valign="top">371</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">1p/19q</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Codel</td>
+<td align="center" colspan="1" rowspan="1" valign="top">69</td>
+<td align="center" colspan="1" rowspan="1" valign="top">80</td>
+<td align="center" colspan="1" rowspan="1" valign="top">141</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Non-codel</td>
+<td align="center" colspan="1" rowspan="1" valign="top">225</td>
+<td align="center" colspan="1" rowspan="1" valign="top">218</td>
+<td align="center" colspan="1" rowspan="1" valign="top">545</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">MGMT</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Methylated</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">386</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> un-methylated</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+<td align="center" colspan="1" rowspan="1" valign="top">300</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">Status</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Dead</td>
+<td align="center" colspan="1" rowspan="1" valign="top">91</td>
+<td align="center" colspan="1" rowspan="1" valign="top">82</td>
+<td align="center" colspan="1" rowspan="1" valign="top">457</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Alive</td>
+<td align="center" colspan="1" rowspan="1" valign="top">203</td>
+<td align="center" colspan="1" rowspan="1" valign="top">216</td>
+<td align="center" colspan="1" rowspan="1" valign="top">229</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">RiskScore</td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+<td align="left" colspan="1" rowspan="1" valign="top"></td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> Low</td>
+<td align="center" colspan="1" rowspan="1" valign="top">141</td>
+<td align="center" colspan="1" rowspan="1" valign="top">151</td>
+<td align="center" colspan="1" rowspan="1" valign="top">343</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top"> High</td>
+<td align="center" colspan="1" rowspan="1" valign="top">153</td>
+<td align="center" colspan="1" rowspan="1" valign="top">147</td>
+<td align="center" colspan="1" rowspan="1" valign="top">343</td>
+<td align="center" colspan="1" rowspan="1" valign="top">NA</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/T1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div></section></section><section id="s2_2"><h3 class="pmc_sec_title">Construction and Validation of a DDRGs Signature</h3>
+<p>Candidate genes were analyzed using LASSO regression and Cox proportional hazards regression. The independent variable in the regression was the expression of candidate DDRGs, and the response variable was the prognosis of patients in the training set. Subsequently, the DDRGs signature was constructed by a linear combination of the regression coefficient multiplied by its mRNA expression level:</p>
+<table class="disp-formula p" id="disp-formula1"><tr><td class="formula"><math display="block" id="M1"><mrow><mi>r</mi><mi>i</mi><mi>s</mi><mi>k</mi><mi>S</mi><mi>c</mi><mi>o</mi><mi>r</mi><mi>e</mi><mo>=</mo><mstyle displaystyle="true"><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><mrow><mo stretchy="false">(</mo><mi>C</mi><mi>o</mi><mi>e</mi><mi>f</mi><mi>j</mi><mo>∗</mo><mi>X</mi><mi>j</mi><mo stretchy="false">)</mo></mrow></mstyle></mrow></math></td></tr></table>
+<p>Using the formula shown above, we can calculate the risk score for each patient with glioma. Patients were separated into high- and low-risk groups according to the median score. Prognostic analysis was performed with the survminer package in R.</p>
+<p>Principal component analysis (PCA) was performed to explore the distribution in the low- and high-risk groups using the Rtsne package, an established dimensionality reduction method (<a aria-describedby="B16" class="usa-link" href="#B16">16</a>). Using the survivalROC R package, we constructed a time-dependent receiver operating characteristic (ROC) curve and Harrell’s concordance index to assess the predictive value of the DDRGs signature for prognosis. The online database Gene Expression Profiling Interactive Analysis (GEPIA; <a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://gepia.cancer-pku.cn/index.html" rel="noopener noreferrer" target="_blank">http://gepia.cancer-pku.cn/index.html</a>) (<a aria-describedby="B17" class="usa-link" href="#B17">17</a>) was used to analyze the expression and prognosis of genes constituting the DDRGs signature in glioma. In addition, the protein expression levels of these genes were determined using the Human Protein Atlas (<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.proteinatlas.org" rel="noopener noreferrer" target="_blank">http://www.proteinatlas.org</a>) online database (<a aria-describedby="B18" class="usa-link" href="#B18">18</a>).</p></section><section id="s2_3"><h3 class="pmc_sec_title">Internal and External Validation of the DDRGs Signature</h3>
+<p>TCGA testing and CGGA datasets were used for internal and external validation, and a risk score could be calculated for each patient with glioma using the formula shown above. Based on the median values, patients were divided into high- and low-risk groups. Next, the prognostic analysis, PCA, and construction of the time-dependent ROC curve of each patient were performed using R. Univariate and Multivariate Cox regression analyses were used to identify independent prognostic factors.</p></section><section id="s2_4"><h3 class="pmc_sec_title">Survival Analysis of the DDRGs Signature in Stratified Patients With Glioma</h3>
+<p>In this study, patients with glioma were stratified according to their clinicopathological features including age, sex, primary-recurrent-secondary (PRS) type, grade, IDH, 1p19q, and MGMT status. The Kaplan–Meier survival analysis was implemented to calculate the survival rates in the low- and high-risk groups of stratified patients.</p></section><section id="s2_5"><h3 class="pmc_sec_title">Construction of a Predictive Nomogram</h3>
+<p>In clinical research, nomograms are widely used to predict the outcomes of patients with cancer (<a aria-describedby="B19" class="usa-link" href="#B19">19</a>). In the CGGA cohort, all clinical features were utilized for the construction of a nomogram to investigate the probability of 1-, 2-, and 3-year overall survival (OS) of patients with glioma using the rms R package. A calibration curve was used to compare the predictions of this nomogram with the actual rates using the rms package. Specifically, the C-index was used as a discrimination measure considering the censored data in this survival analysis study. To demonstrate the incremental value of the DDRGs signature over the clinicopathological characteristic for individualized assessment of OS, the decision curve was constructed.</p></section><section id="s2_6"><h3 class="pmc_sec_title">Evaluation of the Glioma Microenvironment Through CIBERSORT and Single-Sample Gene Set Enrichment Analysis (ssGSEA)</h3>
+<p>CIBERSORT (<a aria-describedby="B20" class="usa-link" href="#B20">20</a>) utilizes a deconvolution algorithm to predict the percentages of 22 phenotypes of immune cells in tumor tissue. This method was used to estimate the population fractions of immunocytes in the low- and high-risk groups. Violin plots were generated using the vioplot package to show differences in the infiltration of immunocytes between the high- and low-risk groups. In addition, the degree of immune cell infiltration was quantified using enrichment scores calculated through ssGSEA of the Gene Set Variation Analysis package of the R software. This analysis yielded 29 immune infiltration-related information, including immune cell species, immune function, and immune-related pathways. The patients of glioma were hierarchically clustered to high, medium or low immune group based on ssGSEA scores for those 29 immune infiltration related information.</p></section><section id="s2_7"><h3 class="pmc_sec_title">Gene Set Enrichment Analyses</h3>
+<p>Finally, we searched for the underlying molecular mechanism through which the DDRGs signature indicated worse prognosis in patients with glioma using the GSEA 4.0.2 software (<a aria-describedby="B21" class="usa-link" href="#B21">21</a>). We used the MsigDB, c2.cp.kegg.v7.2.symbols.gmt and c5.go.bp.v7.2.symbols.gmt as the functional gene sets. Default weighted enrichment statistics were used, and the number of random combinations was set to 1,000. A normalized enrichment score (NES) &gt;1 and false discovery rate &lt;0.05 denoted statistical significance.</p></section><section id="s2_8"><h3 class="pmc_sec_title">Statistical Analysis</h3>
+<p>The R software (4.0.0) with corresponding packages and GraphPad Prism 7 (GraphPad Software Inc., San Diego, CA, USA) were used for statistical analyses. Unless specified otherwise above, P&lt;0.05 denoted statistically significant differences.</p></section></section><section id="s3"><h2 class="pmc_sec_title">Results</h2>
+<section id="s3_1"><h3 class="pmc_sec_title">Characteristics of Patients With Glioma</h3>
+<p>The flow chart of this research study is shown in <a class="usa-link" href="#f1">
+<strong>Figure 1</strong>
+</a>. Gene expression profile and clinical information of gliomas were obtained from clinical databases with large sample sizes. Patients with incomplete clinical information were removed. In total, 1,431 samples of glioma and 23 normal brain tissues were obtained from TCGA-LGG, TCGA-GBM, CGGA, and <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> datasets. The detailed clinical features of gliomas collected from the articles are summarized in <a class="usa-link" href="#T1">
+<strong>Table 1</strong>
+</a>.</p>
+<figure class="fig xbox font-sm" id="f1"><h4 class="obj_head">Figure 1.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g001.jpg" target="_blank"><img alt="Figure 1" class="graphic zoom-in" height="581" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/1591c1c6f762/fonc-11-682932-g001.jpg" width="754"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Flow chart of this study.</p></figcaption></figure></section><section id="s3_2"><h3 class="pmc_sec_title">Data Preprocessing and Identification of Candidate Genes</h3>
+<p>We analyzed differentially expressed genes (DEGs) between gliomas and normal brain tissues in the <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> cohort using the Wilcoxon test; the microarray data included a total of 153 samples of glioma and 23 normal brain tissues. According to the screening criteria (|logFC|&gt;1, false discovery rate &lt;0.05), a total of 2,450 DEGs were identified. Among those, 1,450 were upregulated and 1,425 were downregulated (<a class="usa-link" href="#f2">
+<strong>Figure 2A</strong>
+</a>). In addition, 513 DDRGs were retrieved from the MSigDB (<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.gsea-msigdb.org/gsea/msigdb" rel="noopener noreferrer" target="_blank">https://www.gsea-msigdb.org/gsea/msigdb</a>) and previous literature (<a aria-describedby="B14" class="usa-link" href="#B14">14</a>) (<a class="usa-link" href="#ST1">
+<strong>Supplementary Table S1</strong>
+</a>). We found that 51 genes were both DEGs and DDRGs (<a class="usa-link" href="#f2">
+<strong>Figure 2B</strong>
+</a>). The gene expression profiles of these genes are displayed through heatmaps (<a class="usa-link" href="#f2">
+<strong>Figure 2C</strong>
+</a>). <a class="usa-link" href="#f2">
+<strong>Figure 2D</strong>
+</a> illustrates the interaction of these 51 genes in the protein–protein interaction network. Next, TCGA data were randomly divided into two datasets (294 and 298 patients in the training and testing datasets, respectively) (<a class="usa-link" href="#T1">
+<strong>Table 1</strong>
+</a>). Univariate independent prognostic analysis was performed for these 51 genes in TCGA training dataset. A total of 43 genes were significantly associated with prognosis (<a class="usa-link" href="#f2">
+<strong>Figure 2E</strong>
+</a>). In addition, we used the Metascape website to analyze the function of these genes. As expected, these 43 DDRGs were involved in DNA damage repair processes and cell cycle pathways (<a class="usa-link" href="#SF1">
+<strong>Supplementary Figure S1</strong>
+</a>).</p>
+<figure class="fig xbox font-sm" id="f2"><h4 class="obj_head">Figure 2.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g002.jpg" target="_blank"><img alt="Figure 2" class="graphic zoom-in" height="438" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/a13bdbf4ca0b/fonc-11-682932-g002.jpg" width="689"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f2/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Screening candidate genes and construction a DNA damage repair genes (DDRGs) signature using LASSO regression and Cox proportional hazards regression. <strong>(A)</strong> Volcano plot of differentially expressed genes (DEGs) between gliomas and normal brain tissues. <strong>(B)</strong> Venn diagram showing the intersection of DEGs and DDRGs. <strong>(C)</strong> Heatmap was used to show the expression of the genes at the intersection. <strong>(D)</strong> The protein–protein interaction (PPI) network downloaded from the STRING database indicated the interactions among the candidate genes. <strong>(E)</strong> Forest plot showing the hazard ratios from the univariate Cox regression analysis. <strong>(F)</strong> LASSO coefficient profiles of the 43 candidate genes in TCGA training dataset. <strong>(G)</strong> A coefficient profile plot was generated against the log (lambda) sequence. Selection of the optimal parameter (lambda) in the LASSO model for TCGA training dataset. <strong>(H)</strong> Forest plot showing the five genes that composed the DDRGs signature. LASSO, least absolute shrinkage and selection operator; STRING, Search Tool for the Retrieval of Interacting Genes; TCGA, The Cancer Genome Atlas. **p &lt; 0.01,***p &lt; 0.001.</p></figcaption></figure></section><section id="s3_3"><h3 class="pmc_sec_title">Construction of a Prognostic Model Using the Training Dataset</h3>
+<p>The 43 candidate genes were subsequently analyzed using LASSO regression and Cox proportional hazards regression. The independent variable in the regression was the expression profiles of these candidate genes, and the response variables were the clinical features of gliomas in TCGA training dataset (<a class="usa-link" href="#f2">
+<strong>Figures 2F, G</strong>
+</a>). Next, five risk genes (CDK4, HMGB2, WEE1, SMC3, and GADD45G) were identified (<a class="usa-link" href="#T2">
+<strong>Table 2</strong>
+</a>). The DDRGs signature was calculated as follows: RiskScore=0.307*CDK4<sub>expression</sub>+0.356*HMGB2<sub>expression</sub>+0.445*WEE1<sub>expression</sub>+(−0.453*SMC3<sub>expression</sub>)+(−0.371*GADD45G<sub>expression</sub>). The forest map of Cox regression analysis indicated that SMC3 and GADD45G were positively correlated with the prognosis of patients with glioma, whereas CDK4, WEE1, and HMGB2 were negatively correlated with prognosis (<a class="usa-link" href="#f2">
+<strong>Figure 2H</strong>
+</a>). To further investigate the properties of these five DDRGs, we retrieved their expression levels and impact on the prognosis of patients with glioma in the GEPIA website. In agreement with the results of a previous differential analysis, the expression levels of these five genes were higher in both LGG and GBM than in normal brain tissue (<a class="usa-link" href="#SF2">
+<strong>Supplementary Figures S2A–E</strong>
+</a>). In terms of prognostic analysis, consistent with our previous results, high expression of CDK4, HMGB2, and WEE1 could lead to poor prognosis of glioma; however, gliomas with high expression of SMC3 and GADD45G were linked to longer survival (<a class="usa-link" href="#SF2">
+<strong>Supplementary Figures S2F–J</strong>
+</a>). Subsequently, we investigated the proteins encoded by these five genes in patients with glioma using the Human Protein Atlas database. The previously described protein expression profile and gene expression levels were similar, and CDK4, HMGB2, WEE1, SMC3, and GADD45G exhibited medium staining intensity. However, their corresponding expression levels in normal brain tissues were not detected, or the staining intensity was low (<a class="usa-link" href="#SF3">
+<strong>Supplementary Figures S3A–E</strong>
+</a>). Each patient could be scored according to this formula; patients with glioma in TCGA training dataset were divided into high-risk and low-risk groups (n=147, respectively) according to the median score (<a class="usa-link" href="#f3">
+<strong>Figure 3A</strong>
+</a>). A heatmap was used to describe the expression of these five DDRGs in different groups (<a class="usa-link" href="#f3">
+<strong>Figure 3B</strong>
+</a>). In the high-risk group, CDK4, HMGB2, and WEE1 were upregulated, whereas SMC3 and GADD45G were downregulated. <a class="usa-link" href="#f3">
+<strong>Figure 3C</strong>
+</a> suggests that patients in the high-risk group were associated with a higher mortality rate and shorter survival than those in the low-risk group. Consistently, based on the Kaplan–Meier curve, patients in the low-risk group had a significantly better OS (hazard ratio [HR]=8.17, 95% confidence interval [CI]: 4.53–14.73, P&lt;0.001) than those in the high-risk group (P&lt;0.01) (<a class="usa-link" href="#f3">
+<strong>Figure 3D</strong>
+</a>). Following the classification of patients with glioma into high- and low-risk groups according to the risk model, PCA was performed. The results revealed that the patients in different risk groups were distributed in two directions (<a class="usa-link" href="#f3">
+<strong>Figure 3E</strong>
+</a>). Time-dependent ROC curves were constructed to further evaluate the accuracy of the DDRGs signature for predicting prognosis. The area under the curve values for 1-, 2-, and 3-year survival were 0.913, 0.929, and 0.918, respectively (<a class="usa-link" href="#f3">
+<strong>Figure 3F</strong>
+</a>). The calculated C index was to be 0.769 in the training TCGA cohort.</p>
+<section class="tw xbox font-sm" id="T2"><h4 class="obj_head">Table 2.</h4>
+<div class="caption p"><p>The information of 5 DNA repair genes constructing the prognostic risk model.</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<thead><tr>
+<th align="left" colspan="1" rowspan="1" valign="top">Gene symbol</th>
+<th align="center" colspan="1" rowspan="1" valign="top">Description</th>
+<th align="center" colspan="1" rowspan="1" valign="top">Ensemble ID</th>
+<th align="center" colspan="1" rowspan="1" valign="top">Category</th>
+<th align="center" colspan="1" rowspan="1" valign="top">Coeffcient</th>
+<th align="center" colspan="1" rowspan="1" valign="top">HR (95%CI)</th>
+<th align="center" colspan="1" rowspan="1" valign="top">Pvalue</th>
+</tr></thead>
+<tbody>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">CDK4</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Cyclin Dependent Kinase 4</td>
+<td align="left" colspan="1" rowspan="1" valign="top">ENSG00000135446</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Protein Coding</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.31</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.36 (1.15-1.61)</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.01</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">HMGB2</td>
+<td align="left" colspan="1" rowspan="1" valign="top">High Mobility Group Box 2</td>
+<td align="left" colspan="1" rowspan="1" valign="top">ENSG00000164104</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Protein Coding</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.36</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.43 (0.98-2.08)</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.06</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">WEE1</td>
+<td align="left" colspan="1" rowspan="1" valign="top">WEE1 G2 Checkpoint Kinase</td>
+<td align="left" colspan="1" rowspan="1" valign="top">ENSG00000166483</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Protein Coding</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.45</td>
+<td align="center" colspan="1" rowspan="1" valign="top">1.56 (1.18-2.06)</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.01</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">SMC3</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Structural Maintenance Of Chromosomes 3</td>
+<td align="left" colspan="1" rowspan="1" valign="top">ENSG00000108055</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Protein Coding</td>
+<td align="center" colspan="1" rowspan="1" valign="top">-0.45</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.64 (0.46-0.88)</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.01</td>
+</tr>
+<tr>
+<td align="left" colspan="1" rowspan="1" valign="top">GADD45G</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Growth Arrest And DNA Damage Inducible Gamma</td>
+<td align="left" colspan="1" rowspan="1" valign="top">ENSG00000130222</td>
+<td align="left" colspan="1" rowspan="1" valign="top">Protein Coding</td>
+<td align="center" colspan="1" rowspan="1" valign="top">-0.37</td>
+<td align="center" colspan="1" rowspan="1" valign="top">0.69 (0.57-0.83)</td>
+<td align="center" colspan="1" rowspan="1" valign="top">&lt;0.01</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/T2/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div></section><figure class="fig xbox font-sm" id="f3"><h4 class="obj_head">Figure 3.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g003.jpg" target="_blank"><img alt="Figure 3" class="graphic zoom-in" height="540" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/d58900051183/fonc-11-682932-g003.jpg" width="722"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f3/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Prognostic analysis of the DDRG signature in TCGA training set. <strong>(A)</strong> The distribution and median value of the risk scores in TCGA training dataset. <strong>(B)</strong> The distributions of status, OS, and risk score in TCGA training dataset. <strong>(C)</strong> Heatmap showing the expression of five genes in the low- and high-risk groups. <strong>(D)</strong> Survival curve was used to analyze OS of the low- and high-risk groups in TCGA training dataset. <strong>(E)</strong> Principal components analysis (PCA) of the DDRGs signature. <strong>(F)</strong> The AUC values of time-dependent ROC curves verify the prognostic performance of the risk score in TCGA training dataset. AUC, area under the curve; DDRGs, DNA damage repair genes; OS, overall survival; ROC, receiver operating characteristic; TCGA, The Cancer Genome Atlas.</p></figcaption></figure></section><section id="s3_4"><h3 class="pmc_sec_title">Analysis of the DDRGs Signature Using TCGA Testing and CGGA Validation Datasets</h3>
+<p>We further clarified the role of the DDRGs signature in predicting prognosis in patients with glioma by performing analysis using TCGA testing and CGGA validation datasets. Scores for each patient were calculated using the formula shown above, and patients were divided into high- and low-expression groups based on the corresponding median score (<a class="usa-link" href="#SF4">
+<strong>Supplementary Figures S4A–D</strong>
+</a>). The distribution of patients in TCGA testing and CGGA cohorts was presented in <a class="usa-link" href="#f4">
+<strong>Figures 4A, B</strong>
+</a>. High-risk patients in the TCGA training dataset had a shorter OS (HR=9.96, 95% CI: 5.47–18.13, P&lt;0.001), in the external CGGA validation dataset were same as TCGA dataset (HR=4.74, 95% CI: 3.87–5.80, P&lt;0.001) (<a class="usa-link" href="#f4">
+<strong>Figures 4C, D</strong>
+</a>). PCA revealed that patients in the two subgroups were distributed in discrete directions in both TCGA testing and CGGA datasets (<a class="usa-link" href="#f4">
+<strong>Figures 4E, F</strong>
+</a>). In addition, in the TCGA testing dataset, the area under the curve values of the DDRGs signature for 1, 2, and 3 years were 0.826, 0.920, and 0.948, respectively; in the CGGA dataset, these values were 0.740, 0.814, and 0.815, respectively (<a class="usa-link" href="#f4">
+<strong>Figures 4G, H</strong>
+</a>). The C-indexes were 0.722 and 0.819 in testing TCGA and validation CGGA sets.</p>
+<figure class="fig xbox font-sm" id="f4"><h4 class="obj_head">Figure 4.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g004.jpg" target="_blank"><img alt="Figure 4" class="graphic zoom-in" height="552" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/2f6584b18cc9/fonc-11-682932-g004.jpg" width="753"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f4/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>The accuracy of the DDRGs signature was verified using internal and external validation. <strong>(A, B)</strong> Scatter plots depicting the survival and status of patients in the high- and low-risk groups in TCGA testing and CGGA validation datasets. <strong>(C, D)</strong> Survival curve was used to analyze OS in the low- and high-risk groups in TCGA testing and CGGA sets. <strong>(E, F)</strong> Principal component analysis (PCA) of the DDRG signature in TCGA testing and CGGA sets. <strong>(G, H)</strong> ROC curves were constructed for TCGA testing and CGGA sets. CGGA, Chinese Glioma Genome Atlas; DDRG, DNA damage repair gene; OS, overall survival; ROC, receiver operating characteristic; TCGA, The Cancer Genome Atlas.</p></figcaption></figure></section><section id="s3_5"><h3 class="pmc_sec_title">Independent Prognostic Value of the DDRGs Signature</h3>
+<p>Univariate and multivariate Cox regression analyses were performed to assess whether DDRGs signature was an independent prognostic indicator. In the TCGA database, Univariate Cox regression analysis demonstrated that the risk scores were associated with the overall survival rate of glioma patients(HR=5.103, 95%CI=3.407-7.620, P&lt;0.001). Multivariate Cox regression analysis revealed that the risk scores were independent risk factors for predicting the overall survival rate of glioma patients(HR=2.967, 95%CI=1.627-4.823, P&lt;0.001). The results were validated in the CGGA (<a class="usa-link" href="#SF5">
+<strong>Supplementary Figures S5A–D</strong>
+</a>).</p></section><section id="s3_6"><h3 class="pmc_sec_title">Prediction of Outcome by the DDRGs Signature in Stratified Patients</h3>
+<p>We subsequently sought to validate the prognostic role of the DDRGs signature in gliomas with different clinical characteristics. Survival analysis was performed for patients from the CGGA dataset who were divided according to their age (&lt;42, ≥42), sex (female, male), PRS type (primary, recurrent), grade (II, III, IV), IDH (mutation, wild), 1p19q (co-deletion [codel], non-codel), and MGMT status (methylated, unmethylated). The Kaplan–Meier analysis showed that a low risk score was linked to longer OS than a high risk score in all stratified patients (<a class="usa-link" href="#f5">
+<strong>Figures 5A–O</strong>
+</a>). Consistent results were obtained from TCGA dataset (<a class="usa-link" href="#SF6">
+<strong>Supplementary Figures S6A–J</strong>
+</a>). Interestingly, we noted that all stratified patients with grade IV disease in TCGA dataset were in the high-risk subgroup. Moreover, the risk scores were significantly higher in GBM than LGG in the <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a>, TCGA, and CGGA cohorts (<a class="usa-link" href="#SF7">
+<strong>Supplementary Figures S7A–C</strong>
+</a>). These results suggested that the DDRGs signature could precisely predict the prognosis of gliomas, linking patients with a high-risk score to poor survival.</p>
+<figure class="fig xbox font-sm" id="f5"><h4 class="obj_head">Figure 5.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g005.jpg" target="_blank"><img alt="Figure 5" class="graphic zoom-in" height="452" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/cbc4e2b8b9b7/fonc-11-682932-g005.jpg" width="777"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f5/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Prediction of outcome of the DDRGs signature in stratified patients in the CGGA dataset. <strong>(A–O)</strong> Survival analysis of the signature in patients stratified by age, sex, PRS type, grade, IDH, 1p19q status, and MGMT promoter. CGGA, Chinese Glioma Genome Atlas; DDRG, DNA damage repair gene; IDH, isocitrate dehydrogenase; MGMT, O-6-methylguanine-DNA methyltransferase; PRS, primary-recurrent-secondary.</p></figcaption></figure></section><section id="s3_7"><h3 class="pmc_sec_title">Relationship Between the DDRGs Signature and Clinical Characteristics of Gliomas</h3>
+<p>To examine the association between this DDRGs signature and clinical characteristics of gliomas in CGGA cohort, we investigated potential positive correlations of the risk score with age and grade of glioma. We also explored that the risk score was lower in IDH mutation, 1p19q codel and MGMT methylated significantly which were the clinical features with good prognosis of glioma (<a class="usa-link" href="#f6">
+<strong>Figure 6</strong>
+</a>).</p>
+<figure class="fig xbox font-sm" id="f6"><h4 class="obj_head">Figure 6.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g006.jpg" target="_blank"><img alt="Figure 6" class="graphic zoom-in" height="555" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/b721107130d6/fonc-11-682932-g006.jpg" width="754"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f6/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Box charts showing the characteristics of patients in different risk groups, including age, sex, PRS type, grade, IDH, 1p19q, MGMT, and survival status. IDH, isocitrate dehydrogenase; MGMT, O-6-methylguanine-DNA methyltransferase; PRS, primary-recurrent-secondary.</p></figcaption></figure></section><section id="s3_8"><h3 class="pmc_sec_title">Relationship Between the DDRGs Signature and Immune Cell Infiltration in the Tumor Microenvironment</h3>
+<p>Next, we performed CIBERSORT and ssGSEA to evaluate the relationship between the DDRGs signature and immune cell infiltration in the tumor microenvironment of gliomas. The 686 glioma samples obtained from the CGGA dataset were segregated into low- and high-risk group using the formula shown above. CIBERSORT was used to analyze the RNA sequencing data of these selected patients and evaluate the fractions of 22 immune cell types in the high- and low-risk groups. Surprisingly, the risk score was positively correlated with T follicular helper cells, regulatory T (Treg) cells, and macrophages M0 (P&lt;0.01). In contrast, it was negatively correlated with CD4 naïve T cells, CD4 memory resting T cells, gamma-delta T cells, monocytes, and activated mast cells (P&lt;0.01) (<a class="usa-link" href="#SF8">
+<strong>Supplementary Figures S8A, B</strong>
+</a>). Subsequently, we also conducted ssGSEA to determine the degree of immune cell infiltration. We similarly observed that the risk score was positively correlated with activated dendritic cells, B cells, CD8+ T cells, dendritic cells, macrophages, mast cells, plasmacytoid dendritic cells, T helper (Th) cells, Th2 cells, tumor-infiltrating lymphocytes, and Treg cells; in contrast, the risk score was negatively correlated with neutrophils and Th1 cells. Moreover, we found that the risk score was correlated with immune processes, such as CCR, check-point, cytolytic activity, etc. (<a class="usa-link" href="#SF8">
+<strong>Supplementary Figures S8C, D</strong>
+</a>). According to these results, we divided patients with glioma into high- group, medium-, and low-immunity groups. As expected, patients with higher risk scores tended to be in the high-immunity group (<a class="usa-link" href="#SF8">
+<strong>Supplementary Figure S8E</strong>
+</a>). In addition, the present study revealed that the risk score was negatively correlated with tumor purity, and positively correlated with immune score and stroma score. These findings indicated that the risk score was closely related to the tumor microenvironment (<a class="usa-link" href="#f7">
+<strong>Figures 7A–E</strong>
+</a>). Next, we analyzed the relationship between the risk score and immune checkpoints (programmed cell death 1 [PD1], programmed cell death 1 ligand 1 [PDL1], T-cell immunoglobulin mucin family member 3 [TIM3], cytotoxic T-lymphocyte associated protein 4 [CTLA4], B7-H3, and lymphocyte activating 3 [LAG3]) through correlation analysis. The Pearson analysis showed that the risk score was strongly positively correlated with B7-H3 (r=0.720), moderately and weakly correlated with PDL1 (r=0.443), TIM3 (r=0.330), LAG3 (r=0.210), and CTLA4 (r=0.190), and moderately negatively correlated with PD1 (r=−0.320) (<a class="usa-link" href="#f8">
+<strong>Figures 8A–F</strong>
+</a>).</p>
+<figure class="fig xbox font-sm" id="f7"><h4 class="obj_head">Figure 7.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g007.jpg" target="_blank"><img alt="Figure 7" class="graphic zoom-in" height="233" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/78e51e93870b/fonc-11-682932-g007.jpg" width="702"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f7/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Immune infiltration patterns of low- and high-risk score analyzed by ssGSEA methods in glioma from the CGGA dataset. <strong>(A)</strong> Heatmap revealing the scores of immune cells in low, middle, and high immunities. <strong>(B–E)</strong> Scatter plot showing the correlation between risk score and tumor purity, ESTIMATE, immune and stromal score. CGGA, Chinese Glioma Genome Atlas; ssGSEA, single-sample gene set enrichment analysis.</p></figcaption></figure><figure class="fig xbox font-sm" id="f8"><h4 class="obj_head">Figure 8.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g008.jpg" target="_blank"><img alt="Figure 8" class="graphic zoom-in" height="455" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/e8adef9c5edb/fonc-11-682932-g008.jpg" width="726"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f8/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Correlation analysis between the DDRG signature and immune checkpoints. <strong>(A–F)</strong> Relationship between the DDRG signature and B7-H3, PDL1, TIM3, LAG3, CTLA4, and PD1, respectively. CTLA4, cytotoxic T-lymphocyte associated protein 4; DDRG, DNA damage repair gene; LAG3, lymphocyte activating 3; PD1, programmed cell death 1; PDL1, programmed cell death 1 ligand 1; TIM3, T-cell immunoglobulin mucin family member 3.</p></figcaption></figure></section><section id="s3_9"><h3 class="pmc_sec_title">Identification of Involved Signaling Pathways</h3>
+<p>GSEA was performed to further examine the mechanism of DDRGs and poor prognosis of patients with glioma. In the c2.cp.kegg dataset, we found that the high-risk group was significantly associated with the following pathways: antigen processing and presentation (NES=2.80, P&lt;0.0001), cytokine-cytokine receptor interaction (NES=1.937, P=0.0039), extracellular matrix receptor interaction (NES=1.90, P=0.0059), and T cell receptor signaling pathway (NES=1.703, P=0.017). Gene Ontology analysis showed that high risk was closely associated with the following pathways: activation of immune response (NES=2.79, P&lt;0.0001), antigen receptor-mediated signaling pathway (NES=1.96, P&lt;0.0012), lymphocyte-mediated immunity (NES=2.13, P&lt;0.0001), and regulation of lymphocyte activation (NES=2.330, P&lt;0.0001) (<a class="usa-link" href="#f9">
+<strong>Figures 9A, B</strong>
+</a>).</p>
+<figure class="fig xbox font-sm" id="f9"><h4 class="obj_head">Figure 9.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g009.jpg" target="_blank"><img alt="Figure 9" class="graphic zoom-in" height="261" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/345586c6afea/fonc-11-682932-g009.jpg" width="720"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f9/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>GSEA of the relevant mechanisms involved in the DDRG signature. KEGG <strong>(A)</strong> and GO <strong>(B)</strong>. DDRGs, DNA damage repair genes; GSEA, gene set enrichment analysis; KEGG, Kyoto Encyclopedia of Genes and Genomes; GO, Gene Ontology.</p></figcaption></figure></section><section id="s3_10"><h3 class="pmc_sec_title">A Personalized Prognostic Prediction Model</h3>
+<p>The nomogram can conveniently and rapidly predict the prognosis of patients with cancer; hence, it is widely used in clinical research on cancer (<a aria-describedby="B19" class="usa-link" href="#B19">19</a>). According to the clinical information and risk model score of patients with glioma, a nomogram model was established to predict the prognosis of patients, including age, PRS type, grade, IDH, 1p19q, MGMT status, and risk score. Each patient was scored according to their respective different clinical traits and risk score; subsequently, the 1-, 2-, and 3-year survival rates of patients with glioma were predicted according to the prediction line at the bottom of the nomogram (<a class="usa-link" href="#f10">
+<strong>Figure 10A</strong>
+</a>). Calibration curves indicated that actual and predicted survival matched well (<a class="usa-link" href="#f10">
+<strong>Figure 10B</strong>
+</a>), particularly for 3-year survival. Meanwhile, the calculated C index was to be 0.785. The decision curves shown in <a class="usa-link" href="#f10">
+<strong>Figure 10C</strong>
+</a> demonstrated the clinical usefulness of the prediction models, indicating that the DDRGs nomogram achieved a higher overall net benefit than the clinicopathologic nomogram within most range of threshold probabilities.</p>
+<figure class="fig xbox font-sm" id="f10"><h4 class="obj_head">Figure 10.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8193723_fonc-11-682932-g010.jpg" target="_blank"><img alt="Figure 10" class="graphic zoom-in" height="531" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/a5f0/8193723/d7743928aaca/fonc-11-682932-g010.jpg" width="760"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/f10/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Nomogram for the prediction of prognostic probabilities in the CGGA dataset. <strong>(A)</strong> The nomogram for the prediction of OS was developed using the CGGA dataset. <strong>(B)</strong> The calibration plots for predicting 3-year survival. <strong>(C)</strong> Decision curve analysis for the DDRGs signature nomogram and the clinicopathological nomogram to estimate the OS. CGGA, Chinese Glioma Genome Atlas; OS, overall survival; DDRGs, DNA damage repair genes.</p></figcaption></figure></section></section><section id="s4"><h2 class="pmc_sec_title">Discussion</h2>
+<p>In 2020, the number of new CNS tumor cases was 308,102, accounting for 1.6% of the total number of new tumor cases, worldwide. Moreover, 251,329 deaths due to brain tumors were reported, accounting for 2.5% of cancer-related deaths globally (<a aria-describedby="B22" class="usa-link" href="#B22">22</a>). Gliomas constitute approximately 70% of intracranial malignancy cases and are the leading cause of death among these patients. The prognosis of patients with gliomas, particularly GBM, is poor; median survival after the postoperative administration of concurrent chemoradiotherapy is &lt;2 years (<a aria-describedby="B23" class="usa-link" href="#B23">23</a>). The main reasons for the poor prognosis of gliomas are the aggressive proliferation, invasive growth and chemoradiotherapy resistance of glioma cells (<a aria-describedby="B24" class="usa-link" href="#B24">24</a>).</p>
+<p>It has been proved that DDRGs are closely related to chemoradiotherapy resistance of tumors (<a aria-describedby="B25" class="usa-link" href="#B25">25</a>, <a aria-describedby="B26" class="usa-link" href="#B26">26</a>). In this study, we investigated DDRGs and constructed a risk model consisting of five such genes (CDK4, HMGB2, WEE1, SMC3, and GADD45G) by differential analysis using LASSO regression and Cox proportional hazards regression. We validated the accuracy of this model for predicting the prognosis of gliomas by internal and external validation and stratification analysis. In the TCGA cohort, we found that all GBM patients were in high-risk subgroup. But we did not observe it in the CGGA set. Nevertheless, we found that most of the patients with GBM in the CGGA set were still in high-risk subgroup and had statistical significance. Further, we also explored that the risk score of LGG was significantly lower than GBM in TCGA, CGGA and <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> databases. Moreover, by analyzing the clinical characteristics of patients with glioma, we found that the risk score was positively correlated with malignancy and negatively correlated with protective factors (e.g., IDH mutation, 1p19q codel, and MGMT methylation). Collectively, these results suggest that this risk model is significantly associated with the prognosis of patients with glioma.</p>
+<p>The CDK4 promotes tumor cell differentiation from G1 to S phase and increases proliferation. Schmidt et al. (<a aria-describedby="B27" class="usa-link" href="#B27">27</a>) were the first to report that amplification of the CDK4 gene occurs in highly malignant GBMs and anaplastic astrocytomas, whereas there are alterations observed in benign astrocytomas. Additionally, recent studies have shown that overexpression of the CDK4 gene was closely related to poor prognosis of patients with glioma (<a aria-describedby="B28" class="usa-link" href="#B28">28</a>). HMGB2 is a member of the high mobility group of the nonhistone chromatin-associated proteins that regulate the processes of transcription, replication, recombination, and DNA repair (<a aria-describedby="B29" class="usa-link" href="#B29">29</a>). HMGB2 is highly expressed during embryonic development, but lowly expressed in adult organs; it is mainly detected in lymphoid organs and testes. HMGB2 is highly expressed in most tumor tissues (<a aria-describedby="B30" class="usa-link" href="#B30">30</a>). As a target gene of mi-R130a, HMGB2 controls the proliferation and epithelial mesenchymal transition of glioma cells (<a aria-describedby="B31" class="usa-link" href="#B31">31</a>). WEE1 is a nuclear kinase belonging to the serine/threonine protein kinase family. It is a key regulator of cell cycle progression and maintenance of genomic stability. WEE1 can control the cell cycle by phosphorylating CDK1 and regulating the activity of the CDK1/cyclin B complex. As an integral part of the G2/M phase checkpoint, WEE1 determines the time point of entry into mitosis and inhibits the early progression of the cell cycle, while also participating in the cellular response to DNA damage (<a aria-describedby="B32" class="usa-link" href="#B32">32</a>). Shahryar et al. (<a aria-describedby="B33" class="usa-link" href="#B33">33</a>) reported that inhibition of WEE1 expression increased the sensitivity of GBM to radiation. This effect may be related to the blockage of WEE1 in the G2M phase of GBM. SMC3 is an essential component of the cohesin family. Studies found that SMC3 activates nuclear factor-κB (NF-κB) through autocrine tumor necrosis factor-α (TNF-α), which inhibits apoptosis in cancer cells. However, it also can activate the AKT pathway, thereby promoting cancer growth (<a aria-describedby="B34" class="usa-link" href="#B34">34</a>). GADD45G (relative molecular mass: 18,000 Da) is an evolutionarily conserved protein among members of the growth arrest and DNA damage-inducible protein 45 family. Its expression is elevated in response to a variety of exogenous genotoxic and oncogenic stimuli. Li et al. (<a aria-describedby="B35" class="usa-link" href="#B35">35</a>) found that knockdown of GADD45G expression increased the proliferative and migratory ability of esophageal cancer cells. It has also been shown that overexpression of GADD45G reverses resistance to sorafenib both <em>in vitro</em> and <em>in vivo</em>. Moreover, the proapoptotic effect of sorafenib on sorafenib-sensitive cells is partially abolished by inhibiting the expression of GADD45G using siRNA (<a aria-describedby="B36" class="usa-link" href="#B36">36</a>). The traditional view that the CNS is an immune privileged organ arose from the fact that the blood–brain barrier can selectively block the delivery of immune cells and immune macromolecules from the periphery to the CNS. Nonetheless, this is not absolute, and recent studies suggested that lymphatic vessels existing in the brain can also generate an immune response (<a aria-describedby="B37" class="usa-link" href="#B37">37</a>). The use of immunotherapy has resulted in significant breakthroughs in the therapeutic landscape of cancer, particularly in the treatment of tumors, such as lung cancer, melanoma, and colorectal cancer. Nevertheless, in gliomas, immunotherapy has not achieved good outcomes, mainly because glioma gradually develops a multifactorial, multicellular complex suppressive immune microenvironment during growth (<a aria-describedby="B9" class="usa-link" href="#B9">9</a>, <a aria-describedby="B38" class="usa-link" href="#B38">38</a>). Infiltration of immunosuppressive cells in the tumor microenvironment is key to the efficacy of immunotherapy and tumor immune evasion; the major immunosuppressive cells include tumor-associated macrophages (TAMs) and Treg cells (<a aria-describedby="B39" class="usa-link" href="#B39">39</a>). In this study, the infiltration of immune cells in each patient was determined through CIBERSORT and ssGSEA; the high-risk group had more immunosuppressive cells, such as TAMs and Treg cells. Patients were divided into high-, moderate-, and low-immunity groups, according to the degree of immune cell infiltration. Unexpectedly, we observed a trend of positive association between patients in the high-risk group and high-immunity group. It has also been shown that patients with glioma and high immunity are associated with worse prognosis (<a aria-describedby="B40" class="usa-link" href="#B40">40</a>). The present findings are consistent with those of previous studies. This also explains the poorer prognosis of patients in the high-risk group.</p>
+<p>Chemoradiotherapy can cause double-strand breaks in the DNA of cancer cells, thereby initiating a series of reexamined biochemical reactions for the repair of damaged DNA. Failure to efficiently repair damage or correctly modify DNA can lead to gene mutations, chromosomal rearrangements, or even cell death. Therefore, DNA damage repair is intimately linked to genomic instability. Genomic instability in cells can result in the production of a large number of neoantigens that are more easily recognized by the immune system, which in turn leads to the infiltration of more immune cells in the tumor microenvironment. The infiltrating immune cells are reprogramed by various tumor-derived cytokines and chemokines, acquiring unique functional phenotypes and transforming into tumor-related immune cells. The tumor microenvironment of glioma is particular owing to the unique brain immunology. As the essence of blood–brain barrier, the immune privilege of CNS can inhibit and delay the immune response. The occurrence, development, and immune evasion of gliomas are closely related to this physiological state (i.e., the tumor immunosuppressive microenvironment), which markedly limits the effectiveness of immunotherapy. In addition to the inherent immunosuppressive microenvironment of glioma, the infiltration of immunosuppressive cells (e.g., TAMs, myeloid-derived suppressor cells, tumor-associated neutrophils, and Treg cells) is also closely related to the tumor immunosuppressive microenvironment (<a aria-describedby="B41" class="usa-link" href="#B41">41</a>). Glioma cells interact with various components in their microenvironment, jointly inducing the formation of the immunosuppressive microenvironment and promoting the progression of glioma. Therefore, elucidation of the mechanism of the immunosuppressive microenvironment of glioma may provide an important theoretical basis for improving immunotherapy strategies against glioma. Of the various immunotherapies, checkpoint blockade is currently the most widely applied in clinical practice; however, it may not be the most promising treatment for glioma. Effector T cells can be reactivated by binding to specific antibodies and checkpoint molecules, thereby performing their cytotoxic role against tumor cells.</p>
+<p>PD1 and its ligand PDL1/2 are the most widely studied immune checkpoint molecules thus far. These molecules can negatively regulate the signal transduction pathway mediated by T cell receptors. By binding to PDL1, PD1 suppresses the proliferation and differentiation of T cell, blocks the production of inflammatory factors, and leads to T cell inactivation. CTLA4, a member of the immunoglobulin superfamily, is a glycoprotein expressed on the surface of activated clusters of differentiated CD4 and CD8 T cells. It is an important negative regulator in the immune system and the first immunomodulatory molecule to be used in targeted therapy. CTLA4 inhibits T cell activation and induces T cell incompetence by binding the natural CD80 and CD86 ligands expressed on antigen-presenting cells. LAG3 is a member of the immunoglobulin superfamily and exerts an inhibitory effect on lymphocytes. It can enhance the negative regulatory function of Treg cells, which play an important role in the immune response. In addition, it is involved in the immune evasion of various tumor cells. TIM3 is a negative immune checkpoint molecule that can be expressed in T cells, monocyte macrophages, Treg cells, natural killer cells, and tumor cells. The binding of TIM3 to its ligand galectin 9 (LGALS9) induces the depletion of T cells, which cannot be activated and are unable to secrete cytokines, leading to tumor immunosuppression and immune evasion (<a aria-describedby="B42" class="usa-link" href="#B42">42</a>). As a newly discovered member of the B7-CD28 checkpoint pathway, B7-H3 plays an extremely important role in the process of tumor immunity. Numerous studies have shown that B7-H3 is highly expressed in most tumors and associated with tumor immune evasion, which is inextricably linked to tumor stemness, invasion, and metastasis (<a aria-describedby="B43" class="usa-link" href="#B43">43</a>). B7-H3 is highly expressed in patients with glioma, positively correlated with tumor pathological grade, and negatively correlated with survival (<a aria-describedby="B44" class="usa-link" href="#B44">44</a>). In this study, we found that the DDRGs signature was positively correlated with these immune checkpoints, particularly B7-H3, which could serve as a potential approach to enhancing immunotherapy for glioma.</p>
+<p>The present study was characterized by some limitations. Firstly, despite the use of the GEO, TCGA, and CGGA databases for validation, there is a lack of multicenter data. In future studies, we plan to analyze data of patients with glioma from our hospital and other hospitals. Secondly, our results warrant further validation <em>in vitro</em> and <em>in vivo</em>. Further validation of this risk model could lead to precise prediction of the prognosis of patients with glioma and provide guidance for treatment.</p>
+<p>In this study, we analyzed the differential expression of DDRGs between gliomas and normal brain tissues and constructed a signature composed of five such genes. The DDRGs signature could accurately predict the prognosis of patients with glioma, which was validated using data obtained from both TCGA and CGGA databases. Most importantly, immune cell infiltration analysis revealed that the DDRGs signature was closely related to inhibitory immune cell infiltration in the microenvironment of glioma. These findings provide a new potential approach and strategy for improving immunotherapy against glioma.</p></section><section id="s5"><h2 class="pmc_sec_title">Data Availability Statement</h2>
+<p>The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found in the article/<a class="usa-link" href="#s10"><strong>Supplementary Material</strong></a>.</p></section><section id="s6"><h2 class="pmc_sec_title">Ethics Statement</h2>
+<p>Ethical review and approval was not required for the study on human participants in accordance with the local legislation and institutional requirements. Written informed consent for participation was not required for this study in accordance with the national legislation and the institutional requirements.</p></section><section id="s7"><h2 class="pmc_sec_title">Author Contributions</h2>
+<p>XX was responsible for the overall design of this study. GW, HZ, and LT analyzed the data and edited the manuscript. TY revised the images and tables of this article. XH and PC performed R language modification. HL validated the data analysis. WW and ZX revised the discussion of the article. LH contributed to the study design. All authors contributed to the article and approved the submitted version.</p></section><section id="s8"><h2 class="pmc_sec_title">Funding</h2>
+<p>This study was supported by the Key R&amp;D program of Hebei Province (Grant number: 19277737D).</p></section><section id="s9"><h2 class="pmc_sec_title">Conflict of Interest</h2>
+<p>The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.</p></section><section id="s10"><h2 class="pmc_sec_title">Supplementary Material</h2>
+<p>The Supplementary Material for this article can be found online at: <a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.frontiersin.org/articles/10.3389/fonc.2021.682932/full#supplementary-material" rel="noopener noreferrer" target="_blank">https://www.frontiersin.org/articles/10.3389/fonc.2021.682932/full#supplementary-material</a>
+</p>
+<section class="sm xbox font-sm" id="SF1"><div class="caption p">
+<span>Supplementary Figure 1</span><p>Metascape dataset showing the interaction and enrichment pathways of candidate genes.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_1.tif">Click here for additional data file.</a><sup> (1.2MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF2"><div class="caption p">
+<span>Supplementary Figure 2</span><p>The gene expression of the constructed risk model and its prognostic impact on glioma patients were analyzed through the GEPIA online website. Figure 2 A-E exhibited the differential expression of CDK4, HGMB2, WEE1, SMC3, GADD45G respectively in LGG and GBM. Figure 2 F-J revealed the overall survival of low and high expression of CDK4, HGMB2, WEE1, SMC3, GADD45G in glioma, respectively. GEPIA, Gene Expression Profiling Interactive Analysis; LGG, lower grade glioma; GBM, glioblastoma.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_2.tif">Click here for additional data file.</a><sup> (496.5KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF3"><div class="caption p">
+<span>Supplementary Figure 3</span><p>Protein expression of the genes used for the construction of risk models by the Human Protein Atlas. A-E: immunohistochemical assay in normal and tumor tissue of CDK4, HGMB2, WEE1, SMC3, GADD45G, respectively.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_3.tif">Click here for additional data file.</a><sup> (2.9MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF4"><div class="caption p">
+<span>Supplementary Figure 4</span><p>TCGA testing and CGGA datasets were used to verify the accuracy of the DDRGs signature. <strong>(A, B)</strong> Scatterplots illustrating the risk scores for patients with glioma in TCGA testing and CGGA datasets. <strong>(C, D)</strong> The Heatmap illustrating the expression of the five genes in the high- and low-risk groups. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas; DDRGs, DNA damage repair genes.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_4.tif">Click here for additional data file.</a><sup> (1.9MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF5"><div class="caption p">
+<span>Supplementary Figure 5</span><p>Univariate and multivariate Cox analysis of prognostic risk scores for gliomas. Univariate Cox regression analysis. Forest plot of associations between risk factors and the survival of gliomas in the TCGA <strong>(A)</strong>, and CGGA <strong>(B)</strong>. Multiple Cox regression analysis. The DDRGs signature is an independent predictor of gliomas in the TCGA<strong> (C)</strong>, and CGGA <strong>(D)</strong>. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_5.tif">Click here for additional data file.</a><sup> (916.1KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF6"><div class="caption p">
+<span>Supplementary Figure 6</span><p>Prediction of outcome of the DDRGs signature in stratified patients in TCGA dataset. Survival analysis of the signature in patients stratified by age <strong>(A, B)</strong>, gender <strong>(C, D)</strong>, grade <strong>(E, F)</strong>, IDH <strong>(G, H)</strong>, and 1p19q status <strong>(I, J)</strong>. DDRGs, DNA damage repair genes; TCGA, The Cancer Genome Atlas; IDH, isocitrate dehydrogenase.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_6.tif">Click here for additional data file.</a><sup> (290KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF7"><div class="caption p">
+<span>Supplementary Figure 7</span><p>Comparison of risk scores in GBM and LGG in the TCGA <strong>(A)</strong>, CGGA <strong>(B)</strong>, and <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> <strong>(C)</strong>. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_7.tif">Click here for additional data file.</a><sup> (1.2MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="SF8"><div class="caption p">
+<span>Supplementary Figure 8</span><p>Relationship between the DDRGs signature and immune infiltrating cells in the tumor microenvironment. <strong>(A)</strong> CIBERSORT was used to analyze the types and proportion of infiltrating immune cells in the tumor microenvironment of patients with glioma. <strong>(B)</strong> Differences in immune infiltrating cells between high- and low-risk groups determined by CIBERSORT. <strong>(C, D)</strong> Differences in immune infiltrating cells and immune related pathways between high- and low-risk groups determined by ssGSEA. <strong>(E)</strong> Violin diagram showing the relationship between immune grouping and risk score. DDRGs, DNA damage repair genes; ssGSEA, single-sample gene set enrichment analysis.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_8.tif">Click here for additional data file.</a><sup> (1MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="ST1"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Table_1.docx">Click here for additional data file.</a><sup> (21.4KB, docx) </sup>
+</div></div></section></section><section class="ref-list" id="ref-list1"><h2 class="pmc_sec_title">References</h2>
+<section id="ref-list1_sec2"><ul class="ref-list font-sm" style="list-style-type:none">
+<li id="B1">
+<span class="label">1.</span><cite>
+Ostrom QT, Gittleman H, Xu J, Kromer C, Wolinsky Y, Kruchko C, et al. Cbtrus Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2009-2013. Neuro Oncol (2016) 18:v1–75.   10.1093/neuonc/now207
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/neuonc/now207" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC8483569/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28475809/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Neuro%20Oncol&amp;title=Cbtrus%20Statistical%20Report:%20Primary%20Brain%20and%20Other%20Central%20Nervous%20System%20Tumors%20Diagnosed%20in%20the%20United%20States%20in%202009-2013&amp;author=QT%20Ostrom&amp;author=H%20Gittleman&amp;author=J%20Xu&amp;author=C%20Kromer&amp;author=Y%20Wolinsky&amp;volume=18&amp;publication_year=2016&amp;pages=v1-75&amp;pmid=28475809&amp;doi=10.1093/neuonc/now207&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B2">
+<span class="label">2.</span><cite>
+Ostrom QT, Cioffi G, Gittleman H, Patil N, Waite K, Kruchko C, et al. Cbtrus Statistical Report: Primary Brain and Other Central Nervous System Tumors Diagnosed in the United States in 2012-2016. Neuro Oncol (2019) 21:v1–100.   10.1093/neuonc/noz150
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/neuonc/noz150" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6823730/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31675094/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Neuro%20Oncol&amp;title=Cbtrus%20Statistical%20Report:%20Primary%20Brain%20and%20Other%20Central%20Nervous%20System%20Tumors%20Diagnosed%20in%20the%20United%20States%20in%202012-2016&amp;author=QT%20Ostrom&amp;author=G%20Cioffi&amp;author=H%20Gittleman&amp;author=N%20Patil&amp;author=K%20Waite&amp;volume=21&amp;publication_year=2019&amp;pages=v1-100&amp;pmid=31675094&amp;doi=10.1093/neuonc/noz150&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B3">
+<span class="label">3.</span><cite>
+Porter KR, McCarthy BJ, Freels S, Kim Y, Davis FG. Prevalence Estimates for Primary Brain Tumors in the United States by Age, Gender, Behavior, and Histology. Neuro Oncol (2010) 12:520–7.   10.1093/neuonc/nop066
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/neuonc/nop066" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC2940648/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20511189/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Neuro%20Oncol&amp;title=Prevalence%20Estimates%20for%20Primary%20Brain%20Tumors%20in%20the%20United%20States%20by%20Age,%20Gender,%20Behavior,%20and%20Histology&amp;author=KR%20Porter&amp;author=BJ%20McCarthy&amp;author=S%20Freels&amp;author=Y%20Kim&amp;author=FG%20Davis&amp;volume=12&amp;publication_year=2010&amp;pmid=20511189&amp;doi=10.1093/neuonc/nop066&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B4">
+<span class="label">4.</span><cite>
+Savage N. Searching for The Roots of Brain Cancer. Nature (2018) 561:S50–1.   10.1038/d41586-018-06709-2
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/d41586-018-06709-2" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30258163/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nature&amp;title=Searching%20for%20The%20Roots%20of%20Brain%20Cancer&amp;author=N%20Savage&amp;volume=561&amp;publication_year=2018&amp;pmid=30258163&amp;doi=10.1038/d41586-018-06709-2&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B5">
+<span class="label">5.</span><cite>
+Huse JT, Holland EC. Targeting Brain Cancer: Advances in The Molecular Pathology of Malignant Glioma and Medulloblastoma. Nat Rev Cancer (2010) 10:319–31.   10.1038/nrc2818
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/nrc2818" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20414201/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Rev%20Cancer&amp;title=Targeting%20Brain%20Cancer:%20Advances%20in%20The%20Molecular%20Pathology%20of%20Malignant%20Glioma%20and%20Medulloblastoma&amp;author=JT%20Huse&amp;author=EC%20Holland&amp;volume=10&amp;publication_year=2010&amp;pmid=20414201&amp;doi=10.1038/nrc2818&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B6">
+<span class="label">6.</span><cite>
+Faivre-Finn C, Vicente D, Kurata T, Planchard D, Paz-Ares L, Vansteenkiste JF, et al. Brief Report: Four-Year Survival With Durvalumab After Chemoradiotherapy in Stage III NSCLC - An Update From The Pacific Trial. J Thorac Oncol (2021) 16:860–7.   10.1016/j.jtho.2020.12.015
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.jtho.2020.12.015" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33476803/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J%20Thorac%20Oncol&amp;title=Brief%20Report:%20Four-Year%20Survival%20With%20Durvalumab%20After%20Chemoradiotherapy%20in%20Stage%20III%20NSCLC%20-%20An%20Update%20From%20The%20Pacific%20Trial&amp;author=C%20Faivre-Finn&amp;author=D%20Vicente&amp;author=T%20Kurata&amp;author=D%20Planchard&amp;author=L%20Paz-Ares&amp;volume=16&amp;publication_year=2021&amp;pmid=33476803&amp;doi=10.1016/j.jtho.2020.12.015&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B7">
+<span class="label">7.</span><cite>
+Woolston A, Khan K, Spain G, Barber LJ, Griffiths B, Gonzalez-Exposito R, et al. Genomic and Transcriptomic Determinants of Therapy Resistance and Immune Landscape Evolution During Anti-EGFR Treatment in Colorectal Cancer. Cancer Cell (2019) 36:35–50.e9.   10.1016/j.ccell.2019.05.013
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.ccell.2019.05.013" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6617392/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31287991/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Cell&amp;title=Genomic%20and%20Transcriptomic%20Determinants%20of%20Therapy%20Resistance%20and%20Immune%20Landscape%20Evolution%20During%20Anti-EGFR%20Treatment%20in%20Colorectal%20Cancer&amp;author=A%20Woolston&amp;author=K%20Khan&amp;author=G%20Spain&amp;author=LJ%20Barber&amp;author=B%20Griffiths&amp;volume=36&amp;publication_year=2019&amp;pages=35-50.e9&amp;pmid=31287991&amp;doi=10.1016/j.ccell.2019.05.013&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B8">
+<span class="label">8.</span><cite>
+Llosa NJ, Luber B, Siegel N, Awan AH, Oke T, Zhu Q, et al. Immunopathologic Stratification of Colorectal Cancer for Checkpoint Blockade Immunotherapy. Cancer Immunol Res (2019) 7:1574–9.   10.1158/2326-6066.CIR-18-0927
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1158/2326-6066.CIR-18-0927" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6774859/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31439614/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Immunol%20Res&amp;title=Immunopathologic%20Stratification%20of%20Colorectal%20Cancer%20for%20Checkpoint%20Blockade%20Immunotherapy&amp;author=NJ%20Llosa&amp;author=B%20Luber&amp;author=N%20Siegel&amp;author=AH%20Awan&amp;author=T%20Oke&amp;volume=7&amp;publication_year=2019&amp;pmid=31439614&amp;doi=10.1158/2326-6066.CIR-18-0927&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B9">
+<span class="label">9.</span><cite>
+Garner H, de Visser KE. Immune Crosstalk in Cancer Progression and Metastatic Spread: A Complex Conversation. Nat Rev Immunol (2020) 20:483–97.   10.1038/s41577-019-0271-z
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41577-019-0271-z" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/32024984/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Rev%20Immunol&amp;title=Immune%20Crosstalk%20in%20Cancer%20Progression%20and%20Metastatic%20Spread:%20A%20Complex%20Conversation&amp;author=H%20Garner&amp;author=KE%20de%20Visser&amp;volume=20&amp;publication_year=2020&amp;pmid=32024984&amp;doi=10.1038/s41577-019-0271-z&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B10">
+<span class="label">10.</span><cite>
+Xu R, Yu S, Zhu D, Huang X, Xu Y, Lao Y, et al. Hcinap Regulates the DNA-damage Response and Mediates the Resistance of Acute Myelocytic Leukemia Cells to Therapy. Nat Commun (2019) 10:3812.   10.1038/s41467-019-11795-5
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41467-019-11795-5" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6707248/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31444354/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Commun&amp;title=Hcinap%20Regulates%20the%20DNA-damage%20Response%20and%20Mediates%20the%20Resistance%20of%20Acute%20Myelocytic%20Leukemia%20Cells%20to%20Therapy&amp;author=R%20Xu&amp;author=S%20Yu&amp;author=D%20Zhu&amp;author=X%20Huang&amp;author=Y%20Xu&amp;volume=10&amp;publication_year=2019&amp;pages=3812&amp;pmid=31444354&amp;doi=10.1038/s41467-019-11795-5&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B11">
+<span class="label">11.</span><cite>
+Stupp R, Hegi ME, Gilbert MR, Chakravarti A. Chemoradiotherapy in Malignant Glioma: Standard of Care and Future Directions. J Clin Oncol (2007) 25:4127–36.   10.1200/JCO.2007.11.8554
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1200/JCO.2007.11.8554" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/17827463/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J%20Clin%20Oncol&amp;title=Chemoradiotherapy%20in%20Malignant%20Glioma:%20Standard%20of%20Care%20and%20Future%20Directions&amp;author=R%20Stupp&amp;author=ME%20Hegi&amp;author=MR%20Gilbert&amp;author=A%20Chakravarti&amp;volume=25&amp;publication_year=2007&amp;pmid=17827463&amp;doi=10.1200/JCO.2007.11.8554&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B12">
+<span class="label">12.</span><cite>
+Mouw KW, Goldberg MS, Konstantinopoulos PA, D’Andrea AD. Dna Damage and Repair Biomarkers of Immunotherapy Response. Cancer Discovery (2017) 7:675–93.   10.1158/2159-8290.CD-17-0226
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1158/2159-8290.CD-17-0226" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5659200/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28630051/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Discovery&amp;title=Dna%20Damage%20and%20Repair%20Biomarkers%20of%20Immunotherapy%20Response&amp;author=KW%20Mouw&amp;author=MS%20Goldberg&amp;author=PA%20Konstantinopoulos&amp;author=AD%20D%E2%80%99Andrea&amp;volume=7&amp;publication_year=2017&amp;pmid=28630051&amp;doi=10.1158/2159-8290.CD-17-0226&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B13">
+<span class="label">13.</span><cite>
+Turley SJ, Cremasco V, Astarita JL. Immunological Hallmarks of Stromal Cells in The Tumour Microenvironment. Nat Rev Immunol (2015) 15:669–82.   10.1038/nri3902
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/nri3902" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26471778/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Rev%20Immunol&amp;title=Immunological%20Hallmarks%20of%20Stromal%20Cells%20in%20The%20Tumour%20Microenvironment&amp;author=SJ%20Turley&amp;author=V%20Cremasco&amp;author=JL%20Astarita&amp;volume=15&amp;publication_year=2015&amp;pmid=26471778&amp;doi=10.1038/nri3902&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B14">
+<span class="label">14.</span><cite>
+Yang X, Wang G, Gu R, Xu X, Zhu G. A Signature of Tumor Dna Repair Genes Associated With The Prognosis of Surgically-resected Lung Adenocarcinoma. PeerJ (2020) 8:e10418.   10.7717/peerj.10418
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.7717/peerj.10418" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7700735/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33304656/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=PeerJ&amp;title=A%20Signature%20of%20Tumor%20Dna%20Repair%20Genes%20Associated%20With%20The%20Prognosis%20of%20Surgically-resected%20Lung%20Adenocarcinoma&amp;author=X%20Yang&amp;author=G%20Wang&amp;author=R%20Gu&amp;author=X%20Xu&amp;author=G%20Zhu&amp;volume=8&amp;publication_year=2020&amp;pages=e10418&amp;pmid=33304656&amp;doi=10.7717/peerj.10418&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B15">
+<span class="label">15.</span><cite>
+Szklarczyk D, Franceschini A, Kuhn M, Simonovic M, Roth A, Minguez P, et al. The STRING Database in 2011: Functional Interaction Networks of Proteins, Globally Integrated and Scored. Nucleic Acids Res (2011) 39:D561–8.   10.1093/nar/gkq973
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/nar/gkq973" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3013807/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21045058/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nucleic%20Acids%20Res&amp;title=The%20STRING%20Database%20in%202011:%20Functional%20Interaction%20Networks%20of%20Proteins,%20Globally%20Integrated%20and%20Scored&amp;author=D%20Szklarczyk&amp;author=A%20Franceschini&amp;author=M%20Kuhn&amp;author=M%20Simonovic&amp;author=A%20Roth&amp;volume=39&amp;publication_year=2011&amp;pmid=21045058&amp;doi=10.1093/nar/gkq973&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B16">
+<span class="label">16.</span><cite>
+Toghi Eshghi S, Au-Yeung A, Takahashi C, Bolen CR, Nyachienga MN, Lear SP, et al. Quantitative Comparison of Conventional and T-SNE-Guided Gating Analyses. Front Immunol (2019) 10:1194.   10.3389/fimmu.2019.01194
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3389/fimmu.2019.01194" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6560168/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31231371/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Front%20Immunol&amp;title=Quantitative%20Comparison%20of%20Conventional%20and%20T-SNE-Guided%20Gating%20Analyses&amp;author=S%20Toghi%20Eshghi&amp;author=A%20Au-Yeung&amp;author=C%20Takahashi&amp;author=CR%20Bolen&amp;author=MN%20Nyachienga&amp;volume=10&amp;publication_year=2019&amp;pages=1194&amp;pmid=31231371&amp;doi=10.3389/fimmu.2019.01194&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B17">
+<span class="label">17.</span><cite>
+Tang Z, Li C, Kang B, Gao G, Li C, Zhang Z. Gepia: A Web Server for Cancer and Normal Gene Expression Profiling and Interactive Analyses. Nucleic Acids Res (2017) 45:W98–102.   10.1093/nar/gkx247
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/nar/gkx247" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5570223/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28407145/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nucleic%20Acids%20Res&amp;title=Gepia:%20A%20Web%20Server%20for%20Cancer%20and%20Normal%20Gene%20Expression%20Profiling%20and%20Interactive%20Analyses&amp;author=Z%20Tang&amp;author=C%20Li&amp;author=B%20Kang&amp;author=G%20Gao&amp;author=C%20Li&amp;volume=45&amp;publication_year=2017&amp;pages=W98-102&amp;pmid=28407145&amp;doi=10.1093/nar/gkx247&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B18">
+<span class="label">18.</span><cite>
+Pontén F, Schwenk JM, Asplund A, Edqvist PH. The Human Protein Atlas as A Proteomic Resource for Biomarker Discovery. J Intern Med (2011) 270:428–46.   10.1111/j.1365-2796.2011.02427.x
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1111/j.1365-2796.2011.02427.x" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21752111/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J%20Intern%20Med&amp;title=The%20Human%20Protein%20Atlas%20as%20A%20Proteomic%20Resource%20for%20Biomarker%20Discovery&amp;author=F%20Pont%C3%A9n&amp;author=JM%20Schwenk&amp;author=A%20Asplund&amp;author=PH%20Edqvist&amp;volume=270&amp;publication_year=2011&amp;pmid=21752111&amp;doi=10.1111/j.1365-2796.2011.02427.x&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B19">
+<span class="label">19.</span><cite>
+Iasonos A, Schrag D, Raj GV, Panageas KS. How to Build and Interpret A Nomogram for Cancer Prognosis. J Clin Oncol (2008) 26:1364–70.   10.1200/JCO.2007.12.9791
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1200/JCO.2007.12.9791" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/18323559/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J%20Clin%20Oncol&amp;title=How%20to%20Build%20and%20Interpret%20A%20Nomogram%20for%20Cancer%20Prognosis&amp;author=A%20Iasonos&amp;author=D%20Schrag&amp;author=GV%20Raj&amp;author=KS%20Panageas&amp;volume=26&amp;publication_year=2008&amp;pmid=18323559&amp;doi=10.1200/JCO.2007.12.9791&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B20">
+<span class="label">20.</span><cite>
+Chen B, Khodadoust MS, Liu CL, Newman AM, Alizadeh AA. Profiling Tumor Infiltrating Immune Cells With CIBERSORT. Methods Mol Biol (2018) 1711:243–59.   10.1007/978-1-4939-7493-1_12
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1007/978-1-4939-7493-1_12" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5895181/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29344893/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Methods%20Mol%20Biol&amp;title=Profiling%20Tumor%20Infiltrating%20Immune%20Cells%20With%20CIBERSORT&amp;author=B%20Chen&amp;author=MS%20Khodadoust&amp;author=CL%20Liu&amp;author=AM%20Newman&amp;author=AA%20Alizadeh&amp;volume=1711&amp;publication_year=2018&amp;pmid=29344893&amp;doi=10.1007/978-1-4939-7493-1_12&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B21">
+<span class="label">21.</span><cite>
+Subramanian A, Tamayo P, Mootha VK, Mukherjee S, Ebert BL, Gillette MA, et al. Gene Set Enrichment Analysis: A Knowledge-Based Approach for Interpreting Genome-Wide Expression Profiles. Proc Natl Acad Sci USA (2005) 102:15545–50.   10.1073/pnas.0506580102
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1073/pnas.0506580102" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC1239896/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/16199517/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Proc%20Natl%20Acad%20Sci%20USA&amp;title=Gene%20Set%20Enrichment%20Analysis:%20A%20Knowledge-Based%20Approach%20for%20Interpreting%20Genome-Wide%20Expression%20Profiles&amp;author=A%20Subramanian&amp;author=P%20Tamayo&amp;author=VK%20Mootha&amp;author=S%20Mukherjee&amp;author=BL%20Ebert&amp;volume=102&amp;publication_year=2005&amp;pmid=16199517&amp;doi=10.1073/pnas.0506580102&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B22">
+<span class="label">22.</span><cite>
+Sung H, Ferlay J, Siegel RL, Laversanne M, Soerjomataram I, Jemal A, et al. Global Cancer Statistics 2020: GLOBOCAN Estimates of Incidence and Mortality Worldwide for 36 Cancers in 185 Countries. CA Cancer J Clin (2021) 71:209–49.   10.3322/caac.21660
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3322/caac.21660" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33538338/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=CA%20Cancer%20J%20Clin&amp;title=Global%20Cancer%20Statistics%202020:%20GLOBOCAN%20Estimates%20of%20Incidence%20and%20Mortality%20Worldwide%20for%2036%20Cancers%20in%20185%20Countries&amp;author=H%20Sung&amp;author=J%20Ferlay&amp;author=RL%20Siegel&amp;author=M%20Laversanne&amp;author=I%20Soerjomataram&amp;volume=71&amp;publication_year=2021&amp;pmid=33538338&amp;doi=10.3322/caac.21660&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B23">
+<span class="label">23.</span><cite>
+Stupp R, Hegi ME, Mason WP, van den Bent MJ, Taphoorn MJ, Janzer RC, et al. Effects of Radiotherapy With Concomitant and Adjuvant Temozolomide Versus Radiotherapy Alone on Survival in Glioblastoma in A Randomised Phase III Study: 5-Year Analysis of The Eortc-NCIC Trial. Lancet Oncol (2009) 10:459–66.   10.1016/S1470-2045(09)70025-7
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/S1470-2045(09)70025-7" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/19269895/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Lancet%20Oncol&amp;title=Effects%20of%20Radiotherapy%20With%20Concomitant%20and%20Adjuvant%20Temozolomide%20Versus%20Radiotherapy%20Alone%20on%20Survival%20in%20Glioblastoma%20in%20A%20Randomised%20Phase%20III%20Study:%205-Year%20Analysis%20of%20The%20Eortc-NCIC%20Trial&amp;author=R%20Stupp&amp;author=ME%20Hegi&amp;author=WP%20Mason&amp;author=MJ%20van%20den%20Bent&amp;author=MJ%20Taphoorn&amp;volume=10&amp;publication_year=2009&amp;pmid=19269895&amp;doi=10.1016/S1470-2045(09)70025-7&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B24">
+<span class="label">24.</span><cite>
+Van Meir EG, Hadjipanayis CG, Norden AD, Shu HK, Wen PY, Olson JJ. Exciting New Advances in Neuro-oncology: The Avenue to A Cure for Malignant Glioma. CA Cancer J Clin (2010) 60:166–93.   10.3322/caac.20069
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3322/caac.20069" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC2888474/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20445000/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=CA%20Cancer%20J%20Clin&amp;title=Exciting%20New%20Advances%20in%20Neuro-oncology:%20The%20Avenue%20to%20A%20Cure%20for%20Malignant%20Glioma&amp;author=EG%20Van%20Meir&amp;author=CG%20Hadjipanayis&amp;author=AD%20Norden&amp;author=HK%20Shu&amp;author=PY%20Wen&amp;volume=60&amp;publication_year=2010&amp;pmid=20445000&amp;doi=10.3322/caac.20069&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B25">
+<span class="label">25.</span><cite>
+Kojima T, Shah MA, Muro K, Francois E, Adenis A, Hsu CH, et al. Randomized Phase Iii KEYNOTE-181 Study of Pembrolizumab Versus Chemotherapy in Advanced Esophageal Cancer. J Clin Oncol (2020) 38:4138–48.   10.1200/JCO.20.01888
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1200/JCO.20.01888" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33026938/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=J%20Clin%20Oncol&amp;title=Randomized%20Phase%20Iii%20KEYNOTE-181%20Study%20of%20Pembrolizumab%20Versus%20Chemotherapy%20in%20Advanced%20Esophageal%20Cancer&amp;author=T%20Kojima&amp;author=MA%20Shah&amp;author=K%20Muro&amp;author=E%20Francois&amp;author=A%20Adenis&amp;volume=38&amp;publication_year=2020&amp;pmid=33026938&amp;doi=10.1200/JCO.20.01888&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B26">
+<span class="label">26.</span><cite>
+Turner KM, Sun Y, Ji P, Granberg KJ, Bernard B, Hu L, et al. Genomically Amplified Akt3 Activates Dna Repair Pathway and Promotes Glioma Progression. Proc Natl Acad Sci USA (2015) 112:3421–6.   10.1073/pnas.1414573112
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1073/pnas.1414573112" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4371922/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25737557/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Proc%20Natl%20Acad%20Sci%20USA&amp;title=Genomically%20Amplified%20Akt3%20Activates%20Dna%20Repair%20Pathway%20and%20Promotes%20Glioma%20Progression&amp;author=KM%20Turner&amp;author=Y%20Sun&amp;author=P%20Ji&amp;author=KJ%20Granberg&amp;author=B%20Bernard&amp;volume=112&amp;publication_year=2015&amp;pmid=25737557&amp;doi=10.1073/pnas.1414573112&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B27">
+<span class="label">27.</span><cite>
+Schmidt EE, Ichimura K, Reifenberger G, Collins VP. CDKN2 (P16/MTS1) Gene Deletion or CDK4 Amplification Occurs in The Majority of Glioblastomas. Cancer Res (1994) 54:6321–4.</cite> [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/7987821/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Res&amp;title=CDKN2%20(P16/MTS1)%20Gene%20Deletion%20or%20CDK4%20Amplification%20Occurs%20in%20The%20Majority%20of%20Glioblastomas&amp;author=EE%20Schmidt&amp;author=K%20Ichimura&amp;author=G%20Reifenberger&amp;author=VP%20Collins&amp;volume=54&amp;publication_year=1994&amp;pmid=7987821&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B28">
+<span class="label">28.</span><cite>
+Moradimotlagh A, Arefian E, Rezazadeh Valojerdi R, Ghaemi S, Jamshidi Adegani F, Soleimani M. microRNA-129 Inhibits Glioma Cell Growth by Targeting CDK4, CDK6, and MDM2. Mol Ther Nucleic Acids (2020) 19:759–64.   10.1016/j.omtn.2019.11.033
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.omtn.2019.11.033" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6965505/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31954330/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol%20Ther%20Nucleic%20Acids&amp;title=microRNA-129%20Inhibits%20Glioma%20Cell%20Growth%20by%20Targeting%20CDK4,%20CDK6,%20and%20MDM2&amp;author=A%20Moradimotlagh&amp;author=E%20Arefian&amp;author=R%20Rezazadeh%20Valojerdi&amp;author=S%20Ghaemi&amp;author=F%20Jamshidi%20Adegani&amp;volume=19&amp;publication_year=2020&amp;pmid=31954330&amp;doi=10.1016/j.omtn.2019.11.033&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B29">
+<span class="label">29.</span><cite>
+Thomas JO. HMG1 and 2: Architectural DNA-Binding Proteins. Biochem Soc Trans (2001) 29:395–401.   10.1042/bst0290395
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1042/bst0290395" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/11497996/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Biochem%20Soc%20Trans&amp;title=HMG1%20and%202:%20Architectural%20DNA-Binding%20Proteins&amp;author=JO%20Thomas&amp;volume=29&amp;publication_year=2001&amp;pages=395-401&amp;pmid=11497996&amp;doi=10.1042/bst0290395&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B30">
+<span class="label">30.</span><cite>
+Rhodes DR, Yu J, Shanker K, Deshpande N, Varambally R, Ghosh D, et al. Large-Scale Meta-analysis of Cancer Microarray Data Identifies Common Transcriptional Profiles of Neoplastic Transformation and Progression. Proc Natl Acad Sci USA (2004) 101:9309–14.   10.1073/pnas.0401994101
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1073/pnas.0401994101" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC438973/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/15184677/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Proc%20Natl%20Acad%20Sci%20USA&amp;title=Large-Scale%20Meta-analysis%20of%20Cancer%20Microarray%20Data%20Identifies%20Common%20Transcriptional%20Profiles%20of%20Neoplastic%20Transformation%20and%20Progression&amp;author=DR%20Rhodes&amp;author=J%20Yu&amp;author=K%20Shanker&amp;author=N%20Deshpande&amp;author=R%20Varambally&amp;volume=101&amp;publication_year=2004&amp;pmid=15184677&amp;doi=10.1073/pnas.0401994101&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B31">
+<span class="label">31.</span><cite>
+Tang C, Yang Z, Chen D, Xie Q, Peng T, Wu J, et al. Downregulation of Mir-130a Promotes Cell Growth and Epithelial to Mesenchymal Transition by Activating HMGB2 in Glioma. Int J Biochem Cell Biol (2017) 93:25–31.   10.1016/j.biocel.2017.08.010
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.biocel.2017.08.010" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28851665/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Biochem%20Cell%20Biol&amp;title=Downregulation%20of%20Mir-130a%20Promotes%20Cell%20Growth%20and%20Epithelial%20to%20Mesenchymal%20Transition%20by%20Activating%20HMGB2%20in%20Glioma&amp;author=C%20Tang&amp;author=Z%20Yang&amp;author=D%20Chen&amp;author=Q%20Xie&amp;author=T%20Peng&amp;volume=93&amp;publication_year=2017&amp;pages=25-31&amp;pmid=28851665&amp;doi=10.1016/j.biocel.2017.08.010&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B32">
+<span class="label">32.</span><cite>
+Sasaki M, Terabayashi T, Weiss SM, Ferby I. The Tumor Suppressor MIG6 Controls Mitotic Progression and the G2/M DNA Damage Checkpoint by Stabilizing the WEE1 Kinase. Cell Rep (2018) 24:1278–89.   10.1016/j.celrep.2018.06.064
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.celrep.2018.06.064" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30067982/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cell%20Rep&amp;title=The%20Tumor%20Suppressor%20MIG6%20Controls%20Mitotic%20Progression%20and%20the%20G2/M%20DNA%20Damage%20Checkpoint%20by%20Stabilizing%20the%20WEE1%20Kinase&amp;author=M%20Sasaki&amp;author=T%20Terabayashi&amp;author=SM%20Weiss&amp;author=I%20Ferby&amp;volume=24&amp;publication_year=2018&amp;pmid=30067982&amp;doi=10.1016/j.celrep.2018.06.064&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B33">
+<span class="label">33.</span><cite>
+Mir SE, De Witt Hamer PC, Krawczyk PM, Balaj L, Claes A, Niers JM, et al. In Silico Analysis of Kinase Expression Identifies WEE1 as A Gatekeeper Against Mitotic Catastrophe in Glioblastoma. Cancer Cell (2010) 18:244–57.   10.1016/j.ccr.2010.08.011
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.ccr.2010.08.011" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3115571/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20832752/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Cell&amp;title=In%20Silico%20Analysis%20of%20Kinase%20Expression%20Identifies%20WEE1%20as%20A%20Gatekeeper%20Against%20Mitotic%20Catastrophe%20in%20Glioblastoma&amp;author=SE%20Mir&amp;author=PC%20De%20Witt%20Hamer&amp;author=PM%20Krawczyk&amp;author=L%20Balaj&amp;author=A%20Claes&amp;volume=18&amp;publication_year=2010&amp;pmid=20832752&amp;doi=10.1016/j.ccr.2010.08.011&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B34">
+<span class="label">34.</span><cite>
+Bai L, Xu S, Chen W, Li Z, Wang X, Tang H, et al. Blocking NF-κb and Akt by Hsp90 Inhibition Sensitizes Smac Mimetic Compound 3-Induced Extrinsic Apoptosis Pathway and Results in Synergistic Cancer Cell Death. Apoptosis (2011) 16:45–54.   10.1007/s10495-010-0542-4
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1007/s10495-010-0542-4" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3079540/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20862547/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Apoptosis&amp;title=Blocking%20NF-%CE%BAb%20and%20Akt%20by%20Hsp90%20Inhibition%20Sensitizes%20Smac%20Mimetic%20Compound%203-Induced%20Extrinsic%20Apoptosis%20Pathway%20and%20Results%20in%20Synergistic%20Cancer%20Cell%20Death&amp;author=L%20Bai&amp;author=S%20Xu&amp;author=W%20Chen&amp;author=Z%20Li&amp;author=X%20Wang&amp;volume=16&amp;publication_year=2011&amp;pages=45-54&amp;pmid=20862547&amp;doi=10.1007/s10495-010-0542-4&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B35">
+<span class="label">35.</span><cite>
+Li T, Xu L, Teng J, Ma Y, Liu W, Wang Y, et al. Gadd45g Interacts With E-cadherin to Suppress the Migration and Invasion of Esophageal Squamous Cell Carcinoma. Dig Dis Sci (2020) 65:1032–41.   10.1007/s10620-019-05836-8
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1007/s10620-019-05836-8" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31562612/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Dig%20Dis%20Sci&amp;title=Gadd45g%20Interacts%20With%20E-cadherin%20to%20Suppress%20the%20Migration%20and%20Invasion%20of%20Esophageal%20Squamous%20Cell%20Carcinoma&amp;author=T%20Li&amp;author=L%20Xu&amp;author=J%20Teng&amp;author=Y%20Ma&amp;author=W%20Liu&amp;volume=65&amp;publication_year=2020&amp;pmid=31562612&amp;doi=10.1007/s10620-019-05836-8&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B36">
+<span class="label">36.</span><cite>
+Ou DL, Shyue SK, Lin LI, Feng ZR, Liou JY, Fan HH, et al. Growth Arrest DNA Damage-inducible Gene 45 Gamma Expression as A Prognostic and Predictive Biomarker in Hepatocellular Carcinoma. Oncotarget (2015) 6:27953–65.   10.18632/oncotarget.4446
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.18632/oncotarget.4446" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4695037/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26172295/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Oncotarget&amp;title=Growth%20Arrest%20DNA%20Damage-inducible%20Gene%2045%20Gamma%20Expression%20as%20A%20Prognostic%20and%20Predictive%20Biomarker%20in%20Hepatocellular%20Carcinoma&amp;author=DL%20Ou&amp;author=SK%20Shyue&amp;author=LI%20Lin&amp;author=ZR%20Feng&amp;author=JY%20Liou&amp;volume=6&amp;publication_year=2015&amp;pmid=26172295&amp;doi=10.18632/oncotarget.4446&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B37">
+<span class="label">37.</span><cite>
+Louveau A, Smirnov I, Keyes TJ, Eccles JD, Rouhani SJ, Peske JD, et al. Structural and Functional Features of Central Nervous System Lymphatic Vessels. Nature (2015) 523:337–41.   10.1038/nature14432
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/nature14432" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4506234/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26030524/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nature&amp;title=Structural%20and%20Functional%20Features%20of%20Central%20Nervous%20System%20Lymphatic%20Vessels&amp;author=A%20Louveau&amp;author=I%20Smirnov&amp;author=TJ%20Keyes&amp;author=JD%20Eccles&amp;author=SJ%20Rouhani&amp;volume=523&amp;publication_year=2015&amp;pmid=26030524&amp;doi=10.1038/nature14432&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B38">
+<span class="label">38.</span><cite>
+Zhao J, Chen AX, Gartrell RD, Silverman AM, Aparicio L, Chu T, et al. Immune and Genomic Correlates of Response to Anti-PD-1 Immunotherapy in Glioblastoma. Nat Med (2019) 25:462–9.   10.1038/s41591-019-0349-y
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41591-019-0349-y" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6810613/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30742119/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Med&amp;title=Immune%20and%20Genomic%20Correlates%20of%20Response%20to%20Anti-PD-1%20Immunotherapy%20in%20Glioblastoma&amp;author=J%20Zhao&amp;author=AX%20Chen&amp;author=RD%20Gartrell&amp;author=AM%20Silverman&amp;author=L%20Aparicio&amp;volume=25&amp;publication_year=2019&amp;pmid=30742119&amp;doi=10.1038/s41591-019-0349-y&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B39">
+<span class="label">39.</span><cite>
+Quail DF, Joyce JA. The Microenvironmental Landscape of Brain Tumors. Cancer Cell (2017) 31:326–41.   10.1016/j.ccell.2017.02.009
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.ccell.2017.02.009" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5424263/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28292436/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cancer%20Cell&amp;title=The%20Microenvironmental%20Landscape%20of%20Brain%20Tumors&amp;author=DF%20Quail&amp;author=JA%20Joyce&amp;volume=31&amp;publication_year=2017&amp;pmid=28292436&amp;doi=10.1016/j.ccell.2017.02.009&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B40">
+<span class="label">40.</span><cite>
+Wang X, Gao M, Ye J, Jiang Q, Yang Q, Zhang C, et al. An Immune Gene-Related Five-LncRNA Signature for to Predict Glioma Prognosis. Front Genet (2020) 11:612037.   10.3389/fgene.2020.612037
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3389/fgene.2020.612037" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7772413/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33391355/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Front%20Genet&amp;title=An%20Immune%20Gene-Related%20Five-LncRNA%20Signature%20for%20to%20Predict%20Glioma%20Prognosis&amp;author=X%20Wang&amp;author=M%20Gao&amp;author=J%20Ye&amp;author=Q%20Jiang&amp;author=Q%20Yang&amp;volume=11&amp;publication_year=2020&amp;pages=612037&amp;pmid=33391355&amp;doi=10.3389/fgene.2020.612037&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B41">
+<span class="label">41.</span><cite>
+Galon J, Bruni D. Tumor Immunology and Tumor Evolution: Intertwined Histories. Immunity (2020) 52:55–81.   10.1016/j.immuni.2019.12.018
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.immuni.2019.12.018" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31940273/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Immunity&amp;title=Tumor%20Immunology%20and%20Tumor%20Evolution:%20Intertwined%20Histories&amp;author=J%20Galon&amp;author=D%20Bruni&amp;volume=52&amp;publication_year=2020&amp;pages=55-81&amp;pmid=31940273&amp;doi=10.1016/j.immuni.2019.12.018&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B42">
+<span class="label">42.</span><cite>
+Qi Y, Liu B, Sun Q, Xiong X, Chen Q. Immune Checkpoint Targeted Therapy in Glioma: Status and Hopes. Front Immunol (2020) 11:578877.   10.3389/fimmu.2020.578877
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3389/fimmu.2020.578877" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7729019/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/33329549/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Front%20Immunol&amp;title=Immune%20Checkpoint%20Targeted%20Therapy%20in%20Glioma:%20Status%20and%20Hopes&amp;author=Y%20Qi&amp;author=B%20Liu&amp;author=Q%20Sun&amp;author=X%20Xiong&amp;author=Q%20Chen&amp;volume=11&amp;publication_year=2020&amp;pages=578877&amp;pmid=33329549&amp;doi=10.3389/fimmu.2020.578877&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B43">
+<span class="label">43.</span><cite>
+Ruggeri L, Capanni M, Urbani E, Perruccio K, Shlomchik WD, Tosti A, et al. Effectiveness of Donor Natural Killer Cell Alloreactivity in Mismatched Hematopoietic Transplants. Science (2002) 295:2097–100.   10.1126/science.1068440
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1126/science.1068440" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/11896281/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Science&amp;title=Effectiveness%20of%20Donor%20Natural%20Killer%20Cell%20Alloreactivity%20in%20Mismatched%20Hematopoietic%20Transplants&amp;author=L%20Ruggeri&amp;author=M%20Capanni&amp;author=E%20Urbani&amp;author=K%20Perruccio&amp;author=WD%20Shlomchik&amp;volume=295&amp;publication_year=2002&amp;pmid=11896281&amp;doi=10.1126/science.1068440&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="B44">
+<span class="label">44.</span><cite>
+Baral A, Ye HX, Jiang PC, Yao Y, Mao Y. B7-H3 and B7-H1 Expression in Cerebral Spinal Fluid and Tumor Tissue Correlates With The Malignancy Grade of Glioma Patients. Oncol Lett (2014) 8:1195–201.   10.3892/ol.2014.2268
+</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.3892/ol.2014.2268" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4114642/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25120686/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Oncol%20Lett&amp;title=B7-H3%20and%20B7-H1%20Expression%20in%20Cerebral%20Spinal%20Fluid%20and%20Tumor%20Tissue%20Correlates%20With%20The%20Malignancy%20Grade%20of%20Glioma%20Patients&amp;author=A%20Baral&amp;author=HX%20Ye&amp;author=PC%20Jiang&amp;author=Y%20Yao&amp;author=Y%20Mao&amp;volume=8&amp;publication_year=2014&amp;pmid=25120686&amp;doi=10.3892/ol.2014.2268&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+</ul></section></section><section class="associated-data" id="_ad93_" lang="en"><h2 class="pmc_sec_title">Associated Data</h2>
+<p class="font-secondary"><em>This section collects any data citations, data availability statements, or supplementary materials included in this article.</em></p>
+<section class="supplementary-materials" id="_adsm93_" lang="en"><h3 class="pmc_sec_title">Supplementary Materials</h3>
+<section class="sm xbox font-sm" id="db_ds_supplementary-material1_reqid_"><div class="caption p">
+<span>Supplementary Figure 1</span><p>Metascape dataset showing the interaction and enrichment pathways of candidate genes.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_1.tif">Click here for additional data file.</a><sup> (1.2MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material2_reqid_"><div class="caption p">
+<span>Supplementary Figure 2</span><p>The gene expression of the constructed risk model and its prognostic impact on glioma patients were analyzed through the GEPIA online website. Figure 2 A-E exhibited the differential expression of CDK4, HGMB2, WEE1, SMC3, GADD45G respectively in LGG and GBM. Figure 2 F-J revealed the overall survival of low and high expression of CDK4, HGMB2, WEE1, SMC3, GADD45G in glioma, respectively. GEPIA, Gene Expression Profiling Interactive Analysis; LGG, lower grade glioma; GBM, glioblastoma.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_2.tif">Click here for additional data file.</a><sup> (496.5KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material3_reqid_"><div class="caption p">
+<span>Supplementary Figure 3</span><p>Protein expression of the genes used for the construction of risk models by the Human Protein Atlas. A-E: immunohistochemical assay in normal and tumor tissue of CDK4, HGMB2, WEE1, SMC3, GADD45G, respectively.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_3.tif">Click here for additional data file.</a><sup> (2.9MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material4_reqid_"><div class="caption p">
+<span>Supplementary Figure 4</span><p>TCGA testing and CGGA datasets were used to verify the accuracy of the DDRGs signature. <strong>(A, B)</strong> Scatterplots illustrating the risk scores for patients with glioma in TCGA testing and CGGA datasets. <strong>(C, D)</strong> The Heatmap illustrating the expression of the five genes in the high- and low-risk groups. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas; DDRGs, DNA damage repair genes.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_4.tif">Click here for additional data file.</a><sup> (1.9MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material5_reqid_"><div class="caption p">
+<span>Supplementary Figure 5</span><p>Univariate and multivariate Cox analysis of prognostic risk scores for gliomas. Univariate Cox regression analysis. Forest plot of associations between risk factors and the survival of gliomas in the TCGA <strong>(A)</strong>, and CGGA <strong>(B)</strong>. Multiple Cox regression analysis. The DDRGs signature is an independent predictor of gliomas in the TCGA<strong> (C)</strong>, and CGGA <strong>(D)</strong>. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_5.tif">Click here for additional data file.</a><sup> (916.1KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material6_reqid_"><div class="caption p">
+<span>Supplementary Figure 6</span><p>Prediction of outcome of the DDRGs signature in stratified patients in TCGA dataset. Survival analysis of the signature in patients stratified by age <strong>(A, B)</strong>, gender <strong>(C, D)</strong>, grade <strong>(E, F)</strong>, IDH <strong>(G, H)</strong>, and 1p19q status <strong>(I, J)</strong>. DDRGs, DNA damage repair genes; TCGA, The Cancer Genome Atlas; IDH, isocitrate dehydrogenase.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_6.tif">Click here for additional data file.</a><sup> (290KB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material7_reqid_"><div class="caption p">
+<span>Supplementary Figure 7</span><p>Comparison of risk scores in GBM and LGG in the TCGA <strong>(A)</strong>, CGGA <strong>(B)</strong>, and <a class="usa-link" data-ga-action="click_feat_suppl" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE4290" rel="noopener noreferrer" target="_blank">GSE4290</a> <strong>(C)</strong>. TCGA, The Cancer Genome Atlas; CGGA, Chinese Glioma Genome Atlas.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_7.tif">Click here for additional data file.</a><sup> (1.2MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material8_reqid_"><div class="caption p">
+<span>Supplementary Figure 8</span><p>Relationship between the DDRGs signature and immune infiltrating cells in the tumor microenvironment. <strong>(A)</strong> CIBERSORT was used to analyze the types and proportion of infiltrating immune cells in the tumor microenvironment of patients with glioma. <strong>(B)</strong> Differences in immune infiltrating cells between high- and low-risk groups determined by CIBERSORT. <strong>(C, D)</strong> Differences in immune infiltrating cells and immune related pathways between high- and low-risk groups determined by ssGSEA. <strong>(E)</strong> Violin diagram showing the relationship between immune grouping and risk score. DDRGs, DNA damage repair genes; ssGSEA, single-sample gene set enrichment analysis.</p>
+</div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Image_8.tif">Click here for additional data file.</a><sup> (1MB, tif) </sup>
+</div></div></section><section class="sm xbox font-sm" id="db_ds_supplementary-material9_reqid_"><div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8193723/bin/Table_1.docx">Click here for additional data file.</a><sup> (21.4KB, docx) </sup>
+</div></div></section></section><section class="data-availability-statement" id="_adda93_" lang="en"><h3 class="pmc_sec_title">Data Availability Statement</h3>
+<p>The datasets presented in this study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found in the article/<a class="usa-link" href="#s10"><strong>Supplementary Material</strong></a>.</p></section></section></section></body></html>

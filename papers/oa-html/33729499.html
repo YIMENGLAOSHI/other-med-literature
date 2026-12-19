@@ -1,0 +1,2276 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="citation_doi" content="10.1093/ije/dyab044"><meta name="pmcid" content="PMC8580278"><title>Assessing the role of genome-wide DNA methylation between smoking and risk of lung cancer using repeated measurements: the HUNT study - PMC</title></head><body><section class="body main-article-body"><section class="abstract" id="abstract1"><h2>Abstract</h2>
+<section id="s1"><h3 class="pmc_sec_title">Background</h3>
+<p>It is unclear if smoking-related DNA methylation represents a causal pathway between smoking and risk of lung cancer. We sought to identify novel smoking-related DNA methylation sites in blood, with repeated measurements, and to appraise the putative role of DNA methylation in the pathway between smoking and lung cancer development.</p></section><section id="s2"><h3 class="pmc_sec_title">Methods</h3>
+<p>We derived a nested case-control study from the Trøndelag Health Study (HUNT), including 140 incident patients who developed lung cancer during 2009–13 and 140 controls. We profiled 850 K DNA methylation sites (Illumina Infinium EPIC array) in DNA extracted from blood that was collected in HUNT2 (1995–97) and HUNT3 (2006–08) for the same individuals. Epigenome-wide association studies (EWAS) were performed for a detailed smoking phenotype and for lung cancer. Two-step Mendelian randomization (MR) analyses were performed to assess the potential causal effect of smoking on DNA methylation as well as of DNA methylation (13 sites as putative mediators) on risk of lung cancer.</p></section><section id="s3"><h3 class="pmc_sec_title">Results</h3>
+<p>The EWAS for smoking in HUNT2 identified associations at 76 DNA methylation sites (<em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>), including 16 novel sites. Smoking was associated with DNA hypomethylation in a dose-response relationship among 83% of the 76 sites, which was confirmed by analyses using repeated measurements from blood that was collected at 11 years apart for the same individuals. Two-step MR analyses showed evidence for a causal effect of smoking on DNA methylation but no evidence for a causal link between DNA methylation and the risk of lung cancer.</p></section><section id="s4"><h3 class="pmc_sec_title">Conclusions</h3>
+<p>DNA methylation modifications in blood did not seem to represent a causal pathway linking smoking and the lung cancer risk.</p></section><section class="kwd-group" id="kwd-group1"><p><strong>Keywords:</strong> Causal inference, EWAS, Mendelian randomization</p></section></section><hr class="headless"/>
+<section class="bt xbox font-sm" id="dyab044-BOX1"><section id="sec5"><h2 class="pmc_sec_title">Key Messages</h2>
+<ul class="list" style="list-style-type:disc">
+<li><p>It was unclear if smoking-related DNA methylation represents a causal pathway for the effect of smoking on the risk of lung cancer.</p></li>
+<li><p>This study identified 16 novel smoking-related DNA methylation signals. It provided further evidence that there was no causal effect of DNA methylation in blood on lung cancer risk, by including more and novel DNA methylation sites.</p></li>
+<li><p>This is the first study to apply repeated measurements of DNA methylation in blood analysed by MethylationEPIC BeadChip (850K) to identify smoking-related DNA methylation sites.</p></li>
+<li><p>It is one of the few studies to assess the causal pathway between smoking, DNA methylation in blood, and the risk of lung cancer.</p></li>
+</ul></section></section><section id="sec6"><h2 class="pmc_sec_title">Introduction</h2>
+<p>Lung cancer has been the most common cancer type for several decades worldwide, and it kills the largest number of people with a 5-year survival rate of 10% globally.<a aria-describedby="dyab044-B1" class="usa-link" href="#dyab044-B1"><sup>1</sup></a> Clinical diagnostics are challenging when nodules ≤8 mm are found in the lungs of patient,s as such nodules may not be due to a malignant disease.<a aria-describedby="dyab044-B2" class="usa-link" href="#dyab044-B2"><sup>2</sup></a> Moreover, it is difficult and not without risk to obtain tissue samples from such nodules, and usually these patients are followed up with computed tomography surveillance over time. As a supplement to current standard procedures, it is important to identify biomarkers that are associated with the risk even before cancerous changes arise.<a aria-describedby="dyab044-B3" class="usa-link" href="#dyab044-B3"><sup>3</sup></a> In line with this, recent research has shed light on the involvement of epigenetic modifications in cancer development.<a aria-describedby="dyab044-B4" class="usa-link" href="#dyab044-B4"><sup>4–6</sup></a> Among the epigenetic modifications, DNA methylation involving the addition of a methyl group to the carbon-5 of a cytosine residue, which occurs predominantly at CpG sites (regions of DNA where a cytosine nucleotide is followed by a guanine nucleotide along DNA’s 5’ to 3’ direction) is of particular interest as a molecular mechanism underlying cancer risk.<a aria-describedby="dyab044-B7" class="usa-link" href="#dyab044-B7"><sup>7</sup></a></p>
+<p>DNA methylation in blood is highly sensitive to lifestyle influences such as smoking,<a aria-describedby="dyab044-B8" class="usa-link" href="#dyab044-B8"><sup>8–11</sup></a> and emerging evidence suggests that it may also reflect changes in the target tissue such as in the lung.<a aria-describedby="dyab044-B12" class="usa-link" href="#dyab044-B12"><sup>12</sup></a> Recently, Fasanelli <em>et al.</em> reported that hypomethylation of smoking-related genes in blood was associated with future onset of lung cancer.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a> Since tobacco smoking is a causal risk factor of lung cancer,<a aria-describedby="dyab044-B13" class="usa-link" href="#dyab044-B13"><sup>13</sup></a> it is possible that DNA methylation changes lie on the causal pathway between smoke exposure and lung cancer risk. There have been some previous attempts to determine if DNA methylation mediates the influence of lifestyle factors on diseases.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a><sup>,</sup><a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a> Fasanelli <em>et al.</em> suggested that hypomethylation in smoking-related genes <em>AHRR</em> and <em>F2RL3</em> mediated the effect of tobacco on lung cancer risk with large magnitude.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a> This study, however, used observational methods that often have limitations such as confounding and reverse causation and thus make causal inference difficult. A Mendelian randomization (MR) approach can be applied in this context, as it has been developed to evaluate causal relationships by using genetic variants as instrumental variables for the exposure of interest.<a aria-describedby="dyab044-B15" class="usa-link" href="#dyab044-B15"><sup>15</sup></a><sup>,</sup><a aria-describedby="dyab044-B16" class="usa-link" href="#dyab044-B16"><sup>16</sup></a> Genetic variants at a given locus may influence methylation pattern across an extended genomic region.<a aria-describedby="dyab044-B17" class="usa-link" href="#dyab044-B17"><sup>17</sup></a> These variants are defined as methylation quantitative trait loci (mQTLs), and can be used as a proxy for methylation levels in an MR analysis.<a aria-describedby="dyab044-B18" class="usa-link" href="#dyab044-B18"><sup>18–20</sup></a></p>
+<p>In this study, we performed epigenome-wide association studies (EWAS) for smoking and lung cancer with repeatedly measured DNA methylation obtained from pre-diagnostic blood samples. The DNA methylation was assayed using the Infinium MethylationEPIC BeadChip (Illumina Inc., CA, USA), which can detect &gt;850 K methylation sites. This supersedes the Illumina Infinium HumanMethylation450 array which has been used in previous EWAS for smoking and lung cancer.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a><sup>,</sup><a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a><sup>,</sup><a aria-describedby="dyab044-B21" class="usa-link" href="#dyab044-B21"><sup>21</sup></a><sup>,</sup><a aria-describedby="dyab044-B22" class="usa-link" href="#dyab044-B22"><sup>22</sup></a> We also performed two-step MR analyses<a aria-describedby="dyab044-B20" class="usa-link" href="#dyab044-B20"><sup>20</sup></a> to appraise the putative causal role of DNA methylation in the pathway between smoking and lung cancer development.</p></section><section id="sec7"><h2 class="pmc_sec_title">Methods</h2>
+<p>All participants gave their informed consent for participation in HUNT. The current study was approved by the Norwegian Regional Committees for Medical and Health Research Ethics (REK 2015/78). Ethical approval for Generation Scotland was obtained from the Tayside Committee on Medical Research Ethics (on behalf of the National Health Service).</p>
+<section id="sec8"><h3 class="pmc_sec_title">Study design and population</h3>
+<p>The Trøndelag Health Study (the HUNT Study) is one of the largest population-based health surveys conducted in Norway.<a aria-describedby="dyab044-B23" class="usa-link" href="#dyab044-B23"><sup>23</sup></a> The HUNT Study invited all inhabitants aged 20 years or older in the northern area of Trøndelag in four waves: HUNT1 (1984–86), HUNT2 (1995–97), HUNT3 (2006–08) and HUNT4 (2017–19). A nested case-control study was designed within HUNT2 and HUNT3, including 140 incident cases who developed lung cancer during 2009–13 and 140 age- (±3 years) and sex-matched controls. The study design and selection criteria for cases and controls are described in <a class="usa-link" href="#dyab044-F1">Figure 1</a>. Incident lung cancer cases were ascertained based on the linkage of data between HUNT and the Cancer Registry of Norway. Pre-diagnostic blood samples were collected in HUNT2 and HUNT3 from both the cases and the controls and stored at −80°C for later use. Among the incident cases, the mean years from blood collection to lung cancer diagnosis were 15.0 (range: 11.8–18.0) in HUNT2 and 3.8 (range: 1.0–6.7) in HUNT3.</p>
+<figure class="fig xbox font-sm" id="dyab044-F1"><h4 class="obj_head">Figure 1.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8580278_dyab044f1.jpg" target="_blank"><img alt="Figure 1" class="graphic zoom-in" height="499" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/61ef/8580278/ff298260dc06/dyab044f1.jpg" width="760"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/dyab044-F1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Study design of the nested case-control study from the Trøndelag Health Study (HUNT)</p></figcaption></figure></section><section id="sec9"><h3 class="pmc_sec_title">Genotype and lifestyle variables</h3>
+<p>Information on genotypes and lifestyle factors was extracted from the HUNT databank.<a aria-describedby="dyab044-B24" class="usa-link" href="#dyab044-B24"><sup>24</sup></a> Information on smoking was collected in both HUNT2 and HUNT3. A smoking phenotype (seven levels) was generated taking into account the smoking status and pack-years (pyrs): 0: never smokers; 1: former ≤10.0 pyrs; 2: former 10.1–20.0 pyrs; 3: former ≥20.1 pyrs; 4: current ≤10.0 pyrs; 5: current 10.1–20.0 pyrs; and 6: current ≥20.1 pyrs. A variable for change in smoking status between HUNT2 and HUNT3 [0: decrease (current to former smokers); 1: no change (never to never and former to former); and 2: increase (never to former, never to current, former to current and current to current)] was generated based on status of never, former and current smokers in the HUNT2 and HUNT3. Current to current was classified as an increase in smoking status as exposure to tobacco smoke had been accumulated.</p></section><section id="sec10"><h3 class="pmc_sec_title">Genome-wide DNA methylation analysis, quality control and normalization</h3>
+<p>Genome-wide DNA methylation was analysed in a total of 560 pre-diagnostic blood samples that were collected from 280 study subjects on two occasions when they participated in HUNT2 and HUNT3. About 500 ng DNA isolated from peripheral blood cells was subject to bisulphite conversion, using the EZ DNA methylation kit (Zymo Research, CA, USA). Further, the DNA methylation state of over 850 K DNA methylation sites was quantified using the Infinium MethylationEPIC BeadChip kit (Illumina Inc., CA, USA), according to manufacturer’s instructions. The Bead Chip was imaged on a HiScan System (Illumina, CA, USA) and intensity values (IDAT files) were extracted. The quality control (QC) and functional normalization of the DNA methylation data are described in detail in <a class="usa-link" href="#sup1">Supplementary Material</a> and <a class="usa-link" href="#sup1">Supplementary Figure S1</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online. After QC and functional normalization, 864 674 DNA methylation sites in 542 samples (139 cases and 137 controls in HUNT2, 131 cases and 135 controls in HUNT3) remained for the downstream analyses. Normalized DNA methylation estimates were presented as beta-values, ranging from 0 to 1.</p></section><section id="sec11"><h3 class="pmc_sec_title">Statistical analysis</h3>
+<p>All statistical analyses were performed with R (version 3.6.1) or Stata/SE 15.1 (StataCorp, College Station, TX). A detailed description of the statistical analyses is given in the online <a class="usa-link" href="#sup1">Supplementary Material</a>. Different sets of data that were used for specific statistical analyses are described in <a class="usa-link" href="#sup1">Supplementary Table S1</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online.</p>
+<p>First, we carried out an EWAS for the smoking phenotype (the seven levels) in blood samples collected from the controls in HUNT2. Linear regressions were performed with DNA methylation beta-values as the outcome and smoking phenotype as the exposure. Covariates were included in the linear regression models to adjust for the effects of sex, age and estimated cell counts. Surrogate variable analysis (SVA)<a aria-describedby="dyab044-B25" class="usa-link" href="#dyab044-B25"><sup>25</sup></a> was used to generate 12 variables that were also included as covariates in the EWAS models to adjust for batch and other technical artefacts. The <em>P</em>-value cut-off was set at epigenome-wide level (5 × 10<sup>–8</sup>). EWAS for smoking, performed with R package meffil (version 1.1.0).<a aria-describedby="dyab044-B26" class="usa-link" href="#dyab044-B26"><sup>26</sup></a></p>
+<p>Second, to confirm the associations identified from the EWAS for smoking, we performed an analysis using repeatedly measured DNA methylation data from both the HUNT2 and the HUNT3 samples (about 11 years apart) in relation to the smoking phenotype in HUNT2 among the controls. A less computationally intensive strategy with cluster-robust standard errors (LMRSE) was performed.<a aria-describedby="dyab044-B27" class="usa-link" href="#dyab044-B27"><sup>27</sup></a> We also explored the possible effect of change in smoking status between HUNT2 and HUNT3 (categorized as decrease, no change or increase) on change in DNA methylation (beta-value of DNA methylation in HUNT3 minus beta-value of DNA methylation in HUNT2) among the controls.</p>
+<p>Third, EWAS for lung cancer was performed among the lung cancer cases vs controls with DNA methylation as the exposure measured in HUNT2 and HUNT3, respectively, and the <em>P</em>-value cut-off was set at 5 × 10<sup>–8</sup>.</p>
+<p>Fourth, the smoking-related DNA methylation sites that overlapped between the EWAS for smoking and the EWAS for lung cancer in the HUNT2 samples were individually evaluated as potential mediators between the smoking phenotype and lung cancer, using mediation analysis. Multiple mediators were then considered simultaneously, and a weighted methylation score was calculated.</p>
+<p>Fifth, two-step MR analyses were performed. A first step was applied to evaluate the causal effect of smoking on DNA methylation. We used a smoking genetic score including three single nucleotide polymorphisms (SNPs) as an instrumental variable for the smoking phenotype: rs6265 (<em>BDNF</em>) associated with smoking initiation, rs1051730 (<em>CHRNA3</em>) with smoking quantity and rs3025343 (<em>DBH</em>) with smoking cessation.<a aria-describedby="dyab044-B28" class="usa-link" href="#dyab044-B28"><sup>28</sup></a> One-sample MR using the two-stage least square (2SLS) method was applied to investigate a causal relationship between smoking and DNA methylation at the sites identified in the EWAS for smoking. A second-step MR was performed to evaluate the putative causal association between DNA methylation and the risk of lung cancer. We applied a two-sample MR in order to leverage power from large genome-wide association studies (GWAS). Instruments for the DNA methylation sites detected as putative mediators with the mediation analyses were extracted from an mQTL (both <em>cis</em> and <em>trans</em>) GWAS in a subset of Generation Scotland (<em>n</em> = 5101).<a aria-describedby="dyab044-B19" class="usa-link" href="#dyab044-B19"><sup>19</sup></a><sup>,</sup><a aria-describedby="dyab044-B29" class="usa-link" href="#dyab044-B29"><sup>29</sup></a> Summary statistics of lung cancer GWAS were derived from McKay <em>et al</em>.<a aria-describedby="dyab044-B30" class="usa-link" href="#dyab044-B30"><sup>30</sup></a> with sample size 85 716 (cases 29 266 vs controls 56 450). The inverse-variance weighted (IVW) method or Wald ratio method (when only one mQTL as instrumental variable) was used to calculate the causal estimates.</p></section></section><section id="sec12"><h2 class="pmc_sec_title">Results</h2>
+<section id="sec13"><h3 class="pmc_sec_title">Characteristics of study participants</h3>
+<p>Characteristics of the lung cancer cases and controls whose DNA methylation was measured in HUNT2 and HUNT3 and passed QC are presented in <a class="usa-link" href="#sup1">Supplementary Table S2</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online. There were more men than women (55% vs 45%). The mean age was similar in cases and controls (56.4 vs 55.6 years in HUNT2 and 67.8 vs 66.8 years in HUNT3). About 90% of the lung cancer cases were former or current smokers whereas about half of the controls were never smokers in HUNT2 and HUNT3.</p></section><section id="sec14"><h3 class="pmc_sec_title">Identification of DNA methylation sites associated with smoking</h3>
+<p>The EWAS for smoking in blood samples collected in HUNT2 was performed in 128 of the 137 controls, due to missing data on the smoking phenotype. We identified 76 (<em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>) DNA methylation sites (<a class="usa-link" href="#dyab044-T1">Table 1</a> and <a class="usa-link" href="#dyab044-F2">Figure 2</a>; <a class="usa-link" href="#sup1">Supplementary Figure S2</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online). The range of the effect sizes (difference in DNA methylation beta-value per one level increase in smoking phenotype) was from -0.052 to 0.030. Smoking was inversely associated with DNA methylation for 63 (83%) of the 76 sites, among which cg05575921 had the strongest association (<em>P </em>=<em> </em>3.0 × 10<sup>–36</sup>). Top DNA methylation sites around or within genes (5’-UTR or gene body) such as <em>AHRR</em>, <em>F2RL3</em>, <em>RARA</em>, <em>MGAT3</em>, <em>GPR15</em> and <em>PRSS23</em>, were identified as being associated with smoking. Box plots showed a dose-response association between the smoking phenotype and DNA hypomethylation for most of the 12 top sites (<em>P-</em>values &lt;5.5 × 10<sup>–15</sup>, <a class="usa-link" href="#dyab044-F3">Figure 3</a>).</p>
+<section class="tw xbox font-sm" id="dyab044-T1"><h4 class="obj_head">Table 1.</h4>
+<div class="caption p"><p>Epigenome-wide associations (<em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>) for smoking in blood samples collected in HUNT2 in controls (<strong>n</strong> = 128)</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+</colgroup>
+<thead><tr>
+<th colspan="1" rowspan="1">DNAm sites</th>
+<th colspan="1" rowspan="1">Coefficient<sup>a</sup>
+</th>
+<th colspan="1" rowspan="1">
+<em>P</em>-value</th>
+<th colspan="1" rowspan="1">Chr</th>
+<th colspan="1" rowspan="1">Position<sup>b</sup>
+</th>
+<th align="left" colspan="1" rowspan="1">Gene</th>
+<th align="left" colspan="1" rowspan="1">Gene region</th>
+<th colspan="1" rowspan="1">Exclusively in EPIC Beadchip</th>
+<th colspan="1" rowspan="1">Novel DNAm sites and loci<sup>c</sup>
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1">cg05575921</td>
+<td colspan="1" rowspan="1">−0.052</td>
+<td colspan="1" rowspan="1">2.97E-36</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">373378</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03636183</td>
+<td colspan="1" rowspan="1">−0.027</td>
+<td colspan="1" rowspan="1">2.07E-27</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">17000585</td>
+<td colspan="1" rowspan="1">F2RL3</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21566642</td>
+<td colspan="1" rowspan="1">−0.031</td>
+<td colspan="1" rowspan="1">8.57E-26</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233284661</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17739917</td>
+<td colspan="1" rowspan="1">−0.020</td>
+<td colspan="1" rowspan="1">4.04E-23</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">38477572</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">5’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg01940273</td>
+<td colspan="1" rowspan="1">−0.021</td>
+<td colspan="1" rowspan="1">1.65E-21</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233284934</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21911711</td>
+<td colspan="1" rowspan="1">−0.013</td>
+<td colspan="1" rowspan="1">9.32E-19</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">16998668</td>
+<td colspan="1" rowspan="1">F2RL3</td>
+<td colspan="1" rowspan="1">TSS1500</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05086879</td>
+<td colspan="1" rowspan="1">−0.013</td>
+<td colspan="1" rowspan="1">2.06E-18</td>
+<td colspan="1" rowspan="1">22</td>
+<td colspan="1" rowspan="1">39861490</td>
+<td colspan="1" rowspan="1">MGAT3</td>
+<td colspan="1" rowspan="1">5’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26703534</td>
+<td colspan="1" rowspan="1">−0.013</td>
+<td colspan="1" rowspan="1">4.74E-18</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">377358</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21161138</td>
+<td colspan="1" rowspan="1">−0.015</td>
+<td colspan="1" rowspan="1">6.53E-18</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">399360</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17087741</td>
+<td colspan="1" rowspan="1">−0.009</td>
+<td colspan="1" rowspan="1">8.98E-18</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233283010</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04180924</td>
+<td colspan="1" rowspan="1">−0.003</td>
+<td colspan="1" rowspan="1">6.53E-17</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98272064</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19859270</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">5.35E-15</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98251294</td>
+<td colspan="1" rowspan="1">GPR15</td>
+<td colspan="1" rowspan="1">1<sup>st</sup> Exon</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14391737</td>
+<td colspan="1" rowspan="1">−0.021</td>
+<td colspan="1" rowspan="1">9.17E-15</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86513429</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">5’UTR; Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg18110140</td>
+<td colspan="1" rowspan="1">−0.014</td>
+<td colspan="1" rowspan="1">1.47E-14</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">75350380</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14466441</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">2.92E-14</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">11392193</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg09338374</td>
+<td colspan="1" rowspan="1">0.008</td>
+<td colspan="1" rowspan="1">3.73E-14</td>
+<td colspan="1" rowspan="1">22</td>
+<td colspan="1" rowspan="1">39888390</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25648203</td>
+<td colspan="1" rowspan="1">−0.011</td>
+<td colspan="1" rowspan="1">3.95E-14</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">395444</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05284742</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">9.00E-14</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">93552128</td>
+<td colspan="1" rowspan="1">ITPK1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg07943658</td>
+<td colspan="1" rowspan="1">0.010</td>
+<td colspan="1" rowspan="1">1.10E-13</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">352001</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg02978227</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">1.79E-13</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98292027</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26768182</td>
+<td colspan="1" rowspan="1">−0.009</td>
+<td colspan="1" rowspan="1">3.10E-13</td>
+<td colspan="1" rowspan="1">9</td>
+<td colspan="1" rowspan="1">134272679</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03329539</td>
+<td colspan="1" rowspan="1">−0.010</td>
+<td colspan="1" rowspan="1">3.21E-13</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233283329</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg12803068</td>
+<td colspan="1" rowspan="1">0.030</td>
+<td colspan="1" rowspan="1">5.12E-13</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">45002919</td>
+<td colspan="1" rowspan="1">MYO1G</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25845814</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">7.08E-13</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">74224613</td>
+<td colspan="1" rowspan="1">MIR4505; ELMSAN1</td>
+<td colspan="1" rowspan="1">TSS1500; 5’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg16841366</td>
+<td colspan="1" rowspan="1">−0.017</td>
+<td colspan="1" rowspan="1">3.73E-12</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233286192</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg22812571</td>
+<td colspan="1" rowspan="1">−0.017</td>
+<td colspan="1" rowspan="1">3.86E-12</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233286229</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19572487</td>
+<td colspan="1" rowspan="1">−0.011</td>
+<td colspan="1" rowspan="1">4.20E-12</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">38476024</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">5’UTR</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg18754985</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">5.75E-12</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98237750</td>
+<td colspan="1" rowspan="1">CLDND1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg10765427</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">9.99E-12</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">17005225</td>
+<td colspan="1" rowspan="1">CPAMD8</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24859433</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">1.13E-11</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">30720203</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg12956751</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">1.32E-11</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233246922</td>
+<td colspan="1" rowspan="1">ALPP</td>
+<td colspan="1" rowspan="1">3’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03384915</td>
+<td colspan="1" rowspan="1">−0.005</td>
+<td colspan="1" rowspan="1">3.62E-11</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">16986822</td>
+<td colspan="1" rowspan="1">SIN3B</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05533761</td>
+<td colspan="1" rowspan="1">−0.018</td>
+<td colspan="1" rowspan="1">4.66E-11</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86437953</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg13849276</td>
+<td colspan="1" rowspan="1">−0.013</td>
+<td colspan="1" rowspan="1">8.63E-11</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">41328544</td>
+<td colspan="1" rowspan="1">NBR1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21611682</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">2.21E-10</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">68138269</td>
+<td colspan="1" rowspan="1">LRP5</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00045592</td>
+<td colspan="1" rowspan="1">−0.011</td>
+<td colspan="1" rowspan="1">2.75E-10</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">160714299</td>
+<td colspan="1" rowspan="1">SLAMF7</td>
+<td colspan="1" rowspan="1">5’UTR; Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00475490</td>
+<td colspan="1" rowspan="1">−0.010</td>
+<td colspan="1" rowspan="1">3.48E-10</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86517110</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">5’UTR; Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg08064403</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">4.82E-10</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98240258</td>
+<td colspan="1" rowspan="1">CLDND1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04180046</td>
+<td colspan="1" rowspan="1">0.018</td>
+<td colspan="1" rowspan="1">6.60E-10</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">45002736</td>
+<td colspan="1" rowspan="1">MYO1G</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15342087</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">7.68E-10</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">30720209</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg13193840</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">8.11E-10</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233285289</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05009104</td>
+<td colspan="1" rowspan="1">0.016</td>
+<td colspan="1" rowspan="1">8.97E-10</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">45002980</td>
+<td colspan="1" rowspan="1">MYO1G</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19885130</td>
+<td colspan="1" rowspan="1">−0.013</td>
+<td colspan="1" rowspan="1">9.05E-10</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">68146832</td>
+<td colspan="1" rowspan="1">LRP5</td>
+<td colspan="1" rowspan="1">5’UTR; Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg09935388</td>
+<td colspan="1" rowspan="1">−0.019</td>
+<td colspan="1" rowspan="1">1.15E-09</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">92947588</td>
+<td colspan="1" rowspan="1">GFI1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04551776</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">1.17E-09</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">393366</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg11660018</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">1.43E-09</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86510915</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">TSS1500</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg23079012</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">1.55E-09</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">8343710</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg10750182</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">2.62E-09</td>
+<td colspan="1" rowspan="1">10</td>
+<td colspan="1" rowspan="1">73497514</td>
+<td colspan="1" rowspan="1">C10orf105; CDH23</td>
+<td colspan="1" rowspan="1">5'UTR; 1<sup>st</sup> Exon; Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14712058</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">2.63E-09</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">16988083</td>
+<td colspan="1" rowspan="1">SIN3B</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg22222502</td>
+<td colspan="1" rowspan="1">−0.010</td>
+<td colspan="1" rowspan="1">2.66E-09</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">150161551</td>
+<td colspan="1" rowspan="1">SMIM3</td>
+<td colspan="1" rowspan="1">5’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25013095</td>
+<td colspan="1" rowspan="1">−0.001</td>
+<td colspan="1" rowspan="1">3.63E-09</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">231809672</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04956244</td>
+<td colspan="1" rowspan="1">0.005</td>
+<td colspan="1" rowspan="1">3.74E-09</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">38511592</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14580211</td>
+<td colspan="1" rowspan="1">−0.010</td>
+<td colspan="1" rowspan="1">4.07E-09</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">150161299</td>
+<td colspan="1" rowspan="1">C5orf62</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg20295214</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">9.28E-09</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">206226794</td>
+<td colspan="1" rowspan="1">AVPR1B</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15417641</td>
+<td colspan="1" rowspan="1">0.019</td>
+<td colspan="1" rowspan="1">1.36E-08</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">53700141</td>
+<td colspan="1" rowspan="1">CACNA1D</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg01744331</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">1.53E-08</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">2722358</td>
+<td colspan="1" rowspan="1">KCNQ1OT1; KCNQ1</td>
+<td colspan="1" rowspan="1">TSS1500; Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15212295</td>
+<td colspan="1" rowspan="1">−0.005</td>
+<td colspan="1" rowspan="1">1.55E-08</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">64710687</td>
+<td colspan="1" rowspan="1">PRKCA</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg02657160</td>
+<td colspan="1" rowspan="1">−0.005</td>
+<td colspan="1" rowspan="1">1.66E-08</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98311063</td>
+<td colspan="1" rowspan="1">CPOX</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00592046</td>
+<td colspan="1" rowspan="1">−0.019</td>
+<td colspan="1" rowspan="1">1.74E-08</td>
+<td colspan="1" rowspan="1">18</td>
+<td colspan="1" rowspan="1">69848574</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04387347</td>
+<td colspan="1" rowspan="1">0.012</td>
+<td colspan="1" rowspan="1">1.98E-08</td>
+<td colspan="1" rowspan="1">16</td>
+<td colspan="1" rowspan="1">88537187</td>
+<td colspan="1" rowspan="1">ZFPM1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg16758086</td>
+<td colspan="1" rowspan="1">0.007</td>
+<td colspan="1" rowspan="1">2.17E-08</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">6173356</td>
+<td colspan="1" rowspan="1">CHD5</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14753356</td>
+<td colspan="1" rowspan="1">−0.008</td>
+<td colspan="1" rowspan="1">2.45E-08</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">30720108</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg13258799</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">2.54E-08</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">28413705</td>
+<td colspan="1" rowspan="1">HERC2</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14919440</td>
+<td colspan="1" rowspan="1">0.012</td>
+<td colspan="1" rowspan="1">3.41E-08</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">113234367</td>
+<td colspan="1" rowspan="1">TTC12</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg18387338</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">3.45E-08</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">26591438</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03528016</td>
+<td colspan="1" rowspan="1">0.007</td>
+<td colspan="1" rowspan="1">3.51E-08</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">73871942</td>
+<td colspan="1" rowspan="1">ALMS1P</td>
+<td colspan="1" rowspan="1">TSS200</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg12876356</td>
+<td colspan="1" rowspan="1">−0.015</td>
+<td colspan="1" rowspan="1">3.73E-08</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">92946825</td>
+<td colspan="1" rowspan="1">GFI1</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg06644428</td>
+<td colspan="1" rowspan="1">−0.010</td>
+<td colspan="1" rowspan="1">4.09E-08</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233284112</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25001882</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">4.20E-08</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">78619077</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg06035956</td>
+<td colspan="1" rowspan="1">−0.003</td>
+<td colspan="1" rowspan="1">4.24E-08</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">379099</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24797066</td>
+<td colspan="1" rowspan="1">−0.005</td>
+<td colspan="1" rowspan="1">4.34E-08</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1">48407084</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg20062762</td>
+<td colspan="1" rowspan="1">−0.004</td>
+<td colspan="1" rowspan="1">4.58E-08</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">74207053</td>
+<td colspan="1" rowspan="1">ELMSAN1</td>
+<td colspan="1" rowspan="1">5’UTR</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg12939236</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">4.59E-08</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">40395476</td>
+<td colspan="1" rowspan="1">BMF</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg16508202</td>
+<td colspan="1" rowspan="1">0.004</td>
+<td colspan="1" rowspan="1">4.81E-08</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">147501016</td>
+<td colspan="1" rowspan="1">CNTNAP2</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1">Yes</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg11554391</td>
+<td colspan="1" rowspan="1">−0.005</td>
+<td colspan="1" rowspan="1">4.82E-08</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">321320</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Body</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19089201</td>
+<td colspan="1" rowspan="1">0.016</td>
+<td colspan="1" rowspan="1">4.91E-08</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">45002287</td>
+<td colspan="1" rowspan="1">MYO1G</td>
+<td colspan="1" rowspan="1">3’UTR</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/dyab044-T1/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p">
+<div class="fn" id="tblfn1"><p>3’ UTR, 3’ untranslated region; 5’ UTR, 5’ untranslated region; Chr, chromosome; DNAm, DNA methylation; TSS200, up to 200 nucleotides upstream of transcription start site; TSS1500, 200 to 1500 nucleotides upstream of transcription start site.</p></div>
+<div class="fn" id="tblfn2">
+<sup>a</sup><p class="display-inline">Coefficient: difference in DNA methylation beta-value per level increase in smoking phenotype.</p>
+</div>
+<div class="fn" id="tblfn3">
+<sup>b</sup><p class="display-inline">Based on human genome reference build b37.</p>
+</div>
+<div class="fn" id="tblfn4">
+<sup>c</sup><p class="display-inline">By searching the EWAS catalogue [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="http://www.ewascatalog.org/" rel="noopener noreferrer" target="_blank">http://www.ewascatalog.org/</a>] and on the Pubmed per 2020–05-15.</p>
+</div>
+</div></section><figure class="fig xbox font-sm" id="dyab044-F2"><h4 class="obj_head">Figure 2.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8580278_dyab044f2.jpg" target="_blank"><img alt="Figure 2" class="graphic zoom-in" height="780" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/61ef/8580278/6b81b2a86e98/dyab044f2.jpg" width="800"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/dyab044-F2/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Associations between smoking and genome-wide DNA methylation in blood samples collected in HUNT2 in controls (<em>n</em> = 128). Red dots with labels of DNA methylation sites: <em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>. Effect size stands for beta value of DNA methylation per level increase of the smoking phenotype (seven levels). HUNT: the Trøndelag Health Study</p></figcaption></figure><figure class="fig xbox font-sm" id="dyab044-F3"><h4 class="obj_head">Figure 3.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8580278_dyab044f3.jpg" target="_blank"><img alt="Figure 3" class="graphic zoom-in" height="997" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/61ef/8580278/0621091c997d/dyab044f3.jpg" width="800"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/dyab044-F3/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Associations between smoking (horizontal axis) and DNA methylation (vertical axis) for the top 12 smoking-related DNA methylation sites. X-axis represents seven levels of smoking phenotype [0: never smokers; 1: former ≤10.0 pack-years (pyrs); 2: former 10.1–20.0 pyrs; 3: former ≥20.1 pyrs; 4: current ≤10.0 pyrs; 5: current 10.1–20.0 pyrs; 6: current ≥20.1 pyrs]. sva: surrogate variable analysis</p></figcaption></figure><p>Among the identified 76 sites, 35 sites were exclusive to the MethylationEPIC BeadChip compared with the HumanMethylation450 BeadChip (<a class="usa-link" href="#dyab044-T1">Table 1</a>). Nineteen of the 35 EPIC BeadChip specific sites confirmed previous smoking loci, such as <em>F2RL3</em>, <em>AHRR</em>, <em>MGAT3</em>, <em>GPR15</em>, <em>PRSS23</em>, <em>ELMSAN1</em> and <em>RARA</em> etc. Sixteen DNA methylation sites are novel signals (<a class="usa-link" href="#dyab044-T1">Table 1</a>), and three of them were annotated to the following genes: <em>NBR1</em> (cg13849276, <em>P </em>=<em> </em>8.7 × 10<sup>–11</sup>), <em>SLAMF7</em> (cg00045592, <em>P </em>=<em> </em>2.8 × 10<sup>–10</sup>) and <em>HERC2</em> (cg13258799, <em>P </em>=<em> </em>2.5 × 10<sup>–8</sup>). The remaining 13 signals were not annotated.</p></section><section id="sec15"><h3 class="pmc_sec_title">Confirmation of EWAS for smoking</h3>
+<p>Among the 76 sites, 75 sites (i.e. except cg23079012) were confirmed after Bonferroni correction (actual <em>P</em>-value × 76 &lt; 0.05) using repeated measurements with LMRSE (<em>n </em>= 124). The results of LMRSE highly correlated with those of a computationally intensive linear mixed effects model (LMEM) with random intercept for randomly selected 1000 DNA methylation sites (<a class="usa-link" href="#sup1">Supplementary Figure S3</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online: correlation <em>R </em>=<em> </em>0.97, <em>P </em>&lt;<em> </em>2.2 × 10<sup>–16</sup>). Estimates from the EWAS for smoking and the LMRSE analysis showed a strong correlation for the 76 sites (<em>R </em>=<em> </em>0.99, <em>P </em>&lt;<em> </em>2.2 × 10<sup>–16</sup>, <a class="usa-link" href="#sup1">Supplementary Figure S4</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online).</p>
+<p>Change in smoking status between HUNT2 and HUNT3 was available for the 128 controls who were categorized as 16 with decrease (current to former), 88 with no change (59 never to never, 29 former to former), and 24 with increase (3 never to former, 1 never to current, 6 former to current, 14 current to current) in smoking status. Of the 76 DNA methylation sites, five sites were associated with smoking change (Bonferroni corrected <em>P </em>&lt;<em> </em>0.05) and showed a dose-response relationship (<a class="usa-link" href="#dyab044-T2">Table 2</a> and <a class="usa-link" href="#dyab044-F4">Figure 4</a>). Among the five sites, cg18110140 is a novel site.</p>
+<section class="tw xbox font-sm" id="dyab044-T2"><h4 class="obj_head">Table 2.</h4>
+<div class="caption p"><p>Associations (Bonferroni corrected <em>P </em>&lt;<em> </em>0.05) between change in smoking status and change in DNA methylation among smoking-related DNA methylation sites<a class="usa-link" href="#tblfn6"><sup>a</sup></a></p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+</colgroup>
+<thead><tr>
+<th colspan="1" rowspan="1">DNAm sites</th>
+<th colspan="1" rowspan="1">Coefficient<sup>b</sup>
+</th>
+<th align="center" colspan="2" rowspan="1">95% CI</th>
+<th colspan="1" rowspan="1">Chromosome</th>
+<th colspan="1" rowspan="1">Position</th>
+<th colspan="1" rowspan="1">Bonferroni corrected <em>P</em>-value</th>
+</tr></thead>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1">cg05575921</td>
+<td colspan="1" rowspan="1">−0.037</td>
+<td colspan="1" rowspan="1">−0.053</td>
+<td colspan="1" rowspan="1">−0.021</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">373378</td>
+<td colspan="1" rowspan="1">1.20E-03</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26703534</td>
+<td colspan="1" rowspan="1">−0.020</td>
+<td colspan="1" rowspan="1">−0.029</td>
+<td colspan="1" rowspan="1">−0.011</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">377358</td>
+<td colspan="1" rowspan="1">1.47E-03</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17087741</td>
+<td colspan="1" rowspan="1">−0.012</td>
+<td colspan="1" rowspan="1">−0.017</td>
+<td colspan="1" rowspan="1">−0.006</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233283010</td>
+<td colspan="1" rowspan="1">2.80E-03</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg18110140</td>
+<td colspan="1" rowspan="1">−0.015</td>
+<td colspan="1" rowspan="1">−0.023</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">75350380</td>
+<td colspan="1" rowspan="1">2.06E-02</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg10765427</td>
+<td colspan="1" rowspan="1">−0.012</td>
+<td colspan="1" rowspan="1">−0.017</td>
+<td colspan="1" rowspan="1">−0.007</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">17005225</td>
+<td colspan="1" rowspan="1">8.50E-04</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/dyab044-T2/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p">
+<div class="fn" id="tblfn5"><p>DNAm, DNA methylation.</p></div>
+<div class="fn" id="tblfn6">
+<sup>a</sup><p class="display-inline">Smoking-related DNA methylation sites: the 76 sites were identified in EWAS for smoking in the cross-sectional analysis.</p>
+</div>
+<div class="fn" id="tblfn7">
+<sup>b</sup><p class="display-inline">Coefficient: difference in the change of DNA methylation beta-value per level increase in smoking change.</p>
+</div>
+</div></section><figure class="fig xbox font-sm" id="dyab044-F4"><h4 class="obj_head">Figure 4.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><a class="tileshop" href="https://www.ncbi.nlm.nih.gov/core/lw/2.0/html/tileshop_pmc/tileshop_pmc_inline.html?title=Click%20on%20image%20to%20zoom&amp;p=PMC3&amp;id=8580278_dyab044f4.jpg" target="_blank"><img alt="Figure 4" class="graphic zoom-in" height="490" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/61ef/8580278/3ff4829116fa/dyab044f4.jpg" width="800"/></a></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/dyab044-F4/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Associations between change in smoking status (horizontal axis) and change in DNA methylation (vertical axis) between HUNT2 and HUNT3 for the five smoking-related DNA methylation sites (Bonferroni corrected <em>P </em>&lt;<em> </em>0.05). Horizontal axis stands for change in smoking status [0: decrease (from current to former smokers); 1: no change (never to never; former to former); and 2: increase (never to former; never to current; former to current; current to current)]. HUNT: the Trøndelag Health Study; sva: surrogate variable analysis</p></figcaption></figure></section><section id="sec16"><h3 class="pmc_sec_title">Identification of DNA methylation sites associated with lung cancer</h3>
+<p>When the smoking phenotype was included in the EWAS model for lung cancer, no DNA methylation sites survived adjustment for multiple tests (<em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>) in either HUNT2 (139 cases vs 137 controls) or HUNT3 (131 cases vs 135 controls). When smoking was not included in the EWAS model to study DNA methylation sites as potential mediators linking smoking and lung cancer, associations at 50 and 18 DNA methylation sites survived adjustment for multiple tests in HUNT2 (<a class="usa-link" href="#dyab044-T3">Table 3</a>; <a class="usa-link" href="#sup1">Supplementary Figure S5</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online) and HUNT3, respectively. Of these, 30 sites from HUNT2 and all the 18 sites from HUNT3 overlapped with the 76 smoking-related sites and 17 sites overlapped between HUNT2 and HUNT3.</p>
+<section class="tw xbox font-sm" id="dyab044-T3"><h4 class="obj_head">Table 3.</h4>
+<div class="caption p"><p>Epigenome-wide associations (<em>P </em>&lt;<em> </em>5 × 10<sup>–8</sup>) for lung cancer in 139 cases vs 137 controls in the HUNT2 study (<em>n</em> = 276)</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+</colgroup>
+<thead><tr>
+<th colspan="1" rowspan="1">DNAm sites</th>
+<th colspan="1" rowspan="1">Coefficient<sup>a</sup>
+</th>
+<th colspan="1" rowspan="1">SE</th>
+<th colspan="1" rowspan="1">
+<em>P</em>-value</th>
+<th colspan="1" rowspan="1">OR<sup>b</sup>
+</th>
+<th colspan="1" rowspan="1">Chromosome</th>
+<th colspan="1" rowspan="1">Position</th>
+<th align="left" colspan="1" rowspan="1">Gene</th>
+<th align="left" colspan="1" rowspan="1">Smoking-related DNAm sites</th>
+</tr></thead>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1">cg05575921</td>
+<td colspan="1" rowspan="1">−11.854</td>
+<td colspan="1" rowspan="1">1.603</td>
+<td colspan="1" rowspan="1">1.43E-13</td>
+<td colspan="1" rowspan="1">0.89</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">373378</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21911711</td>
+<td colspan="1" rowspan="1">−33.453</td>
+<td colspan="1" rowspan="1">4.815</td>
+<td colspan="1" rowspan="1">3.72E-12</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">16998668</td>
+<td colspan="1" rowspan="1">F2RL3</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03636183</td>
+<td colspan="1" rowspan="1">−18.879</td>
+<td colspan="1" rowspan="1">2.728</td>
+<td colspan="1" rowspan="1">4.46E-12</td>
+<td colspan="1" rowspan="1">0.83</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">17000585</td>
+<td colspan="1" rowspan="1">F2RL3</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21566642</td>
+<td colspan="1" rowspan="1">−17.334</td>
+<td colspan="1" rowspan="1">2.512</td>
+<td colspan="1" rowspan="1">5.21E-12</td>
+<td colspan="1" rowspan="1">0.84</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233284661</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg01940273</td>
+<td colspan="1" rowspan="1">−23.919</td>
+<td colspan="1" rowspan="1">3.474</td>
+<td colspan="1" rowspan="1">5.76E-12</td>
+<td colspan="1" rowspan="1">0.79</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233284934</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17739917</td>
+<td colspan="1" rowspan="1">−24.414</td>
+<td colspan="1" rowspan="1">3.601</td>
+<td colspan="1" rowspan="1">1.20E-11</td>
+<td colspan="1" rowspan="1">0.78</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">38477572</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21161138</td>
+<td colspan="1" rowspan="1">−25.790</td>
+<td colspan="1" rowspan="1">3.892</td>
+<td colspan="1" rowspan="1">3.44E-11</td>
+<td colspan="1" rowspan="1">0.77</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">399360</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24859433</td>
+<td colspan="1" rowspan="1">−39.290</td>
+<td colspan="1" rowspan="1">5.970</td>
+<td colspan="1" rowspan="1">4.66E-11</td>
+<td colspan="1" rowspan="1">0.68</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">30720203</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19572487</td>
+<td colspan="1" rowspan="1">−28.832</td>
+<td colspan="1" rowspan="1">4.494</td>
+<td colspan="1" rowspan="1">1.40E-10</td>
+<td colspan="1" rowspan="1">0.75</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">38476024</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05086879</td>
+<td colspan="1" rowspan="1">−27.038</td>
+<td colspan="1" rowspan="1">4.216</td>
+<td colspan="1" rowspan="1">1.43E-10</td>
+<td colspan="1" rowspan="1">0.76</td>
+<td colspan="1" rowspan="1">22</td>
+<td colspan="1" rowspan="1">39861490</td>
+<td colspan="1" rowspan="1">MGAT3</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14391737</td>
+<td colspan="1" rowspan="1">−18.074</td>
+<td colspan="1" rowspan="1">2.837</td>
+<td colspan="1" rowspan="1">1.88E-10</td>
+<td colspan="1" rowspan="1">0.83</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86513429</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg18110140</td>
+<td colspan="1" rowspan="1">−24.492</td>
+<td colspan="1" rowspan="1">3.849</td>
+<td colspan="1" rowspan="1">1.98E-10</td>
+<td colspan="1" rowspan="1">0.78</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">75350380</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25648203</td>
+<td colspan="1" rowspan="1">−28.854</td>
+<td colspan="1" rowspan="1">4.557</td>
+<td colspan="1" rowspan="1">2.43E-10</td>
+<td colspan="1" rowspan="1">0.75</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">395444</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg11931220</td>
+<td colspan="1" rowspan="1">−42.253</td>
+<td colspan="1" rowspan="1">6.714</td>
+<td colspan="1" rowspan="1">3.10E-10</td>
+<td colspan="1" rowspan="1">0.66</td>
+<td colspan="1" rowspan="1">12</td>
+<td colspan="1" rowspan="1">49276387</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg20174472</td>
+<td colspan="1" rowspan="1">−59.947</td>
+<td colspan="1" rowspan="1">9.614</td>
+<td colspan="1" rowspan="1">4.50E-10</td>
+<td colspan="1" rowspan="1">0.55</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1">61283288</td>
+<td colspan="1" rowspan="1">SLCO4A1</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00073090</td>
+<td colspan="1" rowspan="1">−54.425</td>
+<td colspan="1" rowspan="1">8.762</td>
+<td colspan="1" rowspan="1">5.25E-10</td>
+<td colspan="1" rowspan="1">0.58</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">1265879</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17287155</td>
+<td colspan="1" rowspan="1">−41.505</td>
+<td colspan="1" rowspan="1">6.754</td>
+<td colspan="1" rowspan="1">7.97E-10</td>
+<td colspan="1" rowspan="1">0.66</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">393347</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19859270</td>
+<td colspan="1" rowspan="1">−68.254</td>
+<td colspan="1" rowspan="1">11.164</td>
+<td colspan="1" rowspan="1">9.72E-10</td>
+<td colspan="1" rowspan="1">0.51</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">98251294</td>
+<td colspan="1" rowspan="1">GPR15</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03329539</td>
+<td colspan="1" rowspan="1">−30.232</td>
+<td colspan="1" rowspan="1">4.971</td>
+<td colspan="1" rowspan="1">1.19E-09</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233283329</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg16841366</td>
+<td colspan="1" rowspan="1">−17.880</td>
+<td colspan="1" rowspan="1">2.947</td>
+<td colspan="1" rowspan="1">1.30E-09</td>
+<td colspan="1" rowspan="1">0.84</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233286192</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24797066</td>
+<td colspan="1" rowspan="1">−46.647</td>
+<td colspan="1" rowspan="1">7.695</td>
+<td colspan="1" rowspan="1">1.35E-09</td>
+<td colspan="1" rowspan="1">0.63</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1">48407084</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15342087</td>
+<td colspan="1" rowspan="1">−34.067</td>
+<td colspan="1" rowspan="1">5.665</td>
+<td colspan="1" rowspan="1">1.82E-09</td>
+<td colspan="1" rowspan="1">0.71</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">30720209</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg09834951</td>
+<td colspan="1" rowspan="1">−51.967</td>
+<td colspan="1" rowspan="1">8.660</td>
+<td colspan="1" rowspan="1">1.96E-09</td>
+<td colspan="1" rowspan="1">0.59</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">1265877</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00475490</td>
+<td colspan="1" rowspan="1">−34.454</td>
+<td colspan="1" rowspan="1">5.825</td>
+<td colspan="1" rowspan="1">3.31E-09</td>
+<td colspan="1" rowspan="1">0.71</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86517110</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00045592</td>
+<td colspan="1" rowspan="1">−25.109</td>
+<td colspan="1" rowspan="1">4.250</td>
+<td colspan="1" rowspan="1">3.47E-09</td>
+<td colspan="1" rowspan="1">0.78</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">160714299</td>
+<td colspan="1" rowspan="1">SLAMF7</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14466441</td>
+<td colspan="1" rowspan="1">−63.619</td>
+<td colspan="1" rowspan="1">10.773</td>
+<td colspan="1" rowspan="1">3.51E-09</td>
+<td colspan="1" rowspan="1">0.53</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1">11392193</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg27537125</td>
+<td colspan="1" rowspan="1">−58.260</td>
+<td colspan="1" rowspan="1">9.918</td>
+<td colspan="1" rowspan="1">4.25E-09</td>
+<td colspan="1" rowspan="1">0.56</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">25349681</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg27241845</td>
+<td colspan="1" rowspan="1">−24.766</td>
+<td colspan="1" rowspan="1">4.216</td>
+<td colspan="1" rowspan="1">4.25E-09</td>
+<td colspan="1" rowspan="1">0.78</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233250370</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg11660018</td>
+<td colspan="1" rowspan="1">−29.072</td>
+<td colspan="1" rowspan="1">4.977</td>
+<td colspan="1" rowspan="1">5.16E-09</td>
+<td colspan="1" rowspan="1">0.75</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86510915</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg17668115</td>
+<td colspan="1" rowspan="1">−30.842</td>
+<td colspan="1" rowspan="1">5.280</td>
+<td colspan="1" rowspan="1">5.17E-09</td>
+<td colspan="1" rowspan="1">0.73</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">156868625</td>
+<td colspan="1" rowspan="1">PEAR1</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg22812571</td>
+<td colspan="1" rowspan="1">−17.320</td>
+<td colspan="1" rowspan="1">2.991</td>
+<td colspan="1" rowspan="1">7.01E-09</td>
+<td colspan="1" rowspan="1">0.84</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">233286229</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26271591</td>
+<td colspan="1" rowspan="1">−19.184</td>
+<td colspan="1" rowspan="1">3.313</td>
+<td colspan="1" rowspan="1">7.03E-09</td>
+<td colspan="1" rowspan="1">0.83</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">178125956</td>
+<td colspan="1" rowspan="1">NFE2L2</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25845814</td>
+<td colspan="1" rowspan="1">−35.177</td>
+<td colspan="1" rowspan="1">6.118</td>
+<td colspan="1" rowspan="1">8.96E-09</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">74224613</td>
+<td colspan="1" rowspan="1">MIR4505; ELMSAN1</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg27650500</td>
+<td colspan="1" rowspan="1">−55.569</td>
+<td colspan="1" rowspan="1">9.762</td>
+<td colspan="1" rowspan="1">1.25E-08</td>
+<td colspan="1" rowspan="1">0.57</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">25298480</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05284742</td>
+<td colspan="1" rowspan="1">−36.017</td>
+<td colspan="1" rowspan="1">6.332</td>
+<td colspan="1" rowspan="1">1.29E-08</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">93552128</td>
+<td colspan="1" rowspan="1">ITPK1</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg09935388</td>
+<td colspan="1" rowspan="1">−10.988</td>
+<td colspan="1" rowspan="1">1.933</td>
+<td colspan="1" rowspan="1">1.32E-08</td>
+<td colspan="1" rowspan="1">0.90</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">92947588</td>
+<td colspan="1" rowspan="1">GFI1</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21901790</td>
+<td colspan="1" rowspan="1">−38.782</td>
+<td colspan="1" rowspan="1">6.840</td>
+<td colspan="1" rowspan="1">1.43E-08</td>
+<td colspan="1" rowspan="1">0.68</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">46599866</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg27215690</td>
+<td colspan="1" rowspan="1">−37.380</td>
+<td colspan="1" rowspan="1">6.594</td>
+<td colspan="1" rowspan="1">1.44E-08</td>
+<td colspan="1" rowspan="1">0.69</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">25344157</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21322436</td>
+<td colspan="1" rowspan="1">−32.104</td>
+<td colspan="1" rowspan="1">5.671</td>
+<td colspan="1" rowspan="1">1.50E-08</td>
+<td colspan="1" rowspan="1">0.73</td>
+<td colspan="1" rowspan="1">7</td>
+<td colspan="1" rowspan="1">145812842</td>
+<td colspan="1" rowspan="1">CNTNAP2</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg04885881</td>
+<td colspan="1" rowspan="1">−25.282</td>
+<td colspan="1" rowspan="1">4.475</td>
+<td colspan="1" rowspan="1">1.61E-08</td>
+<td colspan="1" rowspan="1">0.78</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">11123118</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00310412</td>
+<td colspan="1" rowspan="1">−35.322</td>
+<td colspan="1" rowspan="1">6.275</td>
+<td colspan="1" rowspan="1">1.82E-08</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">74724918</td>
+<td colspan="1" rowspan="1">SEMA7A</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26768182</td>
+<td colspan="1" rowspan="1">−29.009</td>
+<td colspan="1" rowspan="1">5.162</td>
+<td colspan="1" rowspan="1">1.92E-08</td>
+<td colspan="1" rowspan="1">0.75</td>
+<td colspan="1" rowspan="1">9</td>
+<td colspan="1" rowspan="1">134272679</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg23576855</td>
+<td colspan="1" rowspan="1">−6.805</td>
+<td colspan="1" rowspan="1">1.216</td>
+<td colspan="1" rowspan="1">2.17E-08</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">373299</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg23771366</td>
+<td colspan="1" rowspan="1">−29.786</td>
+<td colspan="1" rowspan="1">5.329</td>
+<td colspan="1" rowspan="1">2.28E-08</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">86510998</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg12939236</td>
+<td colspan="1" rowspan="1">−29.866</td>
+<td colspan="1" rowspan="1">5.375</td>
+<td colspan="1" rowspan="1">2.75E-08</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">15</td>
+<td colspan="1" rowspan="1">40395476</td>
+<td colspan="1" rowspan="1">BMF</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25197654</td>
+<td colspan="1" rowspan="1">−38.281</td>
+<td colspan="1" rowspan="1">6.932</td>
+<td colspan="1" rowspan="1">3.34E-08</td>
+<td colspan="1" rowspan="1">0.68</td>
+<td colspan="1" rowspan="1">8</td>
+<td colspan="1" rowspan="1">21914006</td>
+<td colspan="1" rowspan="1">DMTN</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19885130</td>
+<td colspan="1" rowspan="1">−18.171</td>
+<td colspan="1" rowspan="1">3.313</td>
+<td colspan="1" rowspan="1">4.14E-08</td>
+<td colspan="1" rowspan="1">0.83</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">68146832</td>
+<td colspan="1" rowspan="1">LRP5</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg08316204</td>
+<td colspan="1" rowspan="1">−45.510</td>
+<td colspan="1" rowspan="1">8.303</td>
+<td colspan="1" rowspan="1">4.23E-08</td>
+<td colspan="1" rowspan="1">0.63</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1">35973919</td>
+<td colspan="1" rowspan="1">SRC</td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21611682</td>
+<td colspan="1" rowspan="1">−32.264</td>
+<td colspan="1" rowspan="1">5.889</td>
+<td colspan="1" rowspan="1">4.28E-08</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">68138269</td>
+<td colspan="1" rowspan="1">LRP5</td>
+<td colspan="1" rowspan="1">Yes</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14335029</td>
+<td colspan="1" rowspan="1">−37.541</td>
+<td colspan="1" rowspan="1">6.865</td>
+<td colspan="1" rowspan="1">4.54E-08</td>
+<td colspan="1" rowspan="1">0.69</td>
+<td colspan="1" rowspan="1">9</td>
+<td colspan="1" rowspan="1">134277886</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/dyab044-T3/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p">
+<div class="fn" id="tblfn8"><p>DNAm, DNA methylation; OR, odds ratio; SE, standard error.</p></div>
+<div class="fn" id="tblfn9">
+<sup>a</sup><p class="display-inline">Coefficient when DNA methylation beta-value changes from 0 to 1; smoking was not adjusted for in the model.</p>
+</div>
+<div class="fn" id="tblfn10">
+<sup>b</sup><p class="display-inline">Odds ratio of lung cancer per 1% increase of DNA methylation at the site.</p>
+</div>
+</div></section></section><section id="sec17"><h3 class="pmc_sec_title">Mediation effects of DNA methylation on the pathway between smoking and risk of lung cancer</h3>
+<p>The 30 smoking- and lung cancer-overlapped DNA methylation sites from HUNT2 were tested as potential mediators between smoking and lung cancer, among which 14 sites were identified. The relative mediation effects of the 14 DNA methylation sites and the weighted mediation score based on the sum of the 14 sites are presented in <a class="usa-link" href="#dyab044-T4">Table 4</a>. The indirect effect carried by the weighted mediation score accounted for 61% of total effect from smoking phenotype to lung cancer development.</p>
+<section class="tw xbox font-sm" id="dyab044-T4"><h4 class="obj_head">Table 4.</h4>
+<div class="caption p"><p>Mediation effect of 14 DNA methylation sites<a class="usa-link" href="#tblfn12"><sup>a</sup></a> between smoking phenotype and risk of lung cancer</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+</colgroup>
+<thead>
+<tr>
+<th colspan="1" rowspan="2">DNAm sites</th>
+<th align="center" colspan="3" rowspan="1">Total effect<hr/>
+</th>
+<th align="center" colspan="6" rowspan="1">Indirect effect<hr/>
+</th>
+</tr>
+<tr>
+<th align="center" colspan="1" rowspan="1">Coefficient</th>
+<th align="center" colspan="2" rowspan="1">95% CI</th>
+<th align="center" colspan="1" rowspan="1">Coefficient</th>
+<th align="center" colspan="2" rowspan="1">95% CI</th>
+<th align="center" colspan="1" rowspan="1">Relative indirect effect<sup>b</sup>
+</th>
+<th align="center" colspan="2" rowspan="1">95% CI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1">cg19859270</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">0.98</td>
+<td colspan="1" rowspan="1">0.19</td>
+<td colspan="1" rowspan="1">0.05</td>
+<td colspan="1" rowspan="1">0.33</td>
+<td colspan="1" rowspan="1">0.26</td>
+<td colspan="1" rowspan="1">0.07</td>
+<td colspan="1" rowspan="1">0.43</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05575921</td>
+<td colspan="1" rowspan="1">0.71</td>
+<td colspan="1" rowspan="1">0.47</td>
+<td colspan="1" rowspan="1">0.95</td>
+<td colspan="1" rowspan="1">0.36</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">0.51</td>
+<td colspan="1" rowspan="1">0.01</td>
+<td colspan="1" rowspan="1">1.00</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25845814<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">0.15</td>
+<td colspan="1" rowspan="1">−0.01</td>
+<td colspan="1" rowspan="1">0.35</td>
+<td colspan="1" rowspan="1">0.21</td>
+<td colspan="1" rowspan="1">−0.01</td>
+<td colspan="1" rowspan="1">0.47</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24859433</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">0.47</td>
+<td colspan="1" rowspan="1">0.90</td>
+<td colspan="1" rowspan="1">0.18</td>
+<td colspan="1" rowspan="1">0.06</td>
+<td colspan="1" rowspan="1">0.37</td>
+<td colspan="1" rowspan="1">0.25</td>
+<td colspan="1" rowspan="1">0.08</td>
+<td colspan="1" rowspan="1">0.48</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15342087</td>
+<td colspan="1" rowspan="1">0.71</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">0.90</td>
+<td colspan="1" rowspan="1">0.15</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.28</td>
+<td colspan="1" rowspan="1">0.21</td>
+<td colspan="1" rowspan="1">0.01</td>
+<td colspan="1" rowspan="1">0.38</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26768182<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">0.49</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">0.16</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.37</td>
+<td colspan="1" rowspan="1">0.22</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.43</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19572487</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">0.51</td>
+<td colspan="1" rowspan="1">1.00</td>
+<td colspan="1" rowspan="1">0.22</td>
+<td colspan="1" rowspan="1">0.11</td>
+<td colspan="1" rowspan="1">0.35</td>
+<td colspan="1" rowspan="1">0.29</td>
+<td colspan="1" rowspan="1">0.13</td>
+<td colspan="1" rowspan="1">0.48</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24797066<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.71</td>
+<td colspan="1" rowspan="1">0.49</td>
+<td colspan="1" rowspan="1">0.94</td>
+<td colspan="1" rowspan="1">0.13</td>
+<td colspan="1" rowspan="1">−0.03</td>
+<td colspan="1" rowspan="1">0.26</td>
+<td colspan="1" rowspan="1">0.18</td>
+<td colspan="1" rowspan="1">−0.05</td>
+<td colspan="1" rowspan="1">0.37</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21911711<sup>c</sup>
+</td>
+<td colspan="1" rowspan="1">0.72</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">1.00</td>
+<td colspan="1" rowspan="1">0.21</td>
+<td colspan="1" rowspan="1">0.05</td>
+<td colspan="1" rowspan="1">0.42</td>
+<td colspan="1" rowspan="1">0.29</td>
+<td colspan="1" rowspan="1">0.06</td>
+<td colspan="1" rowspan="1">0.63</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00475490<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.73</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">1.02</td>
+<td colspan="1" rowspan="1">0.19</td>
+<td colspan="1" rowspan="1">0.06</td>
+<td colspan="1" rowspan="1">0.37</td>
+<td colspan="1" rowspan="1">0.26</td>
+<td colspan="1" rowspan="1">0.07</td>
+<td colspan="1" rowspan="1">0.50</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00045592<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">0.47</td>
+<td colspan="1" rowspan="1">0.96</td>
+<td colspan="1" rowspan="1">0.14</td>
+<td colspan="1" rowspan="1">0.03</td>
+<td colspan="1" rowspan="1">0.31</td>
+<td colspan="1" rowspan="1">0.20</td>
+<td colspan="1" rowspan="1">0.04</td>
+<td colspan="1" rowspan="1">0.40</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03329539</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">0.48</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">0.14</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.31</td>
+<td colspan="1" rowspan="1">0.20</td>
+<td colspan="1" rowspan="1">0.00</td>
+<td colspan="1" rowspan="1">0.41</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14391737<a class="usa-link" href="#tblfn14"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.70</td>
+<td colspan="1" rowspan="1">0.49</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">0.13</td>
+<td colspan="1" rowspan="1">−0.04</td>
+<td colspan="1" rowspan="1">0.29</td>
+<td colspan="1" rowspan="1">0.18</td>
+<td colspan="1" rowspan="1">−0.06</td>
+<td colspan="1" rowspan="1">0.36</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21161138</td>
+<td colspan="1" rowspan="1">0.69</td>
+<td colspan="1" rowspan="1">0.47</td>
+<td colspan="1" rowspan="1">0.92</td>
+<td colspan="1" rowspan="1">0.16</td>
+<td colspan="1" rowspan="1">0.04</td>
+<td colspan="1" rowspan="1">0.38</td>
+<td colspan="1" rowspan="1">0.23</td>
+<td colspan="1" rowspan="1">0.06</td>
+<td colspan="1" rowspan="1">0.51</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">Weighted mediation score<a class="usa-link" href="#tblfn15"><sup>d</sup></a>
+</td>
+<td colspan="1" rowspan="1">0.74</td>
+<td colspan="1" rowspan="1">0.46</td>
+<td colspan="1" rowspan="1">1.00</td>
+<td colspan="1" rowspan="1">0.45</td>
+<td colspan="1" rowspan="1">0.12</td>
+<td colspan="1" rowspan="1">0.76</td>
+<td colspan="1" rowspan="1">0.61</td>
+<td colspan="1" rowspan="1">0.17</td>
+<td colspan="1" rowspan="1">0.97</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/dyab044-T4/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p">
+<div class="fn" id="tblfn11"><p>DNAm, DNA methylation.</p></div>
+<div class="fn" id="tblfn12">
+<sup>a</sup><p class="display-inline">14 DNA methylation sites were identified as mediators individually with the counterfactual framework.</p>
+</div>
+<div class="fn" id="tblfn13">
+<sup>b</sup><p class="display-inline">Indirect effect divided by total effect.</p>
+</div>
+<div class="fn" id="tblfn14">
+<sup>c</sup><p class="display-inline">Exclusively in EPIC Beadchip.</p>
+</div>
+<div class="fn" id="tblfn15">
+<sup>d</sup><p class="display-inline">The sum of methylation beta-value at each of 14 DNA methylation sites weighted by effect size with lung cancer.</p>
+</div>
+</div></section></section><section id="sec18"><h3 class="pmc_sec_title">Evaluation of potential causal association between smoking and DNA methylation</h3>
+<p>Summary statistics from the first-step MR between smoking and DNA methylation for the 76 DNA methylation sites are presented in <a class="usa-link" href="#sup1">Supplementary Table S3</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online. Eleven sites showed statistical evidence for a causal association (<em>P </em>&lt;<em> </em>0.05). The genetic score explained 1.8% of the variance in smoking with an F statistic of 2.4. To further evaluate the extent to which the EWAS associations reflect causal effects, we plotted the MR estimates against the EWAS estimates for the 76 sites (<a class="usa-link" href="#dyab044-F5">Figure 5</a>) and it showed a good correlation (<em>R </em>=<em> </em>0.74, <em>P </em>=<em> </em>2.1 × 10<sup>–14</sup>).</p>
+<figure class="fig xbox font-sm" id="dyab044-F5"><h4 class="obj_head">Figure 5.</h4>
+<p class="img-box line-height-none margin-x-neg-2 tablet:margin-x-0 text-center"><img alt="Figure 5" class="graphic" height="550" loading="lazy" src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/61ef/8580278/b12ebab682f4/dyab044f5.jpg" width="633"/></p>
+<div class="p text-right font-secondary"><a class="usa-link" href="figure/dyab044-F5/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<figcaption><p>Correlation between Mendelian randomization and epigenome-wide association study estimates for smoking-DNA methylation associations for the smoking-related 76 DNA methylation sites. The 11 sites with <em>P </em>&lt;<em> </em>0.05 in MR analysis are labelled</p></figcaption></figure></section><section id="sec19"><h3 class="pmc_sec_title">Evaluation of putative causal association between DNA methylation and lung cancer risk</h3>
+<p>The second-step MR evaluated the effect of DNA methylation on risk of lung cancer (<a class="usa-link" href="#dyab044-T5">Table 5</a>). The 14 putative DNA methylation mediators identified by mediation analysis are linked to genes <em>GPR15</em>, <em>AHRR</em>, <em>MIR4505/ELMSAN1</em>, <em>RARA</em>, <em>F2RL3</em>, <em>PRSS23</em> and <em>SLAMF7</em>. We were not able to perform MR for cg24859433 as summary statistics for associations of its mQTLs with lung cancer were not available.<a aria-describedby="dyab044-B30" class="usa-link" href="#dyab044-B30"><sup>30</sup></a> Both <em>cis</em> and <em>trans</em> mQTLs (range 1 to 9 per DNA methylation site) were used as instrumental variables for DNA methylation. The mQTLs explained 0.6% to 6.8% of the variance in DNA methylation for the included 13 sites. None of the 13 DNA methylation sites demonstrated a causal effect on the risk of lung cancer (Bonferroni correction: actual <em>P</em>-value × 13 &gt; 0.05 for all, <a class="usa-link" href="#dyab044-T5">Table 5</a>). In addition, there was no clear correlation (<em>R </em>=<em> </em>0.083, <em>P </em>=<em> </em>0.79) between the estimates derived from the MR and EWAS for lung cancer for the 13 sites (<a class="usa-link" href="#sup1">Supplementary Figure S6</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online). To reduce the possibility of pleiotropy of the instrumental variables, the second-step MR was also performed using <em>cis</em>-only mQTLs and it showed no causal evidence (<a class="usa-link" href="#sup1">Supplementary Table S4</a>, available as <a class="usa-link" href="#sup1">Supplementary data</a> at <em>IJE</em> online).</p>
+<section class="tw xbox font-sm" id="dyab044-T5"><h4 class="obj_head">Table 5.</h4>
+<div class="caption p"><p>Second-step Mendelian randomization of DNA methylation and risk of lung cancer</p></div>
+<div class="tbl-box p" tabindex="0"><table class="content" frame="hsides" rules="groups">
+<colgroup span="1">
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="left" span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+<col align="char" char="." span="1" valign="top"/>
+</colgroup>
+<thead><tr>
+<th colspan="1" rowspan="1">DNAm sites as putative mediators</th>
+<th colspan="1" rowspan="1">Chr</th>
+<th align="left" colspan="1" rowspan="1">Gene</th>
+<th align="left" colspan="1" rowspan="1">Instrumental variables (mQTLs)</th>
+<th colspan="1" rowspan="1">mQTLs chromosome</th>
+<th colspan="1" rowspan="1">Variance explained (%)</th>
+<th colspan="1" rowspan="1">OR<sup>a</sup>
+</th>
+<th align="center" colspan="2" rowspan="1">95% CI</th>
+<th colspan="1" rowspan="1">
+<em>P</em>-value</th>
+</tr></thead>
+<tbody>
+<tr>
+<td colspan="1" rowspan="1">cg19859270<a class="usa-link" href="#tblfn20"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">3</td>
+<td colspan="1" rowspan="1">GPR15</td>
+<td colspan="1" rowspan="1">rs4540316; <strong>rs1529047</strong>; rs1864203; rs6855577; rs6826969; rs74995805; rs150605105</td>
+<td colspan="1" rowspan="1">7; 3; 9; 4; 4; 4; 2</td>
+<td colspan="1" rowspan="1">2.9</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">0.84</td>
+<td colspan="1" rowspan="1">1.02</td>
+<td colspan="1" rowspan="1">0.13</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg05575921</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">
+<strong>rs11956656</strong>
+</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">0.9</td>
+<td colspan="1" rowspan="1">0.96</td>
+<td colspan="1" rowspan="1">0.80</td>
+<td colspan="1" rowspan="1">1.16</td>
+<td colspan="1" rowspan="1">0.70</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg25845814<a class="usa-link" href="#tblfn19"><sup>b</sup></a><sup>,</sup><a class="usa-link" href="#tblfn20"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">14</td>
+<td colspan="1" rowspan="1">MIR4505; ELMSAN1</td>
+<td colspan="1" rowspan="1">rs1323124; rs111686083; rs139016638; rs951574; rs80186749; rs74959723; <strong>rs112116518</strong>; rs3756764; rs141965025</td>
+<td colspan="1" rowspan="1">1; 14; 2; 16; 2; 2; 1; 5; 20</td>
+<td colspan="1" rowspan="1">3.7</td>
+<td colspan="1" rowspan="1">1.04</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">1.16</td>
+<td colspan="1" rowspan="1">0.53</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg15342087</td>
+<td colspan="1" rowspan="1">6</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">rs11190127</td>
+<td colspan="1" rowspan="1">10</td>
+<td colspan="1" rowspan="1">0.7</td>
+<td colspan="1" rowspan="1">1.08</td>
+<td colspan="1" rowspan="1">0.88</td>
+<td colspan="1" rowspan="1">1.32</td>
+<td colspan="1" rowspan="1">0.45</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg26768182<a class="usa-link" href="#tblfn19"><sup>b</sup></a>
+</td>
+<td colspan="1" rowspan="1">9</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">
+<strong>rs78581928</strong>
+</td>
+<td colspan="1" rowspan="1">9</td>
+<td colspan="1" rowspan="1">0.9</td>
+<td colspan="1" rowspan="1">1.23</td>
+<td colspan="1" rowspan="1">1.05</td>
+<td colspan="1" rowspan="1">1.46</td>
+<td colspan="1" rowspan="1">0.01</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg19572487</td>
+<td colspan="1" rowspan="1">17</td>
+<td colspan="1" rowspan="1">RARA</td>
+<td colspan="1" rowspan="1">rs17032705</td>
+<td colspan="1" rowspan="1">4</td>
+<td colspan="1" rowspan="1">0.8</td>
+<td colspan="1" rowspan="1">0.97</td>
+<td colspan="1" rowspan="1">0.80</td>
+<td colspan="1" rowspan="1">1.18</td>
+<td colspan="1" rowspan="1">0.79</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg24797066<a class="usa-link" href="#tblfn19"><sup>b</sup></a>
+</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">
+<strong>rs602598</strong>
+</td>
+<td colspan="1" rowspan="1">20</td>
+<td colspan="1" rowspan="1">0.6</td>
+<td colspan="1" rowspan="1">1.00</td>
+<td colspan="1" rowspan="1">0.80</td>
+<td colspan="1" rowspan="1">1.25</td>
+<td colspan="1" rowspan="1">0.99</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21911711<a class="usa-link" href="#tblfn19"><sup>b</sup></a>
+</td>
+<td colspan="1" rowspan="1">19</td>
+<td colspan="1" rowspan="1">F2RL3</td>
+<td colspan="1" rowspan="1">
+<strong>rs56298289</strong>; rs79977579; rs3848656</td>
+<td colspan="1" rowspan="1">19; 12; 19</td>
+<td colspan="1" rowspan="1">6.8</td>
+<td colspan="1" rowspan="1">0.98</td>
+<td colspan="1" rowspan="1">0.91</td>
+<td colspan="1" rowspan="1">1.06</td>
+<td colspan="1" rowspan="1">0.64</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00475490<a class="usa-link" href="#tblfn19"><sup>b</sup></a>
+</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">
+<strong>rs2279046</strong>
+</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">3.3</td>
+<td colspan="1" rowspan="1">1.05</td>
+<td colspan="1" rowspan="1">0.96</td>
+<td colspan="1" rowspan="1">1.16</td>
+<td colspan="1" rowspan="1">0.25</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg00045592<a class="usa-link" href="#tblfn19"><sup>b</sup></a>
+</td>
+<td colspan="1" rowspan="1">1</td>
+<td colspan="1" rowspan="1">SLAMF7</td>
+<td colspan="1" rowspan="1">
+<strong>rs3766373</strong>; rs352684</td>
+<td colspan="1" rowspan="1">1; 1</td>
+<td colspan="1" rowspan="1">2.4</td>
+<td colspan="1" rowspan="1">0.96</td>
+<td colspan="1" rowspan="1">0.86</td>
+<td colspan="1" rowspan="1">1.08</td>
+<td colspan="1" rowspan="1">0.52</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg03329539</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1"></td>
+<td colspan="1" rowspan="1">
+<strong>rs13023370</strong>
+</td>
+<td colspan="1" rowspan="1">2</td>
+<td colspan="1" rowspan="1">4.0</td>
+<td colspan="1" rowspan="1">1.01</td>
+<td colspan="1" rowspan="1">0.93</td>
+<td colspan="1" rowspan="1">1.10</td>
+<td colspan="1" rowspan="1">0.85</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg14391737<a class="usa-link" href="#tblfn19"><sup>b</sup></a><sup>,</sup><a class="usa-link" href="#tblfn20"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">11</td>
+<td colspan="1" rowspan="1">PRSS23</td>
+<td colspan="1" rowspan="1">rs7607726; rs7606236; rs62010937; rs9424468; rs147426883</td>
+<td colspan="1" rowspan="1">2; 2; 15; 1; 19</td>
+<td colspan="1" rowspan="1">2.1</td>
+<td colspan="1" rowspan="1">0.99</td>
+<td colspan="1" rowspan="1">0.88</td>
+<td colspan="1" rowspan="1">1.12</td>
+<td colspan="1" rowspan="1">0.91</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">cg21161138<a class="usa-link" href="#tblfn20"><sup>c</sup></a>
+</td>
+<td colspan="1" rowspan="1">5</td>
+<td colspan="1" rowspan="1">AHRR</td>
+<td colspan="1" rowspan="1">rs62289477; rs117666260; rs79694935; <strong>rs2466287</strong>; rs79991330</td>
+<td colspan="1" rowspan="1">3; 8; 4; 5; 10</td>
+<td colspan="1" rowspan="1">2.2</td>
+<td colspan="1" rowspan="1">1.05</td>
+<td colspan="1" rowspan="1">0.95</td>
+<td colspan="1" rowspan="1">1.17</td>
+<td colspan="1" rowspan="1">0.31</td>
+</tr>
+</tbody>
+</table></div>
+<div class="p text-right font-secondary"><a class="usa-link" href="table/dyab044-T5/" rel="noopener noreferrer" target="_blank">Open in a new tab</a></div>
+<div class="tw-foot p">
+<div class="fn" id="tblfn16"><p>
+<strong>Bold type:</strong> sentinel mQTL (<em>cis</em> mQTL with smallest <em>P</em>-value in Generation Scotland).</p></div>
+<div class="fn" id="tblfn17"><p>Chr, chromosome; DNAm, DNA methylation; mQTL, methylation quantitative trait locus.</p></div>
+<div class="fn" id="tblfn18">
+<sup>a</sup><p class="display-inline">Per 1-unit increase of DNA methylation M-value.</p>
+</div>
+<div class="fn" id="tblfn19">
+<sup>b</sup><p class="display-inline">Exclusively in EPIC Beadchip.</p>
+</div>
+<div class="fn" id="tblfn20">
+<sup>c</sup><p class="display-inline">
+<em>P </em>&lt;<em> </em>1 × 10<sup>–5</sup> for association with the mQTLs as no mQTLs found if smaller <em>P</em>-value was set.</p>
+</div>
+</div></section></section></section><section id="sec20"><h2 class="pmc_sec_title">Discussion</h2>
+<section id="sec21"><h3 class="pmc_sec_title">Main findings</h3>
+<p>In this study, we identified 76 DNA methylation sites associated with smoking, using the Illumina Infinium MethylationEPIC BeadChip, among which 16 sites were novel and not captured on the older HumanMethylation450 array. Our results showed that smoking appeared to be a causal factor for DNA methylation modifications in the blood. There was no evidence for a causal effect of smoking-related DNA methylation on the risk of lung cancer.</p></section><section id="sec22"><h3 class="pmc_sec_title">Comparison with previous studies</h3>
+<p>To our knowledge, this is the first study to use the MethylationEPIC BeadChip to identify smoking-related DNA methylation sites in the blood. Of the 76 sites, we replicated 41 sites that were previously identified with 450 K.<a aria-describedby="dyab044-B8" class="usa-link" href="#dyab044-B8"><sup>8–11</sup></a> New probes on 850 K further confirmed some previously identified smoking-related genes. Although it is difficult to compare effect sizes in our study with those in previous work, due to different definitions of smoking phenotype, the genes associated with our top DNA methylation sites are consistent with those frequently found in previous 450 K studies, such as <em>AHRR</em>, <em>F2RL3</em> and <em>PRSS23</em>.<sup>8–11</sup></p>
+<p>Of the 76 DNA methylation sites, 35 were exclusive to the MethylationEPIC BeadChip. Of the 35 sites, 19 confirmed previous smoking loci and 16 were novel signals. Three of the novel sites were annotated to the following genes: <em>NBR1</em>, <em>SLAMF7</em> and <em>HERC2</em>. The protein encoded by <em>NBR1</em> functions as a specific autophagy receptor<a aria-describedby="dyab044-B31" class="usa-link" href="#dyab044-B31"><sup>31</sup></a> and is associated with bilateral breast and ovarian cancers. <em>SLAMF7</em> encodes a self-ligand receptor of the signalling lymphocytic activation molecule (SLAM) family. Activated SLAM receptors are involved in the regulation of both innate and adaptive immune response.<a aria-describedby="dyab044-B32" class="usa-link" href="#dyab044-B32"><sup>32</sup></a><em>HERC2</em> encodes a group of large proteins that are involved in neurodevelopment, DNA damage repair and immune response.<a aria-describedby="dyab044-B33" class="usa-link" href="#dyab044-B33"><sup>33</sup></a> In line with our findings from the blood samples, DNA hypomethylation was also identified at cg05086879 (<em>MGAT3</em>) and cg12956751(<em>ALPP</em>) in saliva of current smokers in a previous study using the MethylationEPIC BeadChip,<a aria-describedby="dyab044-B34" class="usa-link" href="#dyab044-B34"><sup>34</sup></a> and hypomethylation at cg24797066 was observed to be related to smoking in bronchoalveolar lavage cells.<a aria-describedby="dyab044-B35" class="usa-link" href="#dyab044-B35"><sup>35</sup></a></p>
+<p>Our study suggested that smoking had a causal effect on DNA methylation in the blood, which is consistent with the findings from a recent study.<a aria-describedby="dyab044-B36" class="usa-link" href="#dyab044-B36"><sup>36</sup></a> Although our genetic instrument for smoking was weak, the correlation of estimates derived from the MR and EWAS analyses was moderately high. Our results did not support a causal effect of smoking-related DNA methylation in <em>AHRR</em>, <em>F2RL3</em> and <em>PRSS23</em> on the risk of lung cancer, which confirmed and extended the results from a recent MR study.<a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a> The 13 DNA methylation sites that were tested for causal relationship with lung cancer risk in our study included seven sites (three novel) from the EPIC BeadChip and six from the 450 K array, whereas the aforementioned MR study<a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a> included 16 DNA methylation sites from the 450 K array among which only cg05575921 overlapped with ours. DNA methylation at cg05575921 in <em>AHRR</em> has been found to be most strongly influenced by smoking in the current and previous studies.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a><sup>,</sup><a aria-describedby="dyab044-B10" class="usa-link" href="#dyab044-B10"><sup>10</sup></a><sup>,</sup><a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a><sup>,</sup><a aria-describedby="dyab044-B21" class="usa-link" href="#dyab044-B21"><sup>21</sup></a> However, there was no clear evidence for a causal link between DNA methylation at cg05575921 and the risk of lung cancer in our second-step MR analysis nor in the referred MR study.<a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a> This is in contrast to previous findings by Fasanelli <em>et al.,</em> who reported that hypomethylation of DNA methylation sites in <em>AHRR</em> and <em>F2RL3</em> may mediate the effect of tobacco smoking on lung cancer risk, based on observational mediation analyses.<a aria-describedby="dyab044-B5" class="usa-link" href="#dyab044-B5"><sup>5</sup></a> Our results indicate this might have been due to residual confounding in the previous mediation analysis. We also identified several other potential mediating DNA methylation sites near or in genes such as <em>RARA</em>, <em>GPR15</em>, <em>SLAMF7</em> and <em>MIR4505/ELMSAN1.</em> Among these genes, <em>SLAMF7</em> is a novel signal identified by the EPIC array in our study. Our second-step MR analysis, however, did not show evidence for a causal effect of cg19572487 in <em>RARA</em>, cg19859270 in <em>GPR15</em> or cg25845814 in <em>MIR4505/ELMSAN1</em> on the risk of lung cancer. Nor did we find that cg00045592 in <em>SLAMF7</em> was causally associated with lung cancer risk.</p></section><section id="sec23"><h3 class="pmc_sec_title">Strengths and limitations</h3>
+<p>There are several strengths to our study. We used the latest Illumina HumanMethylation EPIC BeadChip to analyse DNA methylation, which covers over 850 K DNA methylation sites and thus provides a higher coverage compared with the previous arrays. Blood samples used to generate DNA methylation profiles were collected years before the diagnosis of lung cancer. In HUNT2 this was on average 15 years before diagnosis and therefore reverse causation was unlikely. The information on smoking status and pack-years was recorded years before the diagnosis, which reduced the recall bias. A detailed smoking phenotype was derived based on both smoking quantity in total and smoking status. By using the detailed smoking phenotype, a clear dose-response association of smoking with DNA methylation was demonstrated. To date, there have been few studies investigating the association between smoking and DNA methylation over time using repeated measurements.<a aria-describedby="dyab044-B10" class="usa-link" href="#dyab044-B10"><sup>10</sup></a> Our study showed that smoking-related DNA methylation was reliable: among the 76 DNA methylation sites identified from the EWAS, 75 sites were confirmed in the analysis using repeatedly measured DNA methylation data. In addition, we applied two-step MR analyses to evaluate if causal associations existed between smoking and DNA methylation as well as between DNA methylation and lung cancer risk. Our study confirmed and extended the findings of the previous studies assessing the above causal relationships respectively<a aria-describedby="dyab044-B14" class="usa-link" href="#dyab044-B14"><sup>14</sup></a><sup>,</sup><a aria-describedby="dyab044-B36" class="usa-link" href="#dyab044-B36"><sup>36</sup></a> by including more and novel methylation sites identified with the EPIC BeadChip.</p>
+<p>Our study also has limitations. We used the beta-values of DNA methylation for EWAS as they have intuitively biological interpretation. However, beta-values have severe heteroscedasticity outside the middle methylation range.<a aria-describedby="dyab044-B37" class="usa-link" href="#dyab044-B37"><sup>37</sup></a><sup>,</sup><a aria-describedby="dyab044-B38" class="usa-link" href="#dyab044-B38"><sup>38</sup></a> The beta difference directly obtained from the beta-value linear regression model can give biased results when beta-values are not between 0.2 and 0.8.<sup>38</sup> Our study may not have sufficient power to detect a small effect of DNA methylation on the risk of lung cancer. This power issue is reflected by the relatively wider 95% confidence intervals (CIs) in <a class="usa-link" href="#dyab044-T5">Table 5</a>. Some of the null associations may be due to weak instrument bias, as the mQTLs explained only 0.6% to 6.8% of the variance in DNA methylation on the 13 CpG sites (the putative mediator sites). In two-sample MR, weak instrument bias inclines the association towards the null.<a aria-describedby="dyab044-B39" class="usa-link" href="#dyab044-B39"><sup>39</sup></a> Due to the small number of cases, we were not able to evaluate the causal effect of smoking-related DNA methylation in blood on the risk of specific histological types. Future studies are warranted to investigate the potential causal effect of DNA methylation in blood on risk of lung cancer histological types.</p></section></section><section id="sec24"><h2 class="pmc_sec_title">Conclusion</h2>
+<p>In conclusion, we identified 16 novel DNA methylation sites related to smoking, using the latest DNA methylation array. Smoking had a causal association with DNA methylation modifications. We did not find evidence for DNA methylation in blood being a causal factor for lung cancer risk. However, the newly identified smoking-related DNA methylation signals have the potential to be explored as additional markers for smoking, to improve the early prediction of lung cancer risk in future studies.</p></section><section id="sec25"><h2 class="pmc_sec_title">Supplementary Data</h2>
+<p>
+<a class="usa-link" href="#sup1">Supplementary data</a> are available at <em>IJE</em> online.</p></section><section id="sec26"><h2 class="pmc_sec_title">Funding</h2>
+<p>This work was supported by the Norwegian Cancer Society (project ID 182688–2016) and the Research Council of Norway ‘Gaveforsterkning’. Y.Q.S. was supported by a Researcher grant from the Liaison Committee for education, research and innovation in Central Norway (project ID 2018/42794). R.C.R. is a de Pass VC Research Fellow at the University of Bristol. T.B. is funded by a Wellcome Trust PhD studentship (203746). A.D.B. would like to acknowledge funding from the Wellcome PhD training fellowship for clinicians (204979/Z/16/Z), the Edinburgh Clinical Academic Track (ECAT). R.C.R. and C.L.R. are supported by a Cancer Research UK programme grant (C18281/A19169) and R.C.R., J.L.M., M.S., C.L.R. and T.B. are all members of the MRC Integrative Epidemiology Unit at the University of Bristol supported by the UK Medical Research Council (MC_UU00011/5). The funders had no role in study design, data collection and analysis, decision to publish or preparation of the manuscript. The corresponding authors had access to all the data in the study and had final responsibility for the decision to submit for publication. Where authors are identified as personnel of the International Agency for Research on Cancer/World Health Organization, the authors alone are responsible for the views expressed in this article and they do not necessarily represent the decisions, policy or views of the International Agency for Research on Cancer/World Health Organization.</p></section><section id="sec27"><h2 class="pmc_sec_title">Supplementary Material</h2>
+<section class="sm xbox font-sm" id="sup1"><div class="caption p"><span>dyab044_Supplementary_Data</span></div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8580278/bin/dyab044_supplementary_data.pdf">Click here for additional data file.</a><sup> (1MB, pdf) </sup>
+</div></div></section></section><section class="ack" id="ack1"><h2 class="pmc_sec_title">Acknowledgements</h2>
+<p>The Trøndelag Health Study (HUNT) is a collaboration between the HUNT Research Centre (Faculty of Medicine and Health Sciences, NTNU, Norwegian University of Science and Technology), Trøndelag County Council, Central Norway Regional Health Authority and the Norwegian Institute of Public Health. The genotype quality control and imputation have been conducted by the K.G. Jebsen Center for Genetic Epidemiology, Department of Public Health and Nursing, Faculty of Medicine and Health Sciences, NTNU, Norwegian University of Science and Technology. The authors especially thank the HUNT databank and biobank for sample selection and DNA isolation from the blood. The DNA methylation and parts of bioinformatic analysis were provided in close collaboration with the Genomics Core Facility (GCF), Norwegian University of Science and Technology (NTNU). GCF is funded by the Faculty of Medicine and Health Sciences at NTNU and Central Norway Regional Health Authority. Generation Scotland received core support from the Chief Scientist Office of the Scottish Government Health Directorates (CZD/16/6) and the Scottish Funding Council (HR03006). Genotyping of the GS: SFHS samples was carried out by the Genetics Core Laboratory at the Edinburgh Clinical Research Facility, University of Edinburgh, and was funded by the Medical Research Council UK and the Wellcome Trust (Wellcome Trust Strategic Award ‘STratifying Resilience and Depression Longitudinally’ (STRADL) Reference 104036/Z/14/Z).</p>
+<section id="sec28"><h3 class="pmc_sec_title">Author Contributions</h3>
+<p>Y.Q.S. and X.M.M. performed literature search. Y.Q.S., R.C.R., F.S., Y.C. and X.M.M. contributed to the study design. A.F. and V.B. performed DNA methylation analysis. R.M.W., A.D.B. and Y.Z. performed mQTL GWAS in Generation Scotland and provided the summary statistics. Y.Q..S, A.F., A.L. and X.M.M. were responsible for data collection. Y.Q.S., R.C.R. and X.M.M. conducted statistical analyses, interpreted results and wrote the initial draft of the manuscript. All authors participated in the data interpretation, contributed to statistical analyses and to the manuscript writing with important intellectual content and approved the final version of the manuscript.</p></section></section><section id="sec29"><h2 class="pmc_sec_title">Data availability</h2>
+<p>Data from the HUNT Study that are used in research projects will, when reasonably requested by others, be made available on request to the HUNT Data Access Committee [<span>hunt@medisin.ntnu.no</span>]. The HUNT data access information describes the policy regarding data availability [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.ntnu.edu/hunt/data" rel="noopener noreferrer" target="_blank">https://www.ntnu.edu/hunt/data</a>].</p></section><section id="sec30"><h2 class="pmc_sec_title">Conflict of Interest</h2>
+<p>None declared.</p></section><section class="ref-list" id="ref1"><h2 class="pmc_sec_title">References</h2>
+<section id="ref1_sec2"><ul class="ref-list font-sm" style="list-style-type:none">
+<li id="dyab044-B1">
+<span class="label">1.</span><cite>GLOBOCAN 2012. Estimated Cancer Incidence, Mortality and Prevalence Worldwide in 2012. v1.0... Lyon, France: IARC, 2012.</cite>
+</li>
+<li id="dyab044-B2">
+<span class="label">2.</span><cite>
+Gould MK, Donington J, Lynch WR. 
+et al. 
+Evaluation of individuals with pulmonary nodules: when is it lung cancer? Diagnosis and management of lung cancer, 3rd ed. American College of Chest Physicians Evidence-Based Clinical Practice Guidelines. Chest 2013;143:e93S–e120S.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1378/chest.12-2351" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3749714/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/23649456/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Chest&amp;title=Evaluation%20of%20individuals%20with%20pulmonary%20nodules:%20when%20is%20it%20lung%20cancer?%20Diagnosis%20and%20management%20of%20lung%20cancer,%203rd%20ed.%20American%20College%20of%20Chest%20Physicians%20Evidence-Based%20Clinical%20Practice%20Guidelines&amp;volume=143&amp;publication_year=2013&amp;pages=e93S-e120S&amp;pmid=23649456&amp;doi=10.1378/chest.12-2351&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B3">
+<span class="label">3.</span><cite>
+Relton CL, Davey Smith G.. 
+Is epidemiology ready for epigenetics?
+Int J Epidemiol
+2012;41:5–9.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dys006" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3304535/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22422447/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Is%20epidemiology%20ready%20for%20epigenetics?&amp;volume=41&amp;publication_year=2012&amp;pages=5-9&amp;pmid=22422447&amp;doi=10.1093/ije/dys006&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B4">
+<span class="label">4.</span><cite>
+Berdasco M, Esteller M.. 
+Aberrant epigenetic landscape in cancer: how cellular identity goes awry. Dev Cell 2010;19:698–711.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.devcel.2010.10.005" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21074720/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Dev%20Cell&amp;title=Aberrant%20epigenetic%20landscape%20in%20cancer:%20how%20cellular%20identity%20goes%20awry&amp;volume=19&amp;publication_year=2010&amp;pages=698-711&amp;pmid=21074720&amp;doi=10.1016/j.devcel.2010.10.005&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B5">
+<span class="label">5.</span><cite>
+Fasanelli F, Baglietto L, Ponzi E. 
+et al. 
+Hypomethylation of smoking-related genes is associated with future lung cancer in four prospective cohorts. Nat Commun 2015;6:10192.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/ncomms10192" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4682166/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26667048/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Commun&amp;title=Hypomethylation%20of%20smoking-related%20genes%20is%20associated%20with%20future%20lung%20cancer%20in%20four%20prospective%20cohorts&amp;volume=6&amp;publication_year=2015&amp;pages=10192&amp;pmid=26667048&amp;doi=10.1038/ncomms10192&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B6">
+<span class="label">6.</span><cite>
+Nebbioso A, Tambaro FP, Dell’Aversana C, Altucci L.. 
+Cancer epigenetics: Moving forward. PLoS Genet 2018;14:e1007362.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1371/journal.pgen.1007362" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5991666/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29879107/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=PLoS%20Genet&amp;title=Cancer%20epigenetics:%20Moving%20forward&amp;volume=14&amp;publication_year=2018&amp;pages=e1007362&amp;pmid=29879107&amp;doi=10.1371/journal.pgen.1007362&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B7">
+<span class="label">7.</span><cite>
+Herceg Z, Ghantous A, Wild CP. 
+et al. 
+Roadmap for investigating epigenome deregulation and environmental origins of cancer. Int J Cancer 2018;142:874–82.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/ijc.31014" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6027626/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28836271/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Cancer&amp;title=Roadmap%20for%20investigating%20epigenome%20deregulation%20and%20environmental%20origins%20of%20cancer&amp;volume=142&amp;publication_year=2018&amp;pages=874-82&amp;pmid=28836271&amp;doi=10.1002/ijc.31014&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B8">
+<span class="label">8.</span><cite>
+Ambatipudi S, Cuenin C, Hernandez-Vargas H. 
+et al. 
+Tobacco smoking-associated genome-wide DNA methylation changes in the EPIC study. Epigenomics 2016;8:599–618.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.2217/epi-2016-0001" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26864933/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Epigenomics&amp;title=Tobacco%20smoking-associated%20genome-wide%20DNA%20methylation%20changes%20in%20the%20EPIC%20study&amp;volume=8&amp;publication_year=2016&amp;pages=599-618&amp;pmid=26864933&amp;doi=10.2217/epi-2016-0001&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B9">
+<span class="label">9.</span><cite>
+Joehanes R, Just AC, Marioni RE. 
+et al. 
+Epigenetic signatures of cigarette smoking. Circ Cardiovasc Genet 2016;9:436–47.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1161/CIRCGENETICS.116.001506" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5267325/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27651444/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Circ%20Cardiovasc%20Genet&amp;title=Epigenetic%20signatures%20of%20cigarette%20smoking&amp;volume=9&amp;publication_year=2016&amp;pages=436-47&amp;pmid=27651444&amp;doi=10.1161/CIRCGENETICS.116.001506&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B10">
+<span class="label">10.</span><cite>
+Wilson R, Wahl S, Pfeiffer L. 
+et al. 
+The dynamics of smoking-related disturbed methylation: a two time-point study of methylation change in smokers, non-smokers and former smokers. BMC Genomics 2017;18:805.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s12864-017-4198-0" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6389045/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29047347/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=BMC%20Genomics&amp;title=The%20dynamics%20of%20smoking-related%20disturbed%20methylation:%20a%20two%20time-point%20study%20of%20methylation%20change%20in%20smokers,%20non-smokers%20and%20former%20smokers&amp;volume=18&amp;publication_year=2017&amp;pages=805&amp;pmid=29047347&amp;doi=10.1186/s12864-017-4198-0&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B11">
+<span class="label">11.</span><cite>
+Zeilinger S, Kuhnel B, Klopp N. 
+et al. 
+Tobacco smoking leads to extensive genome-wide changes in DNA methylation. PLoS One 2013;8:e63812.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1371/journal.pone.0063812" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3656907/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/23691101/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=PLoS%20One&amp;title=Tobacco%20smoking%20leads%20to%20extensive%20genome-wide%20changes%20in%20DNA%20methylation&amp;volume=8&amp;publication_year=2013&amp;pages=e63812&amp;pmid=23691101&amp;doi=10.1371/journal.pone.0063812&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B12">
+<span class="label">12.</span><cite>
+Stueve TR, Li WQ, Shi J. 
+et al. 
+Epigenome-wide analysis of DNA methylation in lung tissue shows concordance with blood studies and identifies tobacco smoke-inducible enhancers. Hum Mol Genet 2017;26:3014–27.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/hmg/ddx188" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5886283/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28854564/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Hum%20Mol%20Genet&amp;title=Epigenome-wide%20analysis%20of%20DNA%20methylation%20in%20lung%20tissue%20shows%20concordance%20with%20blood%20studies%20and%20identifies%20tobacco%20smoke-inducible%20enhancers&amp;volume=26&amp;publication_year=2017&amp;pages=3014-27&amp;pmid=28854564&amp;doi=10.1093/hmg/ddx188&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B13">
+<span class="label">13.</span><cite>
+Lee PN, Forey BA, Coombs KJ.. 
+Systematic review with meta-analysis of the epidemiological evidence in the 1900s relating smoking to lung cancer. BMC Cancer 2012;12:385.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/1471-2407-12-385" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3505152/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22943444/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=BMC%20Cancer&amp;title=Systematic%20review%20with%20meta-analysis%20of%20the%20epidemiological%20evidence%20in%20the%201900s%20relating%20smoking%20to%20lung%20cancer&amp;volume=12&amp;publication_year=2012&amp;pages=385&amp;pmid=22943444&amp;doi=10.1186/1471-2407-12-385&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B14">
+<span class="label">14.</span><cite>
+Battram T, Richmond RC, Baglietto L. 
+et al. 
+Appraising the causal relevance of DNA methylation for risk of lung cancer. Int J Epidemiol 2019;48:1493–504.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dyz190" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6857764/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31549173/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Appraising%20the%20causal%20relevance%20of%20DNA%20methylation%20for%20risk%20of%20lung%20cancer&amp;volume=48&amp;publication_year=2019&amp;pages=1493-504&amp;pmid=31549173&amp;doi=10.1093/ije/dyz190&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B15">
+<span class="label">15.</span><cite>
+Davey Smith G, Hemani G.. 
+Mendelian randomization: genetic anchors for causal inference in epidemiological studies. Hum Mol Genet 2014;23:R89–98.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/hmg/ddu328" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC4170722/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/25064373/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Hum%20Mol%20Genet&amp;title=Mendelian%20randomization:%20genetic%20anchors%20for%20causal%20inference%20in%20epidemiological%20studies&amp;volume=23&amp;publication_year=2014&amp;pages=R89-98&amp;pmid=25064373&amp;doi=10.1093/hmg/ddu328&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B16">
+<span class="label">16.</span><cite>
+Davies NM, Holmes MV, Davey Smith. 
+G. Reading Mendelian randomisation studies: a guide, glossary, and checklist for clinicians. BMJ 2018;362:k601.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1136/bmj.k601" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6041728/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30002074/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=BMJ&amp;title=G.%20Reading%20Mendelian%20randomisation%20studies:%20a%20guide,%20glossary,%20and%20checklist%20for%20clinicians&amp;volume=362&amp;publication_year=2018&amp;pages=k601&amp;pmid=30002074&amp;doi=10.1136/bmj.k601&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B17">
+<span class="label">17.</span><cite>
+Bell JT, Pai AA, Pickrell JK. 
+et al. 
+DNA methylation patterns associate with genetic and gene expression variation in HapMap cell lines. Genome Biol 2011;12:405. R10.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/gb-2011-12-1-r10" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3091299/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21251332/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Genome%20Biol&amp;title=DNA%20methylation%20patterns%20associate%20with%20genetic%20and%20gene%20expression%20variation%20in%20HapMap%20cell%20lines&amp;volume=12&amp;publication_year=2011&amp;pages=405&amp;pmid=21251332&amp;doi=10.1186/gb-2011-12-1-r10&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B18">
+<span class="label">18.</span><cite>
+Hannon E, Gorrie-Stone TJ, Smart MC. 
+et al. 
+Leveraging DNA-methylation quantitative-trait loci to characterize the relationship between methylomic variation, gene expression, and complex traits. Am J Hum Genet 2018;103:654–65.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.ajhg.2018.09.007" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6217758/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30401456/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Am%20J%20Hum%20Genet&amp;title=Leveraging%20DNA-methylation%20quantitative-trait%20loci%20to%20characterize%20the%20relationship%20between%20methylomic%20variation,%20gene%20expression,%20and%20complex%20traits&amp;volume=103&amp;publication_year=2018&amp;pages=654-65&amp;pmid=30401456&amp;doi=10.1016/j.ajhg.2018.09.007&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B19">
+<span class="label">19.</span><cite>
+Langdon R, Richmond R, Elliott HR. 
+et al. 
+Identifying epigenetic biomarkers of established prognostic factors and survival in a clinical cohort of individuals with oropharyngeal cancer. Clin Epigenet 2020;12:95.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s13148-020-00870-0" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7322918/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/32600451/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Clin%20Epigenet&amp;title=Identifying%20epigenetic%20biomarkers%20of%20established%20prognostic%20factors%20and%20survival%20in%20a%20clinical%20cohort%20of%20individuals%20with%20oropharyngeal%20cancer&amp;volume=12&amp;publication_year=2020&amp;pages=95&amp;pmid=32600451&amp;doi=10.1186/s13148-020-00870-0&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B20">
+<span class="label">20.</span><cite>
+Relton CL, Davey Smith G.. 
+Two-step epigenetic Mendelian randomization: a strategy for establishing the causal role of epigenetic processes in pathways to disease. Int J Epidemiol 2012;41:161–76.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dyr233" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3304531/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22422451/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Two-step%20epigenetic%20Mendelian%20randomization:%20a%20strategy%20for%20establishing%20the%20causal%20role%20of%20epigenetic%20processes%20in%20pathways%20to%20disease&amp;volume=41&amp;publication_year=2012&amp;pages=161-76&amp;pmid=22422451&amp;doi=10.1093/ije/dyr233&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B21">
+<span class="label">21.</span><cite>
+Baglietto L, Ponzi E, Haycock P. 
+et al. 
+DNA methylation changes measured in pre-diagnostic peripheral blood samples are associated with smoking and lung cancer risk. Int J Cancer 2017;140:50–61.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1002/ijc.30431" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5731426/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27632354/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Cancer&amp;title=DNA%20methylation%20changes%20measured%20in%20pre-diagnostic%20peripheral%20blood%20samples%20are%20associated%20with%20smoking%20and%20lung%20cancer%20risk&amp;volume=140&amp;publication_year=2017&amp;pages=50-61&amp;pmid=27632354&amp;doi=10.1002/ijc.30431&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B22">
+<span class="label">22.</span><cite>
+Sandanger TM, Nøst TH, Guida F. 
+et al. 
+DNA methylation and associated gene expression in blood prior to lung cancer diagnosis in the Norwegian Women and Cancer cohort. Sci Rep 2018;8:16714.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/s41598-018-34334-6" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6233189/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30425263/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Sci%20Rep&amp;title=DNA%20methylation%20and%20associated%20gene%20expression%20in%20blood%20prior%20to%20lung%20cancer%20diagnosis%20in%20the%20Norwegian%20Women%20and%20Cancer%20cohort&amp;volume=8&amp;publication_year=2018&amp;pages=16714&amp;pmid=30425263&amp;doi=10.1038/s41598-018-34334-6&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B23">
+<span class="label">23.</span><cite>
+Krokstad S, Langhammer A, Hveem K. 
+et al. 
+Cohort Profile: The HUNT study. Norway Int J Epidemiol 2013;42:968–77.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dys095" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22879362/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Norway%20Int%20J%20Epidemiol&amp;title=Cohort%20Profile:%20The%20HUNT%20study&amp;volume=42&amp;publication_year=2013&amp;pages=968-77&amp;pmid=22879362&amp;doi=10.1093/ije/dys095&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B24">
+<span class="label">24.</span><cite>
+Sun YQ, Brumpton BM, Bonilla C. 
+et al. 
+Serum 25-hydroxyvitamin D levels and risk of lung cancer and histologic types: a Mendelian randomisation analysis of the HUNT study. Eur Respir J 2018<em>;</em>51<em>:</em>18000329.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1183/13993003.00329-2018" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC7614587/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29748306/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Eur%20Respir%20J&amp;title=Serum%2025-hydroxyvitamin%20D%20levels%20and%20risk%20of%20lung%20cancer%20and%20histologic%20types:%20a%20Mendelian%20randomisation%20analysis%20of%20the%20HUNT%20study&amp;volume=51&amp;publication_year=2018&amp;pages=18000329&amp;pmid=29748306&amp;doi=10.1183/13993003.00329-2018&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B25">
+<span class="label">25.</span><cite>
+Leek JT, Storey JD.. 
+Capturing heterogeneity in gene expression studies by surrogate variable analysis. PLoS Genet 2007;3:e161–35.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1371/journal.pgen.0030161" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC1994707/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/17907809/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=PLoS%20Genet&amp;title=Capturing%20heterogeneity%20in%20gene%20expression%20studies%20by%20surrogate%20variable%20analysis&amp;volume=3&amp;publication_year=2007&amp;pages=e161-35&amp;pmid=17907809&amp;doi=10.1371/journal.pgen.0030161&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B26">
+<span class="label">26.</span><cite>
+Min JL, Hemani G, Davey Smith G, Relton C, Suderman M.. 
+Meffil: efficient normalization and analysis of very large DNA methylation datasets. Bioinformatics 2018;34:3983–89.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/bioinformatics/bty476" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6247925/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29931280/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Bioinformatics&amp;title=Meffil:%20efficient%20normalization%20and%20analysis%20of%20very%20large%20DNA%20methylation%20datasets&amp;volume=34&amp;publication_year=2018&amp;pages=3983-89&amp;pmid=29931280&amp;doi=10.1093/bioinformatics/bty476&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B27">
+<span class="label">27.</span><cite>
+Staley JR, Suderman M, Simpkin AJ. 
+et al. 
+Longitudinal analysis strategies for modelling epigenetic trajectories. Int J Epidemiol 2018;47:516–25.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dyy012" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5913606/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29462323/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Longitudinal%20analysis%20strategies%20for%20modelling%20epigenetic%20trajectories&amp;volume=47&amp;publication_year=2018&amp;pages=516-25&amp;pmid=29462323&amp;doi=10.1093/ije/dyy012&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B28">
+<span class="label">28.</span><cite>Tobacco and Genetics Consortium. Genome-wide meta-analyses identify multiple loci associated with smoking behavior. Nat Genet 2010;42:441–47.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/ng.571" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC2914600/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/20418890/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Genet&amp;title=Genome-wide%20meta-analyses%20identify%20multiple%20loci%20associated%20with%20smoking%20behavior&amp;volume=42&amp;publication_year=2010&amp;pages=441-47&amp;pmid=20418890&amp;doi=10.1038/ng.571&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B29">
+<span class="label">29.</span><cite>
+Smith BH, Campbell A, Linksted P. 
+et al. 
+Cohort Profile: Generation Scotland: Scottish Family Health Study (GS:SFHS). The study, its participants and their potential for genetic research on health and illness. Int J Epidemiol 2013;42:689–700.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dys084" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/22786799/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Cohort%20Profile:%20Generation%20Scotland:%20Scottish%20Family%20Health%20Study%20(GS:SFHS).%20The%20study,%20its%20participants%20and%20their%20potential%20for%20genetic%20research%20on%20health%20and%20illness&amp;volume=42&amp;publication_year=2013&amp;pages=689-700&amp;pmid=22786799&amp;doi=10.1093/ije/dys084&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B30">
+<span class="label">30.</span><cite>
+McKay JD, Hung RJ, Han Y. 
+et al. ; SpiroMeta Consortium. Large-scale association analysis identifies new lung cancer susceptibility loci and heterogeneity in genetic susceptibility across histological subtypes. Nat Genet 2017;49:1126–32.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/ng.3892" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5510465/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28604730/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nat%20Genet&amp;title=Large-scale%20association%20analysis%20identifies%20new%20lung%20cancer%20susceptibility%20loci%20and%20heterogeneity%20in%20genetic%20susceptibility%20across%20histological%20subtypes&amp;volume=49&amp;publication_year=2017&amp;pages=1126-32&amp;pmid=28604730&amp;doi=10.1038/ng.3892&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B31">
+<span class="label">31.</span><cite>
+Kirkin V, Lamark T, Sou YS. 
+et al. 
+A role for NBR1 in autophagosomal degradation of ubiquitinated substrates. Mol Cell 2009;33:505–16.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.molcel.2009.01.020" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/19250911/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Mol%20Cell&amp;title=A%20role%20for%20NBR1%20in%20autophagosomal%20degradation%20of%20ubiquitinated%20substrates&amp;volume=33&amp;publication_year=2009&amp;pages=505-16&amp;pmid=19250911&amp;doi=10.1016/j.molcel.2009.01.020&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B32">
+<span class="label">32.</span><cite>
+Chen J, Zhong MC, Guo H. 
+et al. 
+SLAMF7 is critical for phagocytosis of haematopoietic tumour cells via Mac-1 integrin. Nature 2017;544:493–97.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1038/nature22076" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5565268/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/28424516/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Nature&amp;title=SLAMF7%20is%20critical%20for%20phagocytosis%20of%20haematopoietic%20tumour%20cells%20via%20Mac-1%20integrin&amp;volume=544&amp;publication_year=2017&amp;pages=493-97&amp;pmid=28424516&amp;doi=10.1038/nature22076&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B33">
+<span class="label">33.</span><cite>
+Sánchez-Tena S, Cubillos-Rojas M, Schneider T, Rosa JL.. 
+Functional and pathological relevance of HERC family proteins: a decade later. Cell Mol Life Sci 2016;73:1955–68.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1007/s00018-016-2139-8" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC11108380/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/26801221/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Cell%20Mol%20Life%20Sci&amp;title=Functional%20and%20pathological%20relevance%20of%20HERC%20family%20proteins:%20a%20decade%20later&amp;volume=73&amp;publication_year=2016&amp;pages=1955-68&amp;pmid=26801221&amp;doi=10.1007/s00018-016-2139-8&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B34">
+<span class="label">34.</span><cite>
+Barcelona V, Huang Y, Brown K. 
+et al. 
+Novel DNA methylation sites associated with cigarette smoking among African Americans. Epigenetics 2019;14:383–91.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1080/15592294.2019.1588683" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6557550/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30915882/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Epigenetics&amp;title=Novel%20DNA%20methylation%20sites%20associated%20with%20cigarette%20smoking%20among%20African%20Americans&amp;volume=14&amp;publication_year=2019&amp;pages=383-91&amp;pmid=30915882&amp;doi=10.1080/15592294.2019.1588683&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B35">
+<span class="label">35.</span><cite>
+Ringh MV, Hagemann-Jensen M, Needhamsen M. 
+et al. 
+Tobacco smoking induces changes in true DNA methylation, hydroxymethylation and gene expression in bronchoalveolar lavage cells. EBioMedicine 2019;46:290–304.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1016/j.ebiom.2019.07.006" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6710853/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/31303497/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=EBioMedicine&amp;title=Tobacco%20smoking%20induces%20changes%20in%20true%20DNA%20methylation,%20hydroxymethylation%20and%20gene%20expression%20in%20bronchoalveolar%20lavage%20cells&amp;volume=46&amp;publication_year=2019&amp;pages=290-304&amp;pmid=31303497&amp;doi=10.1016/j.ebiom.2019.07.006&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B36">
+<span class="label">36.</span><cite>
+Li S, Wong EM, Bui M. 
+et al. 
+Causal effect of smoking on DNA methylation in peripheral blood: a twin and family study. Clin Epigenet 2018;10:18.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/s13148-018-0452-9" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5810186/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/29456763/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Clin%20Epigenet&amp;title=Causal%20effect%20of%20smoking%20on%20DNA%20methylation%20in%20peripheral%20blood:%20a%20twin%20and%20family%20study&amp;volume=10&amp;publication_year=2018&amp;pages=18&amp;pmid=29456763&amp;doi=10.1186/s13148-018-0452-9&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B37">
+<span class="label">37.</span><cite>
+Du P, Zhang X, Huang CC. 
+et al. 
+Comparison of Beta-value and M-value methods for quantifying methylation levels by microarray analysis. BMC Bioinformatics 2010;11:587.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1186/1471-2105-11-587" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC3012676/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/21118553/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=BMC%20Bioinformatics&amp;title=Comparison%20of%20Beta-value%20and%20M-value%20methods%20for%20quantifying%20methylation%20levels%20by%20microarray%20analysis&amp;volume=11&amp;publication_year=2010&amp;pages=587&amp;pmid=21118553&amp;doi=10.1186/1471-2105-11-587&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B38">
+<span class="label">38.</span><cite>
+Xie C, Leung YK, Chen A, Long DX, Hoyo C, Ho SM.. 
+Differential methylation values in differential methylation analysis. Bioinformatics 2019;35:1094–97.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/bioinformatics/bty778" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC6449748/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/30184051/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Bioinformatics&amp;title=Differential%20methylation%20values%20in%20differential%20methylation%20analysis&amp;volume=35&amp;publication_year=2019&amp;pages=1094-97&amp;pmid=30184051&amp;doi=10.1093/bioinformatics/bty778&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+<li id="dyab044-B39">
+<span class="label">39.</span><cite>
+Lawlor DA.
+Commentary: Two-sample Mendelian randomization: opportunities and challenges. Int J Epidemiol 2016;45:908–15.</cite> [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://doi.org/10.1093/ije/dyw127" rel="noopener noreferrer" target="_blank">DOI</a>] [<a class="usa-link" href="/articles/PMC5005949/">PMC free article</a>] [<a class="usa-link" href="https://pubmed.ncbi.nlm.nih.gov/27427429/">PubMed</a>] [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://scholar.google.com/scholar_lookup?journal=Int%20J%20Epidemiol&amp;title=Commentary:%20Two-sample%20Mendelian%20randomization:%20opportunities%20and%20challenges&amp;volume=45&amp;publication_year=2016&amp;pages=908-15&amp;pmid=27427429&amp;doi=10.1093/ije/dyw127&amp;" rel="noopener noreferrer" target="_blank">Google Scholar</a>]</li>
+</ul></section></section><section class="associated-data" id="_ad93_" lang="en"><h2 class="pmc_sec_title">Associated Data</h2>
+<p class="font-secondary"><em>This section collects any data citations, data availability statements, or supplementary materials included in this article.</em></p>
+<section class="supplementary-materials" id="_adsm93_" lang="en"><h3 class="pmc_sec_title">Supplementary Materials</h3>
+<section class="sm xbox font-sm" id="db_ds_supplementary-material1_reqid_"><div class="caption p"><span>dyab044_Supplementary_Data</span></div>
+<div class="media p"><div class="caption">
+<a class="usa-link" data-ga-action="click_feat_suppl" href="/articles/instance/8580278/bin/dyab044_supplementary_data.pdf">Click here for additional data file.</a><sup> (1MB, pdf) </sup>
+</div></div></section></section><section class="data-availability-statement" id="_adda93_" lang="en"><h3 class="pmc_sec_title">Data Availability Statement</h3>
+<p>Data from the HUNT Study that are used in research projects will, when reasonably requested by others, be made available on request to the HUNT Data Access Committee [<span>hunt@medisin.ntnu.no</span>]. The HUNT data access information describes the policy regarding data availability [<a class="usa-link usa-link--external" data-ga-action="click_feat_suppl" href="https://www.ntnu.edu/hunt/data" rel="noopener noreferrer" target="_blank">https://www.ntnu.edu/hunt/data</a>].</p></section></section></section></body></html>

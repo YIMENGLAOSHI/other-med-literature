@@ -38,14 +38,15 @@ else:
     rows = list(csv.DictReader(open(pp, encoding="utf-8")))
     if not REQUIRED <= set(rows[0].keys() if rows else []):
         fail(f"PROVENANCE 缺少列 {REQUIRED - set(rows[0].keys() if rows else [])}")
-    recorded = {r["path"] for r in rows}
+    # PROVENANCE.csv 统一用 POSIX 分隔符；Windows 下 os.path.relpath 用反斜杠，先归一
+    recorded = {r["path"].replace("\\", "/") for r in rows}
     for d in ("roster", "metadata", "papers"):
         base = os.path.join(ROOT, d)
         for dirpath, _, filenames in os.walk(base):
             for fn in filenames:
                 if fn == ".gitkeep":
                     continue
-                rel = os.path.relpath(os.path.join(dirpath, fn), ROOT)
+                rel = os.path.relpath(os.path.join(dirpath, fn), ROOT).replace("\\", "/")
                 if rel not in recorded:
                     fail(f"PROVENANCE 未覆盖 {rel}")
 

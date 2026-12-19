@@ -24,6 +24,7 @@
 - 权利与许可：[RIGHTS.md](RIGHTS.md)
 - 脱敏记录：[REDACTION_LOG.md](REDACTION_LOG.md)
 - 工作情况说明（现状与下一步，2026-12-19）：[reports/work_status_2026-12-19.md](reports/work_status_2026-12-19.md)
+- OA 缺口收口（52 篇补齐与 PMCID 错位更正）：[reports/oa_gap_closure_2026-12-19.md](reports/oa_gap_closure_2026-12-19.md)
 - 逐文件登记：`PROVENANCE.csv`
 
 ## 目录
@@ -47,8 +48,8 @@ snapshots/       页面 HTML 快照
 | 1. 骨架 | 已完成 |
 | 2. 试点 12 所院校名册 + 校准 | 进行中，见 `reports/pilot_report.md` |
 | 3. 名册全量 + 论文元数据 | 进行中：3 校 928 篇；全国 126 所名录已分批 20 所 |
-| 4. OA 全文分批下载 | 进行中：99/151 篇有实体文件，52 篇待补 |
-| 5. 批判（每人 2–3 篇代表作） | 进行中：已批判 127 篇（全文级 72 / 摘要级 55） |
+| 4. OA 全文分批下载 | 抓取清单篇目 186/186 有实体文件（PDF 106 / XML 29 / HTML 51）；`access=oa` 未入册 298 篇另需排期，见 `reports/oa_gap_closure_2026-12-19.md` |
+| 5. 批判（每人 2–3 篇代表作） | 已批判 127 篇（全文级 72 / 摘要级 55）；另有 51 篇新入库全文待排批判批次 |
 | 6. 三级画像 | 未开始 |
 
 ## 口径摘要
