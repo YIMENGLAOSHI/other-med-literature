@@ -1,0 +1,62 @@
+{
+ "checked_date": "2026-12-19",
+ "channels": [
+  {
+   "channel": "DoH (Google/Cloudflare)",
+   "result": "failed",
+   "detail": "dns.google 与 cloudflare-dns.com 均连接失败（exit 35），本地无法绕 DNS"
+  },
+  {
+   "channel": "r.jina.ai 文本代理",
+   "result": "failed",
+   "detail": "ERR_CONNECTION_CLOSED（requests 与浏览器两条路径均失败）"
+  },
+  {
+   "channel": "web.archive.org CDX",
+   "result": "failed",
+   "detail": "cdx_http_502"
+  },
+  {
+   "channel": "直连子域（代理可解析）",
+   "result": "success",
+   "detail": "gschool/ren/ydzp.hebmu.edu.cn 经代理可取 200，IPv6 记录也可用"
+  }
+ ],
+ "schools": {
+  "河北医科大学": {
+   "channel": "直连子域 + 研究生院导师公示 PDF",
+   "result": "success",
+   "detail": "gschool.hebmu.edu.cn/a/dsgl/ → 4 份导师名单 PDF（pdftotext 解析）",
+   "entries": [
+    "https://gschool.hebmu.edu.cn/a/dsgl/",
+    "https://gschool.hebmu.edu.cn/a/2026/11/26/25D3EDF88D134806AC59D3BFED576EBA.html"
+   ],
+   "rows": 622,
+   "units": 28
+  },
+  "河北医科大学临床学院": {
+   "channel": "DoH/代理",
+   "result": "failed",
+   "detail": "lcyxy.hebmu.edu.cn 无解析记录，DoH 不可用",
+   "rows": 0
+  },
+  "山西中医药大学": {
+   "channel": "直连（代理解析 AAAA）",
+   "result": "partial",
+   "detail": "主站返回 200 但正文仅 29 字符（JS 壳），标 render_required",
+   "rows": 0
+  },
+  "河北中医药大学": {
+   "channel": "直连",
+   "result": "failed",
+   "detail": "官网可达，无静态师资名录",
+   "rows": 0
+  },
+  "长治医学院": {
+   "channel": "直连",
+   "result": "failed",
+   "detail": "官网可达，无静态师资名录",
+   "rows": 0
+  }
+ }
+}
