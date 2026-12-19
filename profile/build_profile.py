@@ -30,6 +30,11 @@ RATING_NORM = {
 }
 LEVELS = ["高", "中偏高", "中", "中偏低", "低", "未识别"]
 
+# 评级声明行：行首（允许 #、-、>、* 等前缀）即为「评级」「可信度」「可信度评级」等，
+# 用来排除「削弱了表格的可信度」这类正文里的普通提及。
+RATING_LINE = re.compile(
+    r"^[\s#>*-]*(可信度评级|可信度与判断|评级与判断|评级与证据|总体可信度|可信度|评级)")
+
 # 问题类型：从 verdict 中「三条最要害的问题」的加粗小标题判定。
 # 只对照小标题（而不是全文）做命中，避免通用词（模型/对照/数据）把每篇都归到同一类。
 # 每篇取三个小标题的多数票；小标题命中为空时记「未分类」。
@@ -54,29 +59,50 @@ SAMPLE_THIN = 3   # n < 3 极薄
 SAMPLE_WEAK = 5   # 3 <= n < 5 偏薄
 
 
+def _first_token(seg):
+    """在片段中按位置取最早的评级词；同位取更长者（避免「中偏低」被「中」截断）。"""
+    best_tok, best_pos = "", None
+    for tok in RATING_TOKENS:
+        pos = seg.find(tok)
+        if pos < 0:
+            continue
+        if best_pos is None or pos < best_pos or (pos == best_pos and len(tok) > len(best_tok)):
+            best_tok, best_pos = tok, pos
+    return best_tok
+
+
 def parse_rating(text):
     """从 verdict 中抽评级。返回 (原始词, 归一档位)。
 
-    规则：逐行找含「评级」或「可信度」的行，取该行第一个冒号之后的内容；
-    若无冒号则取下一非空行。在其中按 RATING_TOKENS 顺序找首个命中的档位词。
-    只取首个冒号之后的内容，可避免把「可信度」里的「可信」误当评级。
+    规则：
+    1. 逐行找含「评级」或「可信度」的行；
+    2. 只保留该行**最后一次**出现「评级」/「可信度」之后的片段——评级词紧跟在这个词后面；
+    3. 在该片段里按**出现位置**取最早的档位词（同位取更长者）。
+
+    第 2、3 条是为避免两个已踩过的坑：
+    - 「可信度」三字里含「可信」，若按词表顺序匹配会把每篇都判成「可信/高」；
+    - 评级行后面常接「如需引用，只能这样写：……高脂喂养……」这类长引文，
+      若在整个行尾文本里按词表顺序找，会把引文里的「高脂」「高糖」误当评级。
+    行内取不到时，回退到下一非空行（应对「**可信度评级与判断**」标题单独成行、
+    评级值在下一行的情况）。
     """
     lines = text.splitlines()
     for i, line in enumerate(lines):
-        if "评级" not in line and "可信度" not in line:
+        if not RATING_LINE.match(line):
             continue
-        if "：" in line or ":" in line:
-            seg = re.split(r"[：:]", line, maxsplit=1)[1]
-        else:
-            seg = ""
-            for nxt in lines[i + 1:i + 3]:
-                if nxt.strip():
-                    seg = nxt
-                    break
-        seg = seg.replace("*", "")
-        for tok in RATING_TOKENS:
-            if tok in seg:
+        s = line.replace("*", "")
+        idx = max(s.rfind("评级"), s.rfind("可信度"))
+        if idx >= 0:
+            tok = _first_token(s[idx:])
+            if tok:
                 return tok, RATING_NORM[tok]
+        for nxt in lines[i + 1:i + 3]:
+            if not nxt.strip():
+                continue
+            tok = _first_token(nxt.replace("*", ""))
+            if tok:
+                return tok, RATING_NORM[tok]
+            break
     return "", "未识别"
 
 
