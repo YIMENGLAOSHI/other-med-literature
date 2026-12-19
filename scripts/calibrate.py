@@ -218,35 +218,39 @@ def dept_of(text):
 
 
 def grade(p, a, kind, ambiguous_var, school):
-    """返回 (confidence, reason)。院系核对以作者本人 affiliation 为准。"""
-    affs = a["affs"]
+    """返回 (confidence, reason)。主要单位优先：只看第一 aff 与前两条 aff。"""
+    affs = [x for x in a["affs"] if x.strip()]
     if not affs:
         return None, "无作者级单位"
-    all_text = " ".join(affs).lower()
-    unit_hit = any(t.lower() in all_text for t in school["unit_tokens"])
+    prim = affs[0]
+    cand = affs[:2]
+    unit_hit_prim = any(t.lower() in prim.lower() for t in school["unit_tokens"])
+    unit_hit_cand = any(t.lower() in " ".join(cand).lower() for t in school["unit_tokens"])
     mine = DEPT_TOKENS.get(p.get("department") or "", [])
-    dept_hit = any(t.lower() in all_text for t in mine)
+    dept_hit = any(t.lower() in " ".join(cand).lower() for t in mine)
     others = []
-    # 科室字段为空时不做“冲突”判定，避免把仅有学院级归属的人误判成院系冲突
     if p.get("department"):
         for dept, toks in DEPT_TOKENS.items():
             if dept == p.get("department"):
                 continue
-            if any(t.lower() in all_text for t in toks):
+            if any(t.lower() in prim.lower() for t in toks):
                 others.append(dept)
     if ambiguous_var:
         return "ambiguous", "单字母缩写变体"
     if p.get("name_dup"):
         return "ambiguous", "同校同名"
+    # 主要单位为外校/外院：直接排除，不做同校推断
+    if not unit_hit_prim:
+        if unit_hit_cand:
+            return "ambiguous", "secondary_aff_hit：仅第二单位命中本校"
+        return None, "主要单位为外校/外院，排除"
     if others and not dept_hit:
         return "ambiguous", "院系冲突：" + "/".join(others[:2])
-    if not unit_hit:
-        return None, "单位未落到院系/学院层级"
     if kind.startswith("full") and dept_hit:
-        return "high", "全拼+院系命中"
+        return "high", "全拼+主要单位院系命中"
     if kind.startswith("full"):
-        return "medium", "全拼+学院命中（科室未命中）"
-    return "low", "缩写+单位命中"
+        return "medium", "全拼+主要单位学院命中（科室未命中）"
+    return "low", "缩写+主要单位命中"
 
 
 def pick_aff(affs, dept, unit_token):
@@ -298,7 +302,7 @@ def main():
     if shards > 1:
         people = [p for i, p in enumerate(people) if i % shards == shard]
     os.makedirs(os.path.join(ROOT, "metadata"), exist_ok=True)
-    out = os.path.join(ROOT, "metadata", f"calibration_{key}.jsonl")
+    out = os.path.join(ROOT, "metadata", f"calibration_v2_{key}.jsonl")
     done = set()
     if os.path.exists(out):
         for line in open(out, encoding="utf-8"):
