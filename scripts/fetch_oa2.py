@@ -1,0 +1,160 @@
+"""OA 全文抓取（并发版）：批量取 pmcid → 并发抓 JATS/XML → PDF 兜底。
+
+用法：python scripts/fetch_oa2.py 北医
+输出：papers/oa/、metadata/oa_manifest_<校>.jsonl、critiques/_texts/、critiques/_batches/
+失败分类：no_fulltext / xml_http_404 / pdf_not_pdf / timeout / other
+"""
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
+
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from common import UA  # noqa: E402
+
+EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest"
+
+
+def load(p):
+    return [json.loads(l) for l in open(os.path.join(ROOT, p), encoding="utf-8") if l.strip()]
+
+
+def sess():
+    s = requests.Session()
+    s.headers.update({"User-Agent": UA})
+    return s
+
+
+def pmcids(pmids, s):
+    """每 50 个一批 efetch，取 PMC id。"""
+    out = {}
+    for i in range(0, len(pmids), 50):
+        chunk = pmids[i:i + 50]
+        for attempt in range(2):
+            try:
+                r = s.post(f"{EUTILS}/efetch.fcgi",
+                           data={"db": "pubmed", "id": ",".join(chunk), "retmode": "xml"}, timeout=40)
+                if r.status_code != 200:
+                    continue
+                root = ET.fromstring(r.content)
+                for art in root.iter("PubmedArticle"):
+                    pmid = art.findtext(".//PMID") or ""
+                    for aid in art.iter("ArticleId"):
+                        if aid.get("IdType") == "pmc":
+                            out[pmid] = (aid.text or "").strip()
+                break
+            except Exception:
+                time.sleep(1.2)
+    return out
+
+
+def fetch_one(p, pmcid, d):
+    pid = str(p["pid"])
+    for ext in ("xml", "pdf"):
+        fp = os.path.join(d, f"{pid}.{ext}")
+        if os.path.exists(fp):
+            return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": ext,
+                    "bytes": os.path.getsize(fp), "status": "ok", "src": "resume"}
+    if not pmcid:
+        return {"pid": pid, "status": "no_fulltext", "reason": "no_pmcid"}
+    s = sess()
+    u = f"{EPMC}/{pmcid}/fullTextXML"
+    for attempt in range(3):
+        try:
+            r = s.get(u, timeout=25)
+            if r.status_code == 200 and b"<article" in r.content[:4000]:
+                fp = os.path.join(d, pid + ".xml")
+                open(fp, "wb").write(r.content)
+                return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "xml",
+                        "bytes": len(r.content), "status": "ok", "src": u}
+            if r.status_code == 404:
+                break
+        except Exception:
+            pass
+        time.sleep(0.8 * (attempt + 1))
+    # PDF 兜底，8 秒超时
+    try:
+        u2 = f"https://europepmc.org/articles/{pmcid}?pdf=render"
+        r = s.get(u2, timeout=8)
+        if r.status_code == 200 and r.content[:5] == b"%PDF-":
+            fp = os.path.join(d, pid + ".pdf")
+            open(fp, "wb").write(r.content)
+            return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "pdf",
+                    "bytes": len(r.content), "status": "ok", "src": u2}
+        return {"pid": pid, "status": "pdf_not_pdf", "reason": f"http {r.status_code}"}
+    except Exception as e:
+        return {"pid": pid, "status": "timeout", "reason": type(e).__name__}
+
+
+def plain(xml_bytes):
+    try:
+        sp = BeautifulSoup(xml_bytes.decode("utf-8", "ignore"), "lxml")
+        for t in sp(["ref-list", "back"]):
+            t.decompose()
+        return sp.get_text("\n", strip=True)
+    except Exception:
+        return ""
+
+
+def main():
+    key = sys.argv[1]
+    papers = [p for p in load(f"metadata/papers_{key}.jsonl") if p["access"] == "oa"]
+    d = os.path.join(ROOT, "papers", "oa")
+    os.makedirs(d, exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "critiques", "_texts"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "critiques", "_batches"), exist_ok=True)
+    t0 = time.time()
+    s = sess()
+    mp = pmcids([str(p["pid"]) for p in papers], s)
+    t_pm = time.time() - t0
+    print(f"pmcid 批量完成：{len(mp)}/{len(papers)} 有 PMC 记录，耗时 {t_pm:.1f}s", flush=True)
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        res = list(ex.map(lambda p: fetch_one(p, mp.get(str(p["pid"]), ""), d), papers))
+    man, texts, total = [], [], 0
+    for p, r in zip(papers, res):
+        if r["status"] != "ok":
+            man.append({"pid": r["pid"], "name": p["name"], "status": r["status"], "reason": r.get("reason", ""),
+                        "pmcid": mp.get(str(p["pid"]), "")})
+            continue
+        fp = os.path.join(ROOT, r["path"])
+        data = open(fp, "rb").read()
+        total += len(data)
+        man.append({"pid": r["pid"], "name": p["name"], "path": r["path"], "content_type": r["content_type"],
+                    "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "source_url": r.get("src", ""),
+                    "access": "oa", "redistributable": "unknown",
+                    "redaction": "source-pdf-unmodified" if r["content_type"] == "pdf" else "source-unmodified",
+                    "batch": "oa-batch01", "accessed_date": "2026-12-19"})
+        if r["content_type"] == "xml":
+            body = plain(data)
+            if body:
+                with open(os.path.join(ROOT, "critiques", "_texts", f'{r["pid"]}.txt'), "w", encoding="utf-8") as f:
+                    f.write(f'PID: {r["pid"]}\nTITLE: {p["title"]}\nAUTHOR: {p["name"]}\n')
+                    f.write(f'UNIT: {p.get("unit","")} / {p.get("department","")}\nJOURNAL: {p.get("journal","")}\n')
+                    f.write(f'DOI: {p.get("doi","")}\nSOURCE: xml\n\n')
+                    f.write(body[:200000])
+                texts.append(r["pid"])
+    with open(os.path.join(ROOT, f"metadata/oa_manifest_{key}.jsonl"), "w", encoding="utf-8") as f:
+        for r in man:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    open(os.path.join(ROOT, "critiques", "_batches", f"{key}_batch01.txt"), "w", encoding="utf-8").write(
+        "\n".join(texts) + "\n")
+    ok = [x for x in man if x.get("path")]
+    from collections import Counter
+    c = Counter(x["status"] for x in man)
+    print(f'{key}: 目标 {len(papers)}，成功 {len(ok)}（pdf {sum(1 for x in ok if x["content_type"]=="pdf")} /'
+          f' xml {sum(1 for x in ok if x["content_type"]=="xml")}），no_fulltext {c["no_fulltext"]}，'
+          f'其他失败 {len(man)-len(ok)-c["no_fulltext"]}，文本 {len(texts)}，'
+          f'合计 {total/1048576:.1f} MB，总耗时 {time.time()-t0:.1f}s')
+
+
+if __name__ == "__main__":
+    main()
