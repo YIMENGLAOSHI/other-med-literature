@@ -44,7 +44,8 @@ def main():
                 "source_repo": "",
                 "license": p.get("license") or "",
                 "access": p.get("access", "") if p else ("n/a" if kind != "pdf" else ""),
-                "redaction": "masked" if ("[email-redacted]" in body or "[phone-redacted]" in body) else "none",
+                "redaction": "source-pdf-unmodified" if kind == "pdf" else
+                              ("masked" if ("[email-redacted]" in body or "[phone-redacted]" in body) else "none"),
                 "added_date": "2026-12-19",
                 "kind": kind,
                 "sha256": sha256(full) if kind == "pdf" else "",

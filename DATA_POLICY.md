@@ -11,6 +11,7 @@
 - 页面未标教学职称的临床医生记 `role=clinician`，不臆断。
 - 同名保留原条目并标 `possible_duplicate`，不擅自合并。
 - 不采集手机号、身份证号、私人邮箱；官方办公邮箱如确有必要另列，默认留空。
+- 脱敏只作用于我们生成的 CSV/JSONL/文本，**不影响 PDF 原文入库**。
 
 ## 3. 论文口径
 
@@ -24,6 +25,9 @@
 - 付费墙：只留元数据，标 `access=paywalled`、`redistributable=no`，`papers/other/` 仅放说明文件。
 - 不碰 Sci-Hub。
 - 每批 200 篇 / ≤650 MB，校验 `%PDF` 头与 SHA-256，失败分类存档，支持断点续跑。
+- **已下载的全文 PDF 全部入库**，保持原文，不二次加工、不打码、不删页；`PROVENANCE.csv` 的 `redaction` 写 `source-pdf-unmodified`，`sha256` 逐文件登记。
+- 早期因隐私顾虑被排除在清单外的全文，重新扫描补录，`batch` 记 `backfill-01`。
+- 付费墙论文不得用任何非授权渠道补原文。
 
 ## 5. 版本口径
 
