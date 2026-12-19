@@ -140,17 +140,39 @@ def authors(root):
     return out
 
 
-def variants(name):
+SURNAME_FIX = {"曾": "Zeng", "单": "Shan", "解": "Xie", "查": "Zha", "仇": "Qiu", "区": "Ou",
+               "朴": "Piao", "乐": "Yue", "覃": "Qin", "盖": "Ge", "缪": "Miao", "繁": "Po",
+               "员": "Yun", "冒": "Mo", "折": "She", "尉": "Yu", "重": "Chong", "牟": "Mou"}
+
+
+def parts(name):
+    """返回 (姓, 名拼音列表)；姓氏按常见多音字表纠正（曾 Zeng 而非 Ceng）。"""
     py = lazy_pinyin(name)
-    if len(py) < 2:
-        return []
-    sur = py[0].capitalize()
+    if not py:
+        return "", []
+    sur = SURNAME_FIX.get(name[0], py[0].capitalize())
     given = [p.capitalize() for p in py[1:]]
+    return sur, given
+
+
+def variants(name):
+    sur, given = parts(name)
+    if not given:
+        return []
     concat = given[0] + "".join(g.lower() for g in given[1:])
     space = " ".join(given)
-    ini = "".join(p[0].upper() for p in py[1:])
+    ini = "".join(g[0].upper() for g in given)
+    blank = "".join(given)
     vs = [{"q": f"{sur} {concat}", "kind": "full_concat", "ambiguous": False},
-          {"q": f"{sur} {space}", "kind": "full_space", "ambiguous": False}]
+          {"q": f"{sur} {space}", "kind": "full_space", "ambiguous": False},
+          {"q": f"{sur} {blank}", "kind": "full_nospace", "ambiguous": False}]
+    # ü 的两种英文写法（吕：Lv / Lu），只做 v→u，避免 Lu→Lv 造成额外误配
+    if "v" in f"{sur}{concat}".lower():
+        vs.append({"q": f'{sur} {concat.replace("v", "u")}',
+                   "kind": "full_v2u", "ambiguous": False})
+    # 复名连字符写法（Kewu → Ke-Wu）
+    if len(given) >= 2:
+        vs.append({"q": f"{sur} {'-'.join(given)}", "kind": "full_hyphen", "ambiguous": False})
     if len(ini) == 1:
         vs.append({"q": f"{sur} {ini}", "kind": "initial_1", "ambiguous": True})
     else:
@@ -190,11 +212,13 @@ def grade(p, a, kind, ambiguous_var, school):
     mine = DEPT_TOKENS.get(p.get("department") or "", [])
     dept_hit = any(t.lower() in all_text for t in mine)
     others = []
-    for dept, toks in DEPT_TOKENS.items():
-        if dept == p.get("department"):
-            continue
-        if any(t.lower() in all_text for t in toks):
-            others.append(dept)
+    # 科室字段为空时不做“冲突”判定，避免把仅有学院级归属的人误判成院系冲突
+    if p.get("department"):
+        for dept, toks in DEPT_TOKENS.items():
+            if dept == p.get("department"):
+                continue
+            if any(t.lower() in all_text for t in toks):
+                others.append(dept)
     if ambiguous_var:
         return "ambiguous", "单字母缩写变体"
     if p.get("name_dup"):
@@ -208,6 +232,18 @@ def grade(p, a, kind, ambiguous_var, school):
     if kind.startswith("full"):
         return "medium", "全拼+学院命中（科室未命中）"
     return "low", "缩写+单位命中"
+
+
+def pick_aff(affs, dept, unit_token):
+    """优先返回含科室/院系词的那条 aff，方便复核直接看到科室对应关系。"""
+    mine = DEPT_TOKENS.get(dept or "", [])
+    for x in affs:
+        if any(k.lower() in x.lower() for k in mine):
+            return x
+    for x in affs:
+        if unit_token.lower() in x.lower():
+            return x
+    return affs[0] if affs else ""
 
 
 def sample_people(rows, n):
@@ -254,11 +290,10 @@ def main():
     for p in people:
         if p["name"] in done:
             continue
-        py = lazy_pinyin(p["name"])
-        sur = py[0].capitalize()
-        concat = py[1].capitalize() + "".join(x.lower() for x in py[2:])
-        space = " ".join(x.capitalize() for x in py[1:])
-        ini = "".join(x[0].upper() for x in py[1:])
+        sur, given = parts(p["name"])
+        concat = given[0] + "".join(x.lower() for x in given[1:]) if given else ""
+        space = " ".join(given)
+        ini = "".join(x[0].upper() for x in given)
         rec = {"name": p["name"], "institution": inst, "unit": p["unit"],
                "department": p["department"], "title": p["title"],
                "name_dup": dup.get(p["name"], 0) > 1,
@@ -288,7 +323,7 @@ def main():
                     if not c:
                         continue
                     confs.append({"pmid": a["pmid"], "author": f'{a["last"]} {a["fore"] or a["initials"]}',
-                                  "aff": next((x for x in a["affs"] if t.lower() in x.lower()), "")[:200],
+                                  "aff": pick_aff(a["affs"], p.get("department"), t)[:200],
                                   "title": a["title"], "confidence": c, "reason": why})
                 rec["tries"].append({"q": v["q"], "kind": v["kind"], "aff": t,
                                      "pmids": len(pmids), "graded": len(confs)})
