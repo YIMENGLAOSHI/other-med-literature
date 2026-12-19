@@ -6,6 +6,17 @@
 
 本仓与 `njmu-literature`（南京医科大学）**完全隔离**：两边各自独立采集、独立存储、独立发布；不在本仓存放对方仓的任何文件，也不从本仓引用对方仓的内部路径。
 
+## 不可核验教师清单
+
+入口：[reports/unverifiable_faculty.csv](reports/unverifiable_faculty.csv)、[reports/unverifiable_faculty.md](reports/unverifiable_faculty.md)。
+
+**这是可核验性状态记录，不是对人的指控。** 检索不到论文证据不等于当事人存在任何学术或品行问题，也不构成对其学术能力的判断；清单只用于提示人工复核。
+
+- 字段：`roster_id, school, department, name, reason_code, reason_detail, reasoning, inference_basis, inference_confidence, evidence, checked_sources, checked_date, match_confidence`
+- `reason_code`：`no_index_found / ambiguous_name / no_affiliation_match / roster_unverified / source_blocked / roster_parse_suspect`
+- `reasoning` 四步推理链（查了什么 / 看到什么 / 排除了什么 / 结论），并结合职称、导师身份、研究方向、单位类型等名册字段解释归因
+- `inference_confidence`：high 有字段支撑的直接归因；medium 属合理推断；low 明确写“证据不足，仅提示复核”
+
 ## 文档
 
 - 隔离规则：[ISOLATION.md](ISOLATION.md)
