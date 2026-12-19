@@ -137,7 +137,7 @@ def fetch_one(p, pmcid, d):
     # 通道 3：出版社 PDF 兜底，8 秒超时
     try:
         u2 = f"https://europepmc.org/articles/{pmcid}?pdf=render"
-        r = s.get(u2, timeout=8)
+        r = s.get(u2, timeout=9)
         if r.status_code == 200 and r.content[:5] == b"%PDF-":
             fp = os.path.join(d, pid + ".pdf")
             open(fp, "wb").write(r.content)
@@ -150,9 +150,9 @@ def fetch_one(p, pmcid, d):
 
 
 def try_url(url, pid, d, s):
-    """下载原件，命中返回 (kind, path, bytes)；否则 None。"""
+    """下载原件，命中返回 (kind, path, bytes)；否则 None。单通道 8 秒。"""
     try:
-        r = s.get(url, timeout=20, allow_redirects=True)
+        r = s.get(url, timeout=8, allow_redirects=True)
     except Exception:
         return None
     if r.status_code != 200 or len(r.content) < 1024:
@@ -172,7 +172,7 @@ def unpaywall(doi, pid, d, s):
     if not doi:
         return None
     try:
-        r = s.get(f"https://api.unpaywall.org/v2/{doi}", params={"email": EMAIL}, timeout=12)
+        r = s.get(f"https://api.unpaywall.org/v2/{doi}", params={"email": EMAIL}, timeout=8)
         if r.status_code != 200:
             return None
         best = r.json().get("best_oa_location") or {}
@@ -186,7 +186,7 @@ def openalex(doi, pid, d, s):
     if not doi:
         return None
     try:
-        r = s.get(f"https://api.openalex.org/works/doi:{doi}", timeout=12)
+        r = s.get(f"https://api.openalex.org/works/doi:{doi}", timeout=8)
         if r.status_code != 200:
             return None
         u = ((r.json().get("best_oa_location") or {}).get("pdf_url"))
@@ -200,7 +200,7 @@ def fetch_pmc_oa(pmcid, pid, d):
     s = sess()
     u = f"https://www.ncbi.nlm.nih.gov/pmc/utils/oa/oa.fcgi?id={pmcid}"
     try:
-        r = s.get(u, timeout=15)
+        r = s.get(u, timeout=5)
     except Exception as e:
         return None, "throttled", type(e).__name__
     if r.status_code == 403:
@@ -265,7 +265,7 @@ def main():
         thr = {x["pid"] for x in pm if x.get("status") == "throttled"}
         papers = [p for p in papers if str(p["pid"]) not in done]
         papers.sort(key=lambda p: 0 if str(p["pid"]) in thr else 1)
-    papers = papers[:60]
+    papers = papers[: int(os.environ.get('OA_ROUND', 30))]
     d = os.path.join(ROOT, "papers", "oa")
     os.makedirs(d, exist_ok=True)
     os.makedirs(os.path.join(ROOT, "critiques", "_texts"), exist_ok=True)
