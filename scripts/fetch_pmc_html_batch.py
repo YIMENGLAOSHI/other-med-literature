@@ -20,6 +20,7 @@ import re
 import subprocess
 import time
 from datetime import datetime, timezone
+from html import escape as html_escape
 
 from bs4 import BeautifulSoup
 
@@ -54,22 +55,22 @@ def collect_targets():
     """返回 [(school, pid, pmcid, want_doi, title)]，按学校顺序、pid 升序。"""
     out = []
     for school in SCHOOLS:
-        papers = {str(r["pid"]): r for r in
-                  load_jsonl(os.path.join(ROOT, "metadata", f"papers_{school}.jsonl"))}
+        papers = {}
+        for r in load_jsonl(os.path.join(ROOT, "metadata", f"papers_{school}.jsonl")):
+            papers.setdefault(str(r["pid"]), r)
         rows = load_jsonl(os.path.join(ROOT, "metadata", f"oa_manifest_{school}.jsonl"))
-        grouped = {}
+        pm = {}
         for r in rows:
-            grouped.setdefault(str(r["pid"]), []).append(r)
-        for pid in sorted(grouped):
+            if r.get("pmcid"):
+                pm[str(r["pid"])] = r["pmcid"]
+        # 以「OA 标记 + 无实体文件」为准，而不是只看 manifest：未尝试过的篇目也要能进来
+        for pid in sorted(papers):
+            p = papers[pid]
+            if p.get("access") != "oa" and p.get("oa") is not True:
+                continue
             if local_path(pid):
                 continue
-            grp = grouped[pid]
-            pmcid = next((r.get("pmcid") for r in reversed(grp)
-                          if r.get("pmcid")), "")
-            if not pmcid:
-                continue
-            p = papers.get(pid, {})
-            out.append({"school": school, "pid": pid, "pmcid": pmcid,
+            out.append({"school": school, "pid": pid, "pmcid": pm.get(pid, ""),
                         "want_doi": norm_doi(p.get("doi", "")),
                         "title": p.get("title", "")})
     return out
@@ -147,6 +148,62 @@ def fetch_page(pmcid, timeout=25):
     return body, "", url
 
 
+def fetch_bioc(pmcid, pid, timeout=30):
+    """NCBI BioC 开放接口（PMC OA 子集）取正文，页面被反爬挑战时使用。
+
+    返回 (html_bytes, doi, "") 或 (None, "", reason)。不伪造请求头、不绕验证码。
+    """
+    url = f"https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/{pmcid}/unicode"
+    try:
+        p = subprocess.run(["curl", "-sL", "--max-time", str(timeout), "-A", UA, url],
+                           capture_output=True, timeout=timeout + 10)
+        doc = json.loads(p.stdout.decode("utf-8", "ignore"))
+    except Exception:
+        return None, "", "bioc_bad_json"
+    docs = (doc[0].get("documents") if doc else None) or []
+    if not docs:
+        return None, "", "bioc_no_document"
+    doi, parts = "", []
+    for ps in docs[0].get("passages") or []:
+        inf = ps.get("infons") or {}
+        if not doi and inf.get("article-id_doi"):
+            doi = norm_doi(inf.get("article-id_doi"))
+        txt = re.sub(r"\s+", " ", ps.get("text") or "").strip()
+        if not txt:
+            continue
+        typ = (inf.get("type") or "").lower()
+        if typ == "title":
+            parts.append(f"<h1>{html_escape(txt)}</h1>")
+        elif typ == "abstract" or (inf.get("section_type") or "").upper() == "ABSTRACT":
+            parts.append(f"<p class=\"abstract\">{html_escape(txt)}</p>")
+        else:
+            parts.append(f"<p>{html_escape(txt)}</p>")
+    body = "\n".join(parts)
+    if len(re.sub(r"<[^>]+>", "", body)) < 2000:
+        return None, doi, "bioc_body_too_short"
+    out = ("<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
+           f"<meta name=\"citation_doi\" content=\"{doi}\"><meta name=\"pmcid\" content=\"{pmcid}\">"
+           f"<meta name=\"source_channel\" content=\"pmc_bioc\"><title>{pid}</title>"
+           f"</head><body>{body}</body></html>")
+    return out.encode("utf-8"), doi, ""
+
+
+def acquire(pmcid, pid, timeout=40):
+    """取全文：先文章页，页面被挑战/403 时退回 BioC 接口。"""
+    html, st, url = fetch_page(pmcid, timeout=timeout)
+    if html is not None:
+        data, st2, why, doi = extract(html, pmcid, pid)
+        if data is not None:
+            return data, doi, url, "pmc_html"
+        return None, st2, why, ""
+    data, doi, why = fetch_bioc(pmcid, pid)
+    if data is not None:
+        return (data, doi,
+                f"https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_json/{pmcid}/unicode",
+                "pmc_bioc")
+    return None, st, f"{url} | bioc:{why}", ""
+
+
 def extract(html, pmcid, pid):
     sp = BeautifulSoup(html, "html.parser")
     meta = sp.find("meta", attrs={"name": "citation_doi"})
@@ -198,9 +255,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--pids", default="", help="逗号分隔，只重试指定 pid")
     ap.add_argument("--pmcid", default="", help="单篇重试时显式指定已核实的 PMCID")
+    ap.add_argument("--school", default="", help="逗号分隔，只跑指定学校（如 中山医,河北医科）")
     a = ap.parse_args()
 
     targets = collect_targets()
+    if a.school:
+        want = {x.strip() for x in a.school.split(",") if x.strip()}
+        targets = [t for t in targets if t["school"] in want]
     if a.pids:
         only = {x.strip() for x in a.pids.split(",") if x.strip()}
         targets = [t for t in targets if t["pid"] in only]
@@ -225,20 +286,17 @@ def main():
             rec["stale_pmcid"] = pmcid
         pmcid = resolved
         rec["pmcid"] = pmcid
-        html, st, url = fetch_page(pmcid, timeout=40)
-        if html is None:
-            rec.update(status=st, reason=url)
-            print(f"[{i}/{min(len(targets), a.limit)}] {pid} {st}", flush=True)
-            results.append(rec)
-            time.sleep(a.delay)
-            continue
-        data, st2, why, doi = extract(html, pmcid, pid)
+        data, st, why, ch = acquire(pmcid, pid)
         if data is None:
-            rec.update(status=st2, reason=why)
-            print(f"[{i}] {pid} {st2}:{why}", flush=True)
+            rec.update(status=st, reason=why)
+            print(f"[{i}/{min(len(targets), a.limit)}] {pid} {st} {why[:60]}", flush=True)
             results.append(rec)
             time.sleep(a.delay)
             continue
+        doi = ""
+        meta_doc = BeautifulSoup(data, "html.parser").find("meta", attrs={"name": "citation_doi"})
+        if meta_doc and meta_doc.get("content"):
+            doi = norm_doi(meta_doc.get("content"))
         plain = BeautifulSoup(data, "html.parser").get_text(" ", strip=True)
         ok, why = verify(doi, t["want_doi"], plain)
         if not ok:
@@ -256,8 +314,8 @@ def main():
         with open(fp, "wb") as f:
             f.write(data)
         rel = os.path.relpath(fp, ROOT).replace("\\", "/")
-        rec.update(status="ok", reason="", channel="pmc_html", path=rel,
-                   doi=doi, bytes=len(data), src=url, checked_date=CHECKED)
+        rec.update(status="ok", reason="", channel=ch, path=rel,
+                   doi=doi, bytes=len(data), src=why, checked_date=CHECKED)
         # 追加到 manifest，保留历史行（口径：pid 去重）
         mf = os.path.join(ROOT, "metadata", f"oa_manifest_{t['school']}.jsonl")
         with open(mf, "a", encoding="utf-8") as f:
@@ -274,13 +332,16 @@ def main():
     ok = sum(r["status"] == "ok" for r in results)
     from collections import Counter
     c = Counter(r["status"] for r in results)
-    md = ["# PMC HTML 通道第二轮（正文页）", "",
+    chc = Counter(r.get("channel", "") for r in results if r["status"] == "ok")
+    md = ["# PMC 正文通道轮次（文章页 / BioC）", "",
           f"- 时间：{CHECKED}",
-          f"- 目标：{len(targets)} 篇（manifest 中无实体文件；PMCID 按 DOI 重新反查）",
+          f"- 目标：{len(targets)} 篇（OA 标记为真但仓内无实体文件；PMCID 按 DOI 重新反查）",
           f"- 本轮处理：{len(results)} 篇；成功 {ok} 篇",
+          "- 成功按通道：" + ("、".join(f"{k} {v}" for k, v in sorted(chc.items())) or "无"),
           "- 失败分类：" + "、".join(f"{k} {v}" for k, v in sorted(c.items()) if k != "ok"),
-          "- 通道：`https://pmc.ncbi.nlm.nih.gov/articles/<PMCID>/` 服务端正文；",
-          "  只用页面 `citation_doi` 与正文 DOI 回验，不伪造 Referer/Cookie，不绕验证码。",
+          "- 通道：文章页 `https://pmc.ncbi.nlm.nih.gov/articles/<PMCID>/`；被反爬挑战时退回",
+          "  NCBI BioC 开放接口（PMC OA 子集）取同一篇正文，记 `source_channel=pmc_bioc`。",
+          "  只用页面 `citation_doi` / BioC `article-id_doi` 回验，不伪造 Referer/Cookie，不绕验证码。",
           "- 明细：`reports/pmc_html_doi_resolved.json`", "", "DeepSeek", ""]
     mp = os.path.join(ROOT, "reports", "pmc_html_doi_resolved.md")
     with open(mp, "w", encoding="utf-8") as f:
