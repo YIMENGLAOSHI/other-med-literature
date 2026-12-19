@@ -1,0 +1,4241 @@
+PID: 38531854
+TITLE: Precise prediction of phase-separation key residues by machine learning.
+AUTHOR: 魏超
+UNIT: 中山大学中山医学院 / 组织胚胎学教研室
+JOURNAL: Nature communications ()
+DOI: 10.1038/s41467-024-46901-9
+SOURCE: pdf
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+Precise prediction of phase-separation key
+residues by machine learning
+Received: 2 January 2024
+Accepted: 13 March 2024
+
+1234567890():,;
+
+1234567890():,;
+
+Check for updates
+
+Jun Sun1,2,3,4,5,9, Jiale Qu3,4,5,9, Cai Zhao3,4,5,9, Xinyao Zhang3,4,5, Xinyu Liu3,4,5,
+Jia Wang3,4,5,6, Chao Wei3,4,5, Xinyi Liu3,4,5, Mulan Wang3,4,5,
+Pengguihang Zeng3,4,5, Xiuxiao Tang3,4,5, Xiaoru Ling3,4,5, Li Qing3,4,5,
+Shaoshuai Jiang3,4,5, Jiahao Chen3,4,5, Tara S. R. Chen7, Yalan Kuang1,2,
+Jinhang Gao1,2, Xiaoxi Zeng1,2, Dongfeng Huang7, Yong Yuan1,2 , Lili Fan 8 ,
+Haopeng Yu1,2 & Junjun Ding 1,2,3,4,5,7
+
+Understanding intracellular phase separation is crucial for deciphering transcriptional control, cell fate transitions, and disease mechanisms. However, the
+key residues, which impact phase separation the most for protein phase
+separation function have remained elusive. We develop PSPHunter, which can
+precisely predict these key residues based on machine learning scheme. In vivo
+and in vitro validations demonstrate that truncating just 6 key residues in
+GATA3 disrupts phase separation, enhancing tumor cell migration and inhibiting growth. Glycine and its motifs are enriched in spacer and key residues,
+as revealed by our comprehensive analysis. PSPHunter identiﬁes nearly 80% of
+disease-associated phase-separating proteins, with frequent mutated pathological residues like glycine and proline often residing in these key residues.
+PSPHunter thus emerges as a crucial tool to uncover key residues, facilitating
+insights into phase separation mechanisms governing transcriptional control,
+cell fate transitions, and disease development.
+
+Liquid-liquid phase separation (LLPS) is one of the most important
+biophysical mechanisms mediating the formation of membraneless
+compartments from macromolecules, such as proteins and nucleic
+acids1. Over the past decade, LLPS of biomolecules has been established as a unifying physical mechanism underlying transcriptional
+control2–4, autophagy5, chromatin formation6,7 and chromatin structure organization8–10. While certain sequence features of proteins, such
+as modular interacting domain and low complexity sequences, that
+promote LLPS have been well studied, how small subset of amino acids
+
+are quantitatively encoded to contribute to phase separation remains
+largely unknown11–13, which limits the functional study of phase
+separation.
+At present, the investigation of phase separation functionalities
+involves altering core regions or residues. Considering the strong
+correlation between the intrinsically disordered regions (IDRs) of
+phase-separating proteins and their phase separation capacity14,15,
+truncating IDRs can disrupt protein phase separation16–19. Additionally,
+substitutions within charged or multivalent interaction centers,
+
+1
+
+Department of Thoracic Surgery and West China Biomedical Big Data Center, West China Hospital, Sichuan University, Chengdu 610041, China. 2Med-X
+Center for Informatics, Sichuan University, Chengdu 610041, China. 3RNA Biomedical Institute, Sun Yat-sen Memorial Hospital, Zhongshan School of
+Medicine, Sun Yat-sen University, Guangzhou, Guangdong, China. 4Advanced Medical Technology Center, The First Afﬁliated Hospital, Zhongshan School of
+Medicine, Sun Yat-sen University, Guangzhou, Guangdong, China. 5Center for Stem Cell Biology and Tissue Engineering, Key Laboratory for Stem Cells and
+Tissue Engineering, Ministry of Education, Zhongshan School of Medicine, Sun Yat-sen University, Guangzhou, Guangdong, China. 6GMU-GIBH Joint School
+of Life Sciences, Guangzhou Medical University, Guangzhou 511436, China. 7Department of Rehabilitation Medicine, The Seventh Afﬁliated Hospital, Sun YatSen University, Shenzhen, Guangdong 518107, China. 8Guangzhou Key Laboratory of Formula-Pattern of Traditional Chinese Medicine, School of Traditional
+Chinese Medicine, Jinan University, Guangzhou, Guangdong, China. 9These authors contributed equally: Jun Sun, Jiale Qu, Cai Zhao.
+e-mail: [email-redacted]; [email-redacted]; [email-redacted]; [email-redacted]
+
+Nature Communications | (2024)15:2662
+
+1
+
+Article
+prevalent in IDRs20–27 (such as replacing them with amino acids like
+alanine), can inﬂuence protein phase separation dynamics28,29. However, these alterations often encompass sizable protein fragments or
+multiple residues, inevitably impacting not only their phase separation
+properties but also their non-phase separation functions. Thus, the
+identiﬁcation of ‘key residues’ becomes imperative – residues that,
+with minimal alteration, exert maximal inﬂuence on phase separation
+dynamics, enabling precise modulation while minimizing disruption to
+non-phase separation functionalities.
+Several diseases, including neurodegenerative disorders, skin
+diseases, syndactyly syndrome and cancers, are associated with phase
+separation30–35, although the exact mechanisms are unknown. Since
+pathological mutations can perturb phase separation, the latter can be
+a useful biomarker of diseases with complex genetic basis36. However,
+without quantifying the contribution of speciﬁc amino acids within the
+small subset (key residues) to phase separation, it is challenging to
+screen the core mutations affecting phase separation from numerous
+clinical mutations. Therefore, it is necessary to identify pathological
+mutations within key residues that can impact phase separation.
+To this end, we developed Phase-Separating Protein Hunter
+(PSPHunter), a machine-learning algorithm that can predict phaseseparating proteins and identify key residues by integrating the protein sequences and functional features from existing resources of
+phase-separating proteins. This tool was further used to quantify the
+impact of disease-related mutations on phase separation and provide
+an analytical framework to dissect the relationship between phase
+separation and diseases.
+
+Results
+Establishment of PSPHunter for predicting phase-separating
+proteins
+To identify essential key residues for studying phase separation functions and related disease mechanisms, we initially established
+PSPHunter, a machine learning algorithm for predicting phaseseparating proteins (Fig. 1a). We systematically constructed eight distinct datasets, each designed to meet speciﬁc criteria, detailed extensively in Supplementary Fig. 1a, b, Supplementary Table 1, and the
+Methods section. These datasets encompassed training sets integrating mixed-species data namely MixPS237 and MixPS488. Additionally,
+we compiled human-speciﬁc phase-separating proteins from four
+public databases (PhaSepDB37, LLPSDB38, DrLLPS39, PhaSePro40) and
+relevant literature sources (Supplementary Fig. 1a). This curation effort
+culminated in the compilation of a set comprising 167 human phaseseparating proteins (hPS167).
+In order to extract more comprehensive features, we collected
+both sequence and functional features that might be attributed to
+phase separation (Supplementary Fig. 1b, c). Given the prominence of
+the sticker-spacer model as a representative phase separation
+mechanism41, we incorporated word2vec feature during the design of
+sequence attributes. The word2vec feature quantiﬁes the combinations of short sequence segments within protein sequences, analogous
+to how words encode meaning in human language. We believe that
+word2vec features can encode the grammar of phase separation due to
+their exceptional performance in predicting protein phase-separating
+capacity (Fig. 1b). We also introduced Position-Speciﬁc Scoring Matrix
+(PSSM) and Hidden Markov Model (HMM) features to capture protein
+evolutionary traits, projected secondary structure, and accessible
+residues with relative solvent accessibility for structural insights.
+Alongside, our methodology encompassed functional traits, spanning
+modiﬁcations, mutations, network properties, protein abundance, and
+other pertinent characteristics (Supplementary Fig. 1c).
+Regarding the sequence features, the phase-separating proteins
+are larger, and have more post-translational modiﬁcation sites, along
+with larger IDR, RNA and DNA binding regions compared to the
+non–phase-separating proteins (Supplementary Fig. 1d). In addition,
+
+Nature Communications | (2024)15:2662
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+the phase-separating proteins also have a higher proportion of glycine
+and proline residues as opposed to hydrophobic residues (Supplementary Fig. 1d). In terms of functional features, phase-separating
+proteins are more abundant, have more evolutionarily conserved
+features, and have important network characteristics (Supplementary
+Fig. 1e). Notably, individual functional features demonstrate predictive
+capabilities (Supplementary Fig. 1g). This aligns with our feature
+importance analysis, which highlights the pivotal roles of network
+properties such as protein closeness in the protein-protein interaction
+network and phosphorylation levels in protein post-translational
+modiﬁcations in the classiﬁcation process (Supplementary Fig. 1i).
+Further analysis of feature correlations reveals a marked internal correlation between sequence and functional features compared to their
+intercorrelations (Supplementary Fig. 1h).
+By integrating all 123 sequence-based and functional attributes,
+their mutual complementarity signiﬁcantly enhances the classiﬁcation
+performance in predicting phase-separating proteins (Fig. 1b, Supplementary Table 2, Supplementary Table 3). Moreover, based on the
+insights gained from feature importance analysis, we found that the
+top 60 ranked features yielded comparable results to using the complete feature set (Fig. 1c). Subsequently, we employed this featureselected model to predict all human-reviewed proteins, and remarkably, the resulting predictions exhibited strong agreement with those
+generated using the full feature set (Supplementary Fig. 1j, k), underscoring the robustness of our methodology.
+Additionally, we conducted a comprehensive systematic assessment involving varying data sizes with different levels of redundancy
+(sequence similarity below 30%, 60%, 90%), diverse feature integration
+strategies (two-layer stacking, averaging probabilities from different
+sub-classiﬁers, direct combination of all features), and multiple
+machine learning methods (support vector machine, naïve Bayesian
+classiﬁer, neural network, random forest, light gradient boosting
+machine, and extreme gradient boosting) for model construction
+(Fig. 1d and Supplementary Fig. 2a–c). Ultimately, we adopted an
+approach that maintains sequence similarity among samples in the
+training set below 30%, directly integrates sequence and functional
+attributes, selects the top 60 importance-ranked features, and utilizes
+the random forest algorithm to characterize our ﬁnal predictive
+performance.
+In comparison with other prediction models on Independent_Test_III_hPS167, PSPHunter demonstrates advantages in the
+prediction of phase-separating proteins by integrating multifaceted
+information (Fig. 1e, Supplementary Fig. 2d and Supplementary
+Table 4). The robustness of the PSPHunter algorithm is also evident in
+the mixed-species training datasets MixPS237 and MixPS488 (Supplementary Table 5). Despite the dataset expansion and the incorporation of mixed-species information, PSPHunter’s predictive
+capabilities show minimal impact. When extending predictions to the
+entire proteome, 70% of phase-separating proteins are successfully
+replicated (Supplementary Fig. 2e, f). Additionally, the model’s predictive scores exhibit a notably high correlation (hPS167 vs MixPS488:
+PCC = 0.774; hPS167 vs MixPS237: PCC = 0.701; Supplementary
+Fig. 2g). These ﬁndings collectively underline PSPHunter’s strength in
+predicting phase-separating proteins and its robustness across diverse
+datasets.
+
+PSPHunter can predict reliable phase-separating proteome
+To assess the phase separation capacity of all human proteins, we
+introduced the PSPHunter score, which is derived from PSPHunter’s
+phase-separating proteins prediction model. To validate the credibility
+of the PSPHunter score, we computed its distribution within four-tier
+protein datasets and observed that the ranking correlated consistently
+with weighted experimental evidence42 (Fig. 1f). Compared to random
+proteins, typical phase-separating proteins such as processing bodies,
+stress granules, disordered proteins and RNA-binding proteins had a
+2
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+a
+Prediction of key residues
+
+PSPHunter establishing
+
+WT
+M1
+M2
+M3
+...
+Mn
+
+PSPHunter
+score
+
+CH 3
+
+PSPHunter
+
+Machine
+learning
+
+P
+
+P
+
+Mo
+
+PSPHunter score
+
+Feature
+extraction
+
+Prediction of
+Phase-separating
+proteins
+
+tif
+
+Sequence
+features
+
+Functional
+features
+Validation
+
+0.9
+
+0.8
+
+0.7
+Sequence features
+
+Functional features
+
+Disease
+proteins
+PSPHunter
+
+2. Phase separation landscape
+of pathogenic mutations
+
+Key residues
+
+Mutations
+
+impact
+phase
+
+Mutation in
+key residues
+
+3 4 .. n
+1 2
+M M M M . M
+
+* n.s. n.s. n.s.
+0.95
+
+0.90
+
+0.85
+
+f
+
+Comparison of different predictors
+
+0.50
+
+0.00
+
+0.25
+
+catGRANULE(0.803)
+PSPred(0.792)
+CRAPome(0.784)
+PScore(0.773)
+RY(0.624)
+DDX4(0.610)
+PLAAC(0.606)
+LARK(0.526)
+
+0.50
+
+0.75
+
+al
+
+0.5
+
+0.5
+●
+●
+●
+●
+●
+●
+●
+●
+
+0.0
+tier1
+
+tier2
+
+tier3
+
+0.0
+
+tier4
+
+SG
+
+Phase capacity
+
+1.00
+
+dy
+
+o
+Pb
+
+Relative evidence weight (Youn,2019)
+
+h
+
+i
+Cutoff = 0.82
+
+PSProteome = 898
+0.99
+
+Di
+
+sP
+
+ro
+
+t
+
+RB
+
+P
+Ra
+
+nd
+
+om
+
+j
+60
+
+PbodyStressGranule
+
+non-PSProteome = 898
+
+PSPHunter
+
+PhaSePred
+
+B-isox
+
+0.5
+
+Density
+
+1
+
+Specificity
+
+Density
+
+2
+
+rk
+
+**** **** ****
+
+False positive rate
+
+1.0
+
+M ian M ost est
+SV yes tGB bo for
+h
+G
+Ba Lig X dom
+e
+n
+ïv
+a
+Ra
+n
+
+wo
+
+1.0
+PSPHunter score
+
+PSPHunter score
+
+True positive rate
+
+0.75
+
+ur
+
+t
+ne
+
+n.s.
+
+****
+
+1.0
+
+0.00
+
+0.6
+
+g
+***
+
+PSPHunter(0.936)
+MaGS(0.886)
+PhasePred(0.877)
+
+0.8
+
+No. of features selected
+Ne
+
+*
+
+****
+
+1.0
+
+5 10 15 20 25 30 40 60 80 100 All
+
+1.00
+
+0.25
+
+Comparison of
+different ML methods
+
+d
+
+Feature selection
+
+n n ite e c eq re un ies
+M on
+io io
+u
+t
+v
+PT tati
+sit vat al s 2 eS at eF er
+po ser ion ord erg eFe erg rop ut& nno
+m
+t
+M a
+W M rg
+M kp
+n
+e
+Co Co unc
+in
+or
+M
+te
+AA Evo dF
+tw
+ro
+e
+e
+r
+P
+N
+P
+
+e
+
+1. Phase sepratation landscape
+of disease proteins
+
+...
+
+c
+
+Performance of different features
+
+Performance of model (AUC)
+
+Performance of model (AUC)
+
+b
+
+Applications in disease research
+
+Input sequence
+(Wild/Mutant)
+
+Evaluation
+
+Performance of model (AUC)
+
+Known
+phase separation
+proteins(hPS167)
+
+0.0
+1.0 0.82 0.5
+0.0
+PSPHunter score
+
+40
+
+236
+
+Random
+
+127
+
+476
+
+397
+1667
+138
+
+20
+
+2645
+0
+
+34%
+
+0
+1.00
+
+0.82
+
+0.50
+PSPHunter score
+
+0.25
+
+0.00
+
+signiﬁcantly higher capacity of phase separation as per the algorithm
+(Fig. 1g). All these results indicated that PSPHunter score can be used
+for identify potential phase-separating proteins.
+To gain a more reliable phase-separating proteome (PSProteome), we optimized the threshold of PSPHunter score by independent testing (Fig. 1h). The results suggested that a PSPHunter
+score cutoff of 0.82 was proper, as its corresponding speciﬁcity was
+
+Nature Communications | (2024)15:2662
+
+0
+
+20
+
+78%
+
+80
+
+PSPredictor
+
+Overlap with ref set(%)
+
+0.99. Then, a total of 898 phase-separating proteins were screen out,
+constituting the PSProteome, out of which 747 were newly predicted
+(Supplementary Data File 1). In addition, 78% of the RNA granules
+identiﬁed by the b-isox method43 was covered by the PSProteome
+(Figs. 1i) and 73.5% of the PSProteome was reproduced by
+PhaSePred44 and PSPredictor45 (Fig. 1j and Supplementary Fig. 2h).
+Functional analysis showed that the PSProteome is enriched in phase
+3
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+Fig. 1 | Establishment of PSPHunter for predicting phase-separating proteins.
+a Scheme of the research route and methods. PSPHunter incorporates sequence
+and functional features for phase-separating protein prediction and key residue
+identiﬁcation, enabling exploration of the link between phase separation and diseases. b Feature performance comparison: Sequence and functional features (cyan
+and blue, respectively) are compared. Combining these features signiﬁcantly
+improves prediction accuracy (n = 100 datasets). c Model performance evaluation
+based on feature importance (n = 100 datasets), considering varying numbers of
+selected features. d Violin plots comparing the performance among different
+machine learning methods (n = 100 datasets), including support vector machine
+(SVM), naïve Bayesian classiﬁer (NB), neural network (NN), random forest (RF), light
+gradient boosting machine (LightGBM), and extreme gradient boosting (XGBoost).
+e Comparison of PSPHunter with other representative phase-separating protein
+predictors. We randomly extracted 30% of data from the positive samples, and an
+equally sized set of negative samples was selected to form the independent test
+dataset. Employing this selection strategy, we created 100 distinct independent
+
+test sets. The ﬁnal evaluation represents the average performance across all sets.
+f Violin plots illustrating PSPHunter scores of four-tier protein datasets ranked
+based on weighted experimental evidence according to Youn et al., tier1 = 367,
+tier2 = 473, tier3 = 426, tier4 = 3111. g PSPHunter score distribution in different
+phase separation-related datasets, processing bodies and stress granules (from
+Wikipedia, n = 591), disordered proteins (from DisProt, n = 568), and RNA binding
+proteins (from EuRBPDB, n = 1784). h PSPHunter scores in the proteome: Candidate
+phase-separating proteins (PSProteome, red) and non-phase-separating proteins
+(blue) are identiﬁed based on a sequence identity cutoff (n = 898 each). i Overlap
+with reference datasets: Overlap between the PSProteome and datasets identiﬁed
+by the b-isox method (red) and processing bodies/stress granules (cyan) is shown.
+j Overlap between the PSProteome and the latest two-phase separation predictors.
+Note: All statistical tests used one-sided Wilcoxon tests. Signiﬁcance levels are:
+*P < 0.05, **P < 0.01, ***P < 0.001, ****P < 0.0001 (n.s. = not signiﬁcant). Boxplots
+represent the interquartile range (IQR) from Q1 to Q3, with the median as the
+middle line. Whiskers extend up to 1.5 times the IQR. Outliers are not shown.
+
+separation-related processes such as RNA processing and
+regulation29,46 (Supplementary Fig. 2i).
+To further benchmark PSPHunter’s ability to predict phaseseparating proteins, we established three independent test sets,
+including mixed-species, human and non-human datasets. Benchmarking results demonstrate that our model exhibits better performance in the human dataset and yields good performance in
+previously unseen datasets from other species (Fig. 2a and Supplementary Table 6). Moreover, we performed in vitro and in vivo
+experiments to test our prediction results, by using both ﬂuorescence
+labeling and ﬂuorescence recovery after photobleaching (FRAP). We
+selected a benchmark dataset comprising 12 proteins with the highest
+PSPHunter scores (potential new phase-separating candidates within
+PSProteome), along with 5 proteins with the lowest scores (non-phaseseparating protein contrasts) as contrast (Supplementary Data File 1).
+The candidate phase-separating proteins formed green puncta in vitro,
+and FRAP was consistent with their dynamic nature (Fig. 2b, c and
+Supplementary Fig. 3a, d). In contrast, the non-phase-separating
+formed irregular shapes and the ﬂuorescence was difﬁcult to recover
+after photobleaching. Similar phenomena were observed in the in vivo
+experiments as well (Fig. 2b, d and Supplementary Fig. 3b, d). In
+addition, we also observed phase separation fusion events both in vitro
+and in vivo for the newly identiﬁed phase-separating proteins (Supplementary Fig. 3c). Thus, all the selected 12 predicted phaseseparating proteins behave as liquid droplets. Again, quantiﬁcation
+experiments (Fig. 2e) and correlation analysis (Fig. 2f) demonstrate
+that PSPHunter accurately measures the phase separation capacity of
+proteins.
+Taken together, the above results demonstrate that the PSPHunter score can effectively characterize the phase separation capacity of
+proteins. PSPHunter, in turn, provides a reliable landscape of phaseseparating proteome.
+
+acid by introducing a sliding-window strategy (Fig. 3a, Supplementary
+Fig. 4a). The full-length proteins were sequentially truncated, and
+PSPHunter was employed to compute the phase-separation capacity
+for each residue-deleted protein. Lower scores indicated a greater
+inﬂuence of the residue on phase separation. We identiﬁed the residues that exhibited the most substantial change in phase separation
+capacity upon truncation as the key residues (see the ‘Methods’ section
+for detailed information). Finally, the contribution of all residues to
+phase separation was globally scanned, and the consecutive key residues that formed valleys were considered as key regions (Fig. 3a).
+To validate the reliability of PSPHunter in predicting key residues of phase-separating proteins, we compared the key regions
+identiﬁed by PSPHunter with known phase-separating regions
+sourced and benchmarked from the PhaSePro database (https://
+phasepro.elte.hu)40 (Fig. 3b, Supplementary Data File 2). PSPHunter
+reproduced 105 out of 144 known phase-separating regions (Fig. 3b).
+In comparison to random fragments, the key regions identiﬁed by
+PSPHunter were notably closer to the known phase-separation
+regions (Fig. 3c). Yang et al. reported that the intrinsically disordered regions (NTF2) and RNA-binding domain (RRM) of G3BP1
+contribute to its phase separation capacity52. The PSPHunter prediction not only reproduced these speciﬁc regions but also narrowed
+them into a few residues, which may provide greater insights into
+how speciﬁc amino acids affect phase separation. Furthermore, we
+were able to demonstrate that coiled-coil (CC) region of YAP53,
+glycine-rich region of TDP4317, the linker connecting the ﬁrst two SH3
+domains of NCK154, SH3 domain of GRB255, and low-complexity
+domain of FMRP56 were the key regions of the respective proteins,
+which was consistent with previous studies (Fig. 3d and Supplementary Fig. 4b). Identiﬁcation of the ﬁne key regions of other typical
+phase-separating proteins can improve our understanding of their
+role in phase separation (Supplementary Fig. 4b). Collectively, it
+provides a continuous score for each amino acid, PSPHunter can
+identify the key residues for phase separation.
+
+PSPHunter can accurately predict key residues of phaseseparating proteins
+Precision manipulation of phase separation is essential to understand
+its role in transcriptional control2–4, cell fate transitions9,10, and disease
+development15,32–34,47–50. Therefore, it is crucial to identify the speciﬁc
+subset of amino acids exerting the most pronounced inﬂuence on
+phase separation, a classiﬁcation termed herein as ‘key residues’. Disrupting these residues can impact fundamental properties of protein
+phase separation, including the condensates’ liquid-like behavior and
+saturation concentration. Amino acid sequences embed the phase
+separation-related features13,26,51, suggesting that perturbing the
+sequence composition could reveal these key residues.
+To systematically screen key residues, we design features to
+enhance PSPHunter’s sensitivity to variations in amino acid sequences.
+Then we aimed to study the phase separation inﬂuence of each amino
+
+Nature Communications | (2024)15:2662
+
+Key residues predict by PSPHunter can be used for precise
+manipulation of phase separation
+To further experimentally conﬁrm whether the predicted key residues
+can indeed manipulate phase separation, we also designed non-key
+residues based on the hypothesis that truncation of the key residues
+rather than the non-key residues would impair phase separation
+(Fig. 3e and Supplementary Fig. 4d, e). FRAP analysis demonstrated
+that truncation of the non-key residues of GATA3 (88–93 aa, MutControl) had little effect on phase separation, while that of only six key
+residues of GATA3 (322–327 aa, Mut-Key) signiﬁcantly reduced the
+dynamic behavior of the corresponding puncta both in vitro and
+in vivo, along with the decrease in the number of GATA3 puncta
+(Fig. 3f–i). Additionally, we conducted an assessment of the saturation
+4
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+a
+Model
+
+Dataset
+
+ACC
+
+MCC
+
+AUC
+
+Independent_Test_I_MixPS488
+
+0.849
+
+0.819
+
+0.833
+
+0.830
+
+0.662
+
+0.911
+
+Training_II_MixPS237 Independent_Test_II_MixPS237
+
+0.851
+
+0.836
+
+0.842
+
+0.840
+
+0.683
+
+0.905
+
+Training_III_hPS167
+
+0.854
+
+0.868
+
+0.857
+
+0.861
+
+0.725
+
+0.933
+
+Training_I_MixPS488
+
+b
+
+Recall
+
+Independent_Test_III_hPS167
+
+Precision F1 score
+
+Experimental validation of PSProteome
+
+Experimental validation of non-PSProteome
+
+FA98A
+(Prob = 0.94)
+
+ZN281
+(Prob = 0.91)
+
+G3BP2
+(Prob = 0.96)
+
+HNRPQ
+(Prob = 0.98)
+
+ALG1
+(Prob = 0.01)
+
+C560
+(Prob = 0.02)
+
+RAMP1
+(Prob = 0.01)
+
+10 μm
+
+10 μm
+
+10 μm
+
+10 μm
+
+10 μm
+
+5 μm
+
+10 μm
+
+5 μm
+
+10 μm
+
+10 μm
+
+10 μm
+
+10 μm
+
+5 μm
+
+5 μm
+
+5 μm
+
+10 μm
+
+in vivo
+
+in vitro
+
+DDX5
+(Prob = 0.97)
+
+c
+
+DDX5
+
+FA98A
+
+ZN281
+
+G3BP2
+
+HNRPQ
+
+ALG1
+
+C560
+
+RAMP1
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+1 μm
+
+50 μm
+
+50 μm
+
+1 μm
+
+25 μm
+
+5 μm
+
+10 μm
+
+5 μm
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 40”
+
+Bleach 174”
+
+Bleach 300”
+
+Bleach 40”
+
+Bleach 40”
+
+Bleach 182”
+
+Bleach 180”
+
+Bleach 128”
+
+Relative intensity
+
+in vitro
+
+Bleach 0”
+
+1.0
+
+1.0
+
+0.9
+
+1.0
+
+1.0
+
+1.0
+ALG1
+Ref
+
+0.9
+
+0.6
+
+0.5
+
+0.3
+
+DDX5
+Ref
+
+0.0
+0
+
+50
+
+FA98A
+Ref
+
+0.0
+
+100
+
+0
+
+Time (s)
+
+d
+
+100
+
+0.5
+
+0.3
+
+0.5
+
+ZN281
+Ref
+
+200
+
+100
+
+Time (s)
+
+0.5
+
+300
+
+0
+
+Time (s)
+
+50
+
+100
+
+100
+
+Time (s)
+
+0.5
+
+0.4
+
+HNRPQ
+Ref
+
+G3BP2
+Ref
+
+C560
+Ref
+
+0.0
+
+300
+
+0
+
+100
+
+Time (s)
+
+RAMP1
+Ref
+
+0.8
+
+200
+
+50
+
+Time (s)
+
+0.0
+
+150
+
+0
+
+50
+
+Time (s)
+
+100
+
+Time (s)
+
+DDX5
+
+FA98A
+
+ZN281
+
+G3BP2
+
+HNRPQ
+
+ALG1
+
+C560
+
+RAMP1
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+Pre-bleach
+
+2 μm
+
+5 μm
+
+5 μm
+
+5 μm
+
+5 μm
+
+2 μm
+
+5 μm
+
+5 μm
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 49”
+
+Bleach 50”
+
+Bleach 12”
+
+Bleach 32”
+
+Bleach 65”
+
+Bleach 126”
+
+Bleach 158”
+
+Bleach 121”
+
+1.0
+
+1.0
+
+0
+
+50
+
+e
+
+0.5
+ZN281
+Ref
+
+FA98A
+Ref
+
+0.3
+
+100
+
+1.0
+
+0.5
+G3BP2
+Ref
+
+0.5
+
+0.5
+
+C560
+Ref
+
+0.5
+
+0.0
+0
+
+0
+
+25 50 75
+
+Time (s)
+
+in vitro
+
+60
+
+100
+
+0
+
+50 100 150
+
+Time (s)
+
+in vivo
+
+40
+
+0
+D
+D
+X
+FA 5
+98
+ZN A
+28
+G 1
+3B
+H P2
+N
+R
+PQ
+AL
+G
+1
+C
+5
+R 60
+AM
+P1
+
+20
+
+0
+
+concentration for different GATA3 mutants. The truncation of key
+residues within GATA3 necessitates relatively higher concentrations to
+form phase separation. Under these elevated concentration conditions, the observed puncta formation is comparatively diminished
+(Supplementary Fig. 4f, g). These GATA3 outcomes collectively illustrate that key residues play an important role in the capacity of protein
+phase separation. Furthermore, the PSPHunter algorithm was applied
+
+Nature Communications | (2024)15:2662
+
+0
+
+50 100 150
+
+0.0
+0
+
+Time (s)
+
+f
+
+50
+
+100
+
+0
+
+60
+
+p value=0.0001
+R=0.964
+
+Time (s)
+
+HNRPQ
+DDX5
+G3BP2
+
+p value=0.04
+R=0.718
+
+1
+MP
+
+RA C560
+ALG1
+0
+0.00
+0.50
+
+0
+
+50 100 150
+
+Time (s)
+in vivo
+
+1
+28
+ZN 98A
+FA
+
+20
+
+120
+
+Time (s)
+in vitro
+
+40
+
+D
+D
+X
+FA 5
+98
+ZN A
+28
+G 1
+3B
+H P2
+N
+R
+PQ
+AL
+G
+1
+C
+5
+R 60
+AM
+P1
+
+20
+
+No. of average
+puncta per cell
+
+60
+
+40
+
+50
+
+Time (s)
+
+RAMP1
+Ref
+
+0.5
+
+HNRPQ
+Ref
+
+1.00
+
+PSPHunter score
+
+No. of average
+puncta per cell
+
+DDX5
+Ref
+
+0.0
+
+1.0
+
+1.0
+
+1.0
+
+ALG1
+Ref
+
+0.6
+
+0.5
+
+Time (s)
+
+No. of puncta
+
+1.0
+
+0.9
+
+No. of puncta
+
+Relative intensity
+
+in vivo
+
+Bleach 0”
+
+40
+
+G3BP2
+DDX5
+
+A
+98
+FA
+HNRPQ
+1
+P
+M
+ZN281
+RA C560
+ALG1
+0
+0.00
+0.50
+1.00
+
+20
+
+PSPHunter score
+
+successfully to predict the key residues of the core pluripotency factor
+OCT49 (truncated 3 residues), SOX2 (truncated 6 residues, Supplementary Fig. 4c, d) and the PcG family protein RYBP10 (truncated 21
+residues) in our recent studies.
+In summary, these ﬁndings collectively illustrate that PSPHunter is
+capable of identifying residues for precise manipulation of phase
+separation.
+5
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+Fig. 2 | PSPHunter can predict reliable phase-separating proteome. a Evaluation
+of PSPHunter model performance across different independent test sets. Among
+these, ‘Independent_Test_I’ and ‘Independent_Test_II’ represent test sets comprising a mixture of species sourced from ‘MixPS488’ and ‘MixPS237’, respectively.
+Additionally, ‘Independent_Test_III’ encompasses a human-speciﬁc dataset
+obtained from ‘hPS167’. For further details, refer to the methodology section.
+b in vitro and in vivo validation of potential phase-separating proteins. Red denotes
+top-ranked proteins with high PSPHunter scores, indicating their potential as
+phase-separating proteins, while blue denotes bottom-ranked proteins with low
+PSPHunter scores, serving as negative controls. c, d in vitro (c) and in vivo (d) FRAP
+analysis of potential phase- separating proteins. For each protein, we quenched
+
+three spots for statistical analysis of droplet properties (The error bars represent
+the standard deviation). The droplets formed by potential phase-separating proteins exhibit rapid recovery from photobleaching, while the negative controls
+display limited recovery. e Quantiﬁcation of puncta for potential phase-separating
+and non-phase-separating proteins in vitro and in vivo, n = 3, the boxplots were
+drawn from lower quartile (Q1) to upper quartile (Q3), with the middle line
+denoting the median, whiskers with maximum 1.5 interquartile range (IQR) and
+outliers were not indicated. f Correlation between PSPHunter scores and the
+number of puncta in vitro and in vivo experiments, Pearson’s product-moment
+correlation coefﬁcient, two-sided.
+
+Glycine and its motifs are enriched in spacer and key residues
+
+Taken together, we systematically explored key residues within
+phase-separating proteins, revealing the signiﬁcance of glycine and
+proline as spacers and their role in promoting protein phase separation (Fig. 4k) and PSPHunter’s approach uncovered a wider spectrum
+of phase-separation mechanisms among key residues.
+
+To discover the characteristics of key residues, we constructed the
+phase-separating key residues landscape in human PSProteome
+(Fig. 4a). We found that the majority of phase-separating proteins
+contain 3–4 key regions ranging from 21 to 115 amino acids (Fig. 4b and
+Supplementary Fig. 5a), and are more likely to localize in IDRs (Fig. 4c)
+rather than nucleic acid-binding regions (usually folded domains).
+However, nearly one-third of key residues were predicted to be in the
+nucleic acid-binding domains, which possess limited independent
+phase separation capacity (Fig. 4c, d). This observation highlights the
+fact that both disordered and folded domains contribute to phase
+separation57.
+Previous studies have highlighted the relevance of speciﬁc amino
+acids to phase separation, including the enrichment of glycine (G) and
+proline (P) in phase-separating proteins58–61, along with the crucial role
+played by aromatic amino acids in the typical spacer-sticker model41,62.
+To systematically explore the impact of amino acid enrichment on the
+formation of liquid-phase structures, we evaluated the prevalence of
+20 amino acids within key residues. Our ﬁndings conﬁrmed the
+enrichment of GP (Fig. 4e, f). Both G and P amino acids predominantly
+serve as spacers63, and they are relatively more abundant in phaseseparating proteins (Fig. 4h and Supplementary Fig. 5c). These spacers
+are typically found in the intrinsically disordered regions (IDRs) rather
+than in the folded regions of phase-separating proteins to facilitate
+droplet mobility14,64, which align with our observation (Fig. 4h).
+Earlier research has also elucidated the inﬂuence of speciﬁc amino
+acid motifs within the spacer-sticker model12. In our investigation, we
+observed the presence of G motifs in both phase-separating proteins
+and key residues (Fig. 4g and Supplementary Fig. 5b), likely due to the
+proximity of spacers (Fig. 4j and Supplementary Fig. 5h). However, we
+did not detect polyP motifs in key residues. This difference may be
+attributed to the unique properties of proline in protein structure and
+other relevant factors. Proline exhibits unique structural features58,65
+within phase-separating proteins, hindering the formation of conventional secondary structures. Over 80% of proline residues are located
+in the coil regions of secondary structures (Supplementary Fig. 5d). In
+our previous study9, the experimental results suggest that two segments of GP-enriched key residues predicted by PSPHunter in the
+OCT4 protein are located in the turn or bend regions of IDRs (Supplementary Fig. 5f, g). Truncating these proline residues signiﬁcantly
+impacts the liquid-like behavior OCT4.The disappearance of spacer
+such as proline might lead to a loss of relatively stable structures and
+causing disruptions in the multivalent interactions, including aromatic
+systems66,67.
+Regarding to the broader concept “stickers” (aromatic FWY and
+RLDM residues41), despite their well-documented signiﬁcance in
+protein phase separation, these amino acids are relatively less
+abundant in proteins undergoing phase separation, with their distribution primarily concentrated in the folded regions of proteins
+(Fig. 4i and Supplementary Fig. 5e). Notably, the sticker residues, may
+not need to be continuously present (Supplementary Fig. 5h). Even
+scattered occurrences in sequences can contribute to phase
+separation.
+
+Nature Communications | (2024)15:2662
+
+The pathogenic mutations glycine and proline disrupt phase
+separation more signiﬁcantly than other mutations
+Studying the relationship between diseases and phase separation
+offers insights into the regulation of phase separation and the
+mechanisms of disease15,32–34,47–50. To assess the association between
+PSPHunter score and diseases, we computed the distribution of
+PSPHunter scores in previously reported diseases related to phase
+separation68. The results revealed that, compared to randomly selected diseases, Mendelian diseases and cancers exhibit signiﬁcantly
+higher PSPHunter scores (Fig. 5a). Disease-related proteins exhibit a
+notable enrichment among phase-separating proteins (Fig. 5b).
+Remarkably, these proteins constitute nearly 80% of the PSProteome
+(Fig. 5c). Given that a single gene can be associated with multiple diseases, our analyses unveil a positive correlation between a protein’s
+propensity for phase separation and the number of diseases it is linked
+to or the quantity of associated mutations it harbors (Supplementary
+Fig. 6a–d). In particular, we collected mutations known to either promote or inhibit phase separation, such as the introduction of alanine
+substitutions in HOXD1332 (associated with hereditary synpolydactyly),
+the mutation of charged residues to alanine in OCT49, the
+phenylalanine-to-alanine mutation in DDX428, and the fusion IDR to
+mutated proteins9. The predicted results of PSPHunter show good
+agreement with previous reports (Supplementary Fig. 6e–g). These
+ﬁndings collectively suggest a substantial interconnection between
+phase separation caused by pathogenic mutations and disease
+etiology.
+We further applied PSPHunter to evaluate the phase separation
+effects of genetic mutations. 36,413 missense mutations including
+33,729 pathological mutations and 2684 neutral variants associated
+with PSProteome were collected from a comprehensive database
+(HuVarBase69). It shows that phase-separating proteins have more
+missense mutations than non-PS proteins (Fig. 5d). In addition, the
+phase-separating proteins harbored more pathological mutations
+rather than neutral mutations (Fig. 5e and Supplementary Fig. 6h),
+suggesting that the former may be responsible for the dysregulated
+phase separation. Using PSPHunter, we found that pathological
+mutations had a greater effect on protein phase separation capacity
+than neutral mutations (Fig. 5f), especially the point mutations of VHL,
+ESR1, NANOG and several other proteins (Supplementary Fig. 6i,
+Supplementary Data File 3). Therefore, the landscape of pathogenic
+mutations impacting phase separation linking these mutations to
+phase dysregulation may provide an additional framework for understanding the pathological basis of diseases.
+To determine which type of mutation is more relevant to phase
+separation, we calculated the frequencies of different mutation categories in disease-related phase-separating proteins, and found that
+pathological mutations of GP (5925, 17.6%) to hydrophobic amino
+6
+
+Article
+
+M1
+
+PSPHunter
+
+M2
+
+...
+
+M
+
+3
+
+2
+
+4 ...
+
+M M
+
+M
+
+G3BP1
+NTF2L
+
+39
+
+n
+
+105
+
+40
+20
+0
+
+TDP43
+
+NCK1
+Linker
+
+Glycine-rich
+
+CC
+
+RG
+
+167
+
+****
+60
+
+Predicted key region
+
+M
+
+YAP
+RRM
+
+c
+
+Known phaseseparation region
+
+Truncate
+key residues
+
+1
+
+d
+
+-0.05
+0.015
+
+-0.04
+
+-0.10
+-0.10
+
+-0.06
+
+-0.025
+
+-0.08
+
+-0.15
+
+0
+
+200
+
+-0.15
+
+Yu et al., 2021
+
+Yang et al., 2020
+
+400
+
+0
+
+200
+
+0
+
+400
+
+100
+
+Sequence position
+
+Sequence position
+
+Delta PSPHunter score
+
+Mut key
+residues
+
+Mut control
+residues
+
+300
+
+g
+GATA3
+
+GATA3
+
+Mut-Key Mut-Control
+
+Pre-bleach
+
+Pre-bleach
+
+1 μm
+
+Bleach 0”
+
+-0.20
+
+Bleach 102”
+
+100
+
+200
+
+200
+
+300
+
+FRAP of GATA3 (in vitro)
+
+Pre-bleach
+
+1 μm
+
+1 μm
+
+Bleach 0”
+
+Bleach 0”
+
+Bleach 270”
+
+Bleach 300”
+
+300 400
+
+Sequence position
+
+EGFP_R
+GATA3
+Mut-Control
+Mut-Key
+
+0.5
+
+0.0
+
+Key residue
+
+Control
+
+100
+
+Sequence position
+
+1.0
+
+-0.15
+
+0
+
+0
+
+400
+
+Known phase separation region
+
+f
+Wild type
+
+200
+
+Sequence position
+
+Predicted key region
+
+e
+
+Banjade et al., 2015
+
+Conicella et al., 2016
+
+Relative intensity
+
+Delta PSPHunter score
+
+Wild type
+
+PSPHunter score
+
+WT
+
+M3
+...
+Mn
+
+b
+
+Key residues
+
+Input sequence
+(Wild/Mutant)
+
+R Ke
+eg y
+io
+n
+R
+an
+re do
+gi m
+on
+
+a
+
+Distance to known
+phase separation region
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+0
+
+100
+
+200
+
+300
+
+Time (s)
+
+h
+
+GATA3
+Pre-bleach
+
+Mut-Key Mut-Control
+Pre-bleach
+
+FRAP of GATA3 (in vivo)
+
+Pre-bleach
+
+i
+
+Bleach 30”
+
+Bleach 0”
+
+Bleach 30”
+
+1 μm
+
+Bleach 0”
+
+Bleach 30”
+
+EGFP_R
+GATA3
+
+0.6
+
+Mut-Control
+Mut-Key
+
+No. of puncta per cell
+
+Bleach 0”
+
+1 μm
+
+Relative intensity
+
+1 μm
+
+In vivo
+100
+
+1.0
+
+n.s.
+
+****
+****
+
+75
+50
+25
+
+0.0
+0
+
+30
+
+60
+
+90
+
+Time (s)
+
+Fig. 3 | PSPHunter can accurately predict key residues of phase-separating
+proteins. a Strategy for identifying key residues. Mutation impact on phase
+separation is measured by changes in probability upon truncating speciﬁc units.
+b Venn diagrams showcasing the overlap between known phase-separation regions
+sourced and benchmarked from the PhaSePro database (pink) and the key regions
+predicted by PSPHunter (purple). c Distance comparison between the key region
+and an equal-length random region to the known phase-separating related region
+(one-sided Wilcoxon test, ****P < 0.0001, the bar denotes the average distance, Key
+region = 121; Random region = 121,000). Key regions are either within or near
+known regions. d Detailed comparison between known phase separation related
+region and key region predicted by PSPHunter. NTF2L, NTF2-like; RG, arginineglycine rich; RRM, RNA recognition motif, CC, coiled-coil region; linker, inker
+between the ﬁrst two SH3 domains. e Schematic representation of key residue
+validation, where the purple region represents the predicted key residue, expected
+to impact phase separation, while the blue region denotes the control residue with
+minimal effect on phase separation. f Identiﬁcation of key residues and non-key
+
+Nature Communications | (2024)15:2662
+
+3
+TA
+GA
+
+ntr
+
+Co
+
+tMu
+
+ol
+
+ey
+
+t-K
+
+Mu
+
+residues for GATA3 as deﬁned by PSPHunter. Speciﬁcally, the key residues for
+GATA3 are located at amino acid positions 322–327, while the non-key residues are
+located at positions 88–93. g–h FRAP analysis of GATA3-GFP. Representative
+imaging (left) and GFP ﬂuorescence intensity curve (right) demonstrate that the
+droplets formed by wild-type GATA3 and control residue-truncated GATA3 rapidly
+recover from photobleaching, whereas the droplets formed by key residuetruncated GATA3 exhibit limited recovery, n = 3, the error bars represent the
+standard deviation. i Quantiﬁcation of puncta numbers for GATA3 and its mutants.
+The number of puncta of GATA3 per cell indicates that truncation of control residues has no signiﬁcant reduction in puncta, whereas truncation of key residues
+signiﬁcantly decreases. The boxplots were drawn from the lower quartile (Q1) to
+the upper quartile (Q3), with the middle line denoting the median, whiskers with a
+maximum 1.5 interquartile range (IQR), and outliers did not indicate the number of
+puncta (one-sided Wilcoxon test, ****P < 0.0001, not signiﬁcant, denoted as
+n.s., n = 3).
+
+7
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+a
+
+b
+
+d
+
+c
+0.20
+40
+
+% of Key region
+
+Density
+
+Counts
+
+2K
+
+0.10
+
+1K
+
+20
+
+0.00
+
+0
+
+e
+
+m
+gi
+eo
+re
+y
+e
+P
+K
+PS
+
+PSPHunter score
+
+****
+
+3K
+
+3
+
+5
+
+7
+
+9
+
+No. of key regions
+
+t
+ro
+
+Fo
+
+e
+
+R
+in
+ID
+ma
+do
+d
+lde
+
+ID
+
+Key regions
+All proteins
+G P S A K E T RQ V D N L I Y F MHWC
+
+0.05
+
+in
+
+bits
+
+ic
+
+r
+
+ob
+
+la
+
+0
+3
+0
+
+Motif of key regions
+
+4
+
+G
+
+G
+G
+RG
+
+P
+S
+R
+
+R
+S
+
+AAY
+H
+
+F
+
+D
+
+G GGGG GG
+
+GG G
+
+R
+
+Y P
+A
+R
+P
+P
+AP
+N
+
+Q
+
+Y
+F
+P
+T
+E
+
+H
+AD
+T
+A
+Y
+F
+T
+AV R
+D
+Q
+K
+R
+P
+K
+H
+F
+E
+
+E
+
+S
+
+V
+L
+A
+
+V
+
+G
+
+G
+
+G
+S
+G
+S
+
+R
+
+S
+YS
+F
+Y P
+S
+R
+R
+Y R
+L
+I
+F
+R
+Y F
+A
+AR
+AA
+P
+R
+AF
+Y R
+F
+
+N
+F
+T
+
+Y
+T
+
+P
+
+V
+
+N
+
+F
+
+D
+C
+
+N
+
+P
+M
+
+L
+
+A
+
+S
+
+F
+
+V
+
+P
+Q
+
+P
+Y
+A
+
+P
+
+N
+Q
+M
+Y
+L
+
+K
+H
+
+N
+A
+
+P
+N
+M
+L
+F
+
+V
+
+S
+
+N
+L
+I
+
+R
+
+P
+R
+D
+A
+Y
+A
+D
+F
+N
+
+A
+
+V
+
+H
+
+T
+
+H
+
+yd
+
+ro
+
+0
+
+GGS
+GGS
+
+S
+S
+P
+R
+S
+R
+AS
+S
+S
+R
+S
+S
+R
+
+S
+
+S
+
+ph
+
+Po
+
+e
+rg
+ha
+C
+
+Pr
+o
+
+Hydrophobic
+
+G
+ly
+
+Polar
+
+ma
+
+Motif of PSProteome
+
+0.00
+Charge
+
+do
+
+1.5
+
+Key region
+All protein
+
+0.10
+
+bits
+
+0
+
+bits
+
+8
+
+d
+lde
+
+g
+Average frequency
+
+14
+
+R
+
+Fo
+
+f
+
+GlyPro
+
+0.3
+
+0
+1
+
+on
+
+Residue propensity
+
+0.9
+
+% Spacer(GP)
+
+100
+****
+
+50
+
+j
+****
+
+****
+
+****
+
+80
+
+40
+
+0
+
+0
+
+ll
+
+e in
+R n
+as a ID gio
+re
+Ph dom
+y
+d
+Ke
+de
+l
+Fo
+A
+
+Al
+
+Distance between adjacent
+key residues
+
+i
+**** ****
+
+% Sticker(YWFRLDM)
+
+h
+
+l
+
+e in
+n
+R
+as a ID gio
+re
+Ph dom
+y
+ed
+Ke
+ld
+Fo
+
+k
+6
+
+****
+
+Phase-separating
+proteins
+
+Non-phase-separating
+proteins
+
+4
+
+2
+
+0
+
+Sticker
+
+Spacer
+
+Sticker
+
+Spacer
+
+Fig. 4 | Glycine and its motifs are enriched in spacer and key residues. a Total
+counts of phase-separating proteins and their corresponding key regions.
+b Distribution of the number of the key regions shows that most phase-separating
+proteins have three or four key regions. c Overlap between key region and IDR
+region, RNA binding region and DNA binding region. d PSPHunter score of IDR
+region and folded domain (one-sided Wilcoxon test, ****P < 0.0001, Folded
+domain = 3395, IDR = 3450). e–f Residue propensity shows that key regions located
+in different areas tend to be GP-rich (red denoted glycine and proline, pink
+denoted charged residues such as DREK, cyan denoted polar residues such as
+VQTS, the remaining residues in grey are hydrophobic residues). g Representative
+motifs of phase-separating proteins and key regions. h Proportions of spacer
+amino acids in different protein types and sequence regions: Folded domain
+(representing nucleic acid binding regions predicted by SNBRFinder), IDR
+
+(Intrinsically disordered region), and key region. The number of All = 20,420,
+Phase = 889, Folded domain = 4557, IDR = 2044, Key region = 3459. i Proportions of
+sticker amino acids in different protein types and sequence regions. Same number
+as h. j, Sequence distances of speciﬁc amino acid types in key amino acids. The
+number of Sticke = 18,869, Spacer = 17,439. k Model showing spacer residues GP
+tends to exhibit a contiguous pattern, while sticker residues prefer a dispersed
+distribution within phase-separating proteins. Note: All statistical tests were onesided Wilcoxon tests. Signiﬁcance levels are indicated by asterisks: *, P < 0.05; **,
+P < 0.01; ***, P < 0.001; ****, P < 0.0001 (not signiﬁcant, denoted as n.s.). The boxplots were drawn from the lower quartile (Q1) to the upper quartile (Q3), with the
+middle line denoting the median, and whiskers with a maximum 1.5 interquartile
+range (IQR).
+
+acids were more frequent compared to neutral mutations (Fig. 5g).
+This strongly suggested that mutations in GP residues were the most
+frequent in phase-separating proteins. In addition, mutations in GP
+residues were more likely to locate at key regions (Fig. 5h). Compared
+to the frequency of mutations in the random regions, GP mutations
+were preferentially located in the key regions (Fig. 5i and Supplementary Fig. 6j), and 80% of them had a signiﬁcant impact on phase
+separation compared to other mutations regardless of location
+(Fig. 5j, k, Supplementary Fig. 6k,l, and Supplementary Data File 3).
+Taken together, we concluded that pathogenic mutations, speciﬁcally those within key residues, impact phase separation capacity,
+particularly in the case of GP mutations (Fig. 5l). This may provide
+insights into the role of dysregulated phase separation in the development of diseases.
+
+Deletion of key residues disrupt the phase separation of GATA3
+and promotes the migration and suppresses the growth of
+tumor cells
+
+Nature Communications | (2024)15:2662
+
+To investigate whether mutations in key residues affect the function of
+cells, we systematically analyze the pathogenic capacity of GATA3
+deﬁned by PolyPhen-270, a sequence-based method used to predict the
+functional effects of mutations. It shows that the key residues of
+GATA3 tend to possess higher pathogenicity and mutation frequency
+(Fig. 6a, b). Most of these high-frequent mutations are involved in
+breast cancer (Fig. 6c), strongly suggesting that they are closely
+associated with the phase separation of GATA3.
+We chose the typical breast cancer cell line MCF7 to conduct
+further validations. The endogenous GATA3 was ﬁrst knocked down
+based on the Tet-on system (Supplementary Fig. 6o, r). Then these
+8
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+b
+
+****
+****
+
+c
+Cancer protein
+
+148
+
+179
+
+Other-disease
+protein
+
+120
+
+184
+
+Mendelian
+disease protein
+
+Non-disease
+protein
+
+0.5
+
+Al
+
+l
+
+ea lian
+se
+R
+an
+do
+m
+
+r
+ce
+
+0
+
+PS
+
+Neutral Mut.
+
+****
+
+n.s.
+
+f
+Delta PSPHunter score
+
+3
+
+3
+
+1
+
+1
+●
+
+PSProtome NonPS
+
+h
+
+Neutral Mut.
+
+0.8
+0.4
+
+Res. propensity
+
+Mut
+
+1.2
+
+Pathogenic mutation
+in key region (Per aa)
+
+1.6
+
+0.0
+
+j
+
+Polar
+
+Charge
+
+GlyPro
+
+k
+
+All pathogenic
+mutation
+150
+
+Pathogenic mutation
+in key region
+
+Delta PSPHunter score
+
+0.02
+Key region
+
+****
+
+NotKey
+region
+
+50
+
+0
+
+200
+
+0
+900
+
+1000
+
+GP Mutation
+in random region
+
+l
+Neutral
+mutation
+
+0
+
+Mut
+
+Pathogenic
+mutation
+
+Mut
+
+Key region
+Spacer
+
+ly
+Pr
+
+o
+
+o
+
+Sticker
+
+G
+N
+
+ot
+
+0.04
+
+800
+
+Mut
+
+ly
+Pr
+
+0.00
+
+GP mutation
+in random
+region
+
+0.003
+
+Mut
+
+−0.02
+
+Delta PSPHunter score
+
+Neutral
+
+****
+
+G
+
+−0.04
+
+Pathogenic
+
+****
+
+ly
+
+Hydrophobic
+
+●●
+●●
+●●
+●
+●
+●
+●
+
+GP mutations
+In key region
+(1207)
+
+0.009
+
+400
+
+G
+
+Res. Type
+
+●●●
+●●●●
+●●
+●●
+●●
+●
+
+i
+
+Pr
+
+WT
+
+−0.1
+
+Density
+
+Pathogenic Mut.
+
+0.0
+
+PSProtome NonPS
+
+ha o
+rg
+e
+H
+yd Po
+ro l ar
+ph
+ob
+ic
+
+PSProtome NonPS
+
+Phase separation effects
+****
+
+5
+%(Mutations)
+
+%(Mutations)
+
+●
+●
+●
+
+0
+
+Random
+
+is
+
+Pathogenic Mut.
+5
+
+5
+
+100
+
+40
+
+D
+****
+
+10
+
+79.5%
+
+50.9%
+
+Disease protein involed in PS proteins
+
+e
+
+Missense
+
+g
+
+80
+
+de
+
+an
+
+en
+
+C
+
+M
+
+d
+log2(No. of Mutations)
+
+267
+
+n.s.
+
+1.0
+
+0.0
+
+Density
+
+****
+
+C
+
+PSPHunter score
+
+Phase separation capacity
+of disease proteins
+
+Overlap with disease
+proteins (%)
+
+a
+
+cells were transfected with PiggyBac GATA3, control residues
+truncated-GATA3 (Mut-Control) or key residues truncated-GATA3
+(Mut-Key) for 48 h. Ectopic expression of these proteins in endogenous GATA3-knockdowned cells was conﬁrmed by Western Blot
+(Supplementary Fig. 6p, q). To create a phase separation-rescued
+variant of GATA3, we engineered a fusion of the key residuestruncated GATA3 with the FUS IDR (referred to Mut+IDR). Upon
+expression of this fusion construct, a clear recovery of phase
+separation in GATA3 was observed (Supplementary Fig. 6m). Furthermore, ﬂuorescence recovery after photobleaching experiments
+indicated that the restored puncta exhibited liquid-like properties
+(Supplementary Fig. 6n).
+
+Nature Communications | (2024)15:2662
+
+In the CCK8 assay, overexpression of Mut-Key signiﬁcantly suppressed cell growth compared to the control (P < 0.05; Fig. 6d).
+Additionally, scratch healing assays revealed a marked increase in
+wound closure in key residue-truncated cells compared to control cells
+(Fig. 6e, f). Cell cycle analysis further conﬁrmed this suppressive effect
+(P < 0.01; Fig. 6g, h), showing decreased proportions of cells in S and
+G2 phases alongside elevated G1 phase cells.
+Notably, the G1 to S phase transition signiﬁcantly regulates cell
+proliferation71. Intriguingly, the Mut+IDR group exhibited a distinct
+restoration in the proportions of cells in S phase (Fig. 6g, h). This
+ﬁnding suggests a potential role for GATA3’s phase separation in
+modulating G1/S transitions to control cell proliferation. The rescue
+9
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+Fig. 5 | The pathogenic mutations glycine and proline disrupt phase separation
+more signiﬁcantly than other mutations. a Proteins associated with cancer and
+Mendelian diseases tend to have higher PSPHunter scores (one-sided Wilcoxon
+test, ****P < 0.0001, Cancer = 3999, Mendelian disease = 4498, Random = 3000,
+All = 20,150). b Overlap between phase-separating proteins and different types of
+diseases. c Nearly 80% of phase-separating proteins are disease-related (one-sided
+Student’s t-test, ***P < 0.001; Random, n = 1000). d Phase-separating proteins have
+signiﬁcantly more missense mutations (one-sided Wilcoxon test, ****P < 0.0001;
+PSProteome = 871; NonPS = 801;). e Phase-separating proteins have signiﬁcantly
+more pathogenic mutations compared to the NonPS, with no differences in neutral
+mutations (one-sided Wilcoxon test, n.s. no signiﬁcance, ****P < 0.0001; PSProteome = 891; NonPS = 891). f Pathogenic mutations have more impact on phase
+separation capacity than neutral mutations (one-sided Wilcoxon test,
+****P < 0.0001; pathogenic = 684; neutral = 2684). g Heatmap showing that the
+mutations from GP to hydrophobic are the most frequent mutations in phase-
+
+separating proteins. h Bar plot showing that GP is more likely to locate at key region
+(average mutations per residue). i Compare to the random regions which have the
+same length as the corresponding key region, the pathogenic mutations of GP are
+preferentially located at the key residues. j Boxplot showing that mutations in the
+key region have more impact on protein phase separation capacity (one-sided
+Wilcoxon test, ****P < 0.0001; KeyRegion = 4737; NotKeyRegion = 28,992).
+k Pathogenic mutations of GP in key residues have more impact on phase separation capacity than other mutations also within key residues (one-sided Wilcoxon
+test, ****P < 0.0001; GlyPro = 1207; NotGlyPro = 3530). l Model showing that
+pathogenic mutations of GP occurred in key region are more deleterious to protein
+phase separation capacity. Note: The boxplots depict the interquartile range (IQR)
+from the lower quartile (Q1) to the upper quartile (Q3). The median is indicated by
+the middle line within the box and Whiskers extend up to 1.5 times the IQR from
+the box.
+
+experiments utilizing CCK8 assays and scratch healing assays collectively demonstrate that the restoration of phase separation capabilities
+can rescue the corresponding tumor cell phenotype (Fig. 6d–f). This
+substantiates the inﬂuential role of GATA3’s phase separation in tumor
+cell growth.
+Collectively, we showed that deleting key residues disrupts
+GATA3’s phase separation and affects tumor cell function. Linking
+pathogenic mutation with phase separation might provide insight into
+disease research.
+
+separating proteins, potentially encoding a broader spectrum of
+mechanisms.
+In addition, PSPHunter can also evaluate the inﬂuence of mutation
+on phase separation, and provide a mechanistic link between phase
+separation and pathological mutations. Thus, a map of key residues
+that impact phase separation and are associated with disease-related
+mutations can be a powerful tool to investigate the molecular
+mechanisms underlying these diseases. We also observed a preference
+for GP mutations within key residues, which had a notable impact on
+phase separation capacity. However, it is important to acknowledge
+that further experimental evidence is required to fully validate the
+conclusion that pathogenic mutations indeed affect phase separation.
+Speciﬁcally, the word2vec descriptor is the closest to PSPHunter
+in terms of predicting the effectiveness of key residues (Supplementary Fig. 7a–f), and is based on the premise that the amino acids key
+phase-separation may follow a speciﬁc syntax. Characterization of the
+key residues reveals the diversity of protein phase separation
+mechanisms, which could provide insights into how mutations speciﬁcally affect phase separation and disease development, including the
+discovery of pathological mechanisms and therapeutic targets with
+potential clinical implications73–78.
+However, validation of predicted key residues is technologically
+limited to relatively small experimental sample sizes. Though the
+effect of pathological mutations on phase separation has been globally
+evaluated, we have not established a direct link between the observed
+phase separation dysregulation and disease phenotype. The single
+mutation usually has limited effect on the capacity of phase separation,
+which may obfuscate key mutations in speciﬁc proteins. Expansion of
+phase-separating protein resources, reﬁned feature characterization,
+as well as detailed molecular studies of speciﬁc proteins in diseaseappropriate model systems may help overcome these limitations in
+the future.
+
+Webservices provide tools for prediction of phase-separating
+proteins, key residues and pathogenic mutations impacting
+phase separation
+PSPHunter offers resources of the phase-separating proteome, the
+landscape of phase-separating key residues and the landscape of phase
+separating-dysfunction pathogenic mutations, which will help to elucidate the functions of phase-separating proteins and explore the
+mechanisms of phase separation in transcriptional control, cell fate
+transition and disease development.
+We also developed a user-friendly website (http://psphunter.
+stemcellding.org/, Fig. 7a) to implement PSPHunter using PHP, PerlCGI, JpGraph, and Jmoe. We provide three modules using only protein
+sequences as the input to identify putative key residues, predict protein phase separation capacity and evaluate the phase separation
+effect of mutations (Fig. 7b).
+
+Discussion
+We have developed PSPHunter, a multi-information fusion-based
+machine learning model for predicting phase-separating proteins and
+the residues key phase separation to promote the application and
+biological discovery. Compared to the ﬁrst-generation phase-separating protein predictors72 that were based on small samples and speciﬁc
+features, PSPHunter harnessed a diverse range of features, including
+sequence embeddings, protein evolutionary attributes, functional
+features like protein-protein interaction network topology, and posttranslational modiﬁcations. This integration of sequence and functional features led to improved performance, highlighting their complementary nature.
+Furthermore, of greater signiﬁcance, we extended the applicability of PSPHunter from protein-level to residue-level analysis by
+introducing a sliding window scanning strategy to identify the residues with the most impact on phase separation. PSPHunter can
+minimize the size of fragment that can impact phase separation to six
+or fewer residues as opposed to the longer IDRs or prion-like domain.
+Applying PSPHunter for the identiﬁcation of key residues within the
+PSProteome, we observed a signiﬁcant enrichment of glycine (G) and
+proline (P) among these key residues, along with the presence of
+spacer-sticker patterns. PSPHunter, being an AI model, introduces a
+more diverse range of features to describe the attributes of phase-
+
+Nature Communications | (2024)15:2662
+
+Methods
+Datasets of phase-separating proteins
+Given the scarcity of resources on phase-separating (PS) proteins and
+the complexity in deﬁning phase separation, we aimed to gather data
+comprehensively. Initially, we collected phase-separating proteins
+from various sources, including PhaSepDB37, LLPSDB38, DrLLPS39 and
+PhaSePro40 (Supplementary Fig. 1a, Supplementary Data File 4). We
+manually retrieved scaffold proteins pivotal in phase separation, serving as primary components undergoing liquid-liquid phase separation either independently or in conjunction with co-scaffolds. This
+aggregation yielded 488 phase-separating proteins across 47 species,
+referred to as MixPS488. Our secondary objective was twofold: to
+conduct methodological comparisons and to gauge the impact of
+dataset size. From PhaSepDB. we collected 237 PS-Self proteins (proteins that can undergo self-assembling PS in vitro) spanning 42 species,
+termed MixPS237. Additionally, we speciﬁcally curated a dataset
+10
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+b
+
+Pathogenic region of GATA3
+
+c
+Mutation frequency
+of GATA3
+
+0.25
+
+-0.13
+
+0.02
+Breast cancer
+(7.14%, 2)
+
+SeqPos
+<300
+
+KeyRegion
+100
+
+200
+
+300
+
+400
+
+0
+
+Sequence position
+
+e
+
+Cell viability
+3
+
+GATA3
+Mut-Control
+Mut-Key
+Mut+IDR
+
+2
+
+100
+
+200
+
+300 400
+
+GATA3 Mut-Control Mut-Key
+
+Mut+IDR
+
+0h
+500 μm
+
+24h
+1
+48h
+
+f
+
+Scratch healing assay
+GATA3
+Mut-Control
+Mut-Key
+Mut+IDR
+
+1.0
+
+0.5
+
+0.0
+
+0
+1
+
+2
+
+3
+Days
+
+4
+
+5
+
+0h
+
+Scratch healing assay
+
+g
+
+24h
+
+1200
+
+55.89 1200
+21.05
+22.51
+
+600
+
+600
+
+100K
+
+500K
+
+Mut-Key
+
+60
+
+53.63 1500
+21.61
+22.54
+
+65.83 800
+18.77
+12.32
+
+500
+
+50K
+
+250K
+
+DAPI (DNA content)
+
+***
+
+Mut+IDR
+52.82
+23.10
+20.40
+
+200
+50K
+
+250K
+
+100K
+
+MCF7-shGATA3
+
+500K
+
+G1
+S
+G2/M
+
+Percentage(%)
+
+Mut-Control
+
+48h
+
+Cell cycle distribution
+
+h
+GATA3
+
+Number of cells
+
+SeqPos
+>300
+
+Sequence position
+
+Percentage of wound (%)
+(relative to 0h)
+
+d
+
+Breast cancer
+(76.9%, 40)
+
+0.01
+
+-0.18
+0
+
+Cell viability
+
+Diseases involved
+of GATA3
+
+0.75
+
+Mutation frequency
+
+Phase Variance Pathog. Prob.
+
+a
+
+GATA3
+Mut-Control
+Mut-Key
+Mut+IDR
+
+n.s.
+
+40
+**
+n.s.
+
+***
+n.s.
+
+20
+
+0
+G1
+
+S
+
+G2/M
+
+Fig. 6 | Deletion of key residues disrupt the phase separation of GATA3 and
+promotes the migration and suppresses the growth of tumor cells.
+a Pathogenic probability of GATA3 deﬁned by PolyPhen2, a sequence-based
+method used to predict the functional effects of mutations. It shows that the key
+regions of GATA3 tend to possess higher pathogenicity. b Bar plot showing that
+most of the mutations occur in the end of the GATA3. c Most of the high-frequent
+mutations are involved in breast cancer. d Cell viability was reduced by overexpression of key residues truncated-GATA3 in MCF7 cells (n = 3 biologically
+independent experiments, same as f, h). Line in purple denotes overexpression key
+residues truncated GATA3, line in blue denotes overexpression the control residues
+
+truncated GATA3, line in yellow denotes the the overexpression of the phase
+separation-rescued variant of GATA3, and line in grey denotes overexpression the
+wild type GATA3. e, f Effect of GATA3 on MCF7 cell migration. Representative result
+of scratch healing assay (e) and statistical analysis of scratch healing assay (f).
+g, h Illustrative outcomes of cell cycle analysis (g) and the corresponding distribution (h) of MCF7 cells across the G1, S, and G2/M phases. Note: All statistical
+tests were one-sided Wilcoxon tests. Signiﬁcance levels are indicated by asterisks:
+*P < 0.05; **P < 0.01; ***P < 0.001; ****P < 0.0001 (not signiﬁcant, denoted as n.s.).
+The error bars represent the standard deviation.
+
+focused on human-speciﬁc phase-separating proteins. Integrating the
+latest literature ﬁndings, we constructed hPS167, comprising 167
+human phase separation scaffold proteins.
+
+by multivalent interactions between multiple folded domains or
+disordered domains, we extracted single-domain proteins from
+background proteins as negative candidates, utilizing PfamScan79
+against the Pfam-A database. The remaining proteins underwent
+blastclust algorithm80 analysis with a sequence identity threshold set
+at 0.3 to diminish sequence similarity. Ultimately, 16851 proteins,
+meeting the quality control criteria, constituted the non-phaseseparating (non-PS16851) protein set.
+Additionally, we developed a human-speciﬁc dataset of nonphase-separating proteins by using UniProt81 database keywords
+‘human’ and ﬁlter criterion ‘Reviewed’, excluding hPS167. Further
+reﬁning these single-domain proteins based on a pairwise sequence
+identity of less than 30%, yielded a subset of 5754 proteins (nonhPS5754).
+
+Datasets of non-phase-separating proteins
+Given our collection of PS proteins from 47 organisms, we assembled
+corresponding proteomes from the Swiss-Prot database to serve as
+background proteins. To minimize data redundancy, we speciﬁcally
+selected 7 organisms with at least 10 recorded instances of PS proteins in our datasets (Homo sapiens, Saccharomyces cerevisiae,
+Drosophila melanogaster, Caenorhabditis elegans, Mus musculus,
+Xenopus laevis, Schizosaccharomyces pombe). Subsequently, protein sequences documented in MixPS488, MixPS237, and hPS167
+datasets were excluded. As phase separation is deemed to be driven
+
+Nature Communications | (2024)15:2662
+
+11
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+a
+
+PSPHunter
+
+A web server to predict phase-separating proteins and key regions
+
+Prediction Task
+
+Graphic representation
+
+Please Select Algorithms to Predict Phase Separation Proteins, Key Residues, or Mutation Effect
+Predict Phase Separation Proteins
+
+Predict Key Residues
+
+0.92
+
+Predict Mutation Effect
+
+Paste your amino acid sequence in FASTA format
+0.86
+
+0.80
+1
+
+b
+Input
+Sequence
+
+?
+
+81
+
+161
+
+Wild type
+
+Mut
+
+Mut
+Key residues
+
+Mut
+
+241
+
+321
+
+401
+
+Neutral
+mutation
+Mut
+
+Pathogenic
+mutation
+
+Mut
+
+Key region
+
+1. Predict the phase separation
+capacity of proteins
+
+2. Predict key residues
+
+3. Predict pathogenic mutations
+impacting phase separation
+
+Fig. 7 | Webservices provide tools for prediction of phase-separating proteins,
+key residues and impact of pathogenic mutations on phase separation.
+a Homepage of PSPHunter. b Function of PSPHunter services. PSPHunter provides
+
+features to identify putative key residues, predict protein phase separation ability
+and evaluate the phase separation effect of mutations.
+
+Construction of training and testing datasets
+
+machine learning-based model for phase-separating protein prediction. In addition, by elaborating on the sensitivity of word2vec feature
+to sequence changes in response to phase separation variations, we
+aim to convey that the feature of word2vec can capture subtle
+alterations in the protein sequence, which may correspond to key
+residues responsible for key the phase separation.
+
+The phase-separating proteins within the Mix-PS488, Mix-PS237, and
+hPS167 datasets underwent further reﬁnement by limiting sequence
+similarity between any two proteins to below 30%, resulting in 379, 172,
+and 135 positive samples, respectively. To generate negative samples,
+an equal number of proteins were randomly selected from nonPS16851 and non-hPS5754 to ensure species speciﬁcity. This iterative
+process was repeated 100 times. Subsequently, the paired positive and
+negative samples were divided into training (70%) and independent
+testing (30%) datasets, resulting in 100 training datasets and 100
+testing datasets. This procedure led to the creation of Training datasets for Training_I_MixPS488, Training_II_MixPS237, and Training_III_hPS167. Correspondingly, the independent test datasets
+comprised
+Independent_Test_I_MixPS488,
+Independent_Test_II_MixPS237, and Independent_Test_III_hPS167. Additionally, human
+proteins were excluded from the MixPS488 and MixPS237 datasets to
+construct a non-human test set, namely Independent_Test_IV_NonHuman_MixPS237 and Independent_Test_V_NonHuman_MixPS488. The
+ﬁnal evaluation on the independent test dataset represents the average
+performance across these 100 sets of data.
+
+Overview of the PSPHunter algorithm
+In our previous works, we developed a series of algorithms to predict
+functionally important residues by combining machine learning- and
+template-based strategies82,83. Here, this framework was extended to
+the prediction of phase-separating proteins and key residues. To
+construct PSPHunter (Fig. 1a), we characterized each protein using 4
+groups of sequence-based descriptors including amino acid composition, evolutionary conservation, predicted functional site annotations, and word embedding vectors. Additionally, we implemented 2
+groups of functional features including protein annotation information and network properties. Based on the complementarity of
+sequence attributes and functional attributes, we constructed a
+
+Nature Communications | (2024)15:2662
+
+Amino acid composition
+According to Quiroz’s research about how intrinsically disordered
+protein encoded phase behavior84–86, we classiﬁed each amino acid
+into categories of polar amino acids (N, Q, S, T), charged amino acids
+(R, K, D, E), hydrophobic amino acids (L, A, V, I, F, Y, M, H, W, C). G and P
+are placed into a separate category given their unusual structure in
+triggering phase separation. In this study, we calculated two features
+to represent residue composition. The ﬁrst feature is the percentage of
+all residues in each category to the total number of amino acids. The
+second feature is the percentage of the consecutive two amino acids.
+Speciﬁcally, every two consecutive amino acids are regarded as a unit
+and the category information was further assigned to the unit. Then
+the percentages of doublet categories such as polar-polar, polarcharge were calculated to represent the second residue composition
+feature. Collectively, we generated a 20-dimensional vector to represent the residue composition feature.
+
+Evolutionary conservation
+Evolutionary conservation features consist of three parts: PSSM, distribution of residue conservation score, and HMM proﬁle. PSSM, also
+known as Position-Speciﬁc Scoring Matrices, is a sequence proﬁle
+comprising the evolutionary information of a protein sequence. In
+order to construct this proﬁle, a search against the NR (Non-Redundant) database from NCBI was conducted for each query, employing
+the PSI-BLAST program87 (v 2.2.31+) with the parameters (j = 3 and
+e = 0.001). By following this procedure, a substitution frequency
+12
+
+Article
+matrix was obtained, representing the likelihood of amino acid substitutions at each position among the 20 different amino acid types.
+To characterize each protein, a Z-score transformation was initially applied to each row of the matrix. Subsequently, for each column,
+the average score for each amino acid was computed. As a result, the
+entire matrix was condensed into a 20-dimensional vector that
+encapsulates the evolutionary properties of each residue type. This
+vector was then utilized to summarize the average scores based on the
+categories of polar, charged, hydrophobic, and GP residues. Ultimately, to represent each protein, a concise 4-dimensional vector was
+generated, which encapsulates the summarized information from the
+aforementioned categories.
+In addition to PSSM, we implemented relative entropy88 generated based on the output by PSI-BLAST. Each residue of the query
+sequence obtained a conservation score that could characteristic its
+evolutionary signature. To represent the distribution of conservation
+score for each protein, we calculated 5 statistical characteristics
+including maximum, minimum, ﬁrst quartile, second quartile and third
+quartile. The 5-dimensional vector was therefore used to represent the
+residue conservation score.
+The HMM proﬁle, speciﬁcally referred to as a proﬁle hidden
+Markov model (HMM), is a powerful tool for elucidating the distant
+homologous relationships that exist among proteins. In our study, we
+adopted the HHblits89 program (v 2.0.16) with default parameters to
+generate the HMM proﬁle. This program facilitated a comprehensive
+search of the query protein against the UniProt20 database. Similar to
+the generation of the PSSM proﬁle, the HMM proﬁle of each protein
+was ﬁrst Z-score normalized by row and then averaged by column,
+which would result in a 20-dimensional vector in response to each
+residue. This 20-dimensional vector was further condensed to 4 by
+summing the average scores according to residue categories of polar,
+charge, hydrophobic and GP.
+
+Predicted functional site annotations
+Sequence-derived functional features can be used to reﬂect the functional preference of a protein, and the intrinsically disorder region and
+protein post-modiﬁcation had been approved in relation to phase
+separation. In the current study, the secondary structure states of
+residues and the accessible residues with relative solvent accessibility
+greater than 20% were assigned by the SPIDER2 program90. The disordered residues were identiﬁed using the SPINE-D program91 (v 2.0.0).
+RNA and DNA binding residues were predicted by SNBRﬁnder92. For
+each sequence, we computed the percentages of helix residues, sheet
+residues, coil residues, accessible residues, disordered residues, RNA
+binding residues and DNA binding residues. We adopted GPS93–96, a
+comprehensive PTM predictor, to extract the all the potential phosphorylation site, methylation site, S-nitrosylation site and palmitoylation site of each protein. Regarding to the predicted mutation
+information, we utilized Rhapsody97(v 1.0) to conduct a saturation
+mutagenesis of each residue. According to the output of Rhapsody, we
+computed the percentages of deleterious and neutral mutations. In
+addition, we implemented the protein length to represent the size of
+protein. Finally, each protein was represented by a 14-dimensional
+vector.
+
+Word embedding vectors
+Word embedding is a technique widely used in natural language processing and has been applied to computational biology98–100. In this
+study, we leveraged word embedding to analyze protein sequences. To
+facilitate this analysis, we adopted the word2vec method101, which is a
+popular approach for constructing the distributed representations. To
+apply word embedding to protein sequences, we treated each protein
+sequence as a sentence, and its subsequences were considered as
+individual words. By doing so, we aimed to capture the inherent
+structure and context within the sequences. The distributed
+
+Nature Communications | (2024)15:2662
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+representations were then constructed using the word2vec method,
+which enabled us to generate numerical vectors that encode the
+semantic properties of each word (subsequence) in the protein
+sequences.
+Generally, training a word embedding model typically requires a
+corpus, which serves as the basis for capturing the relationships
+between words. In our research, we selected the corpus by testing two
+datasets, namely PS135 and SwissProt, which provided a diverse range
+of protein sequences for analysis. Following the recommendation of
+previous studies102, each protein sequence was transformed into three
+sequences that were composed of nonoverlapping 3-grams. To
+implement the word2vec method, we adopted the Gensim package
+(https://radimrehurek.com/gensim/) and employed a bag-of-words
+model. Several parameters were set to ensure optimal performance.
+The maximum distance between the current and predicted words was
+set to 70, while the dimensionality of word vectors was set to 60 based
+on the parameter selection using the PS135 dataset (Supplementary
+Fig. 1f). Consequently, each protein was represented by a 60dimensional vector.
+
+Protein annotation information
+In this section, we utilized the experimental validated PTM and
+mutation information to annotate each protein. We downloaded four
+types of post-modiﬁcation information including phosphorylation,
+acetylation, ubiquitination and methylation from PhosphoSitePlus103
+database. The PTM frequency of each modiﬁcation was deﬁned as the
+number of annotated sites divided by the protein sequence length. We
+extracted the mutation information from the HuVarBase69 database
+which is a comprehensive database integrating resources of 1000
+Genomes, ClinVar, COSMIC, Humsavar and SwissVar. By searching
+with uniport ID of each protein, we ﬁnally obtained 774,863 variants
+from 18,318 proteins. Among the variants 702,048 are disease causing
+and 72,815 are neutral variants. The protein expression abundance
+information was extracted from PAXdb104 (2017, organ: WHOLE_ORGANISM). The protein age of each query was inferred using phylogenetic analysis and extracted from ProteinHistorian, in which we
+selected ‘PPODv4_Jaccard_families’ as the protein family database and
+‘Wagner parsimony’ as the ancestral reconstruction algorithm105. The
+essential gene list including 1,216 genes is the consensus results generated by the genome-wide single-guide RNA screening106 and the
+haploid gene-trap screening107. The housekeeping gene list consists of
+8,874 genes expressed in all tissues108. Collectively, each protein was
+denoted by a 11-dimensional vector from an evolutionary perspective.
+
+Network properties
+Because phase-separating proteins generally have similar biological
+functions, these proteins would be expected to be densely located in
+protein-protein interaction (PPI) networks. Based on this assumption,
+we established networks by using the PPIs from the HIPPIE database109.
+Based on the complete PPI networks, we calculated four generic
+properties, which comprised degree, betweenness, clustering coefﬁcient, average neighbor degree.
+
+Classiﬁcation model
+After extracting the above features, we developed models to predict
+phase-separating proteins. In this work, we evaluated six types of ma
+Rhapsodychine learning algorithms, including support vector machine
+(SVM), naïve Bayesian classiﬁer (NB), neural network (NN), random
+forest (RF), light gradient boosting machine (LightGBM), and extreme
+gradient boosting (XGBoost). All these algorithms were implemented
+using the scikit-learn package110 (v 1.2.0). The parameters c and g of the
+radial basis function were set to 2 and 0.125, respectively, in SVM, and
+the number of trees was set to 500 in RF. Other parameters were set to
+the default in the implementation process. To establish the ﬁnal
+model, we integrated the multifaceted features by testing three types
+13
+
+Article
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+of ensemble strategies, including the average of the probability scores
+from the ﬁrst layer, the direct integration of different features into a
+single model, and the two-layer stacking model. By comparing the
+performance of different ensemble strategies (Supplementary
+Fig. 2a–c), the direct integration model based on random forest was
+ﬁnally selected.
+To evaluate the predictive performance, 5-fold cross-validation
+was conducted on the primary dataset. The target dataset was initially divided into 5 subsets, each containing an equal number of
+proteins. During each cross-validation iteration, one subset was
+employed as the test set, while the remaining subsets served as the
+training set. This process was repeated 5 times, with each subset
+serving as the test set once, enabling the calculation of the average
+performance.
+
+Evaluation indicators
+The primary measure of prediction performance was assessed using the
+area under the receiver operating characteristic curve (AUC). The AUC
+quantiﬁes the classiﬁer’s ability to distinguish between true positives and
+false positives at various classiﬁcation thresholds. Additionally, other
+well-established metrics, including recall, precision, F1-score, accuracy
+(ACC), and Matthews correlation coefﬁcient (MCC), were computed as
+follows: TP, TN, FP, and FN represent the numbers of true positives, true
+negatives, false positives, and false negatives, respectively.
+TP
+TP + FN
+
+ð1Þ
+
+TP
+TP + FP
+
+ð2Þ
+
+2 × Recall × Precision
+Recall + Precision
+
+ð3Þ
+
+TP + TN
+TP + FN + TN + FP
+
+ð4Þ
+
+Recall =
+
+Precision =
+
+F1  score =
+
+Accuracy =
+
+TP × TN  FP × FN
+MCC = pﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+ðTP + FNÞðTP + FPÞðTN + FPÞðTN + FNÞ
+
+Key region detection
+The consecutive key residues are treated as key region (Supplementary Fig. 4a). To balance PSPHunter’s sensitivity in identifying key
+residues, we aim to capture consecutive amino acids with the greatest
+impact on phase separation. To achieve this, we have set an empirical
+parameter, selecting 20-40 top-ranked key residues as candidates,
+aligning with 1-2 times the truncated unit. This balances user convenience and prioritizes crucial regions. We next connect consecutive
+amino acids in candidates to form key regions. For instance, we kept
+the top 1% of the total number of residues when the sequence length is
+greater than 2000, 2% when the sequence length is between 10002000, 4% when the sequence length is between 500-1000, and 5%
+when the sequence length is less than 500. After that, the retained
+residues are attached according to the sequence position which would
+further form to key regions.
+
+Other phase separation predictors
+
+ð5Þ
+
+Feature importance and feature selection
+Feature importances were computed using the ﬁtted ‘feature_importances_‘ attribute from the scikit-learn package110. We performed
+feature selection on all 123 sequence and functional features. These
+features were then ranked based on their importance value, and we
+assessed their contribution by progressively increasing the number of
+features. We observed that the model’s performance reached its best
+when the number of features reached 60, with no signiﬁcant
+improvements upon further increase. Consequently, we settled on 60
+features for the ﬁnal model.
+
+Key residue detection
+In this study, we employed three distinct strategies for screening
+these key residues. Speciﬁcally, the ﬁrst strategy is designing features
+to make the PSPHunter sensitive to amino acid variations in the
+sequence. Initially, we incorporate word2vec features, which encode
+the combination patterns of short sequence fragments. Furthermore,
+we compress and integrate residue-level features such as PSSM and
+HMM, enabling the transmission of sequence variations at the amino
+acid level to the protein scale. These residue-level descriptions
+enhance the sensitivity of PSPHunter in detecting sequence variations that are associated with the protein’s phase separation capacity.
+The second strategy aimed to study the inﬂuence of each amino acid
+
+Nature Communications | (2024)15:2662
+
+on the capability of the protein to undergo phase separation. We
+achieved this by treating 20 consecutive amino acids as a unit to
+represent a given residue at its middle position (Fig. 3a, Supplementary Fig. 4a). We selected a truncated-unit value of 20 amino
+acids based on the average length of phase-separation proteins (~600
+amino acids). This bin size is 1/30, which we consider relatively reasonable. It is worth noting that theoretically, a larger value for this
+parameter leads to a greater variation in the delta PSPHunter score.
+Users have the ﬂexibility to adjust this parameter in our standalone
+version.
+Subsequently, we employed PSPHunter to calculate the phaseseparation probability for each unit-deleted protein. After evaluating
+the effect of all truncation possibilities, we can obtain a curve of the
+effect of each residue (excluding 10 residues at each end) in response
+to each truncation. The residues with the greater deviation from
+the average phase separation capacity are considered as the key
+residues.
+
+PLAAC111, LARKS112, R + Y26, DDX4-like28, catGRANULE113, PScore114 and
+CRAPome115 were ﬁrst-generation phase-separating protein predictors
+summarized by a recently review72. Youn et al.42 further utilized these
+predictors to analysis the properties of stress granule and P-body
+proteomes. We obtained all the predicted probabilities of each protein
+from its original supplemental information. Additionally, the predicted
+results of PhaSePred44 (http://predict.phasep.pro/), MAGS116 (https://
+github.com/ekuec/2019_StressGranuleFeatures/) and PSPredictor45
+(http://www.pkumdl.cn/PSPredictor/) were obtained from the corresponding web server and GitHub repositories.
+
+Cell lines and culture conditions
+The MCF7 cell line was a gift from Dr. Hai Hu (Sun Yat-sen Memorial
+Hospital). The HEK293T cell line was kindly gifted by Dr. Jianlong Wang
+from lcahn School of Medicine at Mount Sinai. HEK293T were grown in
+DMEM medium (Hyclone, SH30022.01) containing 10% FBS (LONSERA,
+S711-001S), and MCF7 were grown in RPMI 1640 (Gibco, C11875500BT)
+containing 10% FBS (LONSERA, S711-001S). All cells were cultured at
+37 °C with 5% CO2.
+To establish exogenous expression of GATA3, Mut-Control, MutKey, and Mut+IDR in the MCF7 cell line, achieving levels of expression
+similar to endogenous GATA3 in MCF7, we ﬁrst established an MCF7shGATA3 cell line. Endogenous GATA3 expression in this cell line was
+silenced using short hairpin RNA (shRNA) delivered via doxycycline
+(DOX) treatment. The shRNA oligonucleotides were designed using
+the tool available at http://www.broadinstitute.org/rnai/public/gene/
+search. The forward primer sequence for shGATA3 is CTAGGCCA
+AGAAGTTTAAGGAATATCTCGAGATATTCCTTAAACTTCTTGGCTTTT
+TG, and the reverse primer sequence is AATTCAAAAAGCCAAGA
+AGTTTAAGGAATATCTCGAGATATTCCTTAAACTTCTTGGC.
+14
+
+Article
+Motif analysis
+
+https://doi.org/10.1038/s41467-024-46901-9
+
+To explore the functional roles of proteins involved in phase separation, we identiﬁed the associated GO terms using Metascape118, in
+which ‘Homo sapiens’ were selected as the background and all the 898
+phase separation proteome were chosen as the input. Then ‘Custom
+Analysis’ was adopted to further analysis. The over-represented GO
+biological processes, cellular components, molecular functions, and
+diseases types were reserved with default parameters.
+
+transferred to a 0.45 um PVDF membrane (Millipore) in ice-cold
+transfer buffer in 300 mA for 2 h or in 40 V for 12 h. After blocked with
+5% BSA in TBS for 1 h at room temperature with shaking, the membrane
+was incubated with the primary antibody overnight at 4 °C (antiGATA3, Rabbit, Monoclonal, ABclonal, Cat. number A19636, Lot
+number 4000000115, Dilutions/amounts 1:1000; anti-β-Tubulin, Rabbit, Polvclonal, ABclonal, Cat. number AC008, Lot number 3523022349, Dilutions/amounts 1:200). After washed three times
+with TBST for 5 min at room temperature, the membrane was incubated with 1:1000 secondary antibodies for 1 h at room temperature.
+After washed three times with TBST for 5 min at room temperature, the
+membrane was developed with ECL substrate (Thermo Fisher) and
+imaged using a CCD camera.
+
+Protein expression and puriﬁcation
+
+Reporting summary
+
+cDNA encoding the interested proteins were cloned into pET28a
+expression vector. The base vector was engineered to include His-tag
+followed by EGFP. All expression constructs were sequenced to ensure
+sequence identity. For protein expression, plasmids were transformed
+into BL21 E.coli (TransGen Biotech, CD601-02) and grown as follows. A
+fresh bacterial colony was inoculated into LB media containing kanamycin and grown overnight at 37 °C. Then the cells were diluted 1:30 in
+300 mL LB with freshly added kanamycin and grown at 37 °C for
+approximately 5 h to make sure OD600 up to 0.6–0.8. Then IPTG
+(Solarbio, I1020-5) was added to 0.3 mM and growth continued overnight at 16 °C for 18 h. Protein puriﬁcation was performed according to
+the instruction of Protein Puriﬁcation Kit (Cwbio, CW0894S). The
+recombinant EGFP fusion proteins were concentrated in Amicon Ultra
+30KDa centrifugal ﬁlters (Millipore, UFC803024) for use.
+
+Further information on research design is available in the Nature
+Portfolio Reporting Summary linked to this article.
+
+Motifs of phase-separating proteins and key residues were discovered
+by the MEME 5.4.1 server117 with motif size = 6–8 and other parameters
+at default.
+
+Functional enrichment analysis
+
+In vitro droplet formation
+The recombinant EGFP fusion proteins were concentrated and desalted to an appropriate concentration using Amicon Ultra centrifugal
+ﬁlters (Millipore, UFC803024). And then the interested proteins were
+added to droplet formation buffer, which consists of 50 mM Tris-HCl
+pH 7.5 (Thermo Fisher, 15567-027), 10% glycerol (Sigma, G5516), 1 mM
+DTT (Sigma, D9163), 10% PEG8000 (Sigma, H-209Z-0T968) and
+125 mM NaCl (Sigma, S5150). The protein solution was immediately
+loaded onto a homemade chamber, and then imaged with microscopy
+(Nikon Eclipse Ts2R-FL).
+
+Data availability
+The pre-established model, along with the associated training and
+testing datasets of PSPHunter, and the predicted phase separation
+probabilities of all human proteins using PSPHunter, are available at
+https://github.com/jsun9003/PSPHunter. Uncropped scans of all blots
+and gels in Figures, along with the relevant raw data from each ﬁgure or
+table, are provided in the Supplementary Information/Source Data
+ﬁle. Source data are provided with this paper.
+
+Code availability
+The codes of PSPHunter developed in this study are available at
+https://gitsshub.com/jsun9003/PSPHunter, with DOI: 10.5281/
+zenodo.10791112.
+
+References
+1.
+
+2.
+
+3.
+
+Fluorescence recovery after photobleaching (FRAP)
+HEK293T stably expressing recombinant EGFP fusion proteins were
+cultured in glass bottom dish for 24 h. Stable cell lines were obtained
+after drug selection. Fluorescence images of EGFP were acquired on a
+Nikon A1+ confocal microscope with 488 nm laser using a 100x oilimmersion objective lens (HP Apo TIRF 100xH, 1.49 NA, Nikon). The
+ﬂuorescence intensity of bleached cell at each time point was normalized by ﬂuorescence intensity at background region and the
+ﬂuorescence intensity of the adjacent unbleached puncta. The images
+were analyzed using NIS-Elements software. The inner ﬂuidity of
+in vitro droplets was also evaluated by FRAP.
+
+4.
+
+5.
+6.
+
+7.
+8.
+
+Puncta analysis
+To quantify the puncta of in cells, cells were imaged by confocal
+microscopy using the same parameters across different groups (GFPfused GATA3, control region truncated GFP-fused GATA3 and key
+region truncated GFP-fused GATA3). Using Imaris software (Bitplane),
+the number of puncta in cells was calculated with the spot module,
+respectively.
+
+9.
+
+10.
+
+11.
+
+Protein extraction and western blots
+Proteins were extracted in Cytobuster (Merck) at room temperature
+for 10 min. The proteins were mixed in 5×SDS buffer (Bio-Rad) and
+were separated on 12% Bis-Tris gel at 100 V for 90 min, and then wet-
+
+Nature Communications | (2024)15:2662
+
+12.
+
+Alberti, S., Gladfelter, A. & Mittag, T. Considerations and challenges in studying liquid-liquid phase separation and biomolecular condensates. Cell 176, 419–434 (2019).
+Boija, A. et al. Transcription factors activate genes through the
+phase-separation capacity of their activation domains. Cell 13,
+1842–1855 (2018).
+Brangwynne, C. P. et al. Germline P granules are liquid droplets
+that localize by controlled dissolution/condensation. Science
+324, 1729–1732 (2009).
+Brangwynne, C. P., Mitchison, T. J. & Hyman, A. A. Active liquid-like
+behavior of nucleoli determines their size and shape in Xenopus
+laevis oocytes. Proc. Natl. Acad. Sci. 108, 4334–4339 (2011).
+Yamasaki, A. et al. Liquidity is a critical determinant for selective
+autophagy of protein condensates. Mol. Cell 77, 1163–1175 (2020).
+Wang, L. et al. Histone modiﬁcations regulate chromatin compartmentalization by contributing to a phase separation
+mechanism. Mol. Cell 76, 646–659 (2019).
+Zenk, F. et al. HP1 drives de novo 3D genome reorganization in
+early Drosophila embryos. Nature 593, 289–293 (2021).
+Gibson, B. A. et al. Organization of chromatin by intrinsic and
+regulated phase separation. Cell 179, 470–484 (2019).
+Wang, J. et al. Phase separation of OCT4 controls TAD reorganization to promote cell fate transitions. Cell Stem Cell 28,
+1868–1883.e11 (2021).
+Wei, C. et al. CTCF organizes inter—a compartment interactions
+through RYBP-dependent phase separation. Cell Res. 32,
+1–17 (2022).
+Savojardo, C., Martelli, P. & Casadio, R. Protein–protein interaction
+methods and protein phase separation. Annu. Rev. Biomed. Data
+Sci. 3, 89–112 (2020).
+Borcherds, W., Bremer, A., Borgia, M. B. & Mittag, T. How do
+intrinsically disordered protein regions encode a driving force for
+
+15
+
+Article
+
+13.
+
+14.
+15.
+
+16.
+
+17.
+
+18.
+
+19.
+
+20.
+
+21.
+
+22.
+
+23.
+
+24.
+
+25.
+
+26.
+
+27.
+
+28.
+
+29.
+
+30.
+31.
+
+32.
+33.
+
+liquid–liquid phase separation? Curr. Opin. Struct. Biol. 67,
+41–50 (2021).
+Zaslavsky, B. Y., Ferreira, L. A. & Uversky, V. N. Driving forces of
+liquid–liquid phase separation in biological systems. Biomolecules
+10, 473 (2019).
+Li, P. et al. Phase transitions in the assembly of multivalent signalling proteins. Nature 483, 336–340 (2012).
+Molliex, A. et al. Phase separation by low complexity domains
+promotes stress granule assembly and drives pathological ﬁbrillization. Cell 163, 123–133 (2015).
+Dao, T. P. et al. Ubiquitin modulates liquid-liquid phase separation
+of UBQLN2 via disruption of multivalent interactions. Mol. Cell 69,
+965–978.e6 (2018).
+Conicella, A. E., Zerze, G. H., Mittal, J. & Fawzi, N. L. ALS mutations
+disrupt phase separation mediated by alpha-helical structure in
+the TDP-43 low-complexity C-terminal domain. Structure 24,
+1537–1549 (2016).
+Arribas-Layton, M., Dennis, J., Bennett, E. J., Damgaard, C. K. &
+Lykke-Andersen, J. The C-terminal RGG domain of human Lsm4
+promotes processing body formation stimulated by arginine
+dimethylation. Mol. Cell Biol. 36, 2226–2235 (2016).
+Banjade, S. et al. Conserved interdomain linker promotes phase
+separation of the multivalent adaptor protein Nck. Proc. Natl.
+Acad. Sci. USA 112, E6426–E6435 (2015).
+Uversky, V. N. Intrinsically disordered proteins in overcrowded
+milieu: membrane-less organelles, phase separation, and intrinsic
+disorder. Curr. Opin. Struct. Biol. 44, 18–30 (2017).
+Uversky, V. N. Protein intrinsic disorder-based liquid–liquid phase
+transitions in biological systems: complex coacervates and
+membrane-less organelles. Adv. Colloid Interface Sci. 239,
+97–114 (2017).
+Darling, A. L., Zaslavsky, B. Y. & Uversky, V. N. Intrinsic disorderbased emergence in cellular biology: physiological and pathological liquid-liquid phase transitions in cells. Polymers 11,
+990 (2019).
+Turoverov, K. K. et al. Stochasticity of biological soft matter:
+emerging concepts in intrinsically disordered proteins and biological phase separation. Trends Biochem. Sci. 44, 716–728 (2019).
+Uversky, V. N. & Finkelstein, A. V. Life in phases: intra- and intermolecular phase transitions in protein solutions. Biomolecules 9,
+842 (2019).
+Choi, J.-M., Holehouse, A. S. & Pappu, R. V. Physical principles
+underlying the complex biology of intracellular phase transitions.
+Ann. Rev. Biophys 49, 107–133 (2020).
+Wang, J. et al. A molecular grammar governing the driving forces
+for phase separation of prion-like RNA binding proteins. Cell 174,
+688–699 (2018).
+Banani, S. F., Lee, H. O., Hyman, A. A. & Rosen, M. K. Biomolecular
+condensates: organizers of cellular biochemistry. Nat. Rev. Mol.
+Cell Biol. 18, 285–298 (2017).
+Nott, T. J. et al. Phase transition of a disordered nuage protein
+generates environmentally responsive membraneless organelles.
+Mol. Cell 57, 936–947 (2015).
+Sabari, B. R. et al. Coactivator condensation at super-enhancers
+links phase separation and gene control. Science 361,
+eaar3958 (2018).
+Alberti, S. & Dormann, D. Liquid–liquid phase separation in disease. Ann. Rev. Genet 53, 171–194 (2019).
+Bouchard, J. J. et al. Cancer mutations of the tumor suppressor
+SPOP disrupt the formation of active, phase-separated compartments. Mol. Cell 72, 19–36.e8 (2018).
+Basu, S. et al. Unblending of transcriptional condensates in human
+repeat expansion disease. Cell 181, 1062 (2020).
+Li, C. H. et al. MeCP2 links heterochromatin condensates and
+neurodevelopmental disease. Nature 586, 1–8 (2020).
+
+Nature Communications | (2024)15:2662
+
+https://doi.org/10.1038/s41467-024-46901-9
+34.
+35.
+36.
+
+37.
+
+38.
+
+39.
+
+40.
+
+41.
+
+42.
+43.
+
+44.
+
+45.
+46.
+
+47.
+
+48.
+
+49.
+50.
+51.
+
+52.
+53.
+
+54.
+
+55.
+56.
+
+57.
+
+Patel, A. et al. A liquid-to-solid phase transition of the ALS protein
+FUS accelerated by disease mutation. Cell 162, 1066–1077 (2015).
+Shin, Y. & Brangwynne, C. P. Liquid phase condensation in cell
+physiology and disease. Science 357, eaaf4382 (2017).
+Tsang, B., Pritišanac, I., Scherer, S. W., Moses, A. M. & Forman-Kay,
+J. D. Phase separation as a missing mechanism for interpretation of
+disease mutations. Cell 183, 1742–1756 (2020).
+You, K. et al. PhaSepDB: a database of liquid–liquid phase
+separation related proteins. Nucleic Acids Res. 48,
+D354–D359 (2020).
+Li, Q. et al. LLPSDB: a database of proteins undergoing
+liquid–liquid phase separation in vitro. Nucleic Acids Res. 48,
+D320–D327 (2020).
+Ning, W. et al. DrLLPS: a data resource of liquid–liquid phase
+separation in eukaryotes. Nucleic Acids Res. 48,
+D288–D295 (2020).
+Mészáros, B. et al. PhaSePro: the database of proteins driving
+liquid–liquid phase separation. Nucleic Acids Res. 48,
+D360–D367 (2019).
+Martin, E. W. et al. Valence and patterning of aromatic residues
+determine the phase behavior of prion-like domains. Science 367,
+694–699 (2020).
+Youn, J.-Y. et al. Properties of stress granule and P-body proteomes. Mol. Cell 76, 286–294 (2019).
+Kato, M. et al. Cell-free formation of RNA granules: low complexity
+sequence domains form dynamic ﬁbers within hydrogels. Cell
+149, 753–767 (2012).
+Chen, Z. et al. Screening membraneless organelle participants
+with machine-learning models that integrate multimodal features.
+Proc. Natl. Acad. Sci. 119, e2115369119 (2022).
+Chu, X. et al. Prediction of liquid–liquid phase separating proteins
+using machine learning. BMC Bioinforma. 23, 72 (2022).
+Wiedner, H. J. & Giudice, J. It’s not just a phase: function and
+characteristics of RNA-binding proteins in phase separation. Nat.
+Struct. Mol. Biol. 28, 465–473 (2021).
+King, M. R. & Petry, S. Phase separation of TPX2 enhances and
+spatially coordinates microtubule nucleation. Nat. Commun. 11,
+270 (2020).
+Mackenzie, I. R. et al. TIA1 mutations in amyotrophic lateral
+sclerosis and frontotemporal dementia promote phase separation
+and alter stress granule dynamics. Neuron 95, 808–816.e9 (2017).
+Quiroz, F. et al. Liquid-liquid phase separation drives skin barrier
+formation. Science 367, eaax9554 (2020).
+Ramaswami, M., Taylor, P. J. & Parker, R. Altered Ribostasis: RNAprotein granules in degenerative disorders. Cell 154, 727–736 (2013).
+Quiroz, F. & Chilkoti, A. Sequence heuristics to encode phase
+behaviour in intrinsically disordered protein polymers. Nat. Mater.
+14, 1164–1171 (2015).
+Yang, P. et al. G3BP1 is a tunable switch that triggers phase
+separation to assemble stress granules. Cell 181, 325–345 (2020).
+Yu, M. et al. Interferon-γ induces tumor resistance to anti-PD-1
+immunotherapy by promoting YAP phase separation. Mol. Cell 81,
+1216–1639353344 (2021).
+Banjade, S. et al. Conserved interdomain linker promotes phase
+separation of the multivalent adaptor protein Nck. Proc. Natl.
+Acad. Sci. 112, E6426–E6435 (2015).
+Su, X. et al. Phase separation of signaling molecules promotes T
+cell receptor signal transduction. Science 352, 595–599 (2016).
+Tsang, B. et al. Phosphoregulated FMRP phase separation models
+activity-dependent translation through bidirectional control of
+mRNA granule formation. Proc. Natl. Acad. Sci. 116,
+4218–4227 (2019).
+Dignon, G. L., Best, R. B. & Mittal, J. Biomolecular phase separation:
+from molecular driving forces to macroscopic properties. Annu.
+Rev. Phys. Chem. 71, 53–75 (2020).
+16
+
+Article
+58.
+
+59.
+
+60.
+
+61.
+62.
+
+63.
+
+64.
+
+65.
+
+66.
+67.
+
+68.
+69.
+
+70.
+
+71.
+
+72.
+
+73.
+
+74.
+
+75.
+76.
+77.
+78.
+
+79.
+
+Martin, E. W. & Holehouse, A. S. Intrinsically disordered protein
+regions and phase separation: sequence determinants of assembly or lack thereof. Emerg. Top. Life Sci. 4, 307–329 (2020).
+Chong, A. P., Vernon, R. M. & Forman-Kay, J. D. RGG/RG motif
+regions in RNA binding and phase separation. J. Mol. Biol. 430,
+4650–4665 (2018).
+Elbaum-Garﬁnkle, S. et al. The disordered P granule protein LAF-1
+drives phase separation into droplets with tunable viscosity and
+dynamics. Proc. Natl. Acad. Sci. 112, 7189–7194 (2015).
+Ganar, K. A. et al. Phase separation and ageing of glycine-rich
+protein from tick adhesive. bioRxiv 2023.03.27.534361 (2023).
+Holehouse, A. S., Ginell, G. M., Grifﬁth, D. & Böke, E. Clustering of
+aromatic residues in prion-like domains can tune the formation,
+state, and organization of biomolecular condensates. Biochemistry 60, 3566–3581 (2021).
+Amaral, M. J., Freire, M. O., Almeida, M. S., Pinheiro, A. S. & Cordeiro, Y. Phase separation of the mammalian prion protein: physiological and pathological perspectives. J. Neurochem. 166,
+58–75 (2023).
+Harmon, T. S., Holehouse, A. S., Rosen, M. K. & Pappu, R. V.
+Intrinsically disordered linkers determine the interplay between
+phase separation and gelation in multivalent proteins. eLife 6,
+e30294 (2017).
+Gunasekaran, D., Sridhar, J., Suryanarayanan, V., Manimaran, N. C.
+& Singh, S. Molecular modeling and structural analysis of nAChR
+variants uncovers the mechanism of resistance to snake toxins. J.
+Biomol. Struct. Dyn. 35, 1654–1671 (2017).
+Zondlo, N. J. Aromatic–proline interactions: electronically tunable
+CH/π interactions. Acc. Chem. Res. 46, 1039–1049 (2013).
+Biedermannova, L., Riley, K. E., Berka, K., Hobza, P. & Vondrasek, J.
+Another role of proline: stabilization interactions in proteins and
+protein complexes concerning proline and tryptophane. Phys.
+Chem. Chem. Phys. 10, 6350–6359 (2008).
+Banani, S. F. et al. Genetic variation associated with condensate
+dysregulation in disease. Develop. Cell 57, 1776 (2022).
+Ganesan, K., Kulandaisamy, A., Priya, B. S. & Gromiha, M. M.
+HuVarBase: a human variant database with comprehensive information at gene and protein levels. PLoS ONE 14, e0210475 (2019).
+Adzhubei, I., Jordan, D. M. & Sunyaev, S. R. Predicting functional
+effect of human missense mutations using PolyPhen‐2. Curr. Protocols Hum. Genetics Chapter 7, Unit7.20 (2013).
+Bertoli, C., Skotheim, J. M. & de Bruin, R. A. M. Control of cell cycle
+transcription during G1 and S phases. Nat. Rev. Mol. Cell Biol. 14,
+518–528 (2013).
+Vernon, R. M. & Forman-Kay, J. D. First-generation predictors of
+biological protein phase separation. Curr. Opin. Struct. Biol. 58,
+88–96 (2019).
+Babinchak, M. W. et al. Small molecules as potent biphasic modulators of protein liquid-liquid phase separation. Nat. Commun. 11,
+5574 (2020).
+Howard, T. P. & Roberts, C. Partitioning of chemotherapeutics into
+nuclear condensates—opening the door to new approaches for
+drug development. Mol. Cell 79, 544–545 (2020).
+Klein, I. A. et al. Partitioning of cancer therapeutics in nuclear
+condensates. Science 368, 1386–1392 (2020).
+Lemos, C. et al. Identiﬁcation of small molecules that modulate
+mutant p53 condensation. iScience 23, 101517 (2020).
+Viny, A. D. & Levine, R. L. Drug modulation by nuclear condensates. Science 368, 1314–1315 (2020).
+Wheeler, R. J. et al. Small molecules for modulating protein driven
+liquid-liquid phase separation in treating neurodegenerative disease. bioRxiv 721001 (2019).
+Mistry, J., Bateman, A. & Finn, R. D. Predicting active site residue
+annotations in the Pfam database. BMC Bioinform. 8, 298
+(2007).
+
+Nature Communications | (2024)15:2662
+
+https://doi.org/10.1038/s41467-024-46901-9
+80.
+
+Altschul, S. F., Gish, W., Miller, W., Myers, E. W. & Lipman, D. J.
+Basic local alignment search tool. J. Mol. Biol. 215,
+403–410 (1990).
+81.
+Consortium, T. et al. UniProt: the universal protein knowledgebase
+in 2021. Nucleic Acids Res. 49, D480–D489 (2020).
+82. Sun, J., Yang, L.-L., Chen, X., Kong, D.-X. & Liu, R. Integrating
+multifaceted information to predict mycobacterium tuberculosishuman protein-protein interactions. J. Proteome Res. 17,
+3810–3823 (2018).
+83. Sun, J., Wang, J., Xiong, D., Hu, J. & Liu, R. CRHunter: integrating
+multifaceted information to predict catalytic residues in enzymes.
+Sci. Rep. 6, 34044 (2016).
+84. Meyer, D. E. & Chilkoti, A. Quantiﬁcation of the effects of chain
+length and concentration on the thermal behavior of elastin-like
+polypeptides. Biomacromolecules 5, 846–851 (2004).
+85. Li, Z., Tyrpak, D. R., Lien, C. L. & MacKay, J. Tunable assembly of
+protein‐microdomains in living vertebrate embryos. Adv. Biosyst.
+2, 1–7 (2018).
+86. Dzuricky, M., Rogers, B. A., Shahid, A., Cremer, P. S. & Chilkoti, A.
+De novo engineering of intracellular condensates using artiﬁcial
+disordered proteins. Nat. Chem. 12, 814–825 (2020).
+87. Altschul, S. F. et al. Gapped BLAST and PSI-BLAST: a new generation of protein database search programs. Nucleic Acids Res.
+25, 3389–3402 (1997).
+88. Wang, K. & Samudrala, R. Incorporating background frequency
+improves entropy-based residue conservation measures. BMC
+Bioinforma. 7, 385 (2006).
+89. Remmert, M., Biegert, A., Hauser, A. & Söding, J. HHblits:
+lightning-fast iterative protein sequence searching by HMM-HMM
+alignment. Nat. Methods 9, 173–175 (2012).
+90. Yang, Y. et al. SPIDER2: a package to predict secondary structure,
+accessible surface area, and main-chain torsional angles by deep
+neural networks. Methods Mol. Biol. (Clifton, N. J.) 1484,
+55–63 (2016).
+91. Zhang, T. et al. SPINE-D: accurate prediction of short and long
+disordered regions by a single neural-network based method. J.
+Biomol. Struct. Dyn. 29, 799–813 (2012).
+92. Yang, X., Wang, J., Sun, J. & Liu, R. SNBRFinder: a sequence-based
+hybrid algorithm for enhanced prediction of nucleic acid-binding
+residues. PLOS ONE 10, e0133260 (2015).
+93. Wang, C. et al. GPS 5.0: an update on the prediction of kinasespeciﬁc phosphorylation sites in proteins. Genom. Proteom.
+Bioinforma. 18, 72–80 (2020).
+94. Ning, W. et al. GPS-Palm: a deep learning-based graphic presentation system for the prediction of S-palmitoylation sites in
+proteins. Brief. Bioinforma. 22, 1836–1847 (2020).
+95. Xue, Y. et al. GPS-SNO: computational prediction of protein
+S-nitrosylation sites with a modiﬁed GPS algorithm. PLoS ONE 5,
+e11290 (2010).
+96. Deng, W. et al. Computational prediction of methylation types of
+covalently modiﬁed lysine and arginine residues in proteins. Brief.
+Bioinforma. 18, 647–658 (2016).
+97. Ponzoni, L., Peñaherrera, D. A., Oltvai, Z. N. & Bahar, I. Rhapsody:
+predicting the pathogenicity of human missense variants. Bioinformatics 36, 3084–3092 (2020).
+98. Yi, H.-C. et al. Learning distributed representations of RNA and
+protein sequences and its application for predicting lncRNAprotein interactions. Comput. Struct. Biotechnol. J. 18,
+20–26 (2019).
+99. Zou, Q., Xing, P., Wei, L. & Liu, B. Gene2vec: gene subsequence
+embedding for prediction of mammalian N 6 -methyladenosine
+sites from mRNA. RNA 25, 205–218 (2018).
+100. Fan, B.-L., Jiang, Z., Sun, J. & Liu, R. Systematic characterization
+and prediction of coenzyme a-associated proteins using sequence
+and network information. Brief. Bioinforma. 22, bbaa308 (2020).
+17
+
+Article
+101. Church, K. Word2Vec Nat. Lang. Eng. 23, 155–162 (2017).
+102. Asgari, E. & Mofrad, M. R. K. Continuous distributed representation
+of biological sequences for deep proteomics and genomics. PLoS
+ONE 10, e0141287 (2015).
+103. Hornbeck, P. V. et al. PhosphoSitePlus, 2014: mutations, PTMs and
+recalibrations. Nucleic Acids Res. 43, D512–D520 (2015).
+104. Wang, M., Herrmann, C. J., Simonovic, M., Szklarczyk, D. & von
+Mering, C. Version 4.0 of PaxDb: protein abundance data, integrated across model organisms, tissues, and cell‐lines. Proteomics 15, 3163–3168 (2015).
+105. Capra, J. A., Williams, A. G. & Pollard, K. S. ProteinHistorian: tools
+for the comparative analysis of eukaryote protein origin. PLoS
+Comput. Biol. 8, e1002567 (2012).
+106. Wang, T. et al. Identiﬁcation and characterization of essential
+genes in the human genome. Science 350, 1096–1101 (2015).
+107. Blomen, V. A. et al. Gene essentiality and synthetic lethality in
+haploid human cells. Science 350, 1092–1096 (2015).
+108. Uhlén, M. et al. Tissue-based map of the human proteome. Science 347, 1260419 (2015).
+109. Alanis-Lobato, G., Andrade-Navarro, M. A. & Schaefer, M. H. HIPPIE
+v2.0: enhancing meaningfulness and reliability of protein–protein
+interaction networks. Nucleic Acids Res. 45, D408–D414 (2017).
+110. Pedregosa, F. et al. Scikit-learn: machine learning in Python. J.
+Mach. Learn. Res. 12, 2825–2830 (2012).
+111. Lancaster, A. K., Nutter-Upham, A., Lindquist, S. & King, O. D.
+PLAAC: a web and command-line application to identify proteins
+with prion-like amino acid composition. Bioinformatics 30,
+2501–2502 (2014).
+112. Hughes, M. P. et al. Atomic structures of low-complexity protein
+segments reveal kinked beta sheets that assemble networks.
+Science 359, 698–701 (2018).
+113. Bolognesi, B. et al. A concentration-dependent liquid phase
+separation can cause toxicity upon increased protein expression.
+Cell Rep. 16, 222–231 (2016).
+114. Vernon, R. et al. Pi-Pi contacts are an overlooked protein feature
+relevant to phase separation. eLife 7, e31486 (2018).
+115. Mellacheruvu, D. et al. The CRAPome: a contaminant repository
+for afﬁnity puriﬁcation mass spectrometry data. Nat. Methods 10,
+730–736 (2013).
+116. Kuechler, E. R., Budzyńska, P. M., Bernardini, J. P., Gsponer, J. &
+Mayor, T. Distinct features of stress granule proteins predict
+localization in membraneless organelles. J. Mol. Biol. 432,
+2349–2368 (2020).
+117. Bailey, T. L. et al. MEME Suite: tools for motif discovery and
+searching. Nucleic Acids Res. 37, W202–W208 (2009).
+118. Zhou, Y. et al. Metascape provides a biologist-oriented resource
+for the analysis of systems-level datasets. Nat. Commun. 10,
+1523 (2019).
+
+Acknowledgements
+This research was funded by grants from the National Key R&D Program
+of China (2023YFA1800900), National Natural Science Foundation of
+China (31970811 and 32170798), the Guangdong Basic and Applied Basic
+Research Foundation (2021B1515120063) to J.D., the Natural Science
+Foundation of Guangdong Province, China (2021A1515010938,
+2023A1515010148), the Fundamental Research Funds for the Central
+Universities, Sun Yat-sen University (23PTPY88) to J.S., the National
+
+Nature Communications | (2024)15:2662
+
+https://doi.org/10.1038/s41467-024-46901-9
+Natural Youth Science Foundation of China (Grant No. 32100927) to H.Y.,
+Post-doctoral Program (2021M703760) and National Natural Science
+Foundation of China (32100497) to C.W., National Natural Science
+Foundation of China (32270679) to J.W., National Natural Science
+Foundation of China (81970481) to Y.Y., Fundamental Research Funds
+for the National Natural Science Foundation of China (82304746),
+Guangdong Basic and Applied Basic Research Foundation
+(2021A1515111056) to L.F., 1.3.5 project for disciplines of excellence,
+West China Hospital, Sichuan University (ZYJC18010) to X.Z.
+
+Author contributions
+J.D. and J.S. conceived and designed the study. J.S. conducted data
+analysis. J.Q., C.Z., X.L. and X.Z. performed experimental validations.
+J.S., J.Q. and C.Z. drafted the manuscript with input from all other
+authors. All authors contributed to result discussions and manuscript
+editing. Y.K. reﬁned the web services. T.C. polished the manuscript. H.Y.,
+Y.Y., Y.K., D.H. and L.F. provided support, while H.Y. and J.D. supervised
+the research.
+
+Competing interests
+J.D., J.S., J.Q. and C.Z. are listed as inventors of a patent applications
+titled ‘A machine learning method for predicting phase separation
+driving residues’, the remaining authors declare no competing interests.
+
+Additional information
+Supplementary information The online version contains
+supplementary material available at
+https://doi.org/10.1038/s41467-024-46901-9.
+Correspondence and requests for materials should be addressed to
+Yong Yuan, Lili Fan, Haopeng Yu or Junjun Ding.
+Peer review information Nature Communications thanks Gian Gaetano
+Tartaglia, and the other, anonymous, reviewer(s) for their contribution to
+the peer review of this work. A peer review ﬁle is available.
+Reprints and permissions information is available at
+http://www.nature.com/reprints
+Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional afﬁliations.
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing,
+adaptation, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the
+source, provide a link to the Creative Commons licence, and indicate if
+changes were made. The images or other third party material in this
+article are included in the article’s Creative Commons licence, unless
+indicated otherwise in a credit line to the material. If material is not
+included in the article’s Creative Commons licence and your intended
+use is not permitted by statutory regulation or exceeds the permitted
+use, you will need to obtain permission directly from the copyright
+holder. To view a copy of this licence, visit http://creativecommons.org/
+licenses/by/4.0/.
+© The Author(s) 2024
+
+18
+
+
