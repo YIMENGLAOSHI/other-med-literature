@@ -362,14 +362,28 @@ def main():
                     f.write(f'DOI: {p.get("doi","")}\nSOURCE: xml\n\n')
                     f.write(body[:200000])
                 texts.append(r["pid"])
-    with open(os.path.join(ROOT, f"metadata/oa_manifest_{key}.jsonl"), "w", encoding="utf-8") as f:
-        for r in man:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    open(os.path.join(ROOT, "critiques", "_batches", f"{key}_batch01.txt"), "w", encoding="utf-8").write(
-        "\n".join(texts) + "\n")
+    # 清单按 pid 合并：本轮结果覆盖同 pid 旧记录，其余旧记录保留（不因单轮覆盖历史）
+    mpath = os.path.join(ROOT, f"metadata/oa_manifest_{key}.jsonl")
+    merged = {}
+    if os.path.exists(mpath):
+        for x in load(f"metadata/oa_manifest_{key}.jsonl"):
+            merged[str(x["pid"])] = x
+    for r in man:
+        merged[str(r["pid"])] = r
+    with open(mpath, "w", encoding="utf-8") as f:
+        for pid in merged:
+            f.write(json.dumps(merged[pid], ensure_ascii=False) + "\n")
+    # 本轮新增文本另存清单，不动批判批次文件（批次由 build_texts_school.py 维护）
+    bpath = os.path.join(ROOT, "critiques", "_batches", f"{key}_oa_texts.txt")
+    old = []
+    if os.path.exists(bpath):
+        old = [x.strip() for x in open(bpath, encoding="utf-8") if x.strip()]
+    if texts:
+        open(bpath, "w", encoding="utf-8").write(
+            "\n".join(old + [t for t in texts if t not in old]) + "\n")
     ok = [x for x in man if x.get("path")]
     from collections import Counter
-    c = Counter(x["status"] for x in man)
+    c = Counter(x.get("status", "ok") for x in man)
     ch = Counter(x.get("source_channel", "none") for x in ok)
     cool = load_cool()
     print(f'CHANNELS {dict(ch)} NOFULL {c["no_fulltext"]} FAIL {len(man)-len(ok)-c["no_fulltext"]} '
