@@ -10,6 +10,7 @@ import tarfile
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -86,6 +87,10 @@ def fetch_one(p, pmcid, d):
         if os.path.exists(fp):
             return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": ext,
                     "bytes": os.path.getsize(fp), "status": "ok", "src": "resume"}
+    hfp = os.path.join(ROOT, "papers", "oa-html", f"{pid}.html")
+    if os.path.exists(hfp):
+        return {"pid": pid, "path": os.path.relpath(hfp, ROOT), "content_type": "html",
+                "bytes": os.path.getsize(hfp), "status": "ok", "src": "resume"}
     if not pmcid:
         return {"pid": pid, "status": "no_fulltext", "reason": "no_pmcid"}
     s = sess()
@@ -134,7 +139,15 @@ def fetch_one(p, pmcid, d):
         kind, fp, data, href = got
         return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": kind,
                 "bytes": len(data), "status": "ok", "src": href, "channel": "pmc_oa"}
-    # 通道 3：出版社 PDF 兜底，8 秒超时
+    # 通道 5：PMC 文章页正文兜底（仅前面通道都失败时）
+    dh = os.path.join(ROOT, "papers", "oa-html")
+    os.makedirs(dh, exist_ok=True)
+    got, st, why = fetch_pmc_html(pmcid, pid, dh)
+    if got:
+        kind, fp, data, doi, href = got
+        return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": kind,
+                "bytes": len(data), "status": "ok", "src": href, "channel": "pmc_html"}
+    # 通道 6：出版社 PDF 兜底，9 秒超时；403 直接记，不重试、不伪装请求头
     try:
         u2 = f"https://europepmc.org/articles/{pmcid}?pdf=render"
         r = s.get(u2, timeout=9)
@@ -142,7 +155,7 @@ def fetch_one(p, pmcid, d):
             fp = os.path.join(d, pid + ".pdf")
             open(fp, "wb").write(r.content)
             return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": "pdf",
-                    "bytes": len(r.content), "status": "ok", "src": u2}
+                    "bytes": len(r.content), "status": "ok", "src": u2, "channel": "publisher"}
         if r.status_code == 403:
             # 出版社拒绝：不伪造 Referer/Cookie 硬绕，如实记 http_403，等 EBI 恢复后补
             return {"pid": pid, "status": "http_403", "reason": u2}
@@ -250,6 +263,44 @@ def fetch_pmc_oa(pmcid, pid, d):
 DOIRE = re.compile(r"10\.\d{4,9}/[0-9a-z.\-_/]+", re.I)
 
 
+def fetch_pmc_html(pmcid, pid, dh):
+    """PMC 文章页正文兜底：只存正文主体，DOI 取页面 citation_doi。
+
+    不使用 Referer/Cookie 等伪装；遇到反爬/挑战页如实记 blocked_antibot，不重试。
+    返回 (kind, path, data, doi, url) 或 (None, status, reason)。
+    """
+    u = f"https://pmc.ncbi.nlm.nih.gov/articles/{pmcid}/"
+    try:
+        r = sess().get(u, timeout=20)
+    except Exception as e:
+        return None, "throttled", type(e).__name__
+    if r.status_code == 403:
+        return None, "http_403", u
+    if r.status_code != 200:
+        return None, "throttled", f"http {r.status_code}"
+    html = r.text
+    low = html[:6000].lower()
+    if "checking your browser" in low or "just a moment" in low or "captcha" in low:
+        return None, "blocked_antibot", u
+    sp = BeautifulSoup(html, "lxml")
+    meta = sp.find("meta", attrs={"name": "citation_doi"})
+    doi = norm_doi(meta.get("content")) if meta and meta.get("content") else ""
+    body = (sp.select_one("section.body") or sp.select_one("section#bodymatter")
+            or sp.select_one("div.article-body") or sp.select_one("main"))
+    if body is None:
+        return None, "no_fulltext", "no_body"
+    if len(body.get_text(" ", strip=True)) < 2000:
+        return None, "no_fulltext", "body_too_short"
+    doc = ("<!DOCTYPE html><html><head><meta charset=\"utf-8\">"
+           f"<meta name=\"citation_doi\" content=\"{doi}\">"
+           f"<meta name=\"pmcid\" content=\"{pmcid}\"><title>{sp.title.get_text(strip=True) if sp.title else pid}</title>"
+           f"</head><body>{str(body)}</body></html>")
+    data = doc.encode("utf-8")
+    fp = os.path.join(dh, pid + ".html")
+    open(fp, "wb").write(data)
+    return ("html", fp, data, doi, u), None, None
+
+
 def norm_doi(d):
     d = re.sub(r"^(https?://)?(dx\.)?doi\.org/", "", (d or "").strip().lower())
     return d.strip(" .,;:)]}）】｜")
@@ -263,9 +314,18 @@ def file_doi(fp):
             return norm_doi(m.group(1))
         m = DOIRE.search(t)
         return norm_doi(m.group(0)) if m else ""
+    if fp.endswith(".html"):
+        t = open(fp, "rb").read().decode("utf-8", "ignore")[:200000]
+        m = re.search(r'<meta[^>]+name=["\']citation_doi["\'][^>]+content=["\']([^"\']+)', t, re.I)
+        if m:
+            return norm_doi(m.group(1))
+        m = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']citation_doi["\']', t, re.I)
+        if m:
+            return norm_doi(m.group(1))
+        return ""
     try:
         t = subprocess.run(["pdftotext", "-f", "1", "-l", "2", fp, "-"],
-                           capture_output=True, text=True, timeout=20).stdout
+                           capture_output=True, text=True, timeout=60).stdout
     except Exception:
         return ""
     m = DOIRE.search(t)
@@ -273,31 +333,46 @@ def file_doi(fp):
 
 
 def verify(fp, want_doi, want_title):
-    """DOI 回验；无 DOI 时用标题前 40 字比对，均不符则丢弃。"""
+    """DOI 回验：首页 DOI → 前 5 页 DOI → 标题；PDF 无文本层单列并移入 _quarantine。
+
+    提取超时/失败不删文件（记 extract_error），避免把大体量 PDF 当错文。
+    """
     got = file_doi(fp)
     want = norm_doi(want_doi)
-    if got and want:
-        if got == want:
-            return True, ""
-        # DOI 被换行截断时，去掉全部空白后按原串再比一次（不放松判定，只是补回被截断的字符）
+    if got and want and got == want:
+        return True, ""
+    text, err = "", ""
+    if fp.endswith(".pdf"):
         try:
-            t = (subprocess.run(["pdftotext", "-f", "1", "-l", "2", fp, "-"],
-                                capture_output=True, timeout=20).stdout.decode("utf-8", "ignore")
-                 if fp.endswith(".pdf") else open(fp, "rb").read().decode("utf-8", "ignore"))
-            if want in re.sub(r"\s+", "", t).lower():
-                return True, ""
+            text = subprocess.run(["pdftotext", "-f", "1", "-l", "5", fp, "-"],
+                                  capture_output=True, timeout=90).stdout.decode("utf-8", "ignore")
+        except Exception as e:
+            err = f"{type(e).__name__}:{e}"
+        if err:
+            return False, f"extract_error:{err}"
+    else:
+        try:
+            text = open(fp, "rb").read().decode("utf-8", "ignore")[:200000]
         except Exception:
-            pass
+            text = ""
+    flat = re.sub(r"\s+", "", text).lower()
+    if want and want in flat:
+        return True, ""
+    frag = re.sub(r"[^a-z0-9 ]", " ", (want_title or "").lower())[:60].strip()
+    if frag and frag in re.sub(r"[^a-z0-9 ]", " ", text.lower()):
+        return True, ""
+    if got and want:
         os.remove(fp)
         return False, f"doi_mismatch:{got}"
-    head = ""
-    try:
-        head = open(fp, "rb").read().decode("utf-8", "ignore")[:20000].lower()
-    except Exception:
-        pass
-    frag = re.sub(r"[^a-z0-9 ]", " ", (want_title or "").lower())[:40].strip()
-    if frag and frag in re.sub(r"[^a-z0-9 ]", " ", head):
-        return True, ""
+    # PDF 全篇都提不出文字：属"无文本层"，不是错文，留证待人工/OCR 确认（不进库）
+    if fp.endswith(".pdf") and len(re.sub(r"\s+", "", text)) < 50:
+        q = os.path.join(ROOT, "papers", "_quarantine")
+        os.makedirs(q, exist_ok=True)
+        try:
+            os.replace(fp, os.path.join(q, os.path.basename(fp)))
+        except Exception:
+            pass
+        return False, "no_text_layer"
     os.remove(fp)
     return False, "title_mismatch"
 
@@ -320,9 +395,17 @@ def main():
     if os.path.exists(prev):
         pm = load(f"metadata/oa_manifest_{key}.jsonl")
         done = {x["pid"] for x in pm if x.get("path")}
-        thr = {x["pid"] for x in pm if x.get("status") == "throttled"}
+        st = {str(x["pid"]): x.get("status", "ok") for x in pm}
         papers = [p for p in papers if str(p["pid"]) not in done]
-        papers.sort(key=lambda p: 0 if str(p["pid"]) in thr else 1)
+
+        def prio(p):
+            s0 = st.get(str(p["pid"]))
+            if s0 is None:
+                return 0                     # 从未尝试过的优先
+            if s0 in ("throttled", "no_text_layer"):
+                return 1                     # 超时/无文本层次之
+            return 2                         # http_403 等已知硬阻排在最后
+        papers.sort(key=prio)
     papers = papers[: int(os.environ.get('OA_ROUND', 30))]
     d = os.path.join(ROOT, "papers", "oa")
     os.makedirs(d, exist_ok=True)
@@ -346,8 +429,9 @@ def main():
         if r.get("status") == "ok":
             continue
         pid = str(p["pid"])
-        for ext in ("xml", "pdf"):
-            fp = os.path.join(d, f"{pid}.{ext}")
+        cands = [(os.path.join(d, f"{pid}.{ext}"), ext) for ext in ("xml", "pdf")]
+        cands.append((os.path.join(ROOT, "papers", "oa-html", f"{pid}.html"), "html"))
+        for fp, ext in cands:
             if not os.path.exists(fp):
                 continue
             good, why = verify(fp, p.get("doi", ""), p.get("title", ""))
@@ -362,7 +446,7 @@ def main():
             pm = next((x for x in papers if str(x["pid"]) == r["pid"]), {})
             good, why = verify(fp, pm.get("doi", ""), pm.get("title", ""))
             if not good:
-                r["status"] = "doi_mismatch"
+                r["status"] = "no_text_layer" if why == "no_text_layer" else "doi_mismatch"
                 r["reason"] = why
                 r.pop("path", None)
     man, texts, total = [], [], 0
@@ -416,7 +500,8 @@ def main():
     print(f'CHANNELS {dict(ch)} NOFULL {c["no_fulltext"]} FAIL {len(man)-len(ok)-c["no_fulltext"]} '
           f'COOL {"yes" if time.time() < cool.get("until", 0) else "no"}')
     print(f'{key}: 目标 {len(papers)}，成功 {len(ok)}（pdf {sum(1 for x in ok if x["content_type"]=="pdf")} /'
-          f' xml {sum(1 for x in ok if x["content_type"]=="xml")}），no_fulltext {c["no_fulltext"]}，'
+          f' xml {sum(1 for x in ok if x["content_type"]=="xml")} /'
+          f' html {sum(1 for x in ok if x["content_type"]=="html")}），no_fulltext {c["no_fulltext"]}，'
           f'其他失败 {len(man)-len(ok)-c["no_fulltext"]}，文本 {len(texts)}，'
           f'合计 {total/1048576:.1f} MB，总耗时 {time.time()-t0:.1f}s')
 
