@@ -1,0 +1,134 @@
+"""按校采集论文元数据与代表作（v2 主要单位优先口径）。
+
+用法：python scripts/harvest_metadata.py 北医
+输入：roster/*.jsonl（该校名册）、metadata/calibration_v2_<校>.jsonl（v2 匹配结论）
+输出：metadata/papers_<key>.jsonl、metadata/representatives_<key>.jsonl
+
+口径：
+- 只用 v2 中 usable=True 的教师，且只认第一 aff（主要单位）；
+- 姓名需精确匹配（全拼或首字母串全等），缩写仅姓+单字母不入库；
+- OA 判定取 Europe PMC isOpenAccess；付费墙只留元数据，不下载。
+"""
+import json
+import os
+import re
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import calibrate as C  # noqa: E402
+
+EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+
+
+def load(p):
+    return [json.loads(l) for l in open(os.path.join(ROOT, p), encoding="utf-8") if l.strip()]
+
+
+def epmc_oa(s, pmid):
+    try:
+        r = s.get(EPMC, params={"query": f"EXT_ID:{pmid} AND SRC:MED", "format": "json",
+                                "resultType": "core", "pageSize": 1}, timeout=20)
+        if r.status_code != 200:
+            return None
+        res = r.json().get("resultList", {}).get("result", [])
+        if not res:
+            return None
+        d = res[0]
+        return {"oa": d.get("isOpenAccess") == "Y", "doi": d.get("doi") or "",
+                "journal": (d.get("journalInfo") or {}).get("journal", {}).get("title") or "",
+                "cites": d.get("citedByCount") or 0}
+    except Exception:
+        return None
+
+
+def main():
+    key = sys.argv[1]
+    inst = {"北医": "北京大学医学部", "中山医": "中山大学中山医学院",
+            "河北医科": "河北医科大学"}[key]
+    cal = load(f"metadata/calibration_v2_{key}.jsonl")
+    ok = {r["name"]: r for r in cal if r.get("usable")}
+    rows = []
+    for fn in sorted(os.listdir(os.path.join(ROOT, "roster"))):
+        if fn.endswith(".jsonl"):
+            rows += [r for r in load(f"roster/{fn}") if r.get("institution") == inst]
+    by = {}
+    for r in rows:
+        by.setdefault(r["name"], r)
+    school = C.SCHOOL[inst]
+    s = C.sess()
+    papers, reps = {}, []
+    for name, c in ok.items():
+        p = by.get(name)
+        if not p:
+            continue
+        sur, given = C.parts(name)
+        concat = given[0] + "".join(x.lower() for x in given[1:]) if given else ""
+        space = " ".join(given)
+        ini = "".join(x[0].upper() for x in given)
+        mine = C.DEPT_TOKENS.get(p.get("department") or "", [])
+        got = []
+        for v in C.variants(name)[:3]:
+            if v.get("ambiguous"):
+                continue
+            term = f'"{v["q"]}"[Author] AND "Peking University"[Affiliation]' if key == "北医" else \
+                   f'"{v["q"]}"[Author] AND "{school["broad"][0]}"[Affiliation]'
+            ids = C.esearch(s, term, 20)
+            time.sleep(0.6)
+            if not ids:
+                continue
+            root = C.efetch(s, ids[:20])
+            time.sleep(0.6)
+            for a in C.authors(root):
+                if not C.name_ok(a, sur, concat, space, ini):
+                    continue
+                affs = [x for x in a["affs"] if x.strip()]
+                if not affs:
+                    continue
+                prim = affs[0]
+                if not any(t.lower() in prim.lower() for t in school["unit_tokens"]):
+                    continue
+                dept_ok = any(t.lower() in prim.lower() for t in mine) if mine else False
+                got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200], "dept_ok": dept_ok})
+            if got:
+                break
+        for g in got:
+            if g["pmid"] in papers:
+                continue
+            oa = epmc_oa(s, g["pmid"]) or {}
+            time.sleep(0.3)
+            papers[g["pmid"]] = {
+                "pid": g["pmid"], "institution": inst, "name": name,
+                "department": p.get("department") or "", "unit": p.get("unit") or "",
+                "title": g["title"], "aff": g["aff"], "doi": oa.get("doi", ""),
+                "journal": oa.get("journal", ""), "cites": oa.get("cites", 0),
+                "oa": bool(oa.get("oa")), "access": "oa" if oa.get("oa") else "paywalled",
+                "dept_level": g["dept_ok"],
+                "attribution_level": "department" if g["dept_ok"] else "school",
+                "source": "pubmed+europepmc", "accessed_date": "2026-12-19",
+            }
+        print(f'{name:6} {len(got):3} 篇', flush=True)
+    pl = sorted(papers.values(), key=lambda x: (-x["cites"], x["pid"]))
+    with open(os.path.join(ROOT, f"metadata/papers_{key}.jsonl"), "w", encoding="utf-8") as f:
+        for r in pl:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    byname = {}
+    for r in pl:
+        byname.setdefault(r["name"], []).append(r)
+    for name, lst in byname.items():
+        for r in lst[:3]:
+            reps.append({**r, "rank": lst.index(r) + 1})
+    with open(os.path.join(ROOT, f"metadata/representatives_{key}.jsonl"), "w", encoding="utf-8") as f:
+        for r in reps:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    oa = sum(1 for r in pl if r["access"] == "oa")
+    print(f"\n{key}: 教师 {len(byname)}/{len(ok)}，论文 {len(pl)}，OA {oa}，付费墙 {len(pl)-oa}，"
+          f"代表作覆盖 {len(byname)} 人 / {len(reps)} 篇")
+
+
+if __name__ == "__main__":
+    main()
