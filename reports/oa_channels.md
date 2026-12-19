@@ -17,3 +17,16 @@
 1. EBI 恢复后优先用它（原件质量最好）；
 2. PMC OA 的 `no_fulltext` 是**真实无全文**，不是失败，应在统计里单列，不计入失败率；
 3. 出版社通道需要带 Referer + 会话 Cookie，当前直连一律 403，暂不作为主通道。
+
+## Unpaywall / OpenAlex 通道（新增）
+
+| 指标 | 值 |
+|---|---:|
+| 本轮目标 | 60 |
+| 新增成功 | **23** |
+| 累计入库 | 47 |
+| 新增格式 | pdf 22 / xml 1 |
+
+EBI 已加 30 分钟冷却（连续 3 次失败即熔断并记 `until`），冷却期内直接跳过，不再空转。
+PMC OA 无链接归为 `no_fulltext`（`reason=oa_no_link`），不计入失败率。
+新增副本来自机构仓库/Zenodo/Figshare 等第三方域名，`source_channel=unpaywall_or_openalex`。
