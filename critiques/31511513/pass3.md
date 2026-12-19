@@ -1,11 +1,36 @@
-请直接输出中文批判正文，不要复述摘要，不要输出思考过程。
-论文标题：Engineered triple inhibitory receptor resistance improves anti-tumor CAR-T cell performance via CD56.
-期刊：Nature communications ()
-DOI：10.1038/s41467-019-11893-4
-作者单位：中山大学中山医学院 / 免疫学教研室
-论文正文摘录：Abstract The inhibitory receptors PD-1, Tim-3, and Lag-3 are highly expressed on tumor-infiltrating lymphocytes and compromise their antitumor activity. For efficient cancer immunotherapy, it is important to prevent chimeric antigen receptor T (CAR-T)-cell exhaustion. Here we downregulate these three checkpoint receptors simultaneously on CAR-T cells and that show the resulting PTL-CAR-T cells undergo epigenetic modifications and better control tumor growth. Furthermore, we unexpectedly find increased tumor infiltration by PTL-CAR-T cells and their clustering between the living and necrotic tumor tissue. Mechanistically, PTL-CAR-T cells upregulate CD56 (NCAM), which is essential for their effector function. The homophilic interaction between intercellular CD56 molecules correlates with enhanced infiltration of CAR-T cells, increased secretion of interferon-γ, and the prolonged survival of CAR
+# 三重抑制性受体抗性经 CD56 提升 CAR-T 抗肿瘤效能（Nature Communications，2019，据 DOI 年份段）
+证据基础：全文（PMC 正文；DOI: 10.1038/s41467-019-11893-4）
 
-## 版本与同行评审状态
-本文本仅含论文正文，无法确认所用版本及同行评审状态；需以期刊官网记录为准。
+## 一、正文的叙述节奏与信息密度
+
+全文结构是标准的机制型论文：结果先出表型（杀伤、荷瘤、生存），再出浸润，再出 CD56，再出黏附证据（LIPSTIC、FRET、多肽阻断），最后收束到"CD56 必需"。这条线索读起来顺，但顺的代价是关键对照被稀释在补充材料里：单敲、双敲与三敲的比较（支撑"协同"）在补充图，多肽阻断的定量细节在补充图，正常组织浸润的阴性结果在补充图。正文承担了全部正面结论，补充材料承担了全部限定条件，这种分配方式会让只读正文的读者高估证据的完整性。
+
+## 二、术语与措辞
+
+"knockdown"与"resistance"混用：敲低是表达层面的操作，抗性是功能层面的性质，两者不是同义词，摘要用 "triple inhibitory receptor resistance" 描述一个 shRNA 敲低模型，属于把一个未测性质写成了既有性质。"Exhaustion"同样被宽泛使用：本文没有测耗竭的经典标志（如 TOX、TCF1、TIM-3^+^PD-1^+^ 共表达谱系、细胞因子多轮刺激后的功能衰减曲线），却把表型解释为"防止耗竭"。此外，"epigenetic modifications"的用法过宽（见第二遍批判），建议改为"chromatin accessibility changes at effector gene loci"。
+
+## 三、图表与统计报告的规范
+
+优点：抗体清单给了克隆号与货号（如 CD56 克隆 TULY56、PD-1 克隆 EH12.2H7），shRNA 序列列于补充表，统计软件与检验方法写明，提供 Source Data 文件，附 Nature Research Reporting Summary。这在方法透明度上属于合格线以上。
+
+不足：图注中的 n 需要读者逐一比对才能拼出全貌（同一张图里 n=3、n=5、n=8 并存，且 mock 组 n 与其他组不同），建议在图注首行统一给出每组最终纳入分析的动物数、剔除数与剔除原因。误差棒只标 SEM，未说明是否为正态假设下的标准误；生存曲线未标注风险人数表（number at risk），在 n=4–8 的情况下风险表是必需的。免疫荧光的定量给了"每鼠三视野、每组三鼠"，但没有说明视野是如何选出的（随机、系统抽样、还是"感兴趣区域"），这直接影响可复现性。
+
+## 四、可复现性的实操障碍
+
+可获取的部分：细胞来源（ATCC）、载体构建设计（scFv 来源、CD28/CD137/CD3ζ 结构域与 GenBank 编号）、转导流程、动物品系与供应商、给药剂量与频次、检测仪器型号，都写得足够让同行复现大框架。
+
+缺的部分：第一，微阵列与 ATAC-seq 的原始数据存放编号在正文中未出现，读者无法取得原始读数；第二，ATAC-seq 只写"每个条件两次独立实验"，没有比对率、峰值数、重复间相关性等质控指标；第三，FRET 与 LIPSTIC 的定量流程依赖自建质粒（SrtA/G5 融合、K303A/F305A 突变体），没有提供质粒图谱或 Addgene 存号；第四，多肽（P3DE、P3G、PNC）为定制合成，纯度给了 95%，但序列、剂量选择依据（为何用该浓度、有无剂量爬坡）分布在补充材料，难以独立复算；第五，没有统计代码或分析脚本。
+
+## 五、版本与同行评审状态
+
+本文发表于同行评审期刊 Nature Communications，但本批判仅依据 PMC 提供的全文文本，无法核实：投稿与修回轮次、审稿人是否要求过免疫健全模型或 CD56 遗传学敲低、预印本版本与最终版的差异、补充材料是否在版本间变更。元数据年份字段为空，"2019"系据 DOI 段推断，非文本明示。凡涉及"作者是否已经回应某条批评"的判断，本文不作推断。
+
+## 六、伦理与利益冲突
+
+动物实验声明经中山大学实验动物管理委员会批准，符合伦理规范；人外周血来自广州血液中心匿名健康献血者血沉棕黄层，属于常规豁免范畴，但正文未给出伦理批件编号或知情同意安排。利益冲突声明在文中未见明确段落，作者是否持有相关专利（三重敲低 CAR-T 与 CD56 增强策略有明显转化价值）无法从文本核实。
+
+## 七、归属层级的限定
+
+署名单位为中山大学中山医学院人类病毒学研究所，署名文本中未出现教研室一级单位。因此本批判的机构归属仅到院系/医院级，科室层面（元数据所记"免疫学教研室"）无法由署名独立核实。
 
 DeepSeek
