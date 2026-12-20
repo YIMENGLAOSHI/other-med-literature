@@ -181,6 +181,28 @@ SCHOOL = {
                         "Liaoning Provincial Hospital of Traditional Chinese Medicine"],
         "broad": ["Liaoning University of Traditional Chinese Medicine"],
     },
+    "吉林医药学院": {
+        "unit_tokens": ["Jilin Medical University", "Affiliated Hospital of Jilin Medical University",
+                        "Jilin Medical University Affiliated Hospital", "Jilin 465 Hospital"],
+        "broad": ["Jilin Medical University"],
+    },
+    "牡丹江医科大学": {
+        "unit_tokens": ["Mudanjiang Medical University", "Hongqi Hospital",
+                        "Affiliated Hongqi Hospital of Mudanjiang Medical University"],
+        "broad": ["Mudanjiang Medical University"],
+    },
+    "黑龙江中医药大学": {
+        "unit_tokens": ["Heilongjiang University of Chinese Medicine",
+                        "Second Affiliated Hospital of Heilongjiang University of Chinese Medicine",
+                        "Heilongjiang University of Traditional Chinese Medicine"],
+        "broad": ["Heilongjiang University of Chinese Medicine",
+                  "Heilongjiang University of Traditional Chinese Medicine"],
+    },
+    "齐齐哈尔医学院": {
+        "unit_tokens": ["Qiqihar Medical University",
+                        "First Affiliated Hospital of Qiqihar Medical University"],
+        "broad": ["Qiqihar Medical University"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -271,6 +293,13 @@ HOSPITAL_TOKENS = {
                        "First Affiliated Hospital of China Medical University"],
     "辽宁中医药大学附属医院": ["Affiliated Hospital of Liaoning University of Traditional Chinese Medicine",
                      "Liaoning University of Traditional Chinese Medicine Affiliated Hospital"],
+    # b11：吉林/黑龙江四校
+    "吉林医药学院附属医院": ["Affiliated Hospital of Jilin Medical University",
+                    "Jilin Medical University Affiliated Hospital", "Jilin 465 Hospital"],
+    "牡丹江医科大学附属红旗医院": ["Hongqi Hospital",
+                        "Affiliated Hongqi Hospital of Mudanjiang Medical University"],
+    "黑龙江中医药大学附属第二医院": ["Second Affiliated Hospital of Heilongjiang University of Chinese Medicine"],
+    "齐齐哈尔医学院附属第一医院": ["First Affiliated Hospital of Qiqihar Medical University"],
 }
 
 
@@ -339,6 +368,13 @@ DEPT_TOKENS = {
     # 医院专家页给的是临床科室名（不是教研室名），单列一套，避免与教研室名判成「院系冲突」
     "心内科": ["Cardiology", "Cardiovascular"],
     "心血管内科": ["Cardiology", "Cardiovascular"],
+    # b11：吉黑四校附院科室名
+    "针灸科": ["Acupuncture", "Acupuncture and Moxibustion"],
+    "康复科": ["Rehabilitation"],
+    "妇科": ["Gynecology", "Gynaecology"],
+    "内科": ["Internal Medicine"],
+    "儿科": ["Pediatrics"],
+    "骨伤科": ["Orthopedics", "Orthopaedics", "Traumatology"],
     "呼吸与危重症医学科": ["Respiratory", "Pulmonary"],
     "呼吸内科": ["Respiratory", "Pulmonary"],
     "消化内科": ["Gastroenterology", "Digestive"],
