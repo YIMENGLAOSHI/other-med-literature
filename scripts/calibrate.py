@@ -57,6 +57,11 @@ SCHOOL = {
                         "Shanghai Jiao Tong University", "Shanghai Jiao Tong University Affiliated"],
         "broad": ["Shanghai Jiao Tong University"],
     },
+    "上海中医药大学": {
+        "unit_tokens": ["Shanghai University of Traditional Chinese Medicine", "Shuguang Hospital",
+                        "Longhua Hospital", "Yueyang Hospital"],
+        "broad": ["Shanghai University of Traditional Chinese Medicine"],
+    },
     "中山大学中山医学院": {
         "unit_tokens": ["Zhongshan School of Medicine"],
         "broad": ["Sun Yat-sen University"],

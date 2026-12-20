@@ -1,0 +1,785 @@
+PID: 40893511
+TITLE: Classification of mitral regurgitation in echocardiography based on deep learning methods.
+AUTHOR: 潘翠珍
+UNIT: 复旦大学附属中山医院 / 心脏超声诊断室
+JOURNAL: Quantitative imaging in medicine and surgery
+DOI: 10.21037/qims-2025-120
+SOURCE: xml
+
+1905
+qims
+Quantitative Imaging in Medicine and Surgery
+Quant Imaging Med Surg
+AME Publications
+PMC12397662
+12397662
+12397662
+40893511
+10.21037/qims-2025-120
+Classification of mitral regurgitation in echocardiography based on deep learning methods
+Huang
+Helin
+1
+#
+Ge
+Zhenyi
+2
+3
+#
+Wang
+Hairui
+1
+Wu
+Jing
+1
+Hu
+Chunqiang
+2
+3
+Li
+Nan
+1
+Wu
+Xiaomei
+1
+4
+5
+6
+7
+✉
+Pan
+Cuizhen
+2
+3
+✉
+1
+Department of Biomedical Engineering, School of Information Science and Technology, Fudan University, Shanghai, China;
+2
+Department of Echocardiography, Zhongshan Hospital, Fudan University, Shanghai, China;
+3
+Shanghai Institute of Cardiovascular Disease, Fudan University, Shanghai, China;
+4
+Academy for Engineering and Technology, Fudan University, Shanghai, China;
+5
+The Key Laboratory of Medical Imaging Computing and Computer Assisted Intervention (MICCAI) of Shanghai, Shanghai, China;
+6
+Yiwu Research Institute of Fudan University, Yiwu, China;
+7
+Research Center of Assistive Devices, Shanghai, China
+Contributions:
+(I) Conception and design: Z Ge, X Wu, C Pan; (II) Administrative support: X Wu; (III) Provision of study materials or patients: Z Ge, C Pan; (IV) Collection and assembly of data: H Huang, Z Ge, J Wu, C Hu, N Li; (V) Data analysis and interpretation: H Huang; (VI) Manuscript writing: All authors; (VII) Final approval of manuscript: All authors.
+#
+These authors contributed equally to this work as co-first authors.
+✉
+Correspondence to:
+Xiaomei Wu, PhD. Department of Biomedical Engineering, School of Information Science and Technology, Fudan University, No. 220 Handan Road, Shanghai 200433, China; Academy for Engineering and Technology, Fudan University, Shanghai, China; The Key Laboratory of Medical Imaging Computing and Computer Assisted Intervention (MICCAI) of Shanghai, Shanghai, China; Yiwu Research Institute of Fudan University, Yiwu, China; Research Center of Assistive Devices, Shanghai, China. Email:
+xiaomeiwu@fudan.edu.cn
+; Cuizhen Pan, MD. Department of Echocardiography, Zhongshan Hospital, Fudan University, No. 1609 Xietu Road, Shanghai 200030, China; Shanghai Institute of Cardiovascular Disease, Fudan University, Shanghai, China. Email:
+pan.cuizhen@zs-hospital.sh.cn
+.
+✉
+Corresponding author.
+11
+8
+2025
+15
+9
+7847
+7847–7861
+1
+9
+2025
+Copyright © 2025 AME Publishing Company. All rights reserved.
+Open Access Statement:
+This is an Open Access article distributed in accordance with the Creative Commons Attribution-NonCommercial-NoDerivs 4.0 International License (CC BY-NC-ND 4.0), which permits the non-commercial replication and distribution of the article with the strict proviso that no changes or edits are made and the original work is properly cited (including links to both the formal publication through the relevant DOI and the license). See:
+https://creativecommons.org/licenses/by-nc-nd/4.0
+.
+Abstract
+Background
+The classification of mitral regurgitation (MR) based on echocardiography is highly dependent on the expertise of specialized physicians and is often time-consuming. This study aims to develop an artificial intelligence (AI)-assisted decision-making system to improve the accuracy and efficiency of MR classification.
+Methods
+We utilized 754 echocardiography videos from 266 subjects to develop an MR classification model. The dataset included 179 apical two-chamber (A2C), 206 apical three-chamber (A3C), and 369 apical four-chamber (A4C) view videos. A deep learning neural network, named ARMF-Net, was designed to classify MR into four types: normal mitral valve function (NM), degenerative mitral regurgitation (DMR), atrial functional mitral regurgitation (AFMR), and ventricular functional mitral regurgitation (VFMR). ARMF-Net incorporates three-dimensional (3D) convolutional residual modules, a multi-attention mechanism, and auxiliary feature fusion based on the segmentation results of the left atrium and left ventricle. The dataset was split into 639 videos for training and validation, with 115 videos reserved as an independent test set. Model performance was evaluated using precision and F1-score metrics.
+Results
+At the video level, ARMF-Net achieved an overall precision of 0.93 on the test dataset. The precision for DMR, AFMR, VFMR, and NM was 0.886, 0.81, 1, and 1, respectively. At the participant level, the highest precision was 0.961, with precision values of 1.0, 1.0, 0.846, and 1.0 for DMR, AFMR, VFMR, and NM, respectively. The model can make classifications within seconds, significantly reducing the time and labor required for diagnosis.
+Conclusions
+The proposed model can identify NM and three types of MR in echocardiography videos, providing a method for the automated auxiliary analysis and rapid screening of echocardiogram images in clinical practice.
+Keywords:
+Echocardiography, mitral regurgitation (MR), attention mechanism, multi-modal fusion
+status
+released
+display-pdf
+yes
+is-olf
+no
+is-manuscript
+no
+is-preprint
+no
+is-journal-matter
+no
+is-scanned
+no
+is-retracted
+no
+Received 2025 Jan 14; Accepted 2025 Jun 26; Issue date 2025 Sep 1.
+Introduction
+Mitral regurgitation (MR) is the most common valvular heart disease; if remained untreated, it can lead to impaired cardiac function and, in severe cases, heart failure or death (
+1
+). The incidence of MR correlates with increased age, and considering a progressively aging society, the number of patients requiring intervention for MR continues to increase. Professor Carpentier, a pioneer of mitral valve repair techniques, proposed a standardized functional classification for MR that has significant implications for its diagnosis and treatment (
+2
+,
+3
+). Carpentier’s classification heavily relies on information gleaned from echocardiography. It stratifies MR based on the activity of the mitral valve leaflets, categorizing degenerative mitral regurgitation (DMR) (
+4
+) as type II, and designating atrial functional mitral regurgitation (AFMR) (
+4
+-
+8
+) and ventricular functional mitral regurgitation (VFMR) (
+4
+,
+9
+,
+10
+) as type I.
+The accurate classification of MR is key for the development of effective treatment plans and is clinically imperative. Different treatment strategies may be considered, depending on the specific type of MR. For cases involving leaflet perforation or inadequate leaflet coaptation owing to excessive leaflet motion (e.g., mitral valve prolapse), interventions like the MitraClip procedure may be a viable option (
+2
+,
+3
+). Conversely, in situations where MR is primarily a result of valve dysfunction leading to restricted leaflet motion (e.g., rheumatic MR), valve replacement therapy may be considered (
+11
+). The selection of the most suitable treatment strategy depends on the precise diagnosis and classification of MR, which underscores the clinical significance of the Carpentier classification system (
+11
+).
+Echocardiography is currently the most important imaging modality for diagnosing and assessing MR. It is widely used to determine the etiology of MR, qualitatively and quantitatively assess the severity of MR, and evaluate changes in cardiac hemodynamics (
+12
+-
+14
+). According to the 2020 updated American College of Cardiology Expert Consensus on Mitral Regurgitation Management (
+2
+) and the American Society of Echocardiography Guidelines on Echocardiography (
+12
+), the analysis of MR via echocardiography evidently requires a high degree of proficiency from cardiac sonographers and specialists. This analysis significantly relies on the expertise of skilled healthcare professionals. Therefore, there is a clinical need for a standardized, unified, and intelligent decision-support system to augment the precision and efficiency of MR diagnoses. This system has the potential to assist healthcare professionals in obtaining more precise and reliable measurements, ultimately enhancing patient care relative to MR.
+Recently, the utilization of deep learning technology has improved the speed and efficiency of disease diagnosis and treatment (
+15
+), and has been increasingly applied to image and video analysis (
+16
+), becoming one of the most widely used and effective methods in automatic medical image analysis (
+17
+). Deep learning methods are applied in many medical imaging methods, such as assessing heart failure through cardiothoracic ratio in chest X-rays (
+18
+,
+19
+), automating the measurement of coronary artery stenosis in computed tomography (CT) images (
+20
+,
+21
+), and detecting chronic myocardial infarction in magnetic resonance imaging (MRI) (
+22
+). In the field of echocardiography, Deep learning methods have also made significant advancements and are primarily applied in tasks like the classification of echocardiogram views (
+23
+-
+25
+), assessment of echocardiogram video quality (
+26
+), segmentation of left atrium (LA) and left ventricle (LV) (
+27
+-
+31
+), detection of ventricular dysfunction (
+32
+,
+33
+), computation of ejection fraction (
+34
+,
+35
+), and classification of cardiovascular disease (
+36
+,
+37
+).
+Some researchers have focused on segmenting and locating the mitral valve using echocardiographic images. Vafaeezadeh
+et al.
+(
+38
+) proposed the CarpNet model, which uses the Inception-ResNet-v2 architecture to classify normal mitral valve function (NM) and three types of MR (prolapsed, rheumatic, and ischemic) in the parasternal long-axis (PLAX) echocardiographic view. In addition, they utilized the ResNeXt50 architecture to classify NM valves and two types of MR (rheumatic and ischemic) in a four-chamber echocardiographic view, achieving precision rates of 69% and 80%, respectively. Moghaddasi
+et al.
+(
+39
+) proposed two new texture features to classify the severity of apical four-chamber (A4C)/apical two-chamber (A2C)/parasternal short-axis (PSAX) views using Support Vector Machine (SVM); the precision of NM, mild, moderate, and severe MR was 99.52%, 99.38%, 99.31%, and 99.59%, respectively. Edwards
+et al.
+(
+40
+) used a convolutional neural network Convolutional Neural Network (CNN) to detect MR in the PLAX view with a precision of 0.86. Wu
+et al.
+used the ResNet18 model to classify fibroelastic deficiency, Barlow’s disease, and NM in the A2C, A3C, and A4C views, achieving a precision of 0.95. Wu
+et al.
+(
+41
+) designed the ARUNet-MTL model to classify NM, DMR, and functional MR in A2C, A3C, and A4C views; the model segments the LA, LV, and mitral valves. It achieved a classification precision of 0.918 and segmentation Dice coefficients of 0.9438 for the LA, 0.9157 for the LV, and 0.7951 for the mitral valve.
+Currently, research on the automatic classification of MR based on Carpentier’s functional classification remains ongoing, and there is significant room for improvement in terms of identifying the types of MR using echocardiography. This study was aimed at developing a four-classification model, encompassing NM and three types of MR (DMR, AFMR, and VFMR). According to the Carpentier functional classification, different types of MR exhibit distinct patterns of activity in the LA, LV, and mitral valve, all of which are reflected in echocardiographic videos. Consequently, the classification model should focus on the relevant regions and their characteristic activities in echocardiographic images. Based on the distinct activity patterns exhibited by the LA, LV, and mitral valve for different types of MR, and combined with the diagnostic methods of experienced medical professionals, we designed the Attention-guided Residual Multiscale Feature Fusion Network (ARMF-Net). The key highlights are summarized as follows: cascading of different residual modules, integration of multiple attention mechanisms, and fusion of auxiliary feature information from various modalities. The ARMF-Net guides the model to focus on relevant regions and their characteristic activities, thereby improving the diagnostic efficiency. We present this article in accordance with the CLEAR reporting checklist (available at
+https://qims.amegroups.com/article/view/10.21037/qims-2025-120/rc
+).
+Methods
+Dataset
+The data utilized in this study were sourced from the Cardiac Ultrasonography Department at Zhongshan Hospital, affiliated with Fudan University. This study was conducted in accordance with the Declaration of Helsinki and its subsequent amendments. The study was approved by the Ethics Committee of Zhongshan Hospital (No. B2022-356R) and individual consent for this retrospective analysis was waived. Echocardiographic video data were collected using ultrasound scanners of various brands, such as GE, Philips, and Siemens. Disease diagnoses were further confirmed by experts with over 10 years of experience in the echocardiographic diagnosis of mitral valve diseases. The final dataset consisted of 266 participants: 59 with NM, 67 with DMR, 80 with VFMR, and 60 with AFMR. As shown in
+Table 1
+, 754 video clips were captured in the A2C, A3C, and A4C views. Each video clip was 2 seconds in duration and included one or more complete cardiac cycles.
+Table 1
+The dataset
+Videos
+DMR
+AFMR
+VFMR
+NM
+Total
+A2C
+58
+31
+60
+30
+179
+A3C
+76
+35
+56
+39
+206
+A4C
+95
+68
+124
+82
+369
+Total
+229
+134
+240
+151
+754
+Data are presented in quantity. A2C, apical two-chamber; A3C, apical three-chamber; A4C, apical four-chamber; AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+MR classification network
+Pre-processing
+Before further analysis, all echocardiography videos underwent pre-processing. For each echocardiographic view, we applied our segmentation network (
+42
+) to each video frame to segment the LA and LV. The Dice coefficients of the segmentation network for the LA and LA were 0.935 and 0.915, respectively, and the segmentation results were examined by professionals. Subsequently, we calculated the changes in their respective areas as well as the area difference between the LA and LV. These parameters generate curves that depict the temporal variations in the left atrial area (C
+LA
+), left ventricular area (C
+LV
+), and the difference between the left ventricular and left atrial areas (C
+AV
+). Based on the C
+LA
+and C
+LV
+, four key image frames were extracted for both the end-diastolic (maximum area of the LA or LV) and end-systolic phases (minimum area of the LA and LV). Twenty frames centered around the four selected key frames were chosen as inputs for the subsequent video network, and data augmentation operations were performed on the selected key frames, including random rotation and random horizontal flipping. All image frames were resized to 256×256 pixels, and their grayscale values were normalized to the range [0,1].
+Overall structure
+The network model constructed in this study can classify the four types of MR (DMR, AFMR, VFMR, and NM) in echocardiogram videos from three different views [A2C, apical three-chamber (A3C), and A4C].
+The frame sequences of the input video contained complex spatial and temporal motion information. To effectively extract multiscale feature information, we employed a deep convolutional network consisting of multiple concatenated modules. Each module utilized a different number of 3D convolutions with residual connections, facilitating more efficient features and gradient transmission while mitigating issues such as gradient vanishing and explosions. As the features used for MR classification were derived from the LA, LV, and mitral valve regions across different echocardiogram views, excess attention from the network to the right heart chambers or other valves beyond the mitral valve during training could increase the risk of overfitting and classification errors, thereby weakening the generalization ability of the model and reducing its performance. In this regard, we incorporated multiple attention mechanisms, in which the attention maps obtained from both the channel and spatial dimensions were multiplied by the input feature maps, enabling adaptive feature optimization.
+VFMR is characterized by LV dilation or weakened contraction, whereas the LA function remains normal. Conversely, AFMR involves LA enlargement and reduced contraction with normal LV function. Based on the activity characteristics of the LA and LV during the occurrence of these two types of MR, we focused on the C
+LA
+, C
+LV
+, and C
+AV
+. After multiple one-dimensional convolutions, these features were concatenated, and position encoding was added before being input into the transformer encoder module, enabling the obtaining of auxiliary features from different modalities.
+In the final stage of the model, the video and auxiliary feature information were fused with different weight values assigned to each component. This combined information was then processed through a fully connected layer. The overall structure of the model is shown in
+Figure 1
+, with annotations provided for each section.
+Figure 1
+Overall Architecture of the ARMF-Net. C
+LA
+, C
+LV
+, and C
+AV
+are curves depicting the temporal variations in left atrial area, left ventricular area, and the difference between left ventricular and left atrial areas, respectively. AFMR, atrial functional mitral regurgitation; C
+AV
+, curve that depicts the difference between the left ventricular and left atrial areas; C
+LA
+, curve that depicts the temporal variations in the left atrial area; C
+LV
+, curve that depicts the temporal variations in the left ventricular area; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation;
+Video feature extraction
+The video feature extraction component was composed of multiple cascaded modules, including Res-Conv3dBlock and ResAttn-Conv3dBlock, as illustrated in
+Figure 2
+.
+Figure 2
+Structure of different modules. (A) The structure of the Res-Conv3dBlock. (B) The structure of the ResAttn-Conv3dBlock. (C) The structure of channel attention, including dimensional changes. (D) The structure of spatial attention, including dimensional changes. ReLU, rectified linear unit.
+The Res-Conv3dBlock module consists of two 1×1×1 3D convolutional layers, one 3×3×3 3D convolutional layer, batch normalization, and a rectified linear unit (ReLU) activation function that extracts video features without altering the input dimensionality.
+The ResAttn-Conv3dBlock module follows the Res-Conv3dBlock and incorporates both channel and spatial attention mechanisms. The channel attention mechanism compresses the feature maps along the spatial dimension by utilizing the average and max pooling layers to aggregate the spatial information from the feature maps. This process reduces the spatial dimensionality of the input features and is followed by element-wise summation for merging. Channel attention focuses on the weight of each channel in the input feature map. The spatial attention mechanism compresses the channels by applying average and maximum pooling along the channel dimensions, highlighting the important content within the feature maps. Average pooling provides feedback for each pixel in the feature map, whereas max pooling offers only gradient feedback from the locations with the highest responses during backpropagation.
+Auxiliary information feature extraction
+The auxiliary information feature extraction section (
+Figure 1
+) primarily focused on the activity characteristics of the LA and LV during the occurrence of VFMR and AFMR. During the video pre-processing stage, three key curves were obtained from the echocardiographic video: C
+LA
+, which reflects the diastolic and systolic functions of the LA; C
+LV
+, which indicates the diastolic and systolic functions of the LV; and C
+AV
+, which represents the difference in the area between the LA and LV, indicating any enlargement.
+Each of these three input curves underwent two iterations of one-dimensional convolution (with a kernel size of three), followed by batch normalization and the ReLU activation function. The resulting outputs were then concatenated and fed into the transformer encoder module, which consists of eight attention heads and six encoder layers, ultimately producing an auxiliary information feature vector.
+Modal fusion and classification
+The video and auxiliary information feature vectors were fused using a weighted concatenation method. The fusion operation is defined as follows:
+[1]
+f
+fusion
+=
+concat
+(
+W
+1
+f
+1
+,
+W
+2
+f
+2
+)
+where
+W
+1
+and
+W
+2
+represent the different weight values,
+f
+1
+represents the video feature vector, and
+f
+2
+represents the auxiliary information feature vector.
+The resulting fused feature vector was then passed through a fully connected layer, followed by a softmax layer, to perform the classification task (
+Figure 1
+). This architecture enables the model to leverage both the temporal dynamics captured in the video features and the relevant auxiliary information, thereby improving the precision and robustness of the classification of mitral valve regurgitation types.
+Training strategies
+The dataset was randomly split into training and validation set (85%), and test set (15%) based on patient IDs, the distribution of the divided data was shown in
+Table 2
+; efforts were made to ensure that the NM and the three types of MR maintained the same ratio in the split. We conducted a five-fold cross-validation on the training and validation set, with a training and validation ratio of 75% and 10%, respectively.
+Table 2
+The dataset partitioning method
+Videos
+DMR
+AFMR
+VFMR
+NM
+Total
+Training and validation (224 participants)
+194
+113
+204
+128
+639
+Test (42 participants)
+35
+21
+36
+23
+115
+Data are presented in quantity. AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+First, we trained the video feature extraction components independently. After completing the training, an auxiliary feature extraction network was incorporated and the parameters of the video feature extraction network were frozen. The training process lasted for 120 epochs, and the learning-rate adjustment utilized the ReduceLROnPlateau method with an initial value of 1e−2. The learning rate decreased when the loss function did not improve for 15 epochs. The weight decay was set to 5e−3, and the dropout rate was set to 0.2. The cross-entropy loss function was used. The weight values for multimodal fusion were set as
+W
+1
+=0.6,
+W
+2
+=0.4. During the training process, data augmentation techniques such as random rotation and random flipping were applied to the input image data to enhance the generalization capability of the model.
+Evaluation metrics
+In this study, precision (
+Eq. [2]
+), F1-score (
+Eq. [3]
+) were used as performance evaluation metrics. F1-score is used to measure the classifier’s overall performance.
+[2]
+Precision
+=
+TP
+TP
++
+FP
+Where TP, TN, FP, and FN represent true positives, true negatives, false positives, and false negatives, respectively.
+[3]
+F1-score
+=
+2
+×
+Precision
+×
+Recall
+Precision
++
+Recall
+=
+TP
+TP
++
+0.5
+×
+(
+FP
++
+FN
+)
+Where
+Recall
+=
+TP
+TP
++
+FN
+.
+Results
+In the paper, the training and testing sets were divided by participant level, typically consisting of 1–3 different perspectives of several echocardiography videos per participant. For ARMF-Net, each participant’s video is treated as a separate input. When exploring the performance of the model in MR classification, evaluation metrics were calculated at both the video and participant levels. At the participant level, the model adds up the predicted classification probabilities of multiple videos corresponding to each participant, and then selects the category with the highest total occurrence probability as the model’s classification result for that participant.
+Table 3
+presents the results of five-fold cross validation. At the video level, ARMF-Net achieved an overall precision of 0.913±0.024 for the classification results of NM and three different types of MR on the test dataset, with the highest precision reaching 0.93; The highest precision at the participant level is 0.961.
+Figure 3A
+demonstrates the confusion matrices for the four classes, with the predicted labels on the horizontal axis and the true labels on the vertical axis. It is noted that misclassifications related to DMR and NM were rare, whereas the majority of prediction errors were concentrated within the AFMR and VFMR classes.
+Table 3
+The classification results of ARMF-Net
+Results
+DMR
+AFMR
+VFMR
+NM
+Video level
+Overall precision
+0.93 (0.913±0.024)
+Precision
+0.886 (0.892±0.028)
+0.81 (0.733±0.065)
+1.0 (1.0±0)
+1.0 (0.974±0.052)
+F1-score
+0.912 (0.918±0.015)
+0.872 (0.827±0.047)
+0.935 (0.914±0.028)
+1.0 (0.973±0.027)
+Participant level
+Overall precision
+0.961 (0.92±0.03)
+Precision
+1.0 (0.922±0.049)
+1.0 (0.909±0.079)
+0.846 (0.85±0.059)
+1.0 (1.0±0)
+F1-score
+0.963 (0.88±0.049)
+0.941 (0.859±0.063)
+0.917 (0.918±0.034)
+1.0 (1.0±0)
+Data are presented as maximum (mean ± standard deviation). AFMR, atrial functional mitral regurgitation; ARMF-Net, Attention-guided Residual Multiscale Feature Fusion Network; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+Figure 3
+Classification results. (A) The confusion matrix of the classification results of ARMF-Net. (B) t-SNE visualization results. AFMR, atrial functional mitral regurgitation; ARMF-Net, Attention-guided Residual Multiscale Feature Fusion Network; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; t-SNE, t-distributed stochastic neighbor embedding; VFMR, ventricular functional mitral regurgitation.
+We analyzed 115 videos from 42 cases in an independent test set and found that in the VFMR prediction errors, the left ventricular field of view in the corresponding videos was very small, and there were significant noise artifacts that affected the model’s judgment; In the data with AFMR recognition errors, the left atrial region is incomplete, which affects the model’s judgment. In 42 cases, the model accurately detected MR in patients, but there were misjudgments between individual categories.
+We concatenated the final output features of the model into a list, applied the k-means clustering method, and used t-distributed stochastic neighbor embedding (t-SNE) to visualize the distribution of different classes with the parameters set to n_clusters =4, and random_state =42. As shown in
+Figure 3B
+, our method effectively distinguished the different classes.
+Discussion
+Comparison and analysis
+Comparison with other studies
+In this section, we compare the classification results of the proposed method with those of other studies. Given the lack of research that matches the content of our study exactly, we recalculated the results for the same classification targets using confusion matrices provided in the original texts of other researchers to enable a meaningful comparison.
+It can be seen from
+Table 4
+that researches regarding echocardiography-based MR has predominantly focused on the NM and DMR, with different studies employing varying views.
+Table 4
+Comparison with other studies
+Methods
+Dataset
+Views
+F1-score (DMR)
+F1-score (AFMR)
+F1-score (VFMR)
+F1-score (NM)
+CNN (
+40
+)
+2,229 videos from 227 subjects
+PLAX
+–
+–
+–
+0.77
+SVM (
+39
+)
+417 videos from 139 subjects
+A2C, A4C, PSAX
+–
+–
+–
+0.994
+InceptionResNetv2 ResNeXt50 (
+43
+)
+1,773 videos from 1,773 subjects
+PLAX
+0.769
+–
+–
+0.539
+A4C
+0.842
+0.692
+CarpNet (
+38
+)
+1,773 videos from 1,773 subjects
+PLAX
+0.844
+–
+–
+0.616
+CNN (ResNet18) (
+44
+)
+1,637 videos from 473 subjects
+A2C, A3C, A4C
+0.913
+–
+–
+0.98
+ARUNet-MTL (
+41
+)
+835 videos from 280 subjects
+A2C, A3C, A4C
+0.811
+–
+–
+0.98
+ARMF-Net
+754 videos from 266 subjects
+A2C, A3C, A4C
+0.912
+0.872
+0.935
+1
+A2C, apical two-chamber; A3C, apical three-chamber; A4C, apical four-chamber; AFMR, atrial functional mitral regurgitation; ARMF-Net, Attention-guided Residual Multiscale Feature Fusion Network; CNN, Convolutional Neural Network; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; PLAX, parasternal long-axis; PSAX, parasternal short-axis; SVM, Support Vector Machine; VFMR, ventricular functional mitral regurgitation.
+Compared to other classification studies, our model not only performed well in classifying VFMR and AFMR, but also demonstrated a better performance in distinguishing NM and DMR. Our model performs classification across three different views, offering a greater applicability. It detects the three categories of MR and NM using 3D convolutional layers to extract features from the temporal dimension. We extracted multimodal data specific to the pathological features of AFMR and VFMR, and performed multimodal data fusion.
+Comparison with existing video classification models
+We compared the performance of several video classification networks, training and testing them on the same dataset. The training strategy was identical to that described in Training Strategies section; the results are presented in
+Table 5
+. Compared with these video classification networks, the ARMF-Net proposed in this study exhibited a more substantial improvement in classification precision, which was observed across different types of MR and the classification of NM. The model proposed in this study demonstrated a high precision, affirming the effectiveness of the algorithm.
+Table 5
+Classification precision of different algorithms
+Methods
+DMR
+AFMR
+VFMR
+NM
+Overall precision
+Cnn+lstm
+0.7
+0.714
+0.676
+0.958
+0.748
+Video swin transformer (
+45
+)
+0.562
+0.50
+0.50
+0.852
+0.609
+TimeSformer (
+46
+)
+0.733
+0.533
+0.651
+0.778
+0.687
+Uniformer (
+47
+)
+0.468
+0.5
+0.419
+0.333
+0.417
+i3d (
+48
+)
+0.674
+0.444
+0.628
+0.9
+0.678
+ConvNeXt (
+49
+)
+0.67
+0.524
+0.741
+0.821
+0.696
+ARMF-Net
+0.886
+0.81
+1
+1
+0.93
+AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+The ARMF-Net exhibits a significant improvement in the classification precision for two specific types of MR (AFMR and VFMR). This enhancement was attributed to the auxiliary feature extraction network branch, which appears to capture and refine the abstract depth information related to the diastolic and systolic capabilities of the LA and LV, particularly over a complete cardiac cycle. Furthermore, for the classification of DMR and NM, our proposed model achieved a comparable or even better classification precision.
+Ablation studies
+This section discusses the effectiveness of our approach in improving the classification performance. First, we present the most basic multilayer 3D convolutional model and progressively validate the impact of the pre-processing process, residual modules, attention mechanisms, and fusion of different modality feature information on the performance, as shown in
+Table 6
+.
+Table 6
+Effectiveness analysis
+Experiment
+Total precision
+Metrics
+DMR
+AFMR
+VFMR
+NM
+1
+0.625±0.025
+Precision
+0.807±0.021
+0.618±0.038
+0.719±0.043
+0.825±0.06
+F1-score
+0.721±0.027
+0.515±0.038
+0.708±0.064
+0.861±0.042
+2
+0.644±0.03
+Precision
+0.653±0.086
+0.5±0.1
+0.5±0
+0.799±0.02
+F1-score
+0.592±0.097
+0.455±0.096
+0.373±0.051
+0.774±0.04
+3
+0.685±0.052
+Precision
+0.66±0.018
+0.54±0.018
+0.52±0.01
+0.8±0.012
+F1-score
+0.57±0.014
+0.525±0.015
+0.39±0.025
+0.86±0.01
+4
+0.806±0.008
+Precision
+0.838±0.009
+0.706±0.014
+0.886±0.008
+0.957±0.008
+F1-score
+0.832±0.012
+0.727±0.015
+0.873±0.016
+0.964±0.008
+5
+0.913±0.024
+Precision
+0.892±0.028
+0.733±0.065
+1±0
+0.974±0.052
+F1-score
+0.918±0.015
+0.827±0.047
+0.914±0.028
+0.973±0.027
+Data are presented as mean ± standard deviation. AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+Effectiveness of the pre-processing
+As indicated in the “Pre-processing” section, each frame of the echocardiogram video was segmented using an established segmentation network. Based on the area changes of the LA and LV, we selected 20 frames, including those at the end-diastole and end-systole of the LA and LV, as the input for the video network. We believe that the frames in echocardiograms corresponding to the end-diastole and end-systole of the LA and LV best reflect the motion features of these chambers, as well as the amplitudes of the mitral valve opening and closing.
+To verify the effectiveness of the pre-processing procedure, we conducted ablation experiments on a basic multilayer 3D convolutional model using three sampling methods: random frame sampling, equidistant frame sampling, and pre-processing sampling, corresponding to experiment 1, experiment 2 and experiment 3, respectively, in
+Table 6
+. The results showed that the pre-processing sampling method achieved a better performance within the same model, with a precision improvement of 0.4–0.6.
+Effectiveness of the residual module and attention mechanism
+Building on pre-processing sampling, we designed our model based on a basic multilayer 3D convolutional model by concatenating residual modules that contain varying numbers of 3D convolutional layers and attention mechanisms. This design was used for feature extraction and classification of the input video. As shown in experiment 4 in
+Table 6
+, this approach of concatenating multiple modules achieved a better performance, with a precision improvement of 0.12.
+This study also analyzed the effectiveness of attention mechanisms via network visualization. The gradient-weighted class activation mapping (Grad-CAM) visualization method was employed to generate heat maps indicating the regions of interest within the video images as perceived by the network.
+Figure 4
+provides a visual comparison, with the upper and lower portions displaying the heat map results before and after integration of the attention mechanisms for the same echocardiographic video. With the integration of attention mechanisms, the network demonstrated an increased capacity to concentrate on key areas relevant to different types of MR. For instance, it focused on the mitral valve for DMR, the left ventricular area for VFMR, and the left atrial area for AFMR. This visualization underscores the efficacy of the attention mechanisms in guiding the attention of networks to critical regions.
+Figure 4
+The heatmap results using Grad-CAM, verifying the effectiveness of the attention module. (A-C) Results of model without attention: (A) DMR, A4C; (B) AFMR, A3C; (C) VFMR, A2C. (D-F) Results of model with attention: (D) DMR, A4C; (E) AFMR, A3C; (F) VFMR, A2C. A2C, apical two-chamber; A3C, apical three-chamber; A4C, apical four-chamber; AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; Grad-CAM, gradient-weighted class activation mapping; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+Effectiveness of the auxiliary information feature extraction and modal fusion
+In our pre-processing, we obtained the changes in the LA (C
+LA
+) and LV (C
+LV
+) areas, as well as the changes in the difference between the LA and LV (C
+AV
+) areas, and used these as auxiliary information inputs from different modalities.
+Referring to the diagnostic process of echocardiography experts, when determining AFMR and VFMR, they observed changes in the diastole and systole of the LA or LV over a complete cardiac cycle, as well as whether the volume of the LA or LV was abnormal. These aspects are reflected in the C
+LA
+, C
+LV
+, and C
+AV
+.
+We froze the parameters of the video network and added an auxiliary information feature extraction network as well as a weighted feature fusion network. Ablation experiments were conducted, demonstrating that the overall precision improved by 0.11 (experiment 5 in
+Table 6
+). Notably, the classification precision for AFMR and VFMR improved by 0.1 and 0.03, respectively.
+Generalization ability
+To further verify the validity of our model for classifying MR, we collected a multicenter combined dataset consisting of 52 participants, including 23 cases of DMR, 20 cases of AFMR, 30 cases of FMR, and 22 cases of NM, with a total of 95 video clips. The network achieved a classification precision of 86.3%. The confusion matrix shown in
+Figure 5
+indicates that our method demonstrates a certain degree of generalization ability.
+Figure 5
+The confusion matrices of the classification results on multi-center data. AFMR, atrial functional mitral regurgitation; DMR, degenerative mitral regurgitation; NM, normal mitral valve function; VFMR, ventricular functional mitral regurgitation.
+Limitations and future scope
+This study has several important limitations that warrant consideration as well as areas for future improvement.
+Variability in data quality
+The data were obtained from the echocardiography department of the hospital, and the quality of the ultrasound videos can vary depending on the skill levels of the different medical professionals. Variability in data quality can introduce challenges such as unclear image edges, increased noise, and ultrasound artifacts in videos, which may affect the performance of the model. In future studies, pre-processing steps should be implemented on echocardiographic videos to enhance their quality, ensure clarity, and minimize noise as well as ultrasound artifacts.
+Device-specific data distribution
+The distribution of echocardiographic videos collected from different devices was uneven, with certain devices containing significantly few videos. This imbalance in data distribution may potentially affect the ability of the model to be generalized across different imaging devices.
+Limited sample size
+The dataset used in this study had a relatively small sample size, with only A2C, A3C, and A4C views included. It did not cover a wider range of echocardiographic views, and not all participant s had complete videos of the three views. This limitation may affect the generalizability of the algorithm. Further data collection with a larger and more diverse sample size is required to validate the effectiveness of the model.
+Lack of large-scale public datasets
+Due to the lack of publicly available annotated MR datasets, we were unable to validate our model on large-scale datasets, limiting our ability to thoroughly assess the generalizability and robustness of the model across different patient populations and imaging conditions. In the future, we will continue to collect additional multicenter combined datasets to improve this aspect of the study.
+Model optimization
+The ARMF-Net model utilizes the initial segmentation information of the LA and LV for AFMR and VFMR, but does not separately add the activity information of the mitral valve. In future research, we will add more information and integrate it into the model.
+These limitations highlight the need for further research and data collection efforts to refine and validate the performance of the algorithm, especially in real-world clinical settings, where data quality and diversity can considerably vary.
+Conclusions
+The ARMF-Net model proposed in this study serves as a robust framework for classifying echocardiographic videos containing NM and the three types of MR based on the diagnostic processes of professional physicians. It employs a series of techniques to enhance its classification performance, including video pre-processing, sampling, residual structures, multi-attention mechanism integration, auxiliary information feature extraction, and feature fusion. The model achieved an average classification precision of 0.93 for NM and the three types of MR based on echocardiographic videos. This achievement provides significant support for the automation and rapid screening of echocardiographic image analysis in clinical practice, thereby facilitating a more effective and accurate diagnosis and treatment of patients with MR.
+Supplementary
+The article’s supplementary files as
+10.21037/qims-2025-120
+10.21037/qims-2025-120
+Acknowledgments
+None.
+Ethical Statement:
+The authors are accountable for all aspects of the work in ensuring that questions related to the accuracy or integrity of any part of the work are appropriately investigated and resolved. This study was conducted in accordance with the Declaration of Helsinki and its subsequent amendments. The study was approved by the Ethics Committee of Zhongshan Hospital (No. B2022-356R) and individual consent for this retrospective analysis was waived.
+Footnotes
+Reporting Checklist:
+The authors have completed the CLEAR reporting checklist. Available at
+https://qims.amegroups.com/article/view/10.21037/qims-2025-120/rc
+Funding:
+This work was supported by the National Natural Science Foundation of China (grant No. 61801123), Shanghai Municipal Commission of Economy and Information Technology (grant No. GYQJ-2018-2-05), Shanghai Municipal Science and Technology Major Project (grant Nos. 2017SHZDZX01 and 16441907900), Zhongshan Hospital, Fudan University (grant No. 2022-010), Medical Engineering Fund of Fudan University (grant No. yg2021-38), and Youth Fund Program in Zhongshan Hospital, Fudan University (grant Nos. ZHUPEI2022-010 & N0.2023ZSQN38).
+Conflicts of Interest:
+All authors have completed the ICMJE uniform disclosure form (available at
+https://qims.amegroups.com/article/view/10.21037/qims-2025-120/coif
+). The authors have no conflicts of interest to declare.
+Data Sharing Statement
+Available at
+https://qims.amegroups.com/article/view/10.21037/qims-2025-120/dss
+10.21037/qims-2025-120
+References
+Associated Data
+Supplementary Materials
+The article’s supplementary files as
+10.21037/qims-2025-120
+10.21037/qims-2025-120
+Data Availability Statement
+Available at
+https://qims.amegroups.com/article/view/10.21037/qims-2025-120/dss
+10.21037/qims-2025-120

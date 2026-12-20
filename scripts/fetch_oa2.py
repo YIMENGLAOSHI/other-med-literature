@@ -51,7 +51,9 @@ def pmcids(pmids, s):
                 root = ET.fromstring(r.content)
                 for art in root.iter("PubmedArticle"):
                     pmid = art.findtext(".//PMID") or ""
-                    for aid in art.iter("ArticleId"):
+                    # 只认 PubmedData/ArticleIdList，不能扫全树：ReferenceList 里也有 <ArticleId>，
+                    # 会把参考文献的 PMC id 覆盖成本文 PMCID（曾导致整批取到别人的全文）
+                    for aid in art.findall("./PubmedData/ArticleIdList/ArticleId"):
                         if aid.get("IdType") == "pmc":
                             out[pmid] = (aid.text or "").strip()
                 break
@@ -358,8 +360,15 @@ def verify(fp, want_doi, want_title):
     flat = re.sub(r"\s+", "", text).lower()
     if want and want in flat:
         return True, ""
-    frag = re.sub(r"[^a-z0-9 ]", " ", (want_title or "").lower())[:60].strip()
-    if frag and frag in re.sub(r"[^a-z0-9 ]", " ", text.lower()):
+
+    def norm_txt(s):
+        s = (s or "").lower()
+        s = re.sub(r"-\s*\n\s*", "", s)          # 连字符换行还原
+        s = re.sub(r"[^a-z0-9]+", " ", s)        # 标点/换行统一为空格
+        return re.sub(r"\s+", " ", s).strip()
+
+    frag = norm_txt(want_title)[:80]
+    if len(frag) > 20 and frag in norm_txt(text):
         return True, ""
     if got and want:
         os.remove(fp)
