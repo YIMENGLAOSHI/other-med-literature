@@ -1,0 +1,556 @@
+PID: 41146378
+TITLE: Development and validation of a prediction model for in-hospital mortality in patients with intra-abdominal sepsis: a du
+AUTHOR: 张建军
+UNIT:  / 105108
+JOURNAL: BMJ open
+DOI: 10.1136/bmjopen-2025-102971
+SOURCE: xml
+
+1609
+bmjo
+BMJ Open
+BMJ Open
+BMJ Publishing Group
+PMC12557738
+12557738
+12557738
+41146378
+10.1136/bmjopen-2025-102971
+Development and validation of a prediction model for in-hospital mortality in patients with intra-abdominal sepsis: a dual-database study using MIMIC-IV and eICU databases
+Zhang
+Jianjun
+1
+2
+Chen
+Yuhong
+1
+Zhao
+Cong-cong
+1
+Wang
+Jinrong
+2
+Hu
+Zhen-jie
+1
+✉
+1
+Department of Intensive Care Unit, Hebei Medical University Fourth Aliated Hospital and Hebei Provincial Tumor Hospital, Shijiazhuang, China
+2
+Department of Intensive Care Unit, Hengshui People’s Hospital, Hengshui, Hebei, China
+Supplemental material This content has been supplied by the author(s). It has not been vetted by BMJ Publishing Group Limited (BMJ) and may not have been peer-reviewed. Any opinions or recommendations discussed are solely those of the author(s) and are not endorsed by BMJ. BMJ disclaims all liability and responsibility arising from any reliance placed on the content. Where the content includes any translated material, BMJ does not warrant the accuracy and reliability of the translations (including but not limited to local regulations, clinical guidelines, terminology, drug names and drug dosages), and is not responsible for any error and/or omissions arising from translation and adaptation or otherwise.
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+✉
+Zhen-jie Hu;
+46400533@hebmu.edu.cn
+23
+10
+2025
+15
+10
+e102971
+e102971
+28
+10
+2025
+Copyright © Author(s) (or their employer(s)) 2025. Re-use permitted under CC BY-NC. No commercial re-use. See rights and permissions. Published by BMJ Group.
+This is an open access article distributed in accordance with the Creative Commons Attribution Non Commercial (CC BY-NC 4.0) license, which permits others to distribute, remix, adapt, build upon this work non-commercially, and license their derivative works on different terms, provided the original work is properly cited, appropriate credit is given, any changes made indicated, and the use is non-commercial. See:
+http://creativecommons.org/licenses/by-nc/4.0/
+.
+Abstract
+Abstract
+Objectives
+To develop and validate a predictive model for assessing in-hospital mortality in patients with intra-abdominal sepsis (IAS), a leading cause of sepsis.
+Design
+Secondary analysis of two retrospective critical care databases.
+Setting
+Data extracted from the Intensive Care Medicine Information Marketplace IV (MIMIC-IV) and the eICU Collaborative Research Database.
+Participants
+Patients with IAS from MIMIC-IV (2008–2019; 1300 patients, 264 deaths) for model training and internal validation, and eICU (2014–2015; 149 patients, 33 deaths) for external validation.
+Interventions
+Clinical data were used for constructing a predictive model. Variable selection was performed using least absolute shrinkage and selection operator regression, followed by model development with multivariable logistic regression. The model was visualised as a nomogram.
+Primary and secondary outcome measures
+The primary outcome was in-hospital mortality. Secondary outcomes were model performance metrics, including the area under the receiver operating characteristic curve (AUC), calibration curves, decision curve analysis and clinical impact curves.
+Results
+Six predictors (lactate, age, activated partial thromboplastin time, blood urea nitrogen, total bilirubin and platelets) were identified. The predictive model showed good performance with an AUC of 0.795 (95% CI 0.758 to 0.831) in the training set (n=910) and 0.846 (95% CI 0.772 to 0.919) in the external validation set (n=149).
+Conclusion
+A robust predictive model was developed to estimate the risk of in-hospital mortality in patients with IAS. This tool may assist clinicians in enhancing patient management and decision-making.
+Keywords:
+Sepsis, Chronic Disease, EPIDEMIOLOGY
+status
+released
+display-pdf
+yes
+is-olf
+no
+is-manuscript
+no
+is-preprint
+no
+is-journal-matter
+no
+is-scanned
+no
+is-retracted
+no
+Received 2025 Mar 31; Accepted 2025 Oct 6; Collection date 2025.
+STRENGTHS AND LIMITATIONS OF THIS STUDY
+Large dataset:
+Used comprehensive data from Intensive Care Medicine Information Marketplace-IV and eICU databases, enhancing the generalisability of findings.
+Model validation:
+Employed both internal and external validation to assess model performance, ensuring reliability.
+Robust analytical methods:
+Used least absolute shrinkage and selection operator regression and multivariable logistic regression for robust variable selection and modelling.
+Clinical applicability:
+The nomogram visualisation aids clinicians in practical decision-making regarding patient management.
+Secondary analysis design:
+The observational nature of the study limits causal inference and may be subject to selection bias.
+Introduction
+Sepsis remains a major global health challenge, characterised by dysregulated host response to infection and leading to life-threatening organ dysfunction. It is a leading cause of mortality in intensive care units (ICUs), particularly when associated with intra-abdominal infection (IAI), which accounts for a substantial proportion of sepsis cases.
+1 2
+IAI is notably the most common cause of non-traumatic deaths in emergency surgical settings, with mortality rates ranging from 20% to 29%.
+3 4
+intra-abdominal sepsis (IAS), sepsis originating from IAI, poses significant clinical challenges due to its heterogeneous aetiology, polymicrobial nature and rapid progression to multi-organ failure.
+5 6
+Early source control and appropriate antimicrobial therapy are cornerstone management strategies for IAS.
+7 8
+Delays in intervention are associated with increased mortality, underscoring the need for timely risk stratification.
+9 10
+Although general prognostic scores such as Sequential Organ Failure Assessment (SOFA) score, quick SOFA, Acute Physiology and Chronic Health Evaluation (APACHE II) score, and Predisposition, Insult/Infection, Response, and Organ dysfunction score are widely used in sepsis management, they are not specifically designed for IAS and may lack precision in this subpopulation.
+11
+,
+15
+Several disease-specific models have been proposed, but many are limited by small sample sizes, lack of external validation or narrow focus on specific patient subgroups (eg, post-surgical or elderly patients).
+16
+,
+19
+Consequently, there is an unmet need for a broadly applicable and validated prediction model for in-hospital mortality in patients with IAS.
+Therefore, this study aimed to develop and validate a pragmatic prediction model for in-hospital mortality among patients with IAS, using large-scale, multicentre data from the Intensive Care Medicine Information Marketplace IV (MIMIC-IV) and eICU databases.
+Methods
+Data source
+The data for this study were extracted from MIMIC-IV (V.2.2) and eICU Collaborative Research Database (eICU-CRD; V.2.0). MIMIC IV is a relational database containing patient data from the ICU at Beth Israel Deaconess Medical Center in Boston, Massachusetts, USA, spanning from 2008 to 2019. This dataset was used for training and internal validation, with patients randomly divided into a training set (n=910, 70%) and an internal validation set (n=390, 30%) using a 7:3 ratio. The eICU-CRD is a multicentre database comprising more than 200,000 ICU admissions across 208 hospitals in the USA. It includes data from over 139,000 individual patients admitted between 2014 and 2015. This database served as an independent external validation set (n=149). Access to the databases was granted after completing the required ‘Protecting Human Research Participants’ training (certification ID: 58618095). The establishment of both the MIMIC-IV and eICU databases was approved by the institutional review boards of the Massachusetts Institute of Technology and Beth Israel Deaconess Medical Centre, with a waiver of informed consent due to the use of de-identified patient data. Our secondary analysis of these de-identified data did not require additional ethical approval from our institutional review board, as per the policy of the database providers and the guidelines of our institution.
+Patient and public involvement
+No patients or members of the public were involved in the design, conduct, reporting or dissemination plans of this research. This is a secondary analysis of de-identified electronic health record data.
+Study participants and outcomes
+The study population was identified using a set of diagnostic codes for abdominal infections, which were adapted from Li
+et al
+.
+20
+Since the MIMIC-IV database encompasses both ICD-9 and ICD-10 coding systems, we included patients bearing either the original ICD-9 codes from the prior study or their clinically equivalent ICD-10 counterparts. This mapping was performed based on clinical relevance (eg, ICD-9 code 5400 for acute appendicitis with generalised peritonitis was mapped to ICD-10 code K352). Sepsis was then defined according to the sepsis-3.0,
+21
+which characterises sepsis as an infection accompanied by organ dysfunction, indicated by an increase of ≥2 points in the SOFA score.
+22
+For patients with multiple ICU admissions, only data from the first admission was retained. Patients aged <18 years were excluded. In-hospital mortality was used as the outcome measure.
+Variable extraction
+Based on relevant references and clinical records, structured query language (SQL) in PostgreSQL (V.9.5) was used to extract the following data. Demographic characteristics: sex, age and ethnicity. Because there were many missing values of height, height and weight were excluded from body mass index calculations. Comorbidities: myocardial infarction (MI), congestive heart failure, peripheral vascular disease, cerebrovascular disease, chronic obstructive pulmonary disease, peptic ulcer disease, diabetes, renal disease, malignant cancer, metastatic solid tumour and Charlson Comorbidity Index. Based on relevant references and clinical records, SQL in PostgreSQL was used to extract the following data. All clinical variables were extracted from the first 24 hours following ICU admission. For each variable, the most abnormal value was selected to reflect the peak severity of illness (eg, the maximum value for lactate and creatinine, the minimum value for platelet count and mean arterial pressure (MAP)). Vital signs on day 1 of ICU admission: heart rate, MAP, respiratory rate, peak temperature, Acute Physiology Score III (APSIII), Simplified APS II (SAPS II) and SOFA score. Laboratory test results on day 1 of ICU admission: white blood cell count, haemoglobin, platelets, sodium, potassium, calcium, blood glucose, creatinine, blood urea nitrogen (BUN), alanine aminotransferase, aspartate aminotransferase, alkaline phosphatase, total bilirubin (TBIL), activated partial thromboplastin time (APTT), pH, lactate, oxygen partial pressure (PO
+2
+), base excess and albumin. The ascitic fluid culture during the first ICU admission was considered bacteriological evidence. If the ascites culture was negative but the blood culture was positive for intestinal flora, it was classified as positive. The main surgical procedure during the first ICU admission was the source control procedure.
+Statistical analysis
+Data analysis was performed using RV.4.4.1 (R Foundation for Statistical Computing, Vienna, Austria) and Free Statistics V. 1.9. Variables with more than 50% missing values were excluded. For the remaining variables, the missing rate was less than 30% per variable. Multiple imputation was performed using the mice package in R, with five replications and a chained equations approach. The first imputed dataset was used for all subsequent analyses. The same imputation procedure was applied separately to the training and external validation sets.
+Normally distributed continuous variables were presented as means±SD and non-normally distributed continuous variables as medians with IQR. The categorical variables were represented as n (%) in each category. For continuous variables, the t-test was used to compare variables with a normal distribution, while the Mann-Whitney U-test was used to compare continuous variables with a non-normal distribution. The χ
+2
+test with Yates' correction or Fisher’s exact test was used to compare proportions. P values <0.05 were considered statistically significant.
+Least absolute shrinkage and selection operator (LASSO) regression with 10-fold cross-validation was used to select potential prognostic factors. The optimal value of the tuning parameter (λ) was determined using the ‘one standard error (1-SE) rule’, which selects the most parsimonious model whose cross-validation error is within 1-SE of the minimum. This approach enhances model simplicity and generalisability. Variables with non-zero coefficients at the optimal λ were retained for further modelling. A multivariable logistic regression model was then built using all potential prognostic factors, and the model was visualised using a nomogram. Model discrimination was evaluated using the C-index and the area under the receiver operating characteristic curve (AUC). The DeLong test was used to statistically compare the AUCs of different models. The optimal probability cut-off value for the prediction model was determined by maximising the Youden Index (J=sensitivity+specificity−1), which identifies the threshold that best balances the trade-off between sensitivity and specificity. Model calibration was evaluated using Brier scores and calibration plots. Model calibration was evaluated using Brier scores and calibration plots. The decision curve analysis (DCA) was used to assess the clinical applicability of the model, and the clinical impact curves (CIC) was used to further evaluate its usefulness. Internal validation was conducted using an enhanced bootstrap procedure. Specifically, regression models were fitted to 500 bootstrap replicates sampled with replacement from the training set. These replicates were used to compute the optimism-adjusted C-index and to derive bootstrap confidence intervals for the model performance metrics. For calibration plots, bias-corrected calibration curves were generated based on 200 bootstrap samples. To enhance the generalisability of the model, external validation was conducted using an independent dataset sourced from the eICU database.
+Study population and baseline characteristics
+The baseline characteristics of the model development cohort (MIMIC-IV) and the external validation cohort (eICU) are summarised in
+table 1
+. The participant selection flowcharts for both cohorts are presented in
+figure 1
+. In this cohort, the mortality rate among patients aged <65 years was 45.8%, while for patients aged 65 years and older, it was 54.2% (p<0.001). Additionally, 54.9% of patients were male, and the MAP was lower in the mortality group (73.2±10.5 vs 77.5±11.1 mmHg, p<0.001). Compared with the mortality group, the survival group had lower levels of BUN (24.0 (16.0 to 37.0) vs 36.5 (23.0 to 55.0) mg/dL), lower APTT (33.1 (28.6 to 42.3) vs 44.7 (33.7 to 65.7) s), lower TBIL (1.1 (0.6 to 2.7) vs 1.6 (0.7 to 4.5) mg/dL) and lower lactate levels (2.3 (1.5 to 4.0) vs 4.5 (2.5 to 6.0) mmol/L). Furthermore, the survival group had higher SO
+2
+, haemoglobin and albumin; lower creatinine; and lower SOFA scores (all p<0.05). For the external validation cohort (eICU), the baseline characteristics are also presented in
+table 1
+for comparison, with comparisons showing consistency with the MIMIC-IV cohort in SO
+2
+, platelets, APTT, creatinine, TBIL, lactate and SOFA score (all p<0.05), but no significant differences in age, MAP, albumin or BUN (all p>0.05).
+Table 1
+Basic characteristics of the participants from MIMIC-IV and the eICU
+Patients from MIMIC-IV (n=1300)
+P
+Patients from eICU (n=149)
+P
+Total
+(n=1300)
+Survival
+(n=1036)
+Death
+(n=264)
+Total
+(n=149)
+Survival
+(n=116)
+Death
+(n=33)
+Male, n (%)
+714 (54.9)
+582 (56.2)
+132 (50)
+0.072
+70 (47.0)
+50 (43.1)
+20 (60.6)
+0.075
+Age (years)
+< 0.001
+0.062
+<65
+595 (45.8)
+509 (49.1)
+86 (32.6)
+71 (47.7)
+60 (51.7)
+11 (33.3)
+≥65
+705 (54.2)
+527 (50.9)
+178 (67.4)
+78 (52.3)
+56 (48.3)
+22 (66.7)
+Race, n (%)
+0.019
+0.422
+Black
+94 (7.2)
+79 (7.6)
+15 (5.7)
+13 (8.7)
+11 (9.5)
+2 (6.1)
+White
+906 (69.7)
+736 (71)
+170 (64.4)
+112 (75.2)
+86 (74.1)
+26 (78.8)
+Asian
+38 (2.9)
+30 (2.9)
+8 (3)
+4 (2.7)
+2 (1.7)
+2 (6.1)
+Other
+262 (20.2)
+191 (18.4)
+71 (26.9)
+20 (13.4)
+17 (14.7)
+3 (9.1)
+Heart rate (bpm)
+94.9±17.5
+94.4±17.4
+97.0±17.8
+0.031
+103.3±21.9
+104.5±22.3
+99.4±20.4
+0.247
+Respiratory rate (bpm)
+20.4±4.3
+20.1±4.2
+21.9±4.4
+< 0.001
+20.7±6.2
+20.3±5.8
+22.2±7.2
+0.145
+MAP (mmHg)
+76.6±11.1
+77.5±11.1
+73.2±10.5
+< 0.001
+76.1±24.9
+76.6±21.8
+74.3±34
+0.633
+SO
+2
+(%)
+95.1±4.3
+95.5±3.6
+94.1±5.6
+0.003
+95.4±8.5
+96.9±3.4
+90.9±15.4
+< 0.001
+Haemoglobin (g/L)
+9.7±2.1
+9.8±2.1
+9.3±2.2
+< 0.001
+10.3±2.4
+10.5±2.5
+9.8±2.1
+0.159
+Albumin (g/L)
+2.7±0.7
+2.8±0.7
+2.6±0.8
+0.006
+2.2±0.6
+2.2±0.6
+2±0.8
+0.184
+Platelets (×10
+9
+/L)
+< 0.001
+< 0.001
+<50
+83 (6.4)
+40 (3.9)
+43 (16.3)
+7 (4.7)
+2 (1.7)
+5 (15.2)
+50–99
+162 (12.5)
+116 (11.2)
+46 (17.5)
+14 (9.4)
+7 (6)
+7 (21.2)
+≥100
+1053 (81.1)
+879 (84.9)
+174 (66.2)
+128 (85.9)
+107 (92.2)
+21 (63.6)
+Glucose (mg/dL)
+132.6 (109.7, 163.5)
+131.3 (109.8, 161.2)
+138.5 (109.4, 173.5)
+0.174
+127 (102, 171)
+130 (103, 166.8)
+122 (101, 191)
+0.978
+BUN (mg/dL)
+26 (17, 41)
+24 (16, 37)
+36.5 (23, 55)
+< 0.001
+28 (18, 45)
+27.5 (16.8, 44)
+35 (19, 54)
+0.181
+Creatinine (mg/dL)
+1.3 (0.9, 2.1)
+1.2 (0.8, 1.9)
+1.7 (1.1, 2.8)
+< 0.001
+1.6 (0.9, 2.6)
+1.2 (0.8, 2.3)
+1.9 (1.4, 3.3)
+0.009
+APTT (s)
+34.6 (29.2, 47.2)
+33.1 (28.6, 42.3)
+44.7 (33.7, 65.7)
+< 0.001
+33.5 (29, 44.5)
+32.6 (28.1, 41.2)
+42.5 (33.3, 70.1)
+< 0.001
+ALT (IU/L)
+35 (18, 104)
+34 (18, 97)
+41 (19, 152)
+0.128
+26 (15, 51.8)
+24 (14.2, 45.5)
+49.5 (25.5, 104.8)
+0.001
+WBC (×10
+9
+/L)
+14.3 (10, 20.5)
+14.1 (10, 20.1)
+15.2 (10.3, 22.2)
+0.153
+12.8 (7.7, 19.6)
+13.1 (8, 19.6)
+11.9 (6.9, 19.8)
+0.741
+Total bilirubin (mg/dL)
+1.2 (0.6, 3)
+1.1 (0.6, 2.7)
+1.6 (0.7, 4.5)
+< 0.001
+0.8 (0.5, 1.6)
+0.8 (0.5, 1.3)
+1 (0.7, 3)
+0.02
+Lactate (mmol/L)
+2.7 (1.5, 4.6)
+2.3 (1.5, 4)
+4.5 (2.5, 8.1)
+< 0.001
+2.2 (1.4, 3.7)
+1.8 (1.2, 2.8)
+4.5 (2.4, 10.1)
+< 0.001
+SOFA score
+3 (2, 5)
+3 (2, 4)
+4 (2, 6)
+< 0.001
+8 (5, 10)
+6 (4, 9)
+11 (9, 14)
+< 0.001
+ALT, alanine aminotransferase; APTT, activated partial thromboplastin time; BUN, blood urea nitrogen; MAP, mean arterial pressure; MIMIC-IV, Intensive Care Medicine Information Marketplace IV; SO
+2
+, oxygen saturation; SOFA, Sequential Organ Failure Assessment; WBC, white blood cells.
+Figure 1
+Flowchart of the study participants. (<bold>A</bold>) Patients from Intensive Care Medicine Information Marketplace IV. (<bold>B</bold>) Patients from eICU. ICU, intensive care unit.
+The clinical characteristics of patients with IAS from the MIMIC-IV database who died or survived in-hospital, before and after multiple imputations, are listed in
+online supplemental table S1
+. There were significant differences between the two groups in age, hospital length of stay, ICU length of stay, MAP, albumin, MI, peripheral vascular disease, metastatic solid tumours, site of infection onset, source control, microbial flora, platelets, APTT, BUN, TBIL and clinical scores (p<0.05;
+online supplemental table S1
+).
+According to the different causes of peritonitis, the highest mortality rate was observed in patients with peritoneal abscess (39.8%), while the mortality rates for other sites were 25.8% for the colorectum, 22% for the pancreas, 8.7% for the gastroduodenal region, 3% for the biliary system and 0.8% for the appendix (
+online supplemental table S1
+). According to microbial flora, nearly 100 different bacteria were identified in total. Most patients were culture-negative (66.8%). The most common positive results were mixed bacterial infections (10.1%), followed by
+Enterobacteriaceae
+(7.7%), fungus (4.4%),
+Enterococci
+(3.6%), anaerobic bacteria (3.1%) and others (4.4%;
+online supplemental figure S1
+). The highest mortality rate was observed in cases with mixed flora (11%), followed by fungi (6.8%),
+Enterobacter
+and
+Enterococcus
+(4.9%), and anaerobic bacteria (1.5%;
+online supplemental table S1
+).
+Results
+Model development and internal validation
+The baseline characteristics of the 1300 patients from MIMIC-IV used for model development and internal validation are described in the Methods section (
+table 1
+). The potential prognostic factors were determined by LASSO regression analysis. When the optimal λ value was 0.031, lactate, age, APTT, BUN, Charlson Comorbidity Index, APSIII score, SAPS II score, TBIL and platelets were identified as predictors of in-hospital death (
+figure 2
+). Since clinical scores involve multiple clinical indicators, two models were developed: one including clinical scores (Model 1) and one excluding them (Model 2). There was a significant difference in the AUC of the two models (p<0.001;
+figure 3A
+). Model 2 was selected because it contained fewer clinical indicators, making it easier and quicker to use. Finally, six variables (lactate, age, APTT, BUN, TBIL and platelets) were included in the model and used to construct the nomogram (
+figure 3B
+).
+Figure 2
+LASSO regression diagram. (<bold>A</bold>) Partial likelihood deviation plot. (<bold>B</bold>) LASSO coefficient plot. Each curve represents the LASSO coefficient curve of the feature versus a logarithmic (λ) sequence. When the optimal λ value was 0.031, the reserved variables were filtered. LASSO, least absolute shrinkage and selection operator.
+Figure 3
+(<bold>A</bold>) Comparison of the AUC between the two models. Model 1: lactate, age, APTT, BUN, Charlson Comorbidity Index, Acute Physiology Score III, Simplified Acute Physiology Score II, TBIL and platelets. Model 2: lactate, age, APTT, BUN, TBIL and platelets.(<bold>B</bold>) Nomogram for predicting the probability of in-hospital mortality in patients with intra-abdominal sepsis. APTT, activated partial thromboplastin time; AUC, area under the receiver operating characteristic curve; BUN, blood urea nitrogen; TBIL, total bilirubin.
+The nomogram was assessed using the AUC, C-index and calibration curve. The AUC for predicting in-hospital mortality was 0.795 (95% CI 0.758 to 0.831;
+figure 4A
+). The difference in AUC between Model 1 (which included clinical scores) and Model 2 was statistically significant (p<0.001 by DeLong’s test). Despite the higher AUC of Model 1 (0.825, 95% CI 0.789 to 0.860), we selected the more parsimonious Model 2 for clinical practicality, as its performance remained excellent. At the optimal cut-off value determined by the Youden index (0.435), the sensitivity was 0.76 and the specificity was 0.67. This threshold value prioritises sensitivity to identify the majority of patients at high risk of mortality, which is crucial for a prognostic tool in critical care settings. The positive predictive value was 0.395, indicating that among those predicted to die, approximately 39.5% did not survive. The negative predictive value was 0.917, suggesting that among those predicted to survive, 91.7% did indeed survive. The false positive and false negative rates were 30.8% and 23.7%, respectively. These metrics further support the use of the model in risk stratification, particularly in ruling out low-risk patients. Detailed values are provided in
+online supplemental table S2
+. The C-index of the model was 0.795, indicating good discriminative capacity. Bootstrap validation was performed, yielding a corrected C-index of 0.767. The model showed excellent calibration, with a Brier score of 0.133 (
+figure 4B
+). The Brier score quantifies the mean squared difference between predicted probabilities and observed outcomes (1 or 0 for death or survival), ranging from 0 for perfect prediction to 0.25 for a non-informative model that predicts a 50% event rate for all patients.
+23 24
+A score of 0.133 indicates good predictive performance, substantially better than a non-informative model. Furthermore, the clinical usefulness of the nomogram was rigorously assessed using DCA and CIC (
+figure 4C–D
+). The DCA (
+figure 4C
+) demonstrates the net benefit of using the model to guide clinical decisions. The curve for our prediction nomogram (blue line) shows a consistently higher net benefit than the ‘treat all’ (grey line) and ‘treat none’ (black line) strategies across a wide range of threshold probabilities (from 4% to 99%). This indicates that basing decisions on the predictions of the model is clinically advantageous regardless of whether a clinician’s personal threshold for action is very low (favouring sensitivity) or very high (favouring specificity). The CIC (
+figure 4D
+) illustrates the potential clinical impact of using the model at 20% risk threshold. The red curve represents the number of patients per 100 who would be classified as ‘high-risk’ by the model. The blue curve shows the actual number of deaths (true positives) among those classified as high-risk. The close alignment between these curves indicates that the model efficiently identifies patients who are truly at high risk of mortality without overwhelming the system with false positives, thereby supporting its use for rational resource allocation in critical care.
+Figure 4
+The receiver operating characteristic curve (<bold>A</bold>), calibration plots (<bold>B</bold>), decision curve analysis (<bold>C</bold>) and clinical impact curves (<bold>D</bold>) for the model in the training cohort.
+External validation
+In the external validation set, the nomogram maintained excellent performance. It demonstrated strong discriminative ability (
+figure 5A
+; AUC 0.846, 95% CI 0.772 to 0.919), good calibration between predicted and observed risk (
+figure 5B
+; Brier score 0.126), and compelling clinical outcomes. The DCA (
+figure 5C
+) indicated that the model provides a positive net benefit across a wide range of clinically relevant threshold probabilities. Furthermore, the CIC (
+figure 5D
+) demonstrated the effectiveness of the model in identifying high-risk patients.
+Figure 5
+Comprehensive performance assessment of the nomogram in the external validation cohort. (<bold>A</bold>) The receiver operating characteristic curve showing the model’s discriminative ability. The area under the curve is 0.846 (95% CI 0.772 to 0.919). (<bold>B</bold>) Calibration plot showing the agreement between predicted probabilities and observed outcomes. The dotted line represents the ideal reference; the solid line represents the model’s performance (Brier score=0.126). (<bold>C</bold>) Decision curve analysis showing the net benefit of using the model across various threshold probabilities. The grey line represents the assumption that no patients die, and the black line represents the assumption that all patients die. (<bold>D</bold>) Clinical impact curves illustrating the number of individuals classified as high-risk (red line) and the number of true positives among them (blue line) at different risk thresholds.
+Comparison with SOFA score
+To further evaluate the clinical usefulness of our model, we compared its performance against the SOFA score, a widely used prognostic tool in sepsis. In the training cohort (MIMIC-IV, n=1300), our model demonstrated significantly superior discriminative ability (AUC 0.795, 95% CI 0.758 to 0.831) compared with the SOFA score (AUC 0.622, 95% CI 0.576 to 0.668) for predicting in-hospital mortality (
+online supplemental figure S2
+).
+Discussion
+IAS persists as a formidable clinical challenge in critical care practice, and existing generic sepsis prognostic tools (eg, SOFA and APACHE II) exhibit insufficient precision for this distinct subgroup. This dual-database study developed and validated a nomogram for predicting in-hospital mortality in IAS patients, incorporating six readily accessible parameters: lactate, age, APTT, BUN, TBIL and platelets. The model demonstrated robust performance (training cohort: AUC 0.795, 95% CI 0.758 to 0.831; external validation cohort: AUC 0.846, 95% CI 0.772 to 0.919) and favourable clinical outcomes, effectively addressing the unmet need for an IAS-specific risk stratification tool.
+IAI is characterised by heterogeneous aetiology and polymicrobial features, and the high culture-negative rate and mixed infection rate of our cohort are consistent with the diagnostic challenges of abdominal infections.
+25 26
+This underscores the advantage of our model, which focuses on host response rather than specific microbiological aetiology—avoiding limitations from unclear pathogen identification.
+A key strength of our model is its parsimony: compared with complex scoring systems (eg, APACHE II), the six selected variables are routinely collected within hours of ICU admission, enabling rapid bedside assessment without delaying clinical decisions. The pathophysiological significance of these variables is compelling: Lactate reflects tissue hypoperfusion (a core feature of sepsis shock), age represents physiological reserve, APTT and platelets indicate coagulopathy and immunothrombosis, and BUN/TBIL reflect renal/hepatic dysfunction—collectively capturing the multi-organ derangement of severe IAS.
+Compared with other studies, our model identified a parsimonious set of predictors reflective of organ dysfunction and physiological reserve. Pan
+et al
+27
+developed a prognostic model with an AUC of 0.842, yet it depends on the APACHE II score—a tool that demands comprehensive data input and is not universally accessible at the bedside. In contrast, our model relies solely on routine laboratory and clinical parameters, facilitating timely risk assessment. Arvaniti
+et al
+28
+emphasised age and illness severity as key predictors of IAS outcomes, which aligns with our inclusion of age as a core variable. Park
+et al
+.
+26
+confirmed coagulation dysfunction as an independent predictor of mortality in IAI-related sepsis, supporting our integration of APTT and platelets. Ahmed
+et al
+11
+constructed a model for complicated IAI (optimism-adjusted c-statistic: 0.79) but included variables such as source control type—information not always available at initial patient assessment. The model of Xue
+et al
+5
+(AUC 0.778) depended on the APACHE II score, limiting its practicality in resource-constrained settings. Li
+et al
+20
+developed a high-precision nomogram (AUC 0.875) for older IAS patients, which integrated CT-derived skeletal muscle mass and geriatric syndromes; however, this requires specialised imaging and assessments. Our model, while not incorporating these factors, uses age as a proxy for physiological reserve and still achieves strong performance, rendering it more widely applicable across clinical settings. Tartaglia
+et al
+19
+highlighted baseline physiological reserve and frailty as key predictors in IAS patients requiring open abdomen management, which echoes our focus on integrating acute physiology (eg, lactate) and baseline patient status (age).
+Notably, the proposed model outperforms the SOFA score—a cornerstone tool for evaluating organ dysfunction in sepsis.
+11 22
+In the training cohort, the AUC (0.795, 95% CI 0.758 to 0.831) of our model was significantly higher than that of the SOFA score (0.622, 95% CI 0.576 to 0.668; DeLong’s test p<0.001). This superiority arises from two key factors: the SOFA score primarily quantifies acute organ dysfunction, whereas our model integrates age (to reflect long-term physiological reserve) and coagulation parameters (to capture immunothrombosis—a pathological process pivotal to abdominal sepsis).
+29
+,
+31
+This holistic assessment makes our tool more specific to IAS, where both acute insult and baseline vulnerability drive patient outcomes. The clinical usefulness of the model is further supported by DCA, which demonstrated consistently higher net benefit than ‘treat all’ or ‘treat none’ strategies, and CIC, which confirmed efficient identification of true high-risk patients—validating its value for resource allocation and treatment decision-making in critical care.
+This study has some limitations. First, although the MIMIC-IV cohort (n=1300) is sizeable, it is derived from a single centre; while external validation in the eICU cohort (n=149) showed good performance, the smaller sample size (and fewer outcome events, n=33) may limit the stability of performance estimates. Second, owing to the retrospective secondary analysis design, we were unable to extract data on the time interval from IAS diagnosis to infection source control; most patients without source control had pancreatitis, which may introduce selection bias.
+21
+Fourth, case identification relied on ICD code mapping (adapted from Li
+et al
+20
+), which carries inherent misclassification risk associated with administrative coding. Fifth, patients aged <18 years were excluded, limiting the applicability to paediatric populations. Future prospective studies should incorporate multicentre data, source control timing, pathogen antimicrobial susceptibility profiles and paediatric patients to further optimise the model.
+Conclusion
+Based on the data from the MIMIC-IV and eICU-CRD databases, this study developed a prediction model for mortality in patients with IAI and sepsis. Lactate, age, APTT, BUN, TBIL and platelets are independent risk factors for in-hospital mortality in patients with IAS. The prediction scoring system composed of these factors could reliably predict the risk of in-hospital mortality in patients with IAS and provide a theoretical reference for clinicians to formulate individualised treatment strategies. However, external validation of this prediction scoring system is needed in multicentre studies to further evaluate its predictive performance.
+Supplementary material
+online supplemental file 1
+10.1136/bmjopen-2025-102971
+Acknowledgements
+We would like to express our gratitude to Zhenjie Hu and his team from the Intensive Care Medicine Department of the Fourth Hospital of Hebei Medical University for their assistance in statistics research design consultation.
+Footnotes
+Funding:
+Hebei Natural Science Foundation, China (No: H2023206071).
+Prepublication history and additional supplemental material for this paper are available online. To view these files, please visit the journal online (
+https://doi.org/10.1136/bmjopen-2025-102971
+).
+Provenance and peer review:
+Not commissioned; externally peer reviewed.
+Patient consent for publication:
+Not applicable.
+Patient and public involvement:
+Patients and/or the public were not involved in the design, or conduct, or reporting, or dissemination plans of this research.
+Data availability free text:
+The original contributions presented in the study are included in the article/supplementary material. Further inquiries can be directed to the corresponding author/s.
+Data availability statement
+Data sharing not applicable as no datasets generated and/or analysed for this study.
+References
+BMJ Open
+BMJ Open
+Review Process File
+23
+10
+2025
+Associated Data
+Supplementary Materials
+online supplemental file 1
+10.1136/bmjopen-2025-102971
+Data Availability Statement
+Data sharing not applicable as no datasets generated and/or analysed for this study.

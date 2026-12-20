@@ -1,0 +1,706 @@
+PID: 40605051
+TITLE: Understanding the causal effects and heterogeneity between metabolic syndrome and lung function: a nationwide prospectiv
+AUTHOR: 王军
+UNIT: 上海上药杏灵科技药业股份有限公司 / 
+JOURNAL: Diabetology & metabolic syndrome
+DOI: 10.1186/s13098-025-01821-6
+SOURCE: xml
+
+964
+diametsyn
+Diabetology & Metabolic Syndrome
+Diabetol Metab Syndr
+BMC
+PMC12217999
+12217999
+12217999
+40605051
+10.1186/s13098-025-01821-6
+Understanding the causal effects and heterogeneity between metabolic syndrome and lung function: a nationwide prospective cohort study in China
+Wang
+Jun
+1
+2
+3
+Yu
+Hai-bin
+2
+3
+Lei
+Si-yuan
+2
+3
+Ruan
+Huan-rong
+2
+3
+Guo
+Xiao-chuan
+2
+3
+4
+Li
+Jian-sheng
+1
+2
+3
+4
+✉
+1
+Department of Respiratory Diseases, Longhua Hospital Shanghai University of Traditional Chinese Medicine, Shanghai, 200030 China
+2
+Collaborative Innovation Center for Chinese Medicine and Respiratory, Henan Key Laboratory of Chinese Medicine for Respiratory Diseases, Diseases Co-constructed by Henan Province & Education Ministry of P.R. China/Henan University of Chinese Medicine, Zhengzhou, 450046 China
+3
+Department of Respiratory Diseases, The First Affiliated Hospital of Henan, University of Chinese Medicine, Zhengzhou, 450003 China
+4
+The First Clinical Medical School, Henan University of Chinese Medicine, No. 156 Jinshui East Road, Zhengdong New District, Zhengzhou, 450046 China
+✉
+Corresponding author.
+2
+7
+2025
+17
+248
+248
+2
+7
+2025
+© The Author(s) 2025
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Abstract
+Background
+Metabolic syndrome (MetS) has been widely recognized as a risk factor for lung function. However, the evidence regarding the causal effect of MetS on lung function is limited, and it differs according to multidimensional individual characteristics. This study sought to investigate the causal effects and heterogeneity in the association between MetS and lung function through the development and validation of causal models.
+Methods
+This cohort study included adults from the China Health and Retirement Longitudinal Study (CHARLS) aged ≥ 45 years. We applied propensity score overlap weighting to balance baseline characteristics. The CausalForestDML model was used to estimate the causal and heterogeneous treatment effects, and SHapley Additive exPlanations analysis was implemented to explain the importance of features. Model evaluation was conducted using total operating characteristic (TOC) curves and QINI curves, and a heterogeneous analysis placebo test was conducted to verify the robustness of the model.
+Results
+Over the two years, 6,468 participants were included in our analysis, of which 4,498 (69.5%) had MetS. After applying overlap weighting, MetS exposure demonstrated a significant adverse causal effect on the peak expiratory flow as a percentage of predicted value (PEF%pred) (average treatment effect = -4.20,
+p
+< 0.001), and all participants exposed to MetS demonstrated individual treatment effects below zero. The body mass index (BMI), baseline PEF%pred, high-density lipoprotein cholesterol (HDL-C), and triglyceride glucose (TyG) index were the most influential factors. Subgroup analysis found that subgroup 4 (HDL-C ≤ 53.544 mg/dl, male, baseline PEF%pred ≥ 86.499) demonstrated the worst conditional average treatment effect (CATE) (-5.10). The CausalForestDML model demonstrates strong performance in distinguishing subgroups with varying treatment effects, and the placebo test also supports the causal interpretation (
+p
+< 0.05).
+Conclusions
+Despite heterogeneity across individuals, the adverse causal effects of MetS exposure on lung function are universal. Preventing and managing MetS is essential for safeguarding lung function. Such causal machine learning models could evolve into clinically useful tools for personalized treatment decisions in MetS.
+Trial registration
+Not applicable.
+Supplementary Information
+The online version contains supplementary material available at 10.1186/s13098-025-01821-6.
+Keywords:
+Metabolic syndrome, Lung function, Cohort study, Causal machine learning
+status
+released
+display-pdf
+yes
+is-olf
+no
+is-manuscript
+no
+is-preprint
+no
+is-journal-matter
+no
+is-scanned
+no
+is-retracted
+no
+Received 2025 Apr 25; Accepted 2025 Jun 14; Collection date 2025.
+Introduction
+Metabolic syndrome (MetS) refers to a collection of cardiovascular risk factors that collectively contribute to a cardiovascular risk that is more significant than the sum of its individual components. The primary elements of MetS include abdominal obesity, insulin resistance, elevated blood pressure, and dyslipidemia. The MetS exceeds 20% in several countries [
+1
+,
+2
+]. Age is an independent risk factor for MetS [
+3
+]. A study from Italy showed the prevalence of MetS was 18% and the prevalence increased from 3 per cent in subjects aged 20–29 years to 25 per cent in subjects aged 70 years or over [
+4
+]. A mainland Finland cross-sectional national population-based health examination survey showed the prevalence of MetS ranges from 21.2 to 31.8% in men and 8.8–33.3% in women in the middle-aged and elderly population, with the overall prevalence increasing with age [
+5
+]. In China, the standardized prevalence of MetS was 31.1%. The prevalence was significantly higher in women than in men. Only 14.0% of adults exhibited no abnormal components of MetS; more than 80% had at least one abnormal MetS component [
+6
+]. The prevalence of MetS in people over 45 years old ranges from 26.1 to 38.1% [
+7
+]. With an aging population and the increasing severity of overweight and obesity, the incidence of MetS is rising annually worldwide, making it a significant public health issue that endangers human health globally [
+8
+–
+10
+]. MetS is associated with a range of adverse health outcomes, including elevated risk factors for cardiovascular events [
+11
+], cardiovascular disease mortality [
+12
+], and all-cause mortality [
+13
+]. Moreover, evidence has shown that MetS affects various organs, and its risk factors are independently associated with impaired lung function [
+14
+,
+15
+].
+Numerous studies have shown that individuals with morbid obesity and MetS are more susceptible to chronic respiratory diseases compared to those without MetS [
+16
+]. It has been identified as an independent risk factor for worsening respiratory symptoms, more significant lung function impairment, pulmonary hypertension, and asthma [
+17
+]. Cross-sectional studies revealed positive relationships between impaired lung function and MetS [
+18
+,
+19
+]. Similar associations between the components of the MetS and lung function impairment have also been reported in extensive cohort studies [
+20
+]. It is well recognized that accelerated lung function decline is associated with adverse health outcomes, including mortality [
+21
+]. Impaired lung function is associated with a nearly twofold higher risk of cardiovascular mortality [
+22
+]. Rapid decrease in forced expiratory volume in 1s (FEV
+1
+) is associated with an increased incidence of heart failure, stroke, and mortality. In contrast, a rapid decline in forced vital capacity (FVC) correlates with a higher incidence of heart failure and mortality [
+23
+]. The components of Mets can influence small airway function [
+24
+,
+25
+], consistently linking it to small airway dysfunction, which may facilitate the progression from small airway dysfunction to chronic obstructive pulmonary disease (COPD) [
+26
+]. Nevertheless, to the best of our knowledge, although the correlation between MetS and pulmonary function has been widely reported, there is still a paucity of research on the causal relationship, effect size, and heterogeneity of MetS on lung function.
+When evaluating the impact of an exposure on an outcome, the most robust evidence for a causal association is derived from experimental designs, particularly randomized controlled trials (RCTs) [
+27
+]. In these trials, participants are randomly assigned to either an exposure group or a non-MetS group, and subsequently monitored to determine the differential incidence of the outcome between the two groups. However, employing an experimental design is often infeasible when administering or withholding a specific exposure is unethical or impractical [
+28
+]. For instance, if the exposure in question may only manifest effects after several years, conducting such RCTs would be prohibitively costly and logistically challenging. Consequently, to investigate causation under these conditions, it becomes necessary to analyse observational data [
+29
+,
+30
+]. Recent developments in statistics and machine learning have promoted the development of causal inference in observational research [
+31
+]. Causal machine learning (CML) is a branch of machine learning that focuses on understanding the cause-and-effect relationships in data. It goes beyond just predicting outcomes based on patterns in the data and tries to understand how changing one variable can affect an outcome. The quantification of effects enables us to make feasible decisions despite confounding factors while maintaining robustness [
+32
+]. Consequently, this study utilizes longitudinal observational data and employs the CML model to investigate the causal effects and heterogeneity between MetS and lung function.
+Methods
+Study population
+China Health and Retirement Longitudinal Study (CHARLS) is part of a series of global aging health surveys, jointly conducted by Peking University and the Chinese Centre for Disease Control and Prevention [
+33
+]. As an authoritative national database in China, CHARLS focuses more on high-quality microdata representing families and individuals aged 45 and above compared to other databases such as the China Family Panel Studies (CFPS) and the China Health and Nutrition Survey (CHNS). It aims to analyse the issue of population aging in China. The design of its questionnaire is informed by international experiences, and its response rates and data quality rank among the top in similar global projects. Detailed information and data from CHARLS can be downloaded from
+http://CHARLS.pku.edu.cn/en
+. The CHARLS study received approval from the Biomedical Ethics Review Committee of Peking University, and all participants or their legal representatives provided informed consent. In the 2011 baseline CHARLS survey, 17,708 participants were successfully interviewed. We utilized data from participants who had PEF examination results and other related calculation items for the peak expiratory flow as a percentage of predicted value (PEF%pred) at two time points in 2011 and 2013. Individuals under 45 years of age at baseline and those missing any elements of the MetS diagnosis were excluded from the analysis (Fig.
+1
+).
+Fig. 1
+Selection process of the study population
+Exposure and outcome ascertainment
+MetS was defined according to the diagnostic criteria of the Chinese diabetes society [
+34
+]. Having ≥ 3 of the following components was described as having MetS: elevated waist circumference (≥ 85 cm in men, ≥ 80 cm in women), high blood sugar (fasting plasma glucose ≥ 6.1 mmol/L) or drug treatment for diabetes, high blood pressure (Systolic ≥ 130 and/or diastolic ≥ 85 mmHg) or drug treatment for hypertension, high total triglycerides (TG, ≥ 1.70 mmol/L), low high-density lipoprotein cholesterol (HDL-C, < 1.04 mmol/L).
+The peak expiratory flow (PEF) was assessed using a calibrated peak flow meter (Everpure™, Shanghai, China). Participants measured a standing position following standardized procedures. After a demonstration, subjects were instructed to inhale maximally to total lung capacity, form a tight seal around the mouthpiece, and exhale with maximal force in a short, explosive manner. Three consecutive measurements were obtained at 30-second intervals, and the highest value was recorded for subsequent analysis [
+35
+]. Zhong et al. previously validated age- and sex-specific reference equations [
+36
+]. In the Chinese adult population, the following equations were utilized to calculate predicted PEF values: 75.6 + 20.4 × age − 0.41 × age² + 0.002 × age³ + 1.19 × height (cm) for males and 282.0 + 1.79 × age − 0.046 × age² + 0.68 × height (cm) for females. The PEF%pred was derived from the ratio of the actual measured PEF to the predicted PEF. The outcome in this study was the difference in PEF%pred between 2013 and 2011 (decline in PEF%pred for two years).
+Covariates
+Participants completed self-administered questionnaires including age, gender (male, female), residence (urban, rural), education level (less than elementary school, elementary school, middle school, high school or above), smoking status (never, former, current), drinking status (never, former, current), and fall down (yes, no). Weight and height (which were used to calculate body mass index [BMI]). Chronic diseases were identified based on self-reported histories of conditions like chronic lung disease, heart disease, dyslipidemia, hypertension, diabetes, and depression. TG (mg/dl), HDL-C (mg/dl), and Glucose (mg/dl) were measured from peripheral blood samples. The triglyceride glucose (TyG) index was calculated as ln [TG (mg/dl) × fasting blood glucose (mg/dl)/2] [
+37
+].
+Statistical analysis
+Outlier analysis was conducted using Tukey’s method [
+38
+], which calculates the first and third quartiles (Q1 and Q3) and the interquartile range (
+IQR
+) for each numerical variable. Values exceeding the established boundaries are identified as outliers and replaced using the winsorization technique [
+39
+,
+40
+]. In winsorization, the anomalous data point is substituted with a value that is closer to the next nearest data point, thereby reducing the outlier’s influence on the overall dataset [
+41
+]. Subsequently, the K-nearest neighbour (KNN) algorithm was applied to solve the missing value imputation.
+Descriptive statistics, including mean and standard deviation (
+SD
+) for normally distributed data or median and interquartile range (
+IQR
+) for non-normally distributed data, were used to describe the patient cohort. Normality was assessed using histograms, quantile-quantile plot and the Kolmogorov-Smirnov test. Comparisons of baseline characteristics in MetS group and non-MetS group were assessed using independent samples
+t
+tests, Mann-Whitney U tests, chi-square tests, or Fisher’s exact tests, as appropriate. Propensity score methods are shown to account for confounding bias to satisfy the conditional independence assumption and the overlap assumption [
+42
+]. Our analyses were conducted using propensity score overlap weighting to balance baseline characteristics [
+43
+,
+44
+].
+This study applied the CausalForestDML model to estimate the causal and heterogeneous treatment effects, a specific implementation within the R-learner framework [
+45
+,
+46
+]. CausalForestDML integrates the advantages of double machine learning (DML) and causal forests by embedding DML’s orthogonalization mechanism into the tree-building process of causal forests, thereby providing robust individual treatment effect estimates [
+47
+,
+48
+].
+In this study, the dataset was split into a training set and a test set using a ratio of 1:1. Two potential outcomes were defined for the 2-year change in PEF%pred for each observational unit
+i
+:
+Yi
+(1) represents the potential outcome under MetS exposure, and
+Yi
+(0) represents the potential outcome under control conditions.
+X
+denotes the features used for estimating heterogeneity. The individual treatment effect is defined as
+. The average treatment effect (ATE) is defined as
+, and the conditional average treatment effect (CATE) function is
+[
+49
+]. The forest contains 1,000 trees, with each tree’s maximum depth limited to 7 and minimum samples per leaf set to 50. Honest tree building was enabled to reduce adaptive bias. We estimated the treatment effects of MetS exposure on the 2-year change in PEF%pred: ATE, average treatment effect on the treated (ATT), ATE on the controls (ATC), and CATE.
+The heterogeneity analysis conducted a SingleTreeCateInterpreter to create an optimal causal tree. The optimal tree aims to partition participants into heterogeneous subgroups, thereby recognizing key subgroups with varying treatment responses and providing a better understanding of the causal forest model for subsequent model validation. Additionally, we implemented a SHapley Additive exPlanations analysis (SHAP) value-based feature attribution method to explain the importance of features [
+50
+]. Visual representation of how the CATE varies simultaneously across two features is achieved through Partial Dependence interactions of feature pairs.
+Model evaluation was conducted using Total Operating Characteristic (TOC) and QINI curves [
+51
+,
+52
+]. Specifically, ordinary least squares (OLS) of doubly robust (DR) outcomes are run on DR outcome predictions from the CATE model (and a constant) [
+53
+]. The resulting TOC curve can then be plotted, and its integral is calculated and used to measure true heterogeneity captured by the CATE model; this integral is referred to as the AUTOC (area under TOC). The QINI curve is a variant of this curve that also incorporates treatment probability; its integral is referred to as the QINI coefficient [
+54
+]. The following functions give the TOC and QINI curves:
+Where
+q
+is the desired quantile,
+is the quantile function, and
+is the predicted CATE function.
+refers to the doubly robust outcome difference (relative to control) for the given observation.
+Additionally, placebo tests were employed to evaluate the influence of MetS exposure on PEF%pred. These tests estimate the exposure’s effect on outcome variables known to have zero impact, such as pre-treatment observed outcomes, or by examining other outcomes that should not be affected by the treatment. This approach helps validate our analysis’s causal inference assumptions [
+55
+].
+All analyses were implemented using Python 3.12.4, with the following libraries: pandas 2.2.2 for data management and processing, numpy 1.26.3 for numerical computations, EconML 0.15.1 for CausalForestDML implementation and related evaluation tools, matplotlib 3.8.4 for visualization, and SHAP 0.43.0 for feature importance interpretation.
+Results
+Baseline characteristics
+A total of 6,468 participants were included in our analysis. Table
+1
+summarizes the baseline characteristics of participants. At baseline, 4,498 (69.5%) participants had MetS, with a median age of 59.00 years (IQR: 53.00–65.00), and 3,008 (46.5%) were male. The baseline PEF%pred was 76.64 ± 27.18. Over the two-year period, the overall increase in PEF%pred was 1.92% points, with an increase of 1.82% in the MetS group and 2.13% in the non-MetS group, indicating no significant difference between the two groups (
+p
+= 0.70).
+Table 1
+Demographic and clinical characteristics of the participants
+Characteristics
+Total
+MetS
+non-MetS
+P
+value
+Sample, n
+6468
+4498
+1970
+Age, mean(SD), year
+59.00 (53.00–65.00)
+59.00 (53.00–66.00)
+57.00 (51.00–63.00)
+< 0.001
+Gender, n(%)
+< 0.001
+Female
+3460 (53.49)
+2533 (56.31)
+927 (47.06)
+Male
+3008 (46.51)
+1965 (43.69)
+1043 (52.94)
+Residence, n(%)
+< 0.001
+Urban
+2143 (33.13)
+1640 (36.46)
+503 (25.53)
+Rural
+4325 (66.87)
+2858 (63.54)
+1467 (74.47)
+Education categories, n(%)
+0.25
+Less than elementary school
+3099 (47.91)
+2185 (48.58)
+914 (46.40)
+Elementary school
+1478 (22.85)
+1022 (22.72)
+456 (23.15)
+Middle school
+1253 (19.37)
+866 (19.25)
+387 (19.64)
+High school or above
+638 (9.86)
+425 (9.45)
+213 (10.81)
+Smoke, n(%)
+< 0.001
+Never
+3965 (61.30)
+2871 (63.83)
+1094 (55.53)
+Former
+556 (8.60)
+397 (8.83)
+159 (8.07)
+Current
+1947 (30.10)
+1230 (27.35)
+717 (36.40)
+Drink, n(%)
+< 0.001
+Never
+3939 (60.90)
+2800 (62.25)
+1139 (57.82)
+Former
+546 (8.44)
+389 (8.65)
+157 (7.97)
+Current
+1983 (30.66)
+1309 (29.10)
+674 (34.21)
+BMI, mean(SD), year
+23.47 (3.63)
+24.45 (3.62)
+21.25 (2.47)
+< 0.001
+Fall down, n(%)
+1045 (16.16)
+736 (16.36)
+309 (15.69)
+0.52
+Chronic lung disease, n(%)
+711 (10.99)
+480 (10.67)
+231 (11.73)
+0.23
+Heart disease, n(%)
+781 (12.07)
+627 (13.94)
+154 (7.82)
+< 0.001
+Dyslipidemia, n(%)
+611 (9.45)
+541 (12.03)
+70 (3.55)
+< 0.001
+Hypertension, n(%)
+3073 (47.51)
+2963 (65.87)
+110 (5.58)
+< 0.001
+Diabetes, n(%)
+980 (15.15)
+846 (18.81)
+134 (6.80)
+< 0.001
+Depression, n(%)
+2441 (37.74)
+1683 (37.42)
+758 (38.48)
+0.43
+Glucose, mean(SD), mg/dl
+105.69 (17.21)
+107.53 (17.43)
+101.50 (15.95)
+< 0.001
+TG, mean(SD), mg/dl
+105.32 (75.22-153.99)
+115.93 (82.31-172.57)
+85.85 (64.61-116.82)
+< 0.001
+HDL-C, mean(SD), mg/dl
+49.48 (40.59–60.31)
+46.01 (37.50-56.83)
+56.06 (48.71–66.40)
+< 0.001
+TyG, mean(SD)
+8.68 (0.63)
+8.79 (0.64)
+8.41 (0.51)
+< 0.001
+Baseline PEF%pred, mean(SD)
+76.64 (27.18)
+77.29 (27.62)
+75.16 (26.08)
+0.003
+PEF%pred Decline, mean(SD)
+1.92 (29.31)
+1.82 (29.62)
+2.13 (28.59)
+0.70
+Propensity score
+Before overlap weighting, significant imbalances existed, with standard deviations of certain covariates exceeding 20% of their mean values. For example, components of MetS such as hypertension, HDL-C, TG, as well as other covariates like BMI and TyG, showed considerable variability and imbalance between the MetS and non-MetS groups. After applying overlap weighting, all covariates except hypertension showed no significant differences between groups. The propensity scores of both groups demonstrated a marked convergence trend, indicating that the characteristics of the two sample groups became very similar, reflecting good matching quality. This satisfied the conditional independence assumption and effectively balanced the sample selection bias problem (Fig.
+2
+).
+Fig. 2
+Analysis of covariate balance and propensity score distribution
+Before overlap weighting, t-test assessment showed no significant difference in PEF%pred changes between MetS and non-MetS groups (ATE = -0.30,
+p
+> 0.05). Simple comparisons often suffer from selection bias, necessitating propensity score weighting to balance covariates and obtain more reliable causal effect estimates. For each set of weights, we estimated the treatment effect using a weighted least squares regression of outcome
+Y
+on treatment indicator
+T
+[
+56
+]. After applying overlap weighting to address potential confounding factors, results revealed that MetS exposure had a significant adverse causal effect on two-year PEF%pred change, with an ATE of -3.34 (
+p
+< 0.001) (Fig.
+S1
+).
+Causal machine learning
+Causal effect of MetS on lung function
+The results of the CML indicated that participants with baseline MetS exhibited more significant decrease in pulmonary function compared to non-MetS subjects during the two-year follow-up period, with the PEF%pred declining by an additional 4.20 units (Table
+2
+). All participants exposed to MetS demonstrated individual treatment effects below zero, with the CATE distribution showing significant heterogeneity (minimum: -6.73, maximum: -1.73, median: -4.19;
+SD
+: 0.72, range: 5.01, interquartile range: 0.94,
+p
+< 0.001) (Fig.
+S2
+). Furthermore, variable importance analysis revealed that BMI, baseline PEF%pred, HDL-C, and TyG index were the most influential factors of pulmonary function decline in the causal forest model (Fig.
+S3
+).
+Table 2
+The results of causal effect of MetS on PEF%pred
+Data Set
+Sample
+ATE
+ATT
+ATC
+Overall
+6468
+-4.20, 95%CI -4.22~-4.19,
+P
+< 0.001
+-4.29, 95%CI -4.31~-4.27,
+P
+< 0.001
+-4.00, 95%CI -4.03~-3.97,
+P
+< 0.001
+Train
+3234
+-4.21, 95%CI -4.23~-4.18,
+P
+< 0.001
+-4.29, 95%CI -4.33~-4.26,
+P
+< 0.001
+-4.01, 95%CI -4.05~-3.97,
+P
+< 0.001
+Test
+3234
+-4.20, 95%CI -4.22~-4.17,
+P
+< 0.001
+-4.29, 95%CI -4.32~-4.26,
+P
+< 0.001
+-4.00, 95%CI -4.04~-3.96,
+P
+< 0.001
+Heterogeneity of MetS on lung function
+As shown in Fig.
+3
+, the optimal causal tree partitioned the training samples using five variables from the top ten feature importance rankings as splitting conditions: HDL-C, gender, smoking status, baseline PEF%pred, and TyG index. Following these splitting conditions, eight leaf nodes were generated with CATE values of -4.01, -4.55, -4.53, -5.10, -3.41, -4.02, -3.60, and − 4.34, respectively. After grouping based on the splitting conditions in the optimal tree, heterogeneity in CATE values was observed across subgroups. Notably, subgroup 4 (HDL-C ≤ 53.544 mg/dl, male, baseline PEF%pred ≥ 86.499) demonstrated the worst CATE (-5.10), while subgroup 5 (HDL-C > 53.544 mg/dl, never smoker, baseline PEF%pred ≤ 89.588) exhibited a relatively higher CATE (-3.41).
+Fig. 3
+Optimal causal tree for the conditional average treatment effect of MetS on PEF%pred
+Model interpreters for covariate importance
+The SHAP values elucidated critical factors related to the heterogeneity of the impact of MetS exposure on lung function. Age emerged as the most significant determinant, with older MetS patients experiencing a more pronounced decline in lung function. In contrast, elevated baseline HDL-C levels correlated with a lesser degree of deterioration of lung function. For baseline BMI and PEF%pred, higher levels were linked to a more severe decline in lung function. Furthermore, concerning other variables such as smoking and alcohol consumption, MetS patients who were current or former smokers and drinkers exhibited a more severe decline in lung function compared to those who had never engaged in smoking or alcohol consumption (Fig.
+4
+).
+Fig. 4
+SHAP summary plot of feature contributions to the heterogeneous causal effect of MetS on PEF%pred
+The SHAP dependence plot illustrates the distribution of SHAP output values for individual features. Age above 60 years adversely impacts lung function in patients with MetS, with this adverse effect becoming more pronounced as age increases. HDL-C levels positively correlate with lung function, providing beneficial effects when exceeding 52 mg/dl, with increasingly protective effects as HDL-C levels rise. Conversely, BMI and baseline PEF%pred demonstrate adverse correlations with lung function, whereas higher BMI and baseline PEF%pred are associated with stronger adverse CATE of MetS exposure on lung function (Fig.
+5
+).
+Fig. 5
+SHAP dependence plots showing relationships between key features and their effect on the impact of MetS on PEF%pred
+We further analyzed the partial dependence interactions among features (Fig.
+S4
+A-
+S4
+F). The results indicated that these interactions amplified their impact on CATE. For instance, individuals younger than 62 with HDL-C levels between 55 and 65 mg/dl demonstrated more favorable effects on lung function. In contrast, those older than 62 with HDL-C levels below 45 mg/dl exhibited more adverse causal effects. Notably, the baseline PEF%pred showed a direction of interaction contrary to its SHAP values; in interactions with age, HDL-C, and BMI, baseline PEF%pred levels exceeding approximately 80 were more effective in mitigating the adverse effects of MetS exposure on lung function.
+Model evaluation
+The TOC compares an ATE over the quantiles of some scoring rule to the overall ATE. The TOC is helpful because it reveals the quantile where targeting helps. TOC thus serves as a general tool for measuring heterogeneity. The QINI coefficient is another possible “under the curve” metric. The QINI curve is defined by evaluating cumulative benefits as we increase the treatment fraction according to a prioritization rule [
+57
+,
+58
+]. The results of this study indicate that the AUTOC and QINI coefficient values are relatively high, suggesting that the model performs effectively in ranking treatment effects. This finding implies that the model can more accurately identify which units derive the most significant benefit from the treatment, thereby providing enhanced guidance for decision-making. Specifically, the AUTOC values were 3.77 (
+SE
+: 0.65,
+p
+< 0.001) for the training set and 3.94 (
+SE
+: 0.72,
+p
+< 0.001) for the test set. The QINI coefficients were 1.38 (
+SE
+: 0.23,
+p
+< 0.001) for the training set and 1.14 (
+SE
+: 0.24,
+p
+< 0.001) for the test set (Fig.
+S5
+A-
+S5
+D). These findings suggested that the impact of MetS exposure on lung function is highly heterogeneous. Moreover, the CausalForestDML model competes strongly in distinguishing subgroups with varying treatment effects.
+By varying the minimum number of samples per leaf node from 10 to 100, we observed changes in the ATE, ATT, and ATC on the test set. As illustrated in Fig.
+S5
+E, while the ATT exhibited a slight increase and the ATC showed a decrease with the adjustments in the minimum sample size, the ATE remained relatively stable overall. The placebo test indicated that the actual treatment effects were significantly different from the effect distribution under random assignment (
+p
+< 0.05), thereby supporting the causal interpretation (Fig.
+S5
+F).
+Discussion
+Causal inference plays a central role in public health, as establishing a causal association opens possibilities for intervention. This two-year longitudinal cohort study found that exposure to MetS causes a decline in lung function, with this causal effect being heterogeneous across individuals. Even after accounting for the contributions of the metabolic components to MetS, there was still an average decrease of 4.20 units in PEF%pred over the two-year period, and the proportion of adverse effects reached as high as 100%. We stratified participants into eight subgroups using optimal causal tree methodology, with subgroup 4 (HDL-C ≤ 53.544 mg/dl, male, baseline PEF%pred ≥ 86.499) exhibiting the worst CATE. Factors such as age, HDL-C, and BMI played significant modulatory roles. These results provide empirical evidence for targeted MetS measurements and precision interventions for heterogeneous populations at increased risk of lung function decline.
+Although some controversy remains about whether MetS is a unique disease entity, its individual components have independently been associated with changes in pulmonary function or lung disease [
+17
+]. Several studies show an association between MetS and lung function impairment in adults and children [
+19
+,
+59
+]. A cohort study of over 100,000 individuals has demonstrated that the combination of MetS and poor lung function leads to substantially elevated cardiopulmonary morbidity and mortality risk [
+60
+]. Successful interventions targeting improvements in lung function and MetS status could yield profound public health benefits, significantly reducing disease burden across populations. Evidence related to lung injury or lung disease in the MetS includes increased asthma and COPD, and several mechanisms are proposed to explain the causes of these associations. These include the complex effects of insulin and insulin receptors on the lung and the airways. Research indicated insulin-induced activation of β-catenin in lung tissue, and the contractile effects on airway smooth muscle cells may be causally related to the development of an asthma-like phenotype [
+61
+]. In cultured rat tracheal smooth muscle cells, insulin significantly increased messenger RNA expression of muscarinic acetylcholine receptor subtype M2, but not M3, and enhanced methacholine- and serotonin-induced increases in intracellular calcium [
+62
+]. These findings may explain why obese individuals with hyperinsulinemia are prone to airway hyperreactivity. Besides, many pathways associated with MetS may affect lung function, including changes in leptin and adiponectin, dietary effects of excess obesity, changes in circulating growth hormones, subsequent effects on insulin-type growth effects, hyperglycemia and hyperinsulinemia, and mechanical effects [
+17
+].
+Through causal inference, our findings further establish MetS as an independent risk factor for the decline in lung function and reveal significant heterogeneity factors. MetS has increasingly been recognized as a crucial risk factor for lung function decline, influenced by various components and external factors. Age, BMI, and HDL-C are essential in modulating lung function outcomes in individuals with MetS. Aging is a risk factor for many chronic diseases and promotes lung function decline and susceptibility to chronic lung diseases [
+63
+,
+64
+]. Based on our findings, age above 60 years adversely impacts lung function in patients with MetS, with this adverse effect becoming more pronounced as age increases. This correlation likely reflects the cumulative effects of physiological aging and the additional burden posed by metabolic disorders. The study showed that aging is associated with visceral obesity, metabolism, and chronic inflammation. Aging is typically associated with increased adiposity and adipose tissue redistribution, characterized by subcutaneous adipose depot mass loss and abdominal visceral compartment fat gain [
+65
+,
+66
+]. Increased body weight, particularly abdominal obesity, adversely impacts respiratory mechanics by increasing the elastic load of respiratory muscles. This additional burden requires more tremendous effort to breathe, which can lead to a decline in lung function over time [
+67
+,
+68
+]. A cross-sectional population-based study revealed a positive independent relationship between lung function impairment and MetS in both sexes, predominantly due to abdominal obesity [
+19
+]. Consequently, Caloric restriction is the most efficient intervention to delay the deleterious effects of age-related metabolic diseases [
+66
+]. Accumulating data indicate that moderate caloric restriction with adequate nutrition has numerous beneficial effects against obesity, diabetes, inflammation, and cardiovascular diseases [
+69
+]. Furthermore, obesity and type 2 diabetes are associated with lower HDL-C levels, and with decreased HDL-C function [
+70
+]. The relationship between HDL-C levels and lung function has been explored in several studies. In the three nationwide cross-sectional studies, high HDL-C levels were associated with improved lung function [
+71
+]. A prospective cohort study also revealed that participants in the low HDL-C trajectory groups experienced a more rapid lung function decline over time [
+72
+]. These studies further support our findings, suggesting that CML helps identify these key influencing factors and subgroup stratification, thus facilitating our effort to achieve precision medicine.
+In the last decade, researchers have increasingly explored how to leverage machine learning’s superior predictive capabilities to tackle the fundamental challenge of establishing causal relationships in epidemiological studies [
+73
+–
+75
+]. Verstraete K et al. used Causal Forest as a causal inference model to identify individual responses to different COPD treatments and highlight treatment traits. Such models could become clinically useful tools for individual treatment decisions in COPD. A cohort study employing a machine learning causal forest model revealed that increases in cardiovascular disease risk associated with positive coronary artery calcium were heterogeneous across individuals [
+76
+]. In this context, our study utilized CML to demonstrate the causal effects of MetS on pulmonary function for the first time, while identifying key factors contributing to population heterogeneity. The study identified eight subgroups using optimal causal tree methodology, providing valuable reference for individualized early warning and treatment approaches. We argue that causal inference is essential in public health, as it estimates an action’s consequences rather than the less precise notion of a risk factor’s causal effect. Our study provides more detailed and flexible information than conventional methods by capturing complex heterogeneous patterns of multidimensional combinations. Furthermore, we employed Chinese-developed diagnostic criteria for MetS with age-gender-ethnicity specificity, making it more suitable for Chinese populations. Our models demonstrated potential in identifying subgroups within target populations that might or might not benefit from treatment. Beyond its impact on clinical practice, such models may influence clinical trial design through optimized patient selection at study entry.
+Despite employing multiple validation methods, including minimum sample constraints for leaf nodes, TOC curve, QINI curve, and placebo tests, all of which indicated that the CML model performed well in causal inference and heterogeneity identification, this study still has several limitations. First, when performing complex computations and modeling on limited samples, machine learning models may overfit. If samples are unrepresentative, models may perform well on training data but generalize poorly to new data. Second, challenges in identifying public health issues stem primarily from limitations in available data, knowledge of underlying biological or sociological processes, and our ability to intervene effectively in the real world. Third, although we have applied overlap weighting to balance the distribution of measured covariates between participants with MetS and non-MetS and adjusted for these covariates through the CausalForestDML model, our results might have suffered from confounding bias related to unmeasured confounders. Fourth, because some baseline characteristics were self-reported in CHARLS, we cannot exclude the possibility of information bias affecting covariates. Finally, since the enrolled population consisted of Chinese individuals aged 45 and above, our findings are not generalizable or transportable to other regions or younger populations. Future studies may consider expanding the sample size and adding external validation to improve the representativeness and generalization of the model.
+Conclusions
+Despite heterogeneity across individuals, the adverse causal effects of MetS exposure on lung function are universal. Identifying different subpopulations and factors contributing to this heterogeneity provides valuable insights for developing prevention strategies and therapeutic interventions against lung function decline for MetS patients. Future prospective studies are warranted to evaluate whether this novel optimal targeting strategy can improve outcomes for MetS management in the precision medicine era.
+Electronic supplementary material
+Below is the link to the electronic supplementary material.
+Supplementary Material 1: Fig. S1:
+Distribution of PEF%pred by MetS status before and after propensity score weighting
+Supplementary Material 2: Fig. S2:
+Distribution of individual treatment effects of MetS on PEF%pred
+Supplementary Material 3: Fig. S3:
+Feature importance for heterogeneity in treatment effects of MetS onPEF%pred
+Supplementary Material 4: Fig. S4:
+Two-dimensional partial dependence plots showing interaction effects between key features on the conditional average treatment effect of MetS on PEF%pred
+Supplementary Material 5: Fig. S5:
+Model evaluation of causal machine learning for the effect of MetS on PEF%pred
+Acknowledgements
+We thank the CHARLS research team for their contributions and for providing the datasets. We also feel grateful to all volunteers and participants involved in the CHARLS research.
+Abbreviations
+ATE
+Average treatment effect
+ATT
+Average treatment effect on the treated
+ATC
+Average treatment effect on the controls
+AUTOC
+Area under total operating characteristic
+BMI
+Body mass index
+CATE
+Conditional average treatment effect
+CHARLS
+China Health and Retirement Longitudinal Study
+CML
+Causal machine learning
+COPD
+Chronic obstructive pulmonary disease
+DML
+Double machine learning
+DR
+Doubly robust
+FEV
+1
+Forced expiratory volume in 1s
+FVC
+Forced vital capacity
+HDL-C
+High-density lipoprotein cholesterol
+IQR
+Interquartile range
+MetS
+Metabolic syndrome
+OLS
+Ordinary least squares
+PEF
+Peak expiratory flow
+PEF%pred
+Peak expiratory flow as a percentage of predicted value
+RCTs
+Randomized controlled trials
+SD
+Standard deviation
+SHAP
+SHapley Additive exPlanations
+TOC
+Total Operating Characteristic
+TG
+Total triglycerides
+TyG
+Triglyceride glucose
+Author contributions
+JW and JL conceived and designed the study, explained the results, drafted and revised the manuscript, and were major contributors to its writing. JW, HY, SL, HR, and XG conducted the study and collected and analyzed the data. All authors read and approved the final manuscript.
+Funding
+This study was funded by the National Key R&D Program of China (Grant No. 2023YFC3502600, 2023YFC3502604); Henan Province Key R&D and Promotion Program (Technology Breakthrough) (Grant No. 252102310457, 252102310459); and Henan Province Medical Science and Technology Key Project Joint Construction Program (Grant No. LHGJ20240673).
+Data availability
+No datasets were generated or analysed during the current study.
+Declarations
+Ethics approval and consent to participate
+CHARLS study received approval from the Biomedical Ethics Review Committee of Peking University (IRB00001052- 11015), and all participants or their legal representatives provided informed consent.
+Consent for publication
+Not applicable.
+Competing interests
+The authors declare no competing interests.
+Footnotes
+Publisher’s note
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+References
+Associated Data
+Supplementary Materials
+Supplementary Material 1: Fig. S1:
+Distribution of PEF%pred by MetS status before and after propensity score weighting
+Supplementary Material 2: Fig. S2:
+Distribution of individual treatment effects of MetS on PEF%pred
+Supplementary Material 3: Fig. S3:
+Feature importance for heterogeneity in treatment effects of MetS onPEF%pred
+Supplementary Material 4: Fig. S4:
+Two-dimensional partial dependence plots showing interaction effects between key features on the conditional average treatment effect of MetS on PEF%pred
+Supplementary Material 5: Fig. S5:
+Model evaluation of causal machine learning for the effect of MetS on PEF%pred
+Data Availability Statement
+No datasets were generated or analysed during the current study.
