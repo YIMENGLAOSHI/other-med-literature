@@ -44,6 +44,10 @@ SCHOOL = {
         "unit_tokens": ["Hebei Medical University", "Hebei Medical University, Shijiazhuang"],
         "broad": ["Hebei Medical University"],
     },
+    "同济大学": {
+        "unit_tokens": ["Tongji University School of Medicine", "Tongji University"],
+        "broad": ["Tongji University"],
+    },
     "中山大学中山医学院": {
         "unit_tokens": ["Zhongshan School of Medicine"],
         "broad": ["Sun Yat-sen University"],
@@ -268,7 +272,7 @@ def pick_aff(affs, dept, unit_token):
 def sample_people(rows, n):
     buckets = {}
     for r in rows:
-        buckets.setdefault((r["unit"], r["department"]), []).append(r)
+        buckets.setdefault((r.get("unit",""), r.get("department","")), []).append(r)
     rnd = random.Random(SEED)
     for k in buckets:
         rnd.shuffle(buckets[k])
