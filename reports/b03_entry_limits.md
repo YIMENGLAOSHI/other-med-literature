@@ -37,3 +37,15 @@ BioC 单轮 24/30，明显高于 unpaywall，后续同济以 BioC 为主通道�
 新增的 `reconcile_manifest.py` 初版把「DOI 不属于本校」的 PDF 当作错配移入隔离区，而 `papers/oa/` 是四校共享目录，导致 106 个他校文件被误移。已按 DOI 逐篇归位（北医 33、中山医 43、河北医科 28），清单同步补齐；2 个 PLOS PDF（`10.1371/journal.pntd.0008561`、`10.1371/journal.pgen.1009363`）在任何学校的元数据里都查不到 DOI，维持隔离。脚本已改为「不属于本校就跳过，绝不移除他校文件」，重建溯源后 `check_isolation` 恢复 PASS（3,127 文件 / PDF 134）。
 
 DeepSeek
+
+## 无头渲染通道（2026-12-20 追加）
+
+装了 playwright，直接调用系统 chrome（`/opt/google/chrome/chrome`，沙箱自带的 chromium 入口只接受 URL、不接受启动参数），入口脚本 `scripts/render_entry.py`：渲染后保存 DOM 与 XHR 列表，不作任何反爬绕过。
+
+| 入口 | 渲染结果 | 可抽取性 |
+|---|---|---|
+| 复旦中山 `zs-hospital.sh.cn` | 首页渲染后正文仍只有 15 字（`就医版/专业版/ENGLISH`）；`/zhuanye/` 渲染 173 KB、正文 1,190 字 | 可达；`/zhuanye/keshi` 渲染出 40+ 科室列表，逐科室渲染可取名 |
+| 上中医曙光 `sgyy.cn` | 科室介绍页渲染后 846 字，列出全部科室；`jyzn/myfc1/myfc.htm` 渲染出 18 位名医姓名 | 可达，静态+渲染均可 |
+| 上交导师库 `daoshi.shsmu.edu.cn` | 渲染后正文 803 字，仅学科下拉；46 个请求中无 JSON 数据，jqGrid 未自动查询 | 需先点「查询」触发 XHR，接口仍未暴露 |
+
+结论：复旦中山、上中医曙光已证明可渲染取数；上交需在渲染页上模拟点击查询，下一步再试。华山 420、岳阳 TLS 不绕。

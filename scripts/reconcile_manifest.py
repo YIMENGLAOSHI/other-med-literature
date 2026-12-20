@@ -25,7 +25,8 @@ def file_doi(path):
                            capture_output=True, timeout=25).stdout.decode("utf-8", "ignore")
     except Exception:
         return ""
-    m = DOI.search(t or "")
+    t = re.sub(r"\s+", "", t or "")
+    m = DOI.search(t)
     return norm(m.group(0)) if m else ""
 
 
