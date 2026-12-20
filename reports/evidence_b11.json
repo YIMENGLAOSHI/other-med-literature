@@ -1,0 +1,109 @@
+{
+ "batch": "b11",
+ "date": "2026-12-20",
+ "selection": "按省序从 batch_plan.csv 取候选，只保留「有可枚举的附属医院专家库或出诊表」的学校；不够四所就少做，不拿没入口的凑数。",
+ "entry_probe": {
+  "吉林医药学院": {
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属医院 www.jl465.cn/doctor/index", "usable": true,
+     "how": "div.ksys_list 下 dl 卡片，13 页每页 10 人，共 126 人；卡片文本为「姓名 职务 职称 简介」，职称可正则取"},
+    {"set": "研究生导师库", "target": "校站/研究生院", "usable": false,
+     "blocker": "校站导航无师资/导师栏目，未发现可枚举导师页"},
+    {"set": "院系分页", "target": "www.jlmu.edu.cn", "usable": false,
+     "blocker": "首页只有新闻与机构介绍，无学院师资子站入口（站点需 OP_LEGACY_SERVER_CONNECT 才能握手）"}
+   ],
+   "available_entry_sets": 1
+  },
+  "牡丹江医科大学": {
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属红旗医院 www.mdjyxyfshqyy.org.cn/product/10/", "usable": true,
+     "how": "「名医荟萃」第 1 页 20 人可解析；第 2 页起 /product/10/2/、/product/11/、/product/12/ 全部 403（CE-WAF）"},
+    {"set": "研究生导师库", "target": "校站 mdjmu.cn", "usable": false,
+     "blocker": "机构设置只列医院名录，未找到导师库入口"},
+    {"set": "院系分页", "target": "校站", "usable": false,
+     "blocker": "无学院师资名录页"}
+   ],
+   "available_entry_sets": 1
+  },
+  "黑龙江中医药大学": {
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属第二医院 www.hljtcm.com 名医风采", "usable": true,
+     "how": "5 个分类页（国医大师 /About_3/7、全国名老 /8、岐黄学者 /9、龙江名医 /10、省青年名中医 /11），条目为「姓名 科室」两段式，合计 36 人；附一 hljzy.org.cn 返回 502，未取到"},
+    {"set": "研究生导师库", "target": "研究生院", "usable": false,
+     "blocker": "未发现可枚举导师页"},
+    {"set": "院系分页", "target": "校站", "usable": false,
+     "blocker": "无学院师资名录页"}
+   ],
+   "available_entry_sets": 1
+  },
+  "齐齐哈尔医学院": {
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属第一医院 www.qqhryxyfsdyyy.org.cn", "usable": true,
+     "how": "「研究生导师」栏目 /yjsjy/list.htm，14 条「[研究生导师] 姓名 学位 职称」文章；「名医风采」各子栏目为空页"},
+    {"set": "研究生导师库", "target": "校站 /yjsds_7166/list.htm", "usable": false,
+     "blocker": "栏目页只有导航壳，无条目标题"},
+    {"set": "院系分页", "target": "校站 /szdw/list.htm", "usable": false,
+     "blocker": "只有「师资概况/客座教授/研究生导师」三个壳页，无教师名录"}
+   ],
+   "available_entry_sets": 1
+  }
+ },
+ "skipped": [
+  {"school": "长春中医药大学", "reason": "校站 www.ccucm.edu.cn 502 不可达；附属医院 jlhtcm.com 的「名医大师」全部分类页条目为空（壳页），无可枚举名册"},
+  {"school": "哈尔滨医科大学", "reason": "附属第一医院 54dr.org.cn 首页为 JS 壳、/expert /doctor /zhuanjia 等路径一律 403；附属第二医院 hrbmush.edu.cn 返回「访问被禁止」"},
+  {"school": "沈阳药科大学", "reason": "无直属附属医院，不满足本批选校标准"},
+  {"school": "锦州医科大学医疗学院", "reason": "独立学院，未探到任何附属医院名录入口"}
+ ],
+ "schools": {
+  "吉林医药学院": {
+   "roster": 126,
+   "roster_sources": [{"url": "http://www.jl465.cn/doctor/index?page=1..13", "type": "hospital",
+     "content": "附属医院专家介绍 13 页，卡片为 div.ksys_list dl，姓名取卡片首词，职称正则取「主任医师/副主任医师/教授」等"}],
+   "calibration": {"sample": 40, "confirmed": 8, "not_found": 32, "usable": 8},
+   "hospital_review": {"confirmed": 6, "rejected_other_hospital": 2, "not_found": 32},
+   "papers": 11, "oa": 3, "representatives": {"people": 6, "papers": 10}, "fulltext": {"ok": 3, "gap": 0},
+   "gaps": [
+    {"item": "32/40 未命中", "evidence": "附属医院为吉林市 465 医院，英文署名规模小，样本多为临床岗", "impact": "可用教师仅 6 人，本批最小"},
+    {"item": "2 例误配拦截", "evidence": "主要单位写校本部或其他院系，未出现附院英文串", "impact": "不计入可用集"}
+   ]
+  },
+  "牡丹江医科大学": {
+   "roster": 20,
+   "roster_sources": [{"url": "https://www.mdjyxyfshqyy.org.cn/product/10/", "type": "hospital",
+     "content": "附属红旗医院「名医荟萃」第 1 页 20 人（第 2 页起 WAF 403）"}],
+   "calibration": {"sample": 20, "confirmed": 17, "not_found": 3, "usable": 17},
+   "hospital_review": {"confirmed": 16, "rejected_other_hospital": 1, "not_found": 3},
+   "papers": 74, "oa": 41, "representatives": {"people": 16, "papers": 34}, "fulltext": {"ok": 41, "gap": 0},
+   "gaps": [
+    {"item": "名医荟萃第 2 页起", "evidence": "/product/10/2/、/product/11/、/product/12/ 均 403 WAF", "impact": "名册只有 20 人，规模被截断"}
+   ]
+  },
+  "黑龙江中医药大学": {
+   "roster": 36,
+   "roster_sources": [{"url": "http://www.hljtcm.com/About_3/{7,8,9,10,11}.html", "type": "hospital",
+     "content": "附属第二医院名医风采 5 个分类页，「姓名 科室」两段式，去重 36 人"}],
+   "calibration": {"sample": 28, "confirmed": 25, "not_found": 3, "usable": 25,
+     "note": "计划样本 36，并行分片合并时误删了仍在写入的分片文件，实得 28 例（覆盖 78%），未重跑"},
+   "hospital_review": {"confirmed": 18, "rejected_other_hospital": 8, "not_found": 3},
+   "papers": 109, "oa": 71, "representatives": {"people": 23, "papers": 50}, "fulltext": {"ok": 71, "gap": 0},
+   "gaps": [
+    {"item": "附属第一医院", "evidence": "www.hljzy.org.cn 返回 502", "impact": "附一名医未入册"},
+    {"item": "8 例医院级拦截", "evidence": "主要单位只写 Heilongjiang University of Chinese Medicine 校本部（如姜德友、王艳），未出现附二英文串", "impact": "按附院口径不计入；这些人多为校本部编制、在附二出诊的名中医"}
+   ]
+  },
+  "齐齐哈尔医学院": {
+   "roster": 14,
+   "roster_sources": [{"url": "http://www.qqhryxyfsdyyy.org.cn/yjsjy/list.htm", "type": "hospital",
+     "content": "附属第一医院「研究生导师」栏目 14 条，标题「[研究生导师] 姓名 学位 职称」"}],
+   "calibration": {"sample": 14, "confirmed": 10, "ambiguous": 1, "not_found": 3, "usable": 10},
+   "hospital_review": {"confirmed": 10, "rejected_other_hospital": 1, "not_found": 3},
+   "papers": 22, "oa": 13, "representatives": {"people": 9, "papers": 16}, "fulltext": {"ok": 13, "gap": 0},
+   "gaps": [
+    {"item": "名医风采栏目", "evidence": "龙江名医/学院名医各子栏目为壳页，无条目", "impact": "只能用导师列表 14 人"},
+    {"item": "校级导师库", "evidence": "/yjsds_7166/list.htm 只有导航壳", "impact": "无法扩大名册"}
+   ]
+  }
+ },
+ "totals": {"roster": 196, "papers": 216, "oa": 128, "fulltext_ok": 128, "fulltext_gap": 0,
+            "usable_after_review": 50, "entry_sets_mean": 1.0}
+}
