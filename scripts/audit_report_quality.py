@@ -42,6 +42,31 @@ CODES = {
 }
 RATING_ORDER = {"低": 0, "中偏低": 1, "中": 2, "中偏高": 3, "高": 4}
 
+# 审计快照：正文数字冻结在 v1（643 篇）。后续批次会让分母变大，那属于第二版，
+# 不在本版悄悄改数。任何一次重跑都会把「当前 HEAD」与「冻结基线」一并写进结果文件头。
+FROZEN = {"version": "v1", "n_papers": 643, "baseline_commit": "a1c99a1"}
+
+
+def git_head():
+    import subprocess
+    try:
+        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"],
+                                       cwd=ROOT, text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def snapshot_block(n_papers, n_codings):
+    """结果文件头：这一版对应多少篇、多少条编码、基线 commit 与当前 commit。"""
+    return {"audit_version": FROZEN["version"],
+            "n_papers": n_papers,
+            "n_codings": n_codings,
+            "baseline_commit": FROZEN["baseline_commit"],
+            "current_head": git_head(),
+            "matches_frozen": n_papers == FROZEN["n_papers"],
+            "note": ("数字冻结于 v1 快照；篇数不等于 %d 说明批判语料已增长，"
+                     "须出第二版而非沿用本版比例" % FROZEN["n_papers"])}
+
 
 def load_population():
     fp = os.path.join(OUT, "population.csv")
@@ -93,7 +118,8 @@ def cmd_kappa(args):
     for pid in set_b:
         A, B = Counter(set_a[pid]), Counter(set_b[pid])
         jac.append(sum((A & B).values()) / max(1, sum((A | B).values())))
-    out = {"n_papers": len(set_b), "n_judgements": n,
+    out = {"snapshot": snapshot_block(len(set_a), len(a)),
+           "n_papers": len(set_b), "n_judgements": n,
            "agreement": round(po, 3), "kappa": round(kappa, 3),
            "multiset_jaccard_mean": round(sum(jac) / len(jac), 3),
            "papers_with_any_overlap": round(
@@ -372,6 +398,7 @@ def cmd_stats(args):
             k += 1
 
     out = {
+        "snapshot": snapshot_block(len(rows), len(data)),
         "n_papers": len(rows),
         "n_codings": len(data),
         "n_by_school": dict(n_school),
@@ -390,6 +417,12 @@ def cmd_stats(args):
     }
     fp = args.json or os.path.join(OUT, "stats.json")
     json.dump(out, open(fp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(out["snapshot"],
+              open(os.path.join(OUT, "snapshot.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=1)
+    if not out["snapshot"]["matches_frozen"]:
+        print(f"注意：当前语料 {len(rows)} 篇 ≠ 冻结快照 {FROZEN['n_papers']} 篇；"
+              f"这些数字属第二版口径，不能与 v1 混用。")
     print(json.dumps({k: out[k] for k in ("n_papers", "n_codings", "code_counts",
                                          "multi_label_mean", "abstract_only")},
                      ensure_ascii=False, indent=1))
@@ -405,6 +438,10 @@ def cmd_tables(args):
     data = [r for r in csv.DictReader(open(os.path.join(OUT, "coding.csv"), encoding="utf-8-sig"))
             if r["pid"] in rows]
     st = json.load(open(os.path.join(OUT, "stats.json"), encoding="utf-8"))
+    snap = st.get("snapshot") or snapshot_block(st["n_papers"], st["n_codings"])
+    head = (f"<!-- 审计快照 {FROZEN['version']}：{snap['n_papers']} 篇 / "
+            f"{snap['n_codings']} 条编码；冻结基线 {snap['baseline_commit']}；"
+            f"生成于 {snap['current_head']}；与冻结快照一致={snap['matches_frozen']} -->\n")
     lines = []
     # 表 1：编码频次（按篇去重；一篇可同时落多类，故各行之和不等于总篇数）
     lines.append("| 代码 | 缺陷类别 | 条数 | 涉及篇数 | 占 %d 篇的比例 |" % st["n_papers"])
@@ -413,7 +450,7 @@ def cmd_tables(args):
         npapers = len({r["pid"] for r in data if r["code"] == c})
         lines.append(f"| {c} | {name} | {st['code_counts'][c]} | {npapers} | "
                      f"{100 * npapers / st['n_papers']:.1f}% |")
-    open(os.path.join(OUT, "table1_codes.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, "table1_codes.md"), "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
     # 表 2：学校 × 编码（按篇去重）
     schools = [s for s, _ in Counter(r["school"] for r in rows.values()).most_common() if
@@ -428,7 +465,7 @@ def cmd_tables(args):
             base = sum(1 for r in rows.values() if r["school"] == s)
             cells.append(f"{n}（{100 * n / base:.1f}%）")
         lines.append(f"| {c} | " + " | ".join(cells) + " |")
-    open(os.path.join(OUT, "table2_school.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, "table2_school.md"), "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
     # 表 3：年份带 × 编码（按篇去重）
     bands = ["≤2020", "2021–2022", "2023–2024", "2025–2026", "未知"]
@@ -443,7 +480,7 @@ def cmd_tables(args):
             base = sum(1 for r in rows.values() if year_band(r["year"]) == b) or 1
             cells.append(f"{n}（{100 * n / base:.1f}%）")
         lines.append(f"| {c} | " + " | ".join(cells) + " |")
-    open(os.path.join(OUT, "table3_year.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, "table3_year.md"), "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
     # 表 4：逐类实例（每类 3 条，按评级严重度取）
     buckets = defaultdict(list)
@@ -460,7 +497,7 @@ def cmd_tables(args):
             q = r["quote"].replace("|", "｜")
             lines.append(f"| {c} | {r['pid']} | {p['school']} / {p['year'] or '未知'} | "
                          f"{r['locator']} | {q} |")
-    open(os.path.join(OUT, "table4_examples.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(OUT, "table4_examples.md"), "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
     print("已写 table1_codes.md table2_school.md table3_year.md table4_examples.md")
 
 
