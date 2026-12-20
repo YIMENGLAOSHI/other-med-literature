@@ -23,6 +23,10 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import calibrate as C  # noqa: E402
 
 EPMC = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+# 中医类院校：附院人员论文只署校本部时按医院级可归属，不一刀切拦掉
+C_TCM = {"上海中医药大学", "北京中医药大学", "天津中医药大学", "河北中医药大学",
+         "辽宁中医药大学", "黑龙江中医药大学", "山东中医药大学",
+         "湖南中医药大学", "江西中医药大学", "陕西中医药大学"}
 
 
 def load(p):
@@ -67,7 +71,9 @@ def main():
             "中国医科大学": "中国医科大学", "大连医科大学": "大连医科大学",
             "锦州医科大学": "锦州医科大学", "辽宁中医药大学": "辽宁中医药大学",
             "吉林医药学院": "吉林医药学院", "牡丹江医科大学": "牡丹江医科大学",
-            "黑龙江中医药大学": "黑龙江中医药大学", "齐齐哈尔医学院": "齐齐哈尔医学院"}[key]
+            "黑龙江中医药大学": "黑龙江中医药大学", "齐齐哈尔医学院": "齐齐哈尔医学院",
+            "山东中医药大学": "山东中医药大学", "湖南中医药大学": "湖南中医药大学",
+            "江西中医药大学": "江西中医药大学", "陕西中医药大学": "陕西中医药大学"}[key]
     cal = load(f"metadata/calibration_v2_{key}.jsonl")
     ok = {r["name"]: r for r in cal if r.get("usable")}
     rows = []
@@ -122,11 +128,17 @@ def main():
                     prim = affs[0]
                     if not any(t.lower() in prim.lower() for t in school["unit_tokens"]):
                         continue
-                    # 附属医院人员：主要单位必须出现该院英文串，避免同名跨院
+                    # 附属医院人员：主要单位必须出现该院英文串；中医类附院允许「仅署校本部」的双身份，
+                    # 按医院级可归属收录并标注 attribution_level=hospital_attributable
+                    dual = False
                     if C.hospital_hit(p.get("unit") or "", [prim])[0] == "miss":
-                        continue
+                        if inst in C_TCM and any(t.lower() in prim.lower() for t in school["broad"]):
+                            dual = True
+                        else:
+                            continue
                     dept_ok = any(t.lower() in prim.lower() for t in mine) if mine else False
-                    got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200], "dept_ok": dept_ok})
+                    got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200],
+                                "dept_ok": dept_ok, "dual": dual})
                 if got:
                     break
             if got:
@@ -143,7 +155,8 @@ def main():
                 "journal": oa.get("journal", ""), "cites": oa.get("cites", 0),
                 "oa": bool(oa.get("oa")), "access": "oa" if oa.get("oa") else "paywalled",
                 "dept_level": g["dept_ok"],
-                "attribution_level": "department" if g["dept_ok"] else "school",
+                "attribution_level": ("hospital_attributable" if g["dual"] else
+                                      "department" if g["dept_ok"] else "school"),
                 "source": "pubmed+europepmc", "accessed_date": "2026-12-19",
             }
         print(f'{name:6} {len(got):3} 篇', flush=True)

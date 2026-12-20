@@ -1,0 +1,357 @@
+{
+ "batch": "b12",
+ "date": "2026-12-20",
+ "selection": "预估可抓 = 每页条数 × 可达页数；先量规模再排序取前四，不按学校档次或省序",
+ "probe_matrix": [
+  {
+   "school": "山东中医药大学",
+   "hospital": "山东中医药大学附属医院（山东省中医院）",
+   "entry": "https://www.sdzydfy.com/doc_intro?page=N",
+   "entry_type": "附院专家介绍（服务端分页）",
+   "per_page": 21,
+   "pages": 63,
+   "pagination_blocked_at": null,
+   "est": 1323,
+   "actual": 1214,
+   "selected": true,
+   "note": "分页为表单 page=N；1..63 页全部 200，无 WAF。末页 63 为护理人员（主管护师）18 条，不属医师口径，计供给口径外。"
+  },
+  {
+   "school": "湖南中医药大学",
+   "hospital": "湖南中医药大学第一附属医院",
+   "entry": "https://www.hnzyfy.com/expert/{N}/",
+   "entry_type": "附院医生介绍（路径分页）",
+   "per_page": 24,
+   "pages": 38,
+   "pagination_blocked_at": null,
+   "est": 912,
+   "actual": 884,
+   "selected": true,
+   "note": "第 1/2/38 页均实测 200；末页 5 条。无 WAF。"
+  },
+  {
+   "school": "江西中医药大学",
+   "hospital": "江西中医药大学附属医院（江西省中医院）",
+   "entry": "https://www.jxszyy.com/channel/74.html",
+   "entry_type": "全院医生单页全量",
+   "per_page": 1004,
+   "pages": 1,
+   "pagination_blocked_at": null,
+   "est": 1004,
+   "actual": 968,
+   "selected": true,
+   "note": "单页 1.4MB 全量输出，无分页；卡片 1004 张，按姓名+科室去重 968，唯一姓名 808（同一医生跨科室重复挂卡）。"
+  },
+  {
+   "school": "陕西中医药大学",
+   "hospital": "陕西中医药大学附属医院",
+   "entry": "https://www.szfy120.com/famous_doctors",
+   "entry_type": "名医馆名录（单页+详情）",
+   "per_page": 59,
+   "pages": 1,
+   "pagination_blocked_at": null,
+   "est": 59,
+   "actual": 59,
+   "selected": true,
+   "note": "名医馆只收名医（59 人），非全院；列表 1 页 + 详情 59 页全部 200。"
+  },
+  {
+   "school": "成都中医药大学",
+   "hospital": "成都中医药大学附属医院",
+   "entry": "https://www.sctcm120.cn/ksdh.htm",
+   "entry_type": "科室导航",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "医生介绍按科室二次跳转，列表由 _sitegray 前端脚本渲染，静态页 0 条可枚举。"
+  },
+  {
+   "school": "昆明医科大学",
+   "hospital": "昆明医科大学第一附属医院",
+   "entry": "https://www.ydyy.cn/Subject/ZJJS/Index.htm",
+   "entry_type": "专家介绍栏目",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "栏目页 21KB 只有导航与检索框，名单未在 HTML 中出现。"
+  },
+  {
+   "school": "福建医科大学",
+   "hospital": "福建医科大学附属协和医院",
+   "entry": "https://www.fjxiehe.com/ksjs/",
+   "entry_type": "科室与专家",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": 1,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "返回 53 字节空响应（反爬/WAF），第 1 页即被拦。"
+  },
+  {
+   "school": "福建中医药大学",
+   "hospital": "福建中医药大学附属人民医院",
+   "entry": "https://www.srmyy.com/index.php?m=expert&a=index",
+   "entry_type": "专家介绍",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "45KB 页面无专家条目、无职称字段，专家按科室分页散落。"
+  },
+  {
+   "school": "广州中医药大学",
+   "hospital": "广州中医药大学第一附属医院",
+   "entry": "https://www.gztcm.com.cn/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "首页 1.7KB JS 壳，无链接无名单。"
+  },
+  {
+   "school": "安徽中医药大学",
+   "hospital": "安徽中医药大学第一附属医院",
+   "entry": "https://www.azyfy.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "首页 3.8KB JS 壳。"
+  },
+  {
+   "school": "广西中医药大学",
+   "hospital": "广西中医药大学第一附属医院",
+   "entry": "https://www.gxzyy.com.cn/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "首页 16KB，名单由 CMS suite JS 注入，静态 0 条。"
+  },
+  {
+   "school": "河南中医药大学",
+   "hospital": "河南中医药大学第一附属医院",
+   "entry": "https://www.hnzhy.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "首页 3.2KB 入口页（公众版/员工版），无专家名单入口。"
+  },
+  {
+   "school": "浙江中医药大学",
+   "hospital": "浙江省中医院",
+   "entry": "https://www.zjhtcm.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": 1,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "HTTP 420（WAF），第 1 页即被拦。"
+  },
+  {
+   "school": "南京中医药大学",
+   "hospital": "江苏省中医院",
+   "entry": "https://www.jshtcm.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": 1,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "连接失败（curl 000）。"
+  },
+  {
+   "school": "云南中医药大学",
+   "hospital": "云南省中医医院",
+   "entry": "http://www.yn-tcm.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": 1,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "HTTP 502。"
+  },
+  {
+   "school": "甘肃中医药大学",
+   "hospital": "甘肃省中医院",
+   "entry": "https://www.gszyy.com/",
+   "entry_type": "官网首页",
+   "per_page": 0,
+   "pages": 0,
+   "pagination_blocked_at": null,
+   "est": 0,
+   "actual": 0,
+   "selected": false,
+   "note": "返回 95 字节空壳。"
+  }
+ ],
+ "ranking": [
+  "山东中医药大学",
+  "江西中医药大学",
+  "湖南中医药大学",
+  "陕西中医药大学"
+ ],
+ "waf_truncation": {
+  "山东中医药大学": {
+   "pages_total": 63,
+   "detail_pages_total": 0,
+   "pages_ok": 63,
+   "pages_bad": 0,
+   "blocked_from": null,
+   "rows_cut_by_waf": 0,
+   "supply_cut": 0,
+   "fetch_failed": 0
+  },
+  "湖南中医药大学": {
+   "pages_total": 38,
+   "detail_pages_total": 0,
+   "pages_ok": 38,
+   "pages_bad": 0,
+   "blocked_from": null,
+   "rows_cut_by_waf": 0,
+   "supply_cut": 0,
+   "fetch_failed": 0
+  },
+  "江西中医药大学": {
+   "pages_total": 1,
+   "detail_pages_total": 0,
+   "pages_ok": 1,
+   "pages_bad": 0,
+   "blocked_from": null,
+   "rows_cut_by_waf": 0,
+   "supply_cut": 0,
+   "fetch_failed": 0
+  },
+  "陕西中医药大学": {
+   "pages_total": 1,
+   "detail_pages_total": 59,
+   "pages_ok": 60,
+   "pages_bad": 0,
+   "blocked_from": null,
+   "rows_cut_by_waf": 0,
+   "supply_cut": 0,
+   "fetch_failed": 0
+  }
+ },
+ "schools": {
+  "山东中医药大学": {
+   "roster_rows": 1214,
+   "roster_unique_names": 1207,
+   "est": 1323,
+   "calibration_shards": {
+    "s0": 25,
+    "s1": 25
+   },
+   "calibration_total": 50,
+   "calibration_unique_names": 50,
+   "calibration_usable": 39,
+   "regrade": {
+    "not_found": 9,
+    "confirmed": 37,
+    "confirmed_hospital_attributable": 4
+   },
+   "papers": 228,
+   "oa": 145,
+   "paywalled": 83,
+   "representatives": 100,
+   "rep_people": 38,
+   "fulltext_files": 0,
+   "fulltext_gap": 145
+  },
+  "湖南中医药大学": {
+   "roster_rows": 884,
+   "roster_unique_names": 875,
+   "est": 912,
+   "calibration_shards": {
+    "s0": 25,
+    "s1": 25
+   },
+   "calibration_total": 50,
+   "calibration_unique_names": 50,
+   "calibration_usable": 27,
+   "regrade": {
+    "not_found": 22,
+    "confirmed_hospital_attributable": 7,
+    "confirmed": 21
+   },
+   "papers": 139,
+   "oa": 77,
+   "paywalled": 62,
+   "representatives": 60,
+   "rep_people": 26,
+   "fulltext_files": 0,
+   "fulltext_gap": 77
+  },
+  "江西中医药大学": {
+   "roster_rows": 968,
+   "roster_unique_names": 804,
+   "est": 1004,
+   "calibration_shards": {
+    "s0": 25,
+    "s1": 25
+   },
+   "calibration_total": 50,
+   "calibration_unique_names": 49,
+   "calibration_usable": 24,
+   "regrade": {
+    "not_found": 24,
+    "confirmed": 19,
+    "confirmed_hospital_attributable": 7
+   },
+   "papers": 65,
+   "oa": 46,
+   "paywalled": 19,
+   "representatives": 20,
+   "rep_people": 14,
+   "fulltext_files": 0,
+   "fulltext_gap": 46
+  },
+  "陕西中医药大学": {
+   "roster_rows": 59,
+   "roster_unique_names": 59,
+   "est": 59,
+   "calibration_shards": {
+    "s0": 24,
+    "s1": 24
+   },
+   "calibration_total": 0,
+   "calibration_unique_names": 0,
+   "calibration_usable": 0,
+   "regrade": {},
+   "papers": 0,
+   "oa": 0,
+   "paywalled": 0,
+   "representatives": 0,
+   "rep_people": 0,
+   "fulltext_files": 0,
+   "fulltext_gap": 0
+  }
+ }
+}
