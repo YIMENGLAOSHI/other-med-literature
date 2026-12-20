@@ -95,6 +95,23 @@ SCHOOL = {
                         "Second Hospital of Tianjin Medical University", "Airport Hospital"],
         "broad": ["Tianjin Medical University"],
     },
+    "承德医学院": {
+        "unit_tokens": ["Chengde Medical University", "Chengde Medical College",
+                        "Affiliated Hospital of Chengde Medical University",
+                        "Chengde Medical University Affiliated Hospital"],
+        "broad": ["Chengde Medical University", "Chengde Medical College"],
+    },
+    "河北中医药大学": {
+        "unit_tokens": ["Hebei University of Chinese Medicine",
+                        "Hebei University of Traditional Chinese Medicine",
+                        "Hebei College of Traditional Chinese Medicine",
+                        "Hebei Provincial Hospital of Traditional Chinese Medicine",
+                        "Hebei Academy of Traditional Chinese Medicine",
+                        "Hebei Academy of Chinese Medicine Sciences"],
+        "broad": ["Hebei University of Chinese Medicine",
+                  "Hebei University of Traditional Chinese Medicine",
+                  "Hebei College of Traditional Chinese Medicine"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -155,6 +172,23 @@ HOSPITAL_TOKENS = {
     "天津医科大学总医院空港医院": ["Airport Hospital", "Tianjin Medical University General Hospital Airport",
                          "Tianjin Medical University General Hospital",
                          "General Hospital of Tianjin Medical University"],
+    # b06
+    "承德医学院附属医院": ["Affiliated Hospital of Chengde Medical University",
+                    "Chengde Medical University Affiliated Hospital",
+                    "Affiliated Hospital of Chengde Medical College",
+                    "Chengde Medical College Affiliated Hospital"],
+    "河北中医药大学第一附属医院（河北省中医院）": [
+        "Hebei Provincial Hospital of Traditional Chinese Medicine",
+        "Hebei Hospital of Traditional Chinese Medicine",
+        "First Affiliated Hospital of Hebei University of Chinese Medicine",
+        "First Affiliated Hospital, Hebei University of Chinese Medicine"],
+    "河北中医药大学第二附属医院（河北省第七人民医院）": [
+        "Hebei Seventh People's Hospital", "Seventh People's Hospital of Hebei",
+        "Second Affiliated Hospital of Hebei University of Chinese Medicine"],
+    "河北中医药大学第四附属医院（河北省中医药科学院）": [
+        "Hebei Academy of Traditional Chinese Medicine",
+        "Hebei Academy of Chinese Medicine Sciences",
+        "Fourth Affiliated Hospital of Hebei University of Chinese Medicine"],
 }
 
 
@@ -394,6 +428,14 @@ def dept_of(text):
     return hits
 
 
+def strip_org(text, school):
+    """去掉校名/院名英文串，避免「Traditional Chinese Medicine」这类院名被当成科室词。"""
+    t = text
+    for tok in school["unit_tokens"]:
+        t = re.sub(re.escape(tok), " ", t, flags=re.I)
+    return t
+
+
 def grade(p, a, kind, ambiguous_var, school):
     """返回 (confidence, reason)。主要单位优先：只看第一 aff 与前两条 aff。"""
     affs = [x for x in a["affs"] if x.strip()]
@@ -401,18 +443,22 @@ def grade(p, a, kind, ambiguous_var, school):
         return None, "无作者级单位"
     prim = affs[0]
     cand = affs[:2]
+    prim_dept = strip_org(prim, school)
     unit_hit_prim = any(t.lower() in prim.lower() for t in school["unit_tokens"])
     unit_hit_cand = any(t.lower() in " ".join(cand).lower() for t in school["unit_tokens"])
     mine = DEPT_TOKENS.get(p.get("department") or "", [])
     dept_hit = any(t.lower() in " ".join(cand).lower() for t in mine)
     others = []
     mine_low = [t.lower() for t in mine]
-    if p.get("department"):
+    # 只有本人科室能映射到英文关键词时才谈「院系冲突」；科室未映射就无法断言冲突，
+    # 否则像「心脏内科」这种没进词表的科室，会把心外科论文一律判成跨院。
+    if mine:
         for dept, toks in DEPT_TOKENS.items():
             if dept == p.get("department"):
                 continue
-            # 与本人科室同词的关键词（如「妇产科」与「妇产科学」）不算冲突
-            if any(t.lower() in prim.lower() and t.lower() not in mine_low for t in toks):
+            # 与本人科室同词的关键词（如「妇产科」与「妇产科学」）不算冲突；
+            # 比对前先剥掉校名/院名，避免「Traditional Chinese Medicine」这类院名被当成科室
+            if any(t.lower() in prim_dept.lower() and t.lower() not in mine_low for t in toks):
                 others.append(dept)
     if ambiguous_var:
         return "ambiguous", "单字母缩写变体"

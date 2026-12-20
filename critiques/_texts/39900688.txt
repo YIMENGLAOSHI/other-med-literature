@@ -1,0 +1,894 @@
+PID: 39900688
+TITLE: Deep learning and radiomics for gastric cancer serosal invasion: automated segmentation and multi-machine learning from 
+AUTHOR: 曹振东
+UNIT: 承德医学院附属医院 / 本部放射科
+JOURNAL: Journal of cancer research and clinical oncology
+DOI: 10.1007/s00432-025-06117-w
+SOURCE: xml
+
+pmc
+J Cancer Res Clin Oncol
+J Cancer Res Clin Oncol
+365
+springeropen
+7902060
+Journal of Cancer Research and Clinical Oncology
+0171-5216
+1432-1335
+pmc-is-collection-domain
+yes
+pmc-collection-title
+Springer
+PMC11790706
+PMC11790706.1
+11790706
+11790706
+39900688
+10.1007/s00432-025-06117-w
+6117
+1
+Research
+Deep learning and radiomics for gastric cancer serosal invasion: automated segmentation and multi-machine learning from two centers
+Shang
+Hui
+Feng
+Tao
+Han
+Dong
+Liang
+Fengying
+Zhao
+Bin
+Xu
+Lihang
+http://orcid.org/0009-0000-9844-0511
+Cao
+Zhendong
+czdcsh891@163.com
+https://ror.org/02bzkv281
+grid.413851.a
+0000 0000 8977 8425
+Affiliated Hospital of Chengde Medical University,
+Chengde, 067000 Hebei Province China
+3
+2
+2025
+2
+2025
+151
+2
+481185
+60
+4
+11
+2024
+22
+1
+2025
+03
+02
+2025
+05
+02
+2025
+13
+09
+2026
+© The Author(s) 2025
+2025
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Objective
+The objective of this study is to develop an automated method for segmenting spleen computed tomography (CT) images using a deep learning model. This approach is intended to address the limitations of manual segmentation, which is known to be susceptible to inter-observer variability. Subsequently, a prediction model of gastric cancer (GC) serosal invasion was constructed in conjunction with radiomics and deep learning features, and a nomogram was generated to explore the clinical guiding significance.
+Methods
+This study enrolled 311 patients from two centers with pathologically confirmed of GC. we employed a deep learning model, U-Mamba, to obtain fully automatic segmentation of the spleen CT images. Subsequently, radiomics features and deep learning features were extracted from the entire spleen CT images, and significant features were identified through dimensionality reduction. The clinical features, radiomic features, and deep learning features were organized and integrated, and five machine learning methods were employed to develop 15 predictive models. Ultimately, the model exhibiting superior performance was presented in the form of a nomogram.
+Results
+A total of 18 radiomics features, 30 deep learning features, and 1 clinical features were deemed valuable. The DLRA model demonstrated superior discriminative capacity relative to other models. A nomogram was constructed based on the logistic clinical model to facilitate the usage and verification of the clinical model.
+Conclusion
+Radiomics and deep learning features derived from automated spleen segmentation to construct a nomogram demonstrate efficacy in predicting serosal invasion in GC. Concurrently, fully automated segmentation provides a novel and reproducible approach for radiomics research.
+Supplementary Information
+The online version contains supplementary material available at 10.1007/s00432-025-06117-w.
+Keywords
+Deep learning
+Automatic segmentation
+Gastric cancer
+Serosal invasion
+U-Mamba
+2020 government specialized subject leader training project
+20367
+Cao
+Zhendong
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© Springer-Verlag GmbH Germany, part of Springer Nature 2025
+Introduction
+Gastric cancer (GC) ranks fifth globally in terms of both incidence and mortality (Globocan 2022) (Bray et al.
+2022
+). It is of significant importance to accurately assess the GC stage prior to surgical intervention in order to determine the most appropriate line of treatment (Allum et al.
+2011
+). The T4a stage indicates that the tumor has invaded the gastric plasma membrane, thereby suggesting that the most effective plan of action would be to pursue adjuvant chemotherapy followed by surgery (Seevaratnam et al.
+2012
+). Patients with a T4 stage and lymph node metastasis are best treated with neoadjuvant chemotherapy (NAC). As a result, they may potentially benefit from a reduction in the stage of their disease and surgical resection after chemotherapy (Wang et al.
+2024a
+). It is therefore essential to conduct a precise preoperative evaluation of the extent of serosal invasion.
+Computed tomography (CT) and endoscopic ultrasonography are the most commonly employed methods for preoperative staging of GC patients (Kumar et al.
+2012
+), However, these methods have limited sensitivity for the detection of serosa invasion, as the serosa surface may be irregular and indistinct due to the presence of abnormal adipose tissue, fibrous connective tissue proliferation, or other factors that can affect the staging of gastric cancer. Endoscopic biopsy represents the most effective method for determining the GC prior to surgical intervention (Joo and Kim
+2014
+). The narrow scope of sampling inevitably results in errors that can lead to discrepancies between preoperative and postoperative pathological results (Kumar et al.
+2012
+; Gillies et al.
+2016
+). It is imperative that an effective predictive model be developed based on imaging data of non-tumor tissues.
+Radiomics represents a novel approach to the diagnosis and prediction of health conditions. It is capable of readily identifying heterogeneity within tissues and employs an automated, high-throughput feature data extraction algorithm to transform image data into data with high-resolution readability (Limkin et al.
+2017
+). The application of radiomics has been observed in a number of contexts within the field of GC. For example, a radiomics feature derived from CT imaging has been employed to predict the presence of occult peritoneal metastasis in patients with advanced GC (Liu et al.
+2020a
+). Moreover, Tan et al. developed and validated a radiopathomics model based on CT scans and whole slide images for discriminating between Stage I-II and Stage I GC (Tan
+2024
+).
+Artificial intelligence based on deep learning algorithms has been demonstrated to be highly effective in recognizing complex patterns in image data and can automatically provide quantitative assessments (Ronneberger et al.
+2015
+). Such as, Zeng et al. (Zeng et al.
+2022
+). Constructed a deep learning model to discriminate early GC in portal venous phase CT images. One of the most crucial aspects of radiomics is the process of tumour segmentation, which is typically performed manually or semi-automatically (Rizzo et al.
+2018
+). The process is time-consuming and susceptible to inter-observer variability, which may compromise the reproducibility of radiomics analysis (Liu et al.
+2020b
+; Parmar et al.
+2014
+). Concurrently, deep learning has demonstrated remarkable proficiency in the domains of segmentation and classification in the context of medical imaging. This has led to the successful integration of select algorithms into clinical practice. Meddeb et al. present a two-stage deep learning model for the automatic segmentation of the spleen and the distinction between splenomegaly originating from lymphoma and that originating from cirrhotic portal hypertension (Meddeb et al.
+2022
+). The spleen is susceptible to involvement in a multitude of diseases, including immunological and oncological diseases (Curovic Rotbain and Lund Hansen
+2017
+). One study has demonstrated that a radiological tumor invasion index based on splenic imaging, when combined with other factors, is an accurate predictor of serosal invasion in GC (Pan et al.
+2021
+).
+To our knowledge, no studies have been conducted to investigate the efficacy of deep learning automated segmentation of the spleen in conjunction with radiomics and deep learning in predicting the serosal invasion of GC.
+Materials and methods
+Patients
+Approval for this retrospective study by the institutional ethics review board of primary center and sub-centre were granted. Moreover, the necessity for patient approval or written informed consent for the examination of medical records or images was waived. Inclusion criteria were as follows: ① The patients underwent preoperative CT contrast-enhanced scan; ② It was required that they had not undergone prior anti-tumor drug treatment before the examination; ③ The postoperative pathological examination yielded the a diagnosis of GC.
+Exclusion criteria were as follows: ① In the context of other diseases of the spleen, or in the context of severe infectious disease; ② absence of spleen; ③ other tumor diseases.
+Concurrently, the baseline clinical data, comprising the subject's age, gender, tumor location, CA19-9, CA-125, CEA, black stool, ascites, platelets, absolute value of neutrophil, absolute value of lymphocyte, neutrophil to lymphocyte ratio (NLR), platelet to lymphocyte ratio (PLR), were collected. The patients from primary center were randomly assigned to either a training cohort and a internal testing cohort, with an 8:2 ratio. Patients from the independent sub-centre served as the external testing cohort. (The flowchart for selecting the study patients in Fig.
+1
+).
+Fig. 1
+Flowchart for selecting the study population
+Image acquisition and segmentation
+Prior to undergoing an abdominal contrast-enhanced CT scan, patients were instructed to abstain from food and drink for a period of 6–8 h and to empty their stomach. Moreover, patients should receive an intramuscular injection of 10 mg of anisodamine, which will inhibit gastrointestinal motility, 15 to 20 min prior to the scan. Furthermore, patients are advised to consume a volume of water between 600 and 1,000 ml prior to the scan, in order to achieve a full stomach. The CT images of the patients were converted to Digital Imaging and Communications in Medicine (DICOM) format and transferred from the Picture Archiving and Communication System (PACS), as it has been established that the venous phase is the optimal time for the observation of GC lesions (Li et al.
+2020
+). In previous studies (Wang et al.
+2022
+), the slice with the largest lesion was selected for radiomics analysis, rather than the entire lesion or the largest enhancement area. Should the predictive performance of the three-dimensional model be equal to or superior to that of the two-dimensional model, it would be more informative for clinical practice. We have preprocessed steps applied to the CT images. Specifically, we performed voxel size normalization (Pixel Spacing) and adjusted voxel spacing to 1:1:1 to ensure isotropic images across all scans. Furthermore, we applied Z-score normalization to the grayscale values to standardize them within a normal distribution range. We also ensured that all images had consistent slice thickness during the reconstruction process.
+In order to achieve fully automated spleen segmentation, we referenced the open source model U-Mamba, which is available on GitHub (U-Mamba xxxx). U-Mamba is a general-purpose biomedical image segmentation tool that integrates the advantages of local pattern recognition from convolutional neural networks (CNNs) with global context understanding from Mamba. The findings demonstrate that U-Mamba outperforms contemporary convolutional neural network (CNN)- and transformer-based segmentation networks, including those designed for 3D abdominal organ segmentation in CT and magnetic resonance images (Ma et al.
+2024
+). Following the implementation of the automated segmentation process, the resulting data were subjected to a comprehensive review by two radiologists with a collective experience of 10 years. The inter-rater agreement for the automated segmentation was assessed using the Intraclass Correlation Coefficient (ICC), with all values exceeding 0.9, indicating strong reliability between the two radiologists. Additionally, for cases where the segmentation was not satisfactory or there was disagreement between the radiologists, the corresponding CT scans were excluded from the analysis, rather than manually adjusted, to maintain data integrity. The results demonstrated that all the data regions of interest (ROI) were accurately aligned with the spleen image.The workflow of this study is shown in Fig.
+2
+.
+Fig. 2
+The technical workflow of this study
+Feature extraction
+Image preprocessing and feature extraction were performed using the Pyradiomics package (
+http://pyradiomics.readthedocs.io
+) in Python (version 3.7;
+https://www.python.org/
+) (Griethuysen et al.
+2017
+). A comprehensive set of features was developed, encompassing histogram distribution, shape, texture, gray-level co-occurrence matrix (GLCM), gray-level run-length matrix (GLRLM), and gray-level size zone matrix (GLSZM). This provides a reference implementation of the features defined by the Image Biomarker Standardization Initiative (IBSI) (Zwanenburg et al.
+2020
+). Concurrently, this study employs six pre-trained deep models on more than a million images from the ImageNet database (Russakovsky et al.
+2015
+) for transfer learning to extract deep learning features, namely MobileNetV2, NASNetMobile, EfficientNetB0, ResNet50, VGG16 and VGG19.
+Model construction
+The clinical (CL) model was constructed on the basis of notable clinical features selected by univariate and multivariate analysis, including gender, age and clinical symptoms.
+The deep learning radiomics (DLRA) model were constructed by selecting radiomics and deep learning features that exhibited significant statistical differences using Student's t-tests and the Mann–Whitney U-test. Subsequently, the Maximum Relevance Minimum Redundancy (mRMR) method was employed to identify the most relevant features to the target variable while minimizing redundancy among the selected features. Ultimately, a least absolute shrinkage and selection operator (LASSO) regression analysis was performed to reduce the dimensionality of the data, with the aim of identifying the key features with non-zero coefficients.
+The clinical deep learning radiomics (DLRC) model were constructed on the basis of selected notable clinical features and key features with non-zero coefficients.
+All models were constructed using the following machine learning classifier: logistic regression (LR), support vector machine (SVM), decision tree (DT), random forest (RF), and k-nearest neighbors (KNN).
+Model evaluation
+The efficacy of the models was assessed and corroborated through the utilisation of the internal testing and external testing cohorts. This entailed the calculation of the area under the curve (AUC), accuracy, sensitivity, specificity, positive predictive value (PPV), and negative predictive value (NPV). The predictive accuracy, clinical validity, and accuracy in predicting absolute risk of each model were evaluated separately using the receiver operating characteristic (ROC) curve, decision curve analysis (DCA) (Calster et al.
+2018
+), and calibration curve.
+Statistical analysis
+The Python software was employed for the purpose of statistical analysis. The Student’s T-test or Mann–Whitney U-test was employed for continuous variables expressed as x ± s, while the chi-square test or Fisher’s exact test was utilized for categorical variables expressed as proportions. For the purpose of multivariable logistic regression analysis, the forward stepwise selection method was employed. A p-value of less than 0.05 was considered statistically significant. AUCs were compared using the DeLong test. The Brier score (ranging from 0 to 1, with higher values indicating poorer calibration) was employed to assess the calibration of the models. mRMR was used to identify the most relevant features for the target variable, while minimizing redundancy among the selected features to provide an effective description of the data features.
+Results
+Patients and features
+A total of 311 patients were recruited for our study. The results indicated that there was no significant difference between the three cohorts with regard to the majority of the clinical features. Detailed cohort comparisons are shown in Table
+1
+.
+Table 1
+The clinical features of the training cohort, internal testing cohort, and external testing cohort are delineated in the accompanying table
+Feature
+Training cohort (n = 230)
+Internal cohort (n = 58)
+External cohort (n = 23)
+p-value
+among cohorts
+Serosal invasion(n = 122)
+Serosa negative(n = 108)
+p-value
+Serosal invasion(n = 38)
+Serosa negative(n = 20)
+p-value
+Serosal invasion(n = 9)
+Serosa negative(n = 14)
+p-value
+Gender
+0.1478
+0.6729
+0.6791
+0.2751
+Female
+23 (18.852%)
+30(27.778%)
+13 (34.211%)
+5 (25.0%)
+2 (22.222%)
+1 (7.143%)
+Male
+99 (81.148%)
+78(72.222%)
+25 (65.789%)
+15 (75.0%)
+7 (77.778%)
+13(92.857%)
+Location
+0.7570
+0.9540
+0.9366
+0.0732
+Fundus
+25 (20.492%)
+28(25.926%)
+5 (13.158%)
+2 (10.0%)
+2 (22.222%)
+2 (14.286%)
+Body
+26 (21.311%)
+24(22.222%)
+6 (15.789%)
+3 (15.0%)
+2 (22.222%)
+4 (28.571%)
+Antrum
+63 (51.639%)
+50(46.296%)
+22 (57.895%)
+13 (65.0%)
+4 (44.444%)
+7 (50.0%)
+Diffuse
+8 (6.557%)
+6 (5.556%)
+5 (13.158%)
+2 (10.0%)
+1 (11.111%)
+1 (7.143%)
+CA-199
+0.0143
+1
+1
+1
+Without
+85 (69.672%)
+91(84.259%)
+29 (76.316%)
+15 (75.0%)
+7 (77.778%)
+11(78.571%)
+With
+37 (30.328%)
+17(15.741%)
+9 (23.684%)
+5 (25.0%)
+2 (22.222%)
+3 (21.429%)
+CEA
+0.3059
+0.6635
+0.6791
+1
+Without
+94 (77.049%)
+90(83.333%)
+29 (76.316%)
+17 (85.0%)
+7 (77.778%)
+13(92.857%)
+With
+28 (22.951%)
+18(16.667%)
+9 (23.684%)
+3 (15.0%)
+2 (22.222%)
+1 (7.143%)
+Black stool
+1
+1
+0.3926
+0.5234
+Without
+102 (83.607%)
+91(84.259%)
+30 (78.947%)
+16 (80.0%)
+9 (100.0%)
+11(78.571%)
+With
+20 (16.393%)
+17(15.741%)
+8 (21.053%)
+4 (20.0%)
+0 (0.0%)
+3 (21.429%)
+Ascitic fluid
+0.8903
+1
+0.2920
+1
+Without
+120 (98.361%)
+105(97.222%)
+37 (97.368%)
+20 (100.0%)
+1
+6 (66.667%)
+13(92.857%)
+With
+2 (1.639%)
+3 (2.778%)
+1 (2.632%)
+0 (0.0%)
+3 (33.333%)
+1 (7.143%)
+Blood Platelets
+243.434 ± 80.091
+239.38 ± 90.927
+0.3737
+217.868 ± 83.982
+224.45 ± 54.502
+0.5836
+234.556 ± 86.275
+260.786 ± 77.646
+0.4776
+Age
+62.68 ± 8.237
+62.5 ± 8.68
+0.8941
+61.947 ± 10.216
+65.0 ± 9.187
+0.3897
+66.667 ± 7.513
+60.857 ± 11.006
+0.1986
+Neutrophils
+6.403 ± 12.757
+6.109 ± 9.71
+0.6050
+6.56 ± 12.385
+4.807 ± 3.447
+0.7559
+4.333 ± 2.406
+11.066 ± 19.655
+0.2192
+Lymphocyte
+1.632 ± 1.498
+1.763 ± 2.296
+0.2511
+1.714 ± 2.2
+1.679 ± 0.82
+0.3770
+1.05 ± 0.402
+1.424 ± 0.579
+0.1211
+NLR
+4.64 ± 5.711
+5.053 ± 9.024
+0.5389
+4.758 ± 5.859
+3.709 ± 3.349
+0.5396
+4.861 ± 2.932
+10.182 ± 17.899
+0.7768
+PLR
+199.589 ± 125.308
+183.304 ± 115.743
+0.1554
+179.501 ± 105.982
+167.721 ± 98.59
+0.5614
+275.292 ± 199.878
+219.57 ± 116.256
+0.6822
+CA12-5
+< 0.05
+0.0170
+0.2192
+0.8041
+Without
+58 (47.541%)
+103 (95.37%)
+21 (55.263%)
+18 (90.0%)
+4 (44.444%)
+11 (78.571%)
+With
+64 (52.459%)
+5 (4.63%)
+17 (44.737%)
+2 (10.0%)
+5 (55.556%)
+3 (21.429%)
+A total of 1223 radiomics features, 6000 deep learning features, and 14 clinical features were extracted. The categorical variables of clinical features were encoded using the one-hot encoding method. The results of the univariate and multivariate logistic regression analyses indicated that CA-125 was statistically significant with respect to the serosal invasion of GC (Supplementary Information SI.1and SI.2). The radiomics features and deep learning features were subjected to screening using the mRMR and LASSO methods. LASSO regression was performed using tenfold cross-validation to ascertain the minimum λ value of 0.0151, is illustrated in Fig.
+3
+. The results of the LASSO analysis are presented in Table
+2
+. Subsequently, 18 radiomics features, 30 deep learning features, and 1 clinical features were selected for model construction.
+Fig. 3
+Selection of radiomics features by least absolute shrinkage and selection operator (LASSO) regression model
+Table 2
+Screening results of radiomics features and deep learning features
+ID
+Features name
+Coefficients
+01
+EfficientNetB0-6
+- 0.005633921
+02
+EfficientNetB0-402
+0.012742722
+03
+EfficientNetB0-642
+−0.012426279
+04
+EfficientNetB0-936
+- 0.006895464
+05
+EfficientNetB0-938
+- 0.01095655
+06
+EfficientNetB0-946
+- 0.02755845
+07
+EfficientNetB0-956
+- 0.019423242
+08
+EfficientNetB0-986
+- 0.023387981
+09
+log-sigma-1–0-mm-3D_firstorder_Maximum
+- 0.003832476
+10
+log-sigma-1–0-mm-3D_glszm_GrayLevelNonUniformityNormalized
+- 0.024890883
+11
+log-sigma-1–0-mm-3D_glszm_GrayLevelVariance
+0.005116075
+12
+log-sigma-1–0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis
+0.037483579
+13
+log-sigma-2–0-mm-3D_glcm_Correlation
+- 0.062397128
+14
+log-sigma-2–0-mm-3D_glcm_MCC
+- 0.008239576
+15
+log-sigma-2–0-mm-3D_glrlm_ShortRunHighGrayLevelEmphasis
+0.024102998
+16
+log-sigma-3–0-mm-3D_firstorder_Maximum
+- 0.037630828
+17
+log-sigma-3–0-mm-3D_glrlm_LowGrayLevelRunEmphasis
+- 0.024233595
+18
+log-sigma-3–0-mm-3D_glszm_ZoneEntropy
+- 0.043822515
+19
+log-sigma-4–0-mm-3D_glszm_ZoneEntropy
+- 0.022466208
+20
+MobileNetV2-124
+0.012221269
+21
+MobileNetV2-14
+- 0.004604105
+22
+MobileNetV2-219
+0.001097821
+23
+MobileNetV2-291
+0.064960267
+24
+MobileNetV2-605
+0.043235923
+25
+MobileNetV2-622
+0.006235394
+26
+MobileNetV2-821
+- 0.059512153
+27
+MobileNetV2-843
+0.041874893
+28
+MobileNetV2-854
+- 0.017302232
+29
+MobileNetV2-905
+- 0.033348639
+30
+NASNetMobile285
+- 0.019508764
+31
+NASNetMobile440
+- 0.012838801
+32
+NASNetMobile441
+- 0.045139031
+33
+NASNetMobile46
+- 0.024144049
+34
+NASNetMobile543
+- 0.01540991
+35
+NASNetMobile617
+- 0.029491201
+36
+NASNetMobile759
+- 0.019347107
+37
+NASNetMobile890
+- 0.02167181
+38
+NASNetMobile896
+- 0.002822583
+39
+NASNetMobile967
+- 0.008609776
+40
+original_glrlm_RunLengthNonUniformity
+- 0.00272041
+41
+original_shape_Sphericity
+0.05505266
+42
+ResNet50-559
+0.06996521
+43
+VGG16-673
+- 0.000390577
+44
+wavelet-HHL_glszm_SmallAreaLowGrayLevelEmphasis
+- 0.054332048
+45
+wavelet-LLH_firstorder_Minimum
+- 0.051623177
+46
+wavelet-LLL_firstorder_Minimum
+0.085071318
+47
+wavelet-LLL_firstorder_Range
+−0.034543211
+48
+wavelet-LLL_glrlm_RunLengthNonUniformity
+−0.001271095
+Models
+The results for all models are presented in Fig.
+4
+. Following a comparative analysis testing cohorts’AUC, the LR algorithm was identified as the most robust of the five algorithms, while the DLRA model demonstrated the most effective diagnostic performance in both the internal testing cohort and the external testing cohort. The CL models had low diagnostic efficacy. See Table
+3
+for details. Concurrently, Delong tests were performed on three models in this study. The results indicate that there is no significant difference between the DLRC model and the DLRA model (p value = 0.52595), while significant differences were observed among the other models(p value < 0.005).
+Fig. 4
+The results for all models’ROC
+Table 3
+Diagnostic performance of different models predicting gastric serosal invasion in training and internal testing and external testing cohorts
+Model
+Cohort
+classifier
+AUC (95% CI)
+Accuracy
+Sensitivity
+Specificity
+PPV
+NPV
+CL
+Model
+Internal Testing
+LR
+0.6737 (95% CI 0.5764–0.7714)
+0.6034
+0.4474
+0.9000
+0.8947
+0.4474
+SVM
+0.6737 (95% CI 0.5627–0.7805)
+0.6034
+0.4474
+0.9000
+0.8947
+0.4474
+DT
+0.6737 (95% CI 0.5653–0.7740)
+0.6034
+0.4474
+0.9000
+0.8947
+0.4474
+RF
+0.6737 (95% CI 0.5649–0.7727)
+0.6034
+0.4474
+0.9000
+0.8947
+0.4474
+KNN
+0.6737 (95% CI 0.5637–0.7735)
+0.6034
+0.4474
+0.9000
+0.8947
+0.4474
+External Testing
+LR
+0.6706 (95% CI 0.4762–0.8730)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+SVM
+0.6706 (95% CI 0.4611–0.8661)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+DT
+0.6706 (95% CI 0.4464–0.8674)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+RF
+0.6706 (95% CI 0.4577–0.8636)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+KNN
+0.6706 (95% CI 0.4773–0.8636)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+DLRA
+Model
+Internal Testing
+LR
+0.8474 (95% CI 0.7353–0.9306)
+0.7586
+0.7895
+0.7000
+0.8333
+0.7895
+SVM
+0.8053 (95% CI 0.6742–0.9254)
+0.7586
+0.7895
+0.7000
+0.8333
+0.7895
+DT
+0.6421 (95% CI 0.5133–0.7658)
+0.6552
+0.6842
+0.6000
+0.7647
+0.6842
+RF
+0.8013 (95% CI 0.6937–0.9097)
+0.7241
+0.7368
+0.7000
+0.8235
+0.7368
+KNN
+0.7875 (95% CI 0.6630–0.8953)
+0.6552
+0.6842
+0.6000
+0.7647
+0.6842
+External Testing
+LR
+0.8016 (95% CI 0.5917–0.9778)
+0.6957
+0.5556
+0.7857
+0.6250
+0.5556
+SVM
+0.6032 (95% CI 0.3393–0.8778)
+0.7391
+0.6667
+0.7857
+0.6667
+0.6667
+DT
+0.6032 (95% CI 0.3095–0.8816)
+0.7391
+0.6667
+0.7857
+0.6667
+0.6667
+RF
+0.5794 (95% CI 0.3769–0.7792)
+0.6087
+0.4444
+0.7143
+0.5000
+0.4444
+KNN
+0.7222 (95% CI 0.5115–0.9129)
+0.6522
+0.5556
+0.7143
+0.5556
+0.5556
+DLRC
+Model
+Internal Testing
+LR
+0.8750 (95% CI 0.7748–0.9566)
+0.7759
+0.7632
+0.8000
+0.8788
+0.7632
+SVM
+0.8842 (95% CI 0.7760–0.9553)
+0.7931
+0.7895
+0.8000
+0.8824
+0.7895
+DT
+0.7053 (95% CI 0.5702–0.8196)
+0.7069
+0.7105
+0.7000
+0.8182
+0.7105
+RF
+0.8171 (95% CI 0.7006–0.9211)
+0.7586
+0.7632
+0.7500
+0.8529
+0.7632
+KNN
+0.8408 (95% CI 0.7375–0.9297)
+0.7241
+0.7105
+0.7500
+0.8438
+0.7105
+External Testing
+LR
+0.7857 (95% CI 0.5667–0.9603)
+0.6957
+0.6667
+0.7143
+0.6000
+0.6667
+SVM
+0.7381 (95% CI 0.4923–0.9464)
+0.6957
+0.6667
+0.7143
+0.6000
+0.6667
+DT
+0.5794 (95% CI 0.3616–0.7976)
+0.6087
+0.4444
+0.7143
+0.5000
+0.4444
+RF
+0.7460 (95% CI 0.4962–0.9625)
+0.6957
+0.6667
+0.7143
+0.6000
+0.6667
+KNN
+0.7063 (95% CI 0.4222–0.9196)
+0.6087
+0.5556
+0.6429
+0.5000
+0.5556
+Evaluation
+The results demonstrate that the DLRA model predicts the serosal invasion with high consistency and exhibits the most significant clinical efficacy in predicting the serosal invasion of GC in both the internal testing (AUC:0.8474) and external testing (AUC:0.8016) cohorts. Furthermore, the DCA and calibration curves graphically demonstrated that the DLRA provided greater net benefit compared to the other models over the relevant threshold range in the testing cohorts (Fig.
+5
+). In conclusion, the DLRA model outperforms all other models in predicting the serosal invasion, providing the highest predictive performance and the greatest clinical utility. By representing the DLRA model as a nomogram, it is possible to more effectively illustrate and utilize the model's predictions the serosal invasion of GC (Fig.
+6
+).
+Fig. 5
+The results for all models' DCA and calibration curves
+Fig. 6
+depicts the nomogram of the DLRA model for predicting the serosal invasion of gastric cancer
+Discussion
+In this study, we employed a neural network model, U-Mamba, to obtain fully automatic segmentation ROI of the entire spleen. Subsequently, we extracted radiomics and deep learning features model then constructed fifteen models using each of the five machine learning methods. Ultimately, the most optimal machine learning method and model were selected through a process of comparison and visualization, resulting in the creation of a nomogram. This approach provides compelling evidence for the clinical treatment and personalized patient management approaches.
+In recent years, deep learning has gained significant traction in various computer vision fields, with an increasing prevalence of its application for segmentation and classification tasks in medical image analysis. (CNNs) (Bobo et al.
+2018
+) and Transformers (Xie et al.
+2023
+) have been the most prevalent architectures for biomedical image segmentation. However, both have demonstrated limitations in their capacity to process long-range dependencies. U-Mamba, a novel family of deep sequence models, has been shown to possess robust capabilities in handling long sequences (Ma et al.
+2024
+). Currently, we are the only ones using the U-Mamba model to segment the spleen and extract features from spleen imaging to build the predictive model for serosal invasion of GC.
+Radiomics have been widely used in GC research (Chen et al.
+2022
+). For example, Liu et al. (Liu et al.
+2022
+). developed a new radiomics model that offers good accuracy and stability in differentiating preoperative cT4 stage GC patients into pT4b and non-pT4b stages. However, they has not explored the correlation between the spleen and GC. Lyu and Liang et al. (Lyu et al.
+2023
+) investigated whether radiomics features of the spleen can distinguish advanced GC with serosal invasion. Previous studies have segmented the spleen using manual delineation, which may compromise the reproducibility of radiomics analysis despite the use of ICC. In this study, automatic spleen segmentation reduced processing time and eliminated inter-observer variability.
+Most of the previous studies on deep learning in GC were based on a single deep learning model (Cao et al.
+2024
+; Wang et al.
+2024b
+). In this study, six deep learning models were introduced to optimize the lack of generalization ability of a single model in transfer learning to some extent (Kim et al.
+2021
+). It is noteworthy that the performance of the CL model individually is not particularly impressive. And the DLRC model, which incorporates clinical features, has demonstrated a notable decline in performance. This may be attributed to the the low contribution of clinical features to the model. Concurrently, five machine learning techniques were employed in this investigation. Among these, DT, RF, and KNN exhibited overfitting, demonstrating superior performance on the training cohort but inferior performance on the testing cohorts. However, LR and SVM have achieved better results. SVM and LR are typically more effective at preventing overfitting due to their regularization mechanisms and relatively low model complexity. Conversely, DT, RF, and KNN may result in overfitting due to elevated model complexity or an absence of sufficient regularization. It is noteworthy that the results of the Delong test indicate that the significance between models is not readily apparent. This may be analogous to the construction of features between multiple models, and it is challenging to conduct a comprehensive comparison between features with high contribution to the model and features with low contribution to the model. In this study, “log-sigma-2–0-mm-3D_glcm_Correlation”, “MobileNetV2-821” and “wavelet-LLL_firstorder_Minimum” as well as “ResNet50-559” respectively provided the top two contributions to the prediction of the negative group and the positive group. Ultimately, the LR with optimal robustness was selected for model construction, and the DLRA model with the most favorable clinical performance was subsequently depicted as a nomogram.
+It should be noted that this study is subject to several limitations. Primarily, the study is a relatively small, two centers, retrospective study, which may introduce selection bias. Moreover, the model's robustness requires further validation. It is recommended that future research focus on large-scale prospective studies and multicenter data collection, with the aim of ensuring the reliability of the results. (2) In this study, only the radiomics features of the spleen were considered, as it was not feasible to accurately and completely segment GC lesions. The introduction of manual segmentation of GC features would have introduced a degree of variability into the results of this study, which would have affected the reliability of the findings. In the future, we intend to further investigate the potential for automatic segmentation of GC lesions with the aim of enhancing the overall study. (3) In this study, a deep learning model was utilized for the purpose of spleen segmentation, but not for classification. This represents a promising avenue for future research.
+Conclusion
+In this study, U-Mamba was utilized to automatically segment the spleen CT images of GC patients. Subsequently, radiomics and deep learning features were extracted for the purpose of constructing a predictive model for the serosal invasion of GC, as well as for the creation of a nomogram for visualization. The nomogram demonstrated satisfactory predictive capacity and may be employed as a straightforward, non-invasive, and practical quantitative instrument for forecasting the serosal invasion state in GC. Concurrently, the concurrent application of fully automated segmentation provides a novel and highly reproducible avenue for radiomics research. In conclusion, we investigated the value of radiomics and deep learning features extracted from the spleen in the context of serosal invasion of GC.
+Supplementary Information
+Below is the link to the electronic supplementary material.
+Supplementary file1 (DOCX 23 KB)

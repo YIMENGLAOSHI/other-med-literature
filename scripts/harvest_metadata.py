@@ -54,7 +54,8 @@ def main():
             "上海中医药大学": "上海中医药大学",
             "北京中医药大学": "北京中医药大学", "北京协和医学院": "北京协和医学院",
             "首都医科大学": "首都医科大学", "天津中医药大学": "天津中医药大学",
-            "天津医科大学": "天津医科大学"}[key]
+            "天津医科大学": "天津医科大学",
+            "承德医学院": "承德医学院", "河北中医药大学": "河北中医药大学"}[key]
     cal = load(f"metadata/calibration_v2_{key}.jsonl")
     ok = {r["name"]: r for r in cal if r.get("usable")}
     rows = []
@@ -91,28 +92,31 @@ def main():
         for v in C.variants(name)[:3]:
             if v.get("ambiguous"):
                 continue
-            term = f'"{v["q"]}"[Author] AND "Peking University"[Affiliation]' if key == "北医" else \
-                   f'"{v["q"]}"[Author] AND "{school["broad"][0]}"[Affiliation]'
-            ids = C.esearch(s, term, 20)
-            time.sleep(0.6)
-            if not ids:
-                continue
-            root = C.efetch(s, ids[:20])
-            time.sleep(0.6)
-            for a in C.authors(root):
-                if not C.name_ok(a, sur, concat, space, ini):
+            # 同一学校可能有多个英文写法（如 Chengde Medical University / College），逐个试
+            for bt in (["Peking University"] if key == "北医" else school["broad"]):
+                term = f'"{v["q"]}"[Author] AND "{bt}"[Affiliation]'
+                ids = C.esearch(s, term, 20)
+                time.sleep(0.6)
+                if not ids:
                     continue
-                affs = [x for x in a["affs"] if x.strip()]
-                if not affs:
-                    continue
-                prim = affs[0]
-                if not any(t.lower() in prim.lower() for t in school["unit_tokens"]):
-                    continue
-                # 附属医院人员：主要单位必须出现该院英文串，避免同名跨院
-                if C.hospital_hit(p.get("unit") or "", [prim])[0] == "miss":
-                    continue
-                dept_ok = any(t.lower() in prim.lower() for t in mine) if mine else False
-                got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200], "dept_ok": dept_ok})
+                root = C.efetch(s, ids[:20])
+                time.sleep(0.6)
+                for a in C.authors(root):
+                    if not C.name_ok(a, sur, concat, space, ini):
+                        continue
+                    affs = [x for x in a["affs"] if x.strip()]
+                    if not affs:
+                        continue
+                    prim = affs[0]
+                    if not any(t.lower() in prim.lower() for t in school["unit_tokens"]):
+                        continue
+                    # 附属医院人员：主要单位必须出现该院英文串，避免同名跨院
+                    if C.hospital_hit(p.get("unit") or "", [prim])[0] == "miss":
+                        continue
+                    dept_ok = any(t.lower() in prim.lower() for t in mine) if mine else False
+                    got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200], "dept_ok": dept_ok})
+                if got:
+                    break
             if got:
                 break
         for g in got:
