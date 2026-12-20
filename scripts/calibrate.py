@@ -48,11 +48,71 @@ SCHOOL = {
         "unit_tokens": ["Tongji University School of Medicine", "Tongji University"],
         "broad": ["Tongji University"],
     },
+    "复旦大学": {
+        "unit_tokens": ["Fudan University", "Zhongshan Hospital", "Huashan Hospital"],
+        "broad": ["Fudan University"],
+    },
+    "上海交通大学": {
+        "unit_tokens": ["Shanghai Jiao Tong University School of Medicine",
+                        "Shanghai Jiao Tong University", "Shanghai Jiao Tong University Affiliated"],
+        "broad": ["Shanghai Jiao Tong University"],
+    },
     "中山大学中山医学院": {
         "unit_tokens": ["Zhongshan School of Medicine"],
         "broad": ["Sun Yat-sen University"],
     },
 }
+
+# 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
+HOSPITAL_TOKENS = {
+    "复旦大学附属中山医院": ["Zhongshan Hospital"],
+    "复旦大学附属华山医院": ["Huashan Hospital"],
+    "复旦大学附属肿瘤医院": ["Cancer Hospital", "Shanghai Cancer Center"],
+    "复旦大学附属妇产科医院": ["Obstetrics and Gynecology Hospital", "Maternity Hospital"],
+    "复旦大学附属儿科医院": ["Children's Hospital of Fudan"],
+    "复旦大学附属眼耳鼻喉科医院": ["Eye & ENT Hospital", "Eye and ENT Hospital"],
+    "复旦大学附属金山医院": ["Jinshan Hospital"],
+    # 上交导师库里的招生院系用简称
+    "瑞金医院": ["Ruijin Hospital"],
+    "仁济医院": ["Renji Hospital"],
+    "新华医院": ["Xinhua Hospital"],
+    "第九人民医院": ["Ninth People's Hospital"],
+    "第六人民医院": ["Sixth People's Hospital"],
+    "第一人民医院": ["Shanghai General Hospital", "First People's Hospital"],
+    "儿童医学中心": ["Shanghai Children's Medical Center"],
+    "儿童医院": ["Children's Hospital of Shanghai"],
+    "胸科医院": ["Shanghai Chest Hospital"],
+    "国际和平妇幼保健院": ["International Peace Maternity"],
+    "同仁医院": ["Tongren Hospital"],
+    "精神卫生中心": ["Mental Health Center"],
+    "上海交通大学医学院附属瑞金医院": ["Ruijin Hospital"],
+    "上海交通大学医学院附属仁济医院": ["Renji Hospital"],
+    "上海交通大学医学院附属新华医院": ["Xinhua Hospital"],
+    "上海交通大学医学院附属第九人民医院": ["Ninth People's Hospital"],
+    "上海交通大学医学院附属第六人民医院": ["Sixth People's Hospital"],
+    "上海交通大学医学院附属第一人民医院": ["Shanghai General Hospital", "First People's Hospital"],
+    "上海交通大学医学院附属上海儿童医学中心": ["Shanghai Children's Medical Center"],
+    "上海交通大学医学院附属儿童医院": ["Children's Hospital of Shanghai"],
+    "上海交通大学医学院附属胸科医院": ["Shanghai Chest Hospital"],
+    "上海交通大学医学院附属国际和平妇幼保健院": ["International Peace Maternity"],
+    "上海交通大学医学院附属同仁医院": ["Tongren Hospital"],
+    "上海中医药大学附属曙光医院": ["Shuguang Hospital"],
+    "上海中医药大学附属龙华医院": ["Longhua Hospital"],
+    "上海中医药大学附属岳阳中西医结合医院": ["Yueyang Hospital"],
+}
+
+
+def hospital_hit(unit, affs):
+    """返回 (命中/未命中/未映射, 依据串)。"""
+    toks = HOSPITAL_TOKENS.get(unit or "")
+    if not toks:
+        return "unmapped", ""
+    joined = " ".join(affs).lower()
+    for t in toks:
+        if t.lower() in joined:
+            return "hit", t
+    return "miss", toks[0]
+
 
 # 中文科室 → 英文单位串关键词（用于院系级核对）
 DEPT_TOKENS = {
@@ -323,7 +383,7 @@ def main():
         space = " ".join(given)
         ini = "".join(x[0].upper() for x in given)
         rec = {"name": p["name"], "institution": inst, "unit": p["unit"],
-               "department": p["department"], "title": p["title"],
+               "department": p.get("department", ""), "title": p.get("title", ""),
                "name_dup": dup.get(p["name"], 0) > 1,
                "tries": [], "confidence": None, "reason": "", "evidence": [],
                "usable": False, "status": "not_found"}
