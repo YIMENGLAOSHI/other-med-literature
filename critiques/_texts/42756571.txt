@@ -1,0 +1,1176 @@
+PID: 42756571
+TITLE: Developing and validating an interpretable machine learning model for frailty risk prediction in patients with chronic d
+AUTHOR: 郑洁
+UNIT: 人文社会科学学院 / 
+JOURNAL: Digital health
+DOI: 10.1177/20552076261491104
+SOURCE: xml
+
+pmc
+Digit Health
+Digit Health
+3398
+dghealth
+101690863
+DHJ
+Digital Health
+2055-2076
+SAGE Publications
+PMC13583297
+PMC13583297.1
+13583297
+13583297
+42756571
+10.1177/20552076261491104
+10.1177_20552076261491104
+1
+Original Research Article
+Developing and validating an interpretable machine learning model for frailty risk prediction in patients with chronic diseases
+https://orcid.org/0000-0003-4526-0933
+Fan
+Yangyan
+1
+2
+*
+https://orcid.org/0009-0007-1337-7914
+Hou
+Lihong
+1
+2
+*
+Zheng
+Jie
+3
+Yang
+Qifan
+2
+Liu
+Bin
+2
+Zhang
+Dai
+2
+Yang
+Zhiping
+2
+Fan
+Daiming
+1
+2
+1
+School of Management,
+74648
+Shanxi Medical University
+, Taiyuan, China
+2
+State Key Laboratory of Holistic Integrative Management of Gastrointestinal Cancers and National Clinical Research Center for Digestive Diseases, Xijing Hospital of Digestive Diseases,
+12644
+Fourth Military Medical University
+, Xi’an, China
+3
+School of Public Health,
+74648
+Shanxi Medical University
+, Taiyuan, China
+Zhiping Yang, MD, PhD, State Key Laboratory of Holistic Integrative Management of Gastrointestinal Cancers and National clinical Research Center for Digestive Diseases, Xijing Hospital of Digestive Diseases, Fourth Military Medical University, No. 169 Changle West Road, Xi’an 710032, China. Email:
+zpyang@fmmu.edu.cn
+Daiming Fan, MD, PhD, School of management, Shanxi Medical University, Taiyuan 030001, China; State Key Laboratory of Holistic Integrative Management of Gastrointestinal Cancers and National clinical Research Center for Digestive Diseases, Xijing Hospital of Digestive Diseases, Fourth Military Medical University, No. 169 Changle West Road, Xi’an 710032, China. Email:
+daimingfan@fmmu.edu.cn
+*
+Contributed equally.
+15
+9
+2026
+Jan-Dec
+2026
+12
+503710
+20552076261491104
+20
+5
+2026
+25
+8
+2026
+9
+9
+2026
+15
+09
+2026
+18
+09
+2026
+15
+10
+2026
+© The Author(s) 2026
+2026
+SAGE Publications Ltd, unless otherwise noted. Manuscript content on this site is licensed under Creative Commons Licenses
+https://creativecommons.org/licenses/by-nc/4.0/
+This article is distributed under the terms of the Creative Commons Attribution-NonCommercial 4.0 License (
+https://creativecommons.org/licenses/by-nc/4.0/
+) which permits non-commercial use, reproduction and distribution of the work without further permission provided the original work is attributed as specified on the SAGE and Open Access pages (
+https://us.sagepub.com/en-us/nam/open-access-at-sage
+).
+Objectives
+Chronic diseases and frailty are both prevalent among middle-aged and older adults. Individuals with chronic disorders are at a higher risk of developing frailty. This study aims to develop and validate a machine learning model for predicting frailty risk among middle-aged and older adults with chronic diseases, and to assess their generalizability across Chinese and American populations.
+Method
+Data from the China Health and Retirement Longitudinal Study (CHARLS) were utilized and split into a training set and an internal validation set at a ratio of 7:3. A subset from the National Health and Nutrition Examination Survey (NHANES) served as the external validation set. Seven machine learning algorithms were employed to predict frailty risk, with feature selection performed using LASSO regression. The SHapley Additive explanation (SHAP) analysis was applied to enhance model interpretability.
+Results
+Among the 8,535 CHARLS participants, frailty was identified in 23.7% of patients. The Gradient Boosting Decision Tree (GBDT) model demonstrated the best decision-making performance compared to other models, with an AUC of 0.815 (95% CI: 0.797, 0.833) in the internal validation set, accuracy of 0.735 (95% CI: 0.681, 0.752), sensitivity of 0.751 (95% CI: 0.722, 0.844), and specificity of 0.730 (95% CI: 0.633, 0.6752). In the external validation set, the GBDT model achieved an AUC of 0.748 (95% CI: 0.721, 0.775). SHAP revealed the five most important predictors influencing frailty risk: sleep duration, education level, cognitive impairment, age, and visual impairment.
+Conclusion
+The GBDT model developed effectively predicts the risk of frailty in middle-aged and older adult patients and may serve as a practical tool for the early identification of high-risk populations. In the future, the generalizability of this model requires validation across more diverse cultural contexts to enhance its broader applicability.
+predictive model
+machine learning
+frailty
+chronic disease
+middle-aged and elderly
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC
+typesetter
+ts10
+cover-date
+January-December 2026
+Introduction
+Background
+With the improvement of global population health and the extension of life expectancy, chronic disorders and frailty have increasingly become major health challenges for middle-aged and older adults. Chronic disorders not only impose a heavy burden on healthcare systems but also drive up medical costs and reduce social productivity, while the deepening global trend of population aging further amplifies their impact.
+1
+,
+2
+Frailty is an age-related geriatric syndrome characterized primarily by a progressive decline in the physiological reserves of multiple organ systems, which increases an individual’s susceptibility to stressors and reduces resilience.
+3
+,
+4
+Frailty elevates the risk of adverse outcomes such as falls, dementia, disability, and premature death.
+5
+,
+6
+Approximately 20% of the population aged 50 years and above is affected by frailty.
+7
+,
+8
+Growing evidence indicates a high degree of coexistence between chronic disorders and frailty in middle-aged and older populations.
+9
+,
+10
+Chronic disorders (e.g., cardiovascular diseases, diabetes, chronic respiratory diseases) can accelerate the onset and progression of frailty by inducing inflammatory responses, metabolic disorders, and multi-organ functional impairment.
+11
+Furthermore, frailty and chronic disorders share common risk factors, pathophysiology, progression pathways, and clinical outcomes.
+12
+The study by Vetrano et al. showed that 72% of frail individuals also had multiple chronic disorders, while 16% of individuals with multiple chronic disorders presented with frailty, indicating a significant association between the two (OR=2.27).
+9
+These studies indicate that the close relationship between chronic diseases and frailty has become a reality that cannot be overlooked. To accurately assess frailty risk in populations with multimorbidity, the construction of a reasonable prediction model is essential, with feature selection being one of the key components. In the field of disease prediction, researchers have explored various feature extraction strategies, such as association feature selection methods based on the MapReduce framework, as well as feature extraction frameworks combining deep neural networks with discriminant analysis.
+13
+These studies provide valuable references for high-dimensional data processing. However, in the field of frailty prediction, systematic evaluation of feature selection methods still requires further strengthening.
+Study motivation
+Although the bidirectional relationship between frailty and chronic diseases has been widely confirmed, research on frailty risk prediction in high-risk populations with chronic diseases remains relatively limited. First, most existing prediction models are based on a single disease (such as cardiovascular disease or diabetes) or the general older adult population in communities, lacking assessment of frailty risk in patients with multiple chronic condition.
+3
+,
+14
+,
+15
+Second, most models rely solely on traditional regression methods and lack systematic comparisons of multiple machine learning algorithms, making it difficult to capture the complex nonlinear relationships among high-dimensional variables.
+16
+Third, models generally lack external validation across populations, and their generalizability across different cultural, healthcare system, and demographic contexts remains unclear.
+17
+Machine learning methods can effectively address these limitations, as they are capable of analyzing complex nonlinear relationships, integrating high-value predictive variables, and demonstrating high accuracy and reliability.
+18
+Therefore, employing machine learning to construct frailty risk prediction models for patients with chronic diseases holds promise for improving prediction accuracy and providing more reliable evidence for clinical decision-making. To address the aforementioned research gaps, this study systematically compared the predictive performance of seven machine learning algorithms based on two independent cohorts, the China Health and Retirement Longitudinal Study (CHARLS) and the National Health and Nutrition Examination Survey (NHANES), and enhanced model interpretability through SHAP analysis, aiming to provide empirical evidence for frailty risk prediction and cross-cultural generalizability in older adults with multiple chronic conditions.
+Specifically, this study aims to utilize CHARLS database to construct frailty risk prediction models for patients with chronic disorders using multiple ML algorithms. Further external validation will be conducted using the NHANES database to assess the model’s cross-cultural generalizability. Through SHAP (SHapley Additive exPlanations) analysis, key risk factors will be identified to provide a scientific basis for early screening, disease management, and personalized interventions in high-risk populations.
+Materials and methods
+Data sources
+This study utilized data from the China Health and Retirement Longitudinal Study (CHARLS), a nationally representative survey coordinated by the National Development Research Institute (NDRI) of China.
+19
+The survey employs standardized questionnaires and methodologies to conduct comprehensive investigations among the Chinese population aged 45 years and older.
+20
+The national baseline survey was completed in 2011-2012, after which participants were followed up every two to three years.
+21
+Data from the 2018 wave were used for this analysis. The survey encompasses information on the demographic characteristics, health status, and other relevant data of middle-aged and older adults.
+22
+We also employed a dataset from a national survey in the United States for external validation. The National Health and Nutrition Examination Survey (NHANES) was initiated in the early 1960s and evolved into a continuous program in 1999, conducted biennially to assess the health and nutritional status of the U.S. population.
+23
+,
+24
+This dataset includes demographic information, physical examinations, laboratory tests, and questionnaires.
+25
+Data from the 2013-2014 cycle were utilized in this study.
+Inclusion and exclusion criteria
+The following inclusion and exclusion criteria were applied to the two databases utilized in this study.
+Inclusion criteria: (1) Age ≥ 45 years; (2) Patients diagnosed with or self-reporting one or more chronic disorders. Chronic disorders included cardiovascular diseases, chronic respiratory diseases, digestive system diseases, and metabolic diseases; (3) Frailty as the primary outcome measure.
+Exclusion criteria: (1) Age < 45 years; (2) Missing data for key variables; (3) Other incomplete records.
+The 2018 CHARLS survey interviewed a total of 19,816 participants. After excluding participants with incomplete information or those who did not meet the inclusion criteria, 8,535 participants with chronic disorders were ultimately eligible for this analysis. The NHANES survey finally included 1,573 eligible participants. The study period was from September 1, 2025, to April 25.
+Data collection
+Frailty
+Frailty is typically quantified using a frailty index (FI).
+26
+This index is constructed by accumulating age-related health deficits, integrating multidimensional indicators such as chronic diseases, physical function, and mental health. As a comprehensive and efficient quantitative tool, it has been widely used to assess biological aging.
+27
+,
+28
+The FI in the CHARLS database comprises a total of 35 health deficit items, including disability in activities of daily living, instrumental activities of daily living, and limitations in physical function (
+Supplementary Material Table S1
+). The FI in the NHANES database was constructed using a broader set of health-related indicators available in the U.S. dataset, covering comparable domains.
+29
+A total of 33 items were included in this study to build the frailty index (
+Supplementary Material Table S2
+). The FI was calculated by dividing the number of existing health deficits by the total number of included indicators, yielding a value between 0 and 1, with higher values indicating a greater degree of frailty.
+30
+The following cut-off points were used to define frailty status: non-frail (FI < 0.25) and frail (FI ≥ 0.25).
+26
+,
+31
+Chronic diseases
+In the CHARLS database, the identification of chronic disorders is based on respondents’ answers to the questionnaire item: “Has a doctor ever told you that you have any of the following chronic conditions?” A respondent is considered to have a chronic disorder if they answer “yes” to any of the listed conditions. According to ICD-10 codes, the chronic conditions recorded in the database are categorized into the following groups: chronic respiratory diseases (chronic lung disease, asthma), cardiovascular and cerebrovascular diseases (stroke, hypertension, heart disease), metabolic disorders (dyslipidemia, diabetes or hyperglycemia), and digestive system diseases (stomach or digestive system diseases).
+In the NHANES database, chronic disorders were identified through questionnaire modules. According to ICD-10 codes, the types of chronic disorders were classified as chronic respiratory diseases (asthma, emphysema, chronic bronchitis, chronic obstructive pulmonary disease), cardiovascular and cerebrovascular diseases (stroke, coronary heart disease, angina, heart disease, chest pain), metabolic diseases (diabetes, high cholesterol), and digestive system diseases (gastrointestinal diseases, liver problems).
+Covariate
+The covariates in this study included sociodemographic characteristics, such as sex, age, place of residence, marital status, educational attainment, participation in pension and medical insurance programs, and annual household income; health behavior variables, including smoking status, alcohol consumption, sleep duration, physical activity level, and social participation; and health status variables, including visual impairment, hearing impairment, and cognitive impairment. In the CHARLS database, cognitive function was assessed across two dimensions: episodic memory (score range 0–20) and mental status (score range 0–11).
+32
+,
+33
+Cognitive impairment was defined based on cognitive function scores and educational attainment. According to participants’ educational level, cognitive impairment was defined as a score below 17 for the illiterate group, below 20 for those with primary education or less, and below 24 for those with secondary or higher education.
+34
+,
+35
+In the NHANES database, cognitive function was evaluated using the Alzheimer’s Disease Word Learning subtest (CERAD W-L), the Animal Fluency Test (AFT), and the Digit Symbol Substitution Test (DSST).
+Data preprocessing
+In this study, 8,535 patients from the CHARLS database (including 2,022 frail patients and 6,513 non-frail patients) were randomly divided into a training set and an internal validation set in a 7:3 ratio, while 1,573 patients from the NHANES database (including 244 frail patients and 1,329 non-frail patients) served as an independent external validation cohort.
+Variable selection
+This study employed the Least Absolute Shrinkage and Selection Operator (LASSO) for feature variable selection. LASSO regression is suitable for high-dimensional predictors, as it performs parameter estimation while retaining important variables and effectively prevents overfitting. With patient outcomes as the dependent variable, all variables were incorporated into the LASSO regression equation for screening. The lambda parameter was established through ten-fold cross-validation. During this process, variables whose coefficients shrank to zero demonstrated stronger predictive power for frailty. Variables with the optimal parameters retained were used as features incorporated into the prediction model. The final LASSO-selected features included 21 predictors identified from the internal training dataset. To ensure rigorous external validation, we aligned the predictor sets between the internal development dataset and the external NHANES validation dataset. Studies have shown that heterogeneity in predictor variables can significantly affect prediction models, potentially leading to miscalibration and adversely impacting model discrimination.
+36
+When predictors are measured inconsistently between the model development set and the external validation set, calibration drift may occur, affecting the model’s discriminative ability and accuracy. Therefore, to objectively evaluate the model’s generalizability, this study employed homologous variable sets from both internal and external validation data for modeling and validation, ensuring unbiased performance assessment.
+Machine learning models
+Given the relatively low prevalence of frailty among patients with chronic diseases, the dataset exhibits significant class imbalance, which may compromise the robustness and diagnostic performance of the model. To address the class imbalance issue, we employed Synthetic Minority Over-sampling Technique (SMOTE) to construct a more balanced training dataset. SMOTE was applied only to the training set to prevent data leakage, balancing the class distribution before model training. After oversampling, models were trained using fixed hyperparameter configurations based on prior literature. To comprehensively evaluate the predictive performance of the selected features, seven machine learning algorithms were employed in this study to predict the risk of frailty in patients with chronic diseases: logistic regression, random forest (RF), extreme gradient boosting (XGBoost), gradient boosting decision tree (GBDT), light gradient boosting machine (LightGBM), support vector machine (SVM), and K-nearest neighbors (KNN). Model construction was based on the parameter configuration of a specific algorithm. In the training set, repeated 5-fold cross-validation combined with grid search was used for hyperparameter optimization and model stability assessment. The search range, final parameter settings, and detailed tuning steps are provided in
+Supplementary Table S4
+. Model performance was evaluated by calculating multiple metrics, including area under the ROC curve (AUC), precision, accuracy, sensitivity, specificity, and F1 score. Decision curve analysis (DCA) and calibration curves were also plotted to assess the agreement between predicted probabilities and actual outcomes, as well as the practical utility and net benefit of the model in clinical decision-making.
+37
+In addition, SHAP analysis was performed to interpret the model results. The contribution of each predictor to the model output was evaluated by calculating SHAP values and plotting the mean SHAP value bar plot and the SHAP summary plot.
+38
+Statistical analysis
+Continuous variables were presented as mean ± standard deviation (SD), and differences between frail and non-frail groups were compared using the t-test. Categorical variables were expressed as frequencies and percentages, and analyzed using the chi-square test. Missing values were handled using multiple imputation techniques. A P-value < 0.05 was considered to indicate statistical significance. All statistical analyses were performed using IBM SPSS Statistics 24.0, R 4.3.3, and Python 3.11.
+Results
+Baseline characteristics
+A total of 8,535 participants from the CHARLS database and 1,573 participants from the NHANES database were included based on the predefined inclusion and exclusion criteria. The study flowchart is provided in
+Figure S1
+of the Supplementary Materials. In the CHARLS cohort, the mean age of the participants was 62.61 ± 9.401 years. Among them, 4,050 (47.5%) were male and 4,485 (52.5%) were female. Frailty was identified in 2,022 participants (23.7%), with a mean age of 66.95 ± 9.504 years in the frail group. Within the frailty group, the proportion of female participants (66.3%) was higher than that of male participants (33.7%). A total of 1,617 participants (81.2%) resided in rural areas, and 1,642 participants had an educational attainment of junior high school or below. Statistically significant differences (p < 0.05) were observed between the frail and non-frail groups in terms of demographic characteristics and health status, including age, educational level, sleep duration, and cognitive impairment, as shown in
+Table 1
+. The CHARLS participants were randomly divided into a Training set and an internal validation set at a ratio of 7:3, resulting in 5,973 participants in the training set and 2,561 participants in the internal validation set. No significant differences were observed between the development and internal validation sets, as presented in
+Table 2
+. Participants from the NHANES database were designated as the external validation set, with a mean age of 69.64 ± 6.722 years. The baseline characteristics of the NHANES participants are provided in
+Supplementary Table S3
+.
+Table 1.
+Basic characteristics of middle-aged and elderly patients with chronic diseases in the CHARLS database.
+Characteristics
+Overall (n=8535)
+Frailty (n=2022)
+Non- frailty (n=6513)
+Χ
+2
+/t
+value
+P
+value
+Age, mean (SD)
+62.61±9.401
+66.95±9.504
+61.26±8.951
+24.593
+<0.001
+Sex (%)
+200.111
+<0.001
+Males
+4050 (47.5)
+682 (33.7)
+3368 (51.7)
+​
+​
+Females
+4485 (52.5)
+1340 (66.3)
+3145 (48.3)
+​
+​
+Education (%)
+648.177
+<0.001
+Illiterate
+1700 (19.9)
+754 (37.3)
+946 (14.5)
+​
+​
+Primary school
+3641 (42.7)
+888 (43.9)
+2753 (42.3)
+​
+​
+Middle school or above
+3194 (37.4)
+380 (18.8)
+2814 (43.2)
+​
+​
+Residence (%)
+116.630
+<0.001
+Urban
+2527 (29.6)
+405 (20.0)
+2122 (32.6)
+​
+​
+Rural
+6008 (70.4)
+1617 (80.0)
+4391 (67.4)
+​
+​
+Marital status (%)
+217.732
+<0.001
+Unmarried
+1191 (14.0)
+483 (23.9)
+708 (10.9)
+​
+​
+Married
+7344 (86.0)
+1539 (76.1)
+5805 (89.1)
+​
+​
+Metabolic diseases (%)
+27.461
+<0.001
+Yes
+3681 (43.1)
+974 (48.2)
+2707 (41.6)
+​
+​
+No
+4854 (56.9)
+1048 (51.8)
+3806 (58.4)
+​
+​
+Cardiovascular and cerebrovascular diseases (%)
+105.647
+<0.001
+Yes
+5862 (68.7)
+1576 (77.9)
+4286 (65.8)
+​
+​
+No
+2673 (31.3)
+446 (22.1)
+2227 (34.2)
+​
+​
+Digestive system disease (%)
+55.074
+<0.001
+Yes
+3543 (41.5)
+983 (48.6)
+2560 (39.3)
+​
+​
+No
+4992 (58.5)
+1039 (51.4)
+3953 (60.7)
+​
+​
+Chronic respiratory diseases (%)
+182.859
+<0.001
+Yes
+1896 (22.2)
+670 (33.1)
+1226 (18.8)
+​
+​
+No
+6639 (77.8)
+1352 (66.9)
+5287 (81.2)
+​
+​
+Memory disorder (%)
+224.047
+<0.001
+Yes
+369 (4.3)
+207 (10.2)
+162 (2.5)
+​
+​
+No
+8166 (95.7)
+1815 (89.8)
+6351 (97.5)
+​
+​
+Hearing impairment (%)
+437.234
+<0.001
+Yes
+1168 (13.7)
+559 (27.6)
+609 (9.4)
+​
+​
+No
+7367 (86.3)
+1463 (72.4)
+5904 (90.6)
+​
+​
+Eyesight impairment (%)
+331.142
+<0.001
+Yes
+3501 (41.0)
+1181 (58.4)
+2320 (35.6)
+​
+​
+No
+5034 (59.0)
+841 (41.6)
+4193 (64.4)
+​
+​
+Pension (%)
+14.257
+<0.001
+Yes
+7549 (88.4)
+1741 (86.1)
+5808 (89.2)
+​
+​
+No
+986 (11.6)
+281 (13.9)
+705 (10.8)
+​
+​
+Medical insurance (%)
+8.531
+0.003
+Yes
+8359 (97.9)
+1964 (97.1)
+6395 (98.2)
+​
+​
+No
+176 (2.1)
+58 (2.9)
+118 (1.8)
+​
+​
+Sleep time (h)
+336.321
+<0.001
+<6
+3068 (35.9)
+1065 (52.7)
+2003 (30.8)
+​
+​
+6∼8
+3293 (38.6)
+518 (25.6)
+2775 (42.6)
+​
+​
+≥8
+2174 (25.5)
+439 (21.7)
+1735 (26.6)
+​
+​
+High level physical activity (%)
+61.292
+<0.001
+Yes
+3199 (37.5)
+609 (30.1)
+2590 (39.8)
+​
+​
+No
+5336 (62.5)
+1413 (69.9)
+3923 (60.2)
+​
+​
+Moderate physical activity (%)
+77.207
+<0.001
+Yes
+2722 (31.9)
+484 (23.9)
+2238 (34.4)
+​
+​
+No
+5813 (68.1)
+1538 (76.1)
+4275 (65.6)
+​
+​
+Low level physical activity (%)
+26.201
+<0.001
+Yes
+2509 (29.4)
+686 (33.9)
+1823 (28.0)
+​
+​
+No
+6026 (70.6)
+1336 (66.1)
+4690 (72.0)
+​
+​
+Social activities (%)
+160.165
+<0.001
+Yes
+4806 (56.3)
+892 (44.1)
+3914 (60.1)
+​
+​
+No
+3729 (43.7)
+1130 (55.9)
+2599 (39.9)
+​
+​
+Smoking (%)
+44.913
+<0.001
+Yes
+2408 (28.2)
+452 (22.4)
+1956 (30.0)
+​
+​
+No
+6127 (71.8)
+1570 (77.6)
+4557 (70.0)
+​
+​
+Drinking (%)
+239.660
+<0.001
+Yes
+2867 (33.6)
+392 (19.4)
+2475 (38.0)
+​
+​
+No
+5668 (66.4)
+1630 (80.6)
+4038 (62.0)
+​
+​
+Cognitive impairment (%)
+325.608
+<0.001
+Yes
+5527 (64.8)
+1648 (81.5)
+3879 (59.6)
+​
+​
+No
+3008 (35.2)
+374 (18.5)
+2634 (40.4)
+​
+​
+Use solid fuel (%)
+80.848
+<0.001
+Yes
+4665 (54.7)
+1281 (63.4)
+3384 (52.0)
+​
+​
+No
+3870 (45.3)
+741 (36.6)
+3129 (48.0)
+​
+​
+Annual income (yuan)
+173.445
+<0.001
+<30000
+6585 (77.2)
+1764 (87.2)
+4821 (74.0)
+​
+​
+30000∼60000
+1081 (12.7)
+101 (5.0)
+980 (15.0)
+​
+​
+60000∼100000
+552 (6.5)
+97 (4.8)
+455 (7.0)
+​
+​
+≥100000
+317 (3.7)
+60 (3.0)
+​
+​
+​
+Satisfaction with medical services (%)
+93.151
+<0.001
+Very satisfied
+1252 (14.7)
+371 (18.3)
+881 (13.5)
+​
+​
+Quite satisfied
+1899 (22.2)
+424 (21.0)
+1475 (22.6)
+​
+​
+Generally
+3858 (45.2)
+772 (38.2)
+3086 (47.4)
+​
+​
+Not very satisfied
+652 (7.6)
+174 (8.6)
+478 (7.3)
+​
+​
+Extremely dissatisfied
+874 (10.2)
+281 (13.9)
+593 (9.1)
+​
+​
+Table 2.
+Comparison of basic characteristics between the training set and the internal validation set in the CHARLS database.
+Characteristics
+Training set (n=5974)
+Validation set (n=2561)
+Χ
+2
+/t
+value
+P
+value
+Age, mean (SD)
+62.64±9.391
+62.55±9.426
+0.418
+0.676
+Sex
+0.874
+0.350
+Males (%)
+2815 (47.1)
+1235 (48.2)
+​
+​
+females
+3159 (52.9)
+1326 (51.8)
+​
+​
+Education (%)
+4.573
+0.102
+Illiterate
+1178 (19.7)
+522 (20.4)
+​
+​
+Primary school
+2593 (43.4)
+1048 (40.9)
+​
+​
+Middle school or above
+2203 (36.9)
+991 (38.7)
+​
+​
+Marital status (%)
+0.500
+0.480
+Unmarried
+844 (14.1)
+347 (13.5)
+​
+​
+Married
+5130 (85.9)
+2214 (86.5)
+​
+​
+Metabolic diseases (%)
+0.863
+0.353
+Yes
+2557 (42.8)
+1124 (43.9)
+​
+​
+No
+3417 (57.2)
+1437 (56.1)
+​
+​
+Cardiovascular and cerebrovascular diseases (%)
+1.899
+0.168
+Yes
+4076 (68.2)
+1786 (69.7)
+​
+​
+No
+1898 (31.8)
+775 (30.3)
+​
+​
+Digestive system disease (%)
+3.164
+0.075
+Yes
+2517 (42.1)
+1026 (40.1)
+​
+​
+No
+3457 (57.9)
+1535 (59.9)
+​
+​
+Chronic respiratory diseases (%)
+1.550
+0.213
+Yes
+1349 (22.6)
+547 (21.4)
+​
+​
+No
+4625 (77.4)
+2014 (78.6)
+​
+​
+Hearing impairment (%)
+0.029
+0.865
+Yes
+820 (13.7)
+348 (13.6)
+​
+​
+No
+5154 (86.3)
+2213 (86.4)
+​
+​
+Eyesight impairment (%)
+0.014
+0.904
+Yes
+2453 (41.1)
+1048 (40.9)
+​
+​
+No
+3521 (58.9)
+1513 (59.1)
+​
+​
+Sleep time (h)
+2.942
+0.230
+<6
+2148 (36.0)
+920 (35.9)
+​
+​
+6∼8
+2333 (39.1)
+960 (37.5)
+​
+​
+≥8
+1493 (25.0)
+681 (26.6)
+​
+​
+High level physical activity (%)
+0.057
+0.812
+Yes
+2244 (37.6)
+955 (37.3)
+​
+​
+No
+3730 (62.4)
+1606 (62.7)
+​
+​
+Moderate physical activity (%)
+1.636
+0.201
+Yes
+1880 (31.5)
+842 (32.9)
+​
+​
+No
+4094 (68.5)
+1719 (67.1)
+​
+​
+Social activities (%)
+1.896
+0.168
+Yes
+3335 (55.8)
+1471 (57.4)
+​
+​
+No
+2639 (44.2)
+1090 (42.6)
+​
+​
+Smoking (%)
+0.035
+0.853
+Yes
+1689 (28.3)
+719 (28.1)
+​
+​
+No
+4285 (71.3)
+1842 (71.9)
+​
+​
+Drinking (%)
+1.408
+0.235
+Yes
+1983 (33.2)
+884 (34.5)
+​
+​
+No
+3991 (66.8)
+1677 (65.5)
+​
+​
+Cognitive impairment (%)
+0.140
+0.708
+Yes
+3861 (64.6)
+1666 (65.1)
+​
+​
+No
+2113 (35.4)
+895 (34.9)
+​
+​
+Annual income (yuan)
+1.495
+0.684
+<30000
+4610 (77.2)
+1975 (77.1)
+​
+​
+30000-60000
+765 (12.8)
+316 (12.3)
+​
+​
+60000-100000
+386 (6.5)
+166 (6.5)
+​
+​
+≥100000
+213 (3.6)
+104 (4.1)
+​
+​
+Feature selection for frailty risk prediction
+LASSO regression analysis was employed to screen relevant features in the development set, with the optimal parameter (λ) selected using 10-fold cross-validation. Ultimately, 21 variables were identified as associated with patient frailty, including age, sex, place of residence, marital status, educational level, annual household income, sleep duration, metabolic diseases, cardiovascular and cerebrovascular diseases, digestive system diseases, chronic respiratory diseases, memory disorders, visual impairment, hearing impairment, smoking, alcohol consumption, participation in social activities, high-level physical activity, moderate-level physical activity, air pollution, and satisfaction with medical services (
+Figure 1
+). Considering the absence of place of residence, air pollution, and satisfaction with medical service in the external validation set, the above 18 variables were ultimately included in the analysis.
+Figure 1.
+Predictor variables were screened using LASSO regression analysis. A. Coefficient distribution plot across the logarithmic sequence of the regularization parameter Lambda. B. Ten-fold cross-validation plot for selecting the optimal Lambda value.
+Evaluation of model performance
+We constructed seven machine learning models to identify the risk of frailty among patients with chronic diseases. The models included Logistic Regression, Random Forest, XGBoost, LightGBM, GBDT, SVM, and KNN. All seven models demonstrated significant predictive performance for frailty. In the internal validation set, stable model predictions were observed, with the AUC values consistently around 0.8. Among them, the GBDT model performed best, achieving an AUC of 0.815 (95% CI: 0.797, 0.833), accuracy was 0.735 (95% CI: 0.681, 0.752), sensitivity 0.751 (95% CI: 0.722, 0.844) and specificity 0.730 (95%CI: 0.633, 0.6752). During external validation using a U.S. dataset, although the performance of all seven models declined, the GBDT model still attained an AUC of 0.748 (95% CI: 0.721, 0.775), accuracy 0.733 (0.679, 0.751), sensitivity 0.715 (0.580, 0.734) and specificity 0.788 (0.673, 0.805). outperforming the other machine learning models. The DeLong test showed that the difference in AUC between internal and external validation for the GBDT model was statistically significant (P < 0.05), indicating a decline in predictive performance on external data. However, the external validation AUC still reached 0.748, demonstrating good overall discriminative ability, and the model retained acceptable generalizability. Performance metrics, including the ROC curve, specificity, sensitivity, accuracy, precision, and the F1 score, are summarized in
+Table 3
+.
+Figure 2
+presents the ROC curves for each model in both the internal and external validation sets. This study utilized calibration curves to evaluate the agreement between the actual probabilities and predicted probabilities of each model. A calibration curve close to the diagonal indicates good agreement between the predicted and actual probabilities. The results demonstrated that the GBDT and KNN models exhibited favorable calibration performance in both the internal and external validation sets, with minimal discrepancies between the predicted probability values and the actual observed outcomes. In contrast, the calibration efficacy of the other models was comparatively poor. The calibration curve of the GBDT model was closer to the ideal line, with a Brier score of 0.138 in the internal validation dataset and 0.174 in the external validation dataset, indicating that its calibration was superior to that of the other models. See
+Figure 3
+. Furthermore, decision curve analysis was employed to evaluate the clinical utility of each model. The results indicated that the GBDT model achieved the highest net benefit in both the internal and external validation sets, as shown in
+Supplementary Material Figure S2
+.
+Table 3.
+Performance metrics of seven machine learning models on the internal and external validation sets.
+Model
+AUC
+Accuracy
+Precision
+Sensitivity
+Specificity
+Fl score
+Internal validation set
+Logistic Regression
+0.815(0.797, 0.833)
+0.749(0.641, 0.770)
+0.480(0.451, 0.533)
+0.695(0.678, 0.899)
+0.766(0.568, 0.787)
+0.568(0.527, 0.598)
+Random Forest
+0.780(0.781, 0.818)
+0.690(0.655, 0.0.752)
+0.420(0.411, 0.445)
+0.804(0.678, 0.862)
+0.655(0.591, 0.776)
+0.551(0.527, 0.585)
+XGBoost
+0.813(0.795, 0.831)
+0.708(0.684, 0.748)
+0.436(0.413, 0.459)
+0.797(0.734, 0.846)
+0.680(0.641, 0.734)
+0.564(0.539, 0.599)
+LightGBM
+0.813(0.794, 0.831)
+0.729(0.674, 0.747)
+0.457(0.433, 0.476)
+0.760(0.738, 0.864)
+0.719(0.618, 0.739)
+0.571(0.538, 0.599)
+GBDT
+0.815(0.797, 0.833)
+0.735(0.681, 0.752)
+0.463(0.451, 0.488)
+0.751(0.722, 0.844)
+0.730(0.633, 0.752)
+0.573(0.542, 0.601)
+SVM
+0.808(0.791, 0.827)
+0.762(0.651, 0.781)
+0.498(0.473, 0.515)
+0.659(0.638, 0.863)
+0.794(0.591, 0.818)
+0.567(0.525, 0.597)
+KNN
+0.783(0.764, 0.804)
+0.736(0.640, 0.778)
+0.460(0.447, 0.503)
+0.656(0.580, 0.837)
+0.761(0.579, 0.833)
+0.541(0.510, 0.573)
+External validation set
+Logistic Regression
+0.654(0.627, 0.684)
+0.616(0.574, 0.704)
+0.536(0.425,0.587)
+0.624(0.414, 0.725)
+0.612(0.510, 0.821)
+0.490(0.438, 0.526)
+Random Forest
+0.719(0.692, 0.747)
+0.625(0.601, 0.697)
+0.456(0.413,0.529)
+0.772(0.609, 0.812)
+0.563(0.527, 0.720)
+0.549(0.516, 0.579)
+XGBoost
+0.748(0.721, 0.775)
+0.701(0.651, 0.743)
+0.485(0.467,0.518)
+0.688(0.579, 0.785)
+0.715(0.597, 0.798)
+0.570(0.540, 0.608)
+LightGBM
+0.738(0.712, 0.765)
+0.679(0.633, 0.734)
+0.423(0.415,0.457)
+0.712(0.570, 0.803)
+0.665(0.566,0.805)
+0.567(0.533, 0.602)
+GBDT
+0.748(0.721, 0.775)
+0.733(0.679, 0.751)
+0.441(0.423,0.476)
+0.715(0.580, 0.734)
+0.788(0.673, 0.805)
+0.570(0.544, 0.610)
+SVM
+0.638(0.607, 0.669)
+0.665(0.555, 0.697)
+0.427(0.411,0.433)
+0.727(0.593, 0.734)
+0.752(0.492, 0.818)
+0.469(0.421, 0.515)
+KNN
+0.698(0.672, 0.728)
+0.624(0.578, 0.712)
+0.421(0.417,0.455)
+0.718(0.501, 0.822)
+0.584(0.491, 0.802)
+0.530(0.497, 0.566)
+Figure 2.
+Receiver operating characteristic (ROC) curves of the cognitive impairment prediction model. A. Internal validation set. B. External validation set.
+Figure 3.
+Calibration Plots for Predicting the Risk of Cognitive Impairment in Middle-Aged and Older Adult Patients with Chronic Diseases. A. Internal validation set. B. External validation set.
+Interpretability and application of the model
+To enhance the interpretability of the GBDT model, SHAP analysis was conducted in this study. Figure
+4
+(a) illustrates the feature importance calculated for the GBDT model, with sleep duration, education level, cognitive impairment, age, and visual impairment identified as the top five most significant variables. Figure
+4
+(b) presents the SHAP summary plot, which visually demonstrates the impact of each variable on the model predictions. Sleep duration and education level were found to exert a positive influence on the prediction of patient frailty. Cognitive impairment, age, visual impairment, and hearing impairment were associated with positive SHAP values, indicating a positive correlation with frailty risk and suggesting a higher likelihood of patients being threatened by frailty.
+Figure 4.
+Feature Importance and SHAP Value Distribution. A. Bar chart showing the ranking of predictor variable importance. B. SHAP summary plot showing the distribution of SHAP values for each feature across all samples.
+To further investigate the model’s prediction process for individual patients, two patients were randomly selected, and SHAP waterfall plots were generated. Red arrows indicate that the feature variable increased the risk of frailty, while blue arrows indicate that the feature variable decreased the risk of frailty (
+Supplementary Material Figure S3
+). For the patient in
+Figure S3A
+, age and hearing impairment were shown to significantly elevate the risk of frailty. For the patient in
+Figure S3B
+, visual impairment and cognitive impairment also served as major predictive factors, both significantly increasing the patient’s risk of frailty.
+Discussion
+Based on large-scale data from the CHARLS and NHANES databases, this study is the first to employ an interpretable machine learning approach to predict frailty risk in middle-aged and older adult patients with chronic disorders from two culturally distinct populations. Seven machine learning models were developed, and their discriminative performance was evaluated. The GBDT model was found to outperform models such as logistic regression and SVM. Previous research has indicated that when the AUC value exceeds 0.7, a model demonstrates a better ability to distinguish between patients and non-patients, suggesting that the model is reliable.
+39
+Furthermore, SHAP analysis was utilized in this study to elucidate the individualized frailty risk prediction process of the optimal model, thereby enabling a comprehensive understanding of its underlying mechanisms.
+Differences in frailty prediction models across various cultural and ethnic groups have been confirmed by multiple studies. Jacobs et al.
+40
+evaluated racial bias in the Risk Analysis Index (RAI) for Black and White patients using data from the U.S. Veterans Health Administration database, finding that the index predicted mortality more accurately for Black patients than for White patients. Luo et al.
+41
+constructed XGBoost-based frailty prediction models using data from three large aging surveys conducted in the United States, the United Kingdom, and China, respectively. The results revealed cross-national differences in the variance explained by the models: 0.242 (95% CI: 0.203–0.281) in the United States and 0.258 (95% CI: 0.190–0.324) in the United Kingdom, compared to only 0.172 (95% CI: 0.126–0.215) in China. More critically, significant differences were observed in the contributions of important predictors across the models. Health behaviors and social connections or stressors contributed most substantially in the U.S. and U.K. models, whereas material environmental factors played a dominant role in the Chinese model. This finding directly indicates that the construction of frailty prediction models must fully consider the cultural and social context of the target population. Notably, despite these cross-national differences, the GBDT model developed in this study demonstrated acceptable discriminative performance in both external validation cohorts from China (AUC: 0.815) and the United States (AUC: 0.748). However, the DeLong test revealed a statistically significant difference in AUC between the two cohorts, indicating that model transfer across populations indeed suffers from performance degradation, with limited cross-population generalizability. This degradation may be attributed to multiple factors. The mean age of CHARLS participants was significantly lower than that of NHANES participants. Regarding frailty prevalence, CHARLS was approximately 23.7%, whereas NHANES was 15.5%. Furthermore, studies have shown that the impact of social determinants on frailty is country-specific.
+41
+Zhang et al. further found that Chinese participants exhibited significant income and educational disparities in aging indicators such as the frailty index, whereas such disparities were not observed among participants from the UK and the US.
+42
+These findings suggest that systematic differences in cultural background, socioeconomic structure, and demographic characteristics between the Chinese and American cohorts may be important structural reasons for the decline in the model’s cross-population predictive performance. Although important predictors in frailty prediction models may vary across different cultural contexts, it remains possible to construct a prediction model with a certain degree of cross-cultural generalizability by employing appropriate machine learning algorithms and incorporating core predictive variables with broad applicability.
+41
+,
+43
+In contrast to previous studies that often focused on a single country or population, this study conducted cross-cultural external validation of the model based on cohort data from both China and the United States, further verifying the robustness of the model across different racial and cultural backgrounds.
+To interpret the machine learning prediction model, SHAP analysis was applied to identify the contributions of variable features leading to the risk of frailty. This study revealed that sleep duration is a strong predictor of frailty in patients with chronic disorders, a finding consistent with previous research.
+15
+,
+44
+,
+45
+Insufficient sleep tends to increase fatigue and reduce physical performance in daily activities, thereby elevating the risk of frailty.
+46
+,
+47
+Based on this finding, it is recommended that sleep screening be incorporated into annual health examinations for patients with chronic diseases, and that interventions such as sleep health education and cognitive behavioral therapy for insomnia be provided to high-risk individuals with sleep duration of less than 6 hours or more than 9 hours, in order to reduce their risk of developing frailty. This study also indicated that educational level is a predictor of frailty in patients with chronic disorders, which aligns with prior findings.
+48
+This may be attributed to the limited access to knowledge and poorer self-health management capabilities among patients with lower educational attainment, consequently leading to a higher risk of frailty.
+18
+A Mendelian randomization study found a causal relationship between higher educational level and lower frailty risk, and that lower educational level may indirectly increase frailty risk by elevating the propensity for smoking and the risk of overweight.
+49
+Furthermore, this study identified cognitive impairment as a significant predictor of frailty. Shared pathogenic mechanisms exist between cognitive function and frailty, such as chronic inflammation, oxidative stress, neuroendocrine dysfunction, and mitochondrial disorders.
+50
+,
+51
+Cognitive impairment may lead to gray matter atrophy and neurodegenerative changes, reducing patients’ self-management abilities and treatment adherence, thereby increasing the risk of frailty.
+15
+,
+52
+Given that cognitive impairment is a modifiable health condition, it is recommended that cognitive screening be incorporated into the annual comprehensive assessment of patients with chronic diseases, with timely referral for those with abnormal screening results, and comprehensive interventions such as memory training, multi-domain cognitive stimulation, and caregiver support be provided to delay cognitive decline and reduce the risk of frailty. Age is an important factor influencing patient frailty, which is consistent with previous research.
+53
+–
+55
+With advancing age, the physiological functions of various bodily systems progressively decline. Studies indicate that the aging process may induce a state of chronic inflammation while simultaneously increasing the risk of neurodegenerative diseases.
+11
+,
+56
+These pathological alterations promote the loss of skeletal muscle mass and strength through multiple pathways, thereby contributing to the development of frailty.
+57
+Poor vision is also a significant predictor of frailty. Visual impairment accelerates the onset of frailty through behavioral pathways. Chen et al. noted that visual impairment limits mobility, disrupts spatial perception, and makes it difficult for patients to engage in regular exercise, leading to declines in physical fitness, muscle strength, and overall health, all of which promote the development of frailty.
+58
+–
+60
+These findings suggest that visual impairment, as a modifiable predictor of frailty, holds profound value for intervention. On the one hand, routine vision screening for older adults with chronic diseases can help identify vulnerable high-risk individuals at an early stage. On the other hand, timely vision correction (e.g., cataract surgery, prescription glasses) and home environment modifications (e.g., improved lighting, elimination of fall hazards) can delay or prevent the onset and progression of frailty.
+This study has several strengths. First, it utilized two large-scale databases, CHARLS and NHANES, both of which possess good population representativeness, providing a favorable foundation for the generalizability of the findings. Second, to the best of our knowledge, this study represents the first attempt to develop a cross-cultural frailty risk prediction model for patients with chronic disorders, offering a novel perspective for understanding frailty risk patterns across different sociocultural environments. This study also has several limitations. First, the inclusion of risk factors was not comprehensive. Although multiple dimensions of predictor variables were integrated, important risk factors may have been omitted due to constraints inherent in the original database designs, which could have a certain impact on the predictive performance of the models. Second, the analysis was conducted based on two databases of a retrospective nature. The data sources themselves may be subject to selection bias and recall bias, thereby exerting a certain influence on the reliability of the results. Third, a methodological consideration of this study is the potential conceptual overlap between the predictors and the frailty index. The predictors in the model focus on sociodemographic characteristics, behavioral factors, and the like, and do not include core functional indicators of the frailty index such as physical activity; therefore, the risk of overestimating model performance is low. Nevertheless, variables such as cognitive impairment still have a certain association with the concept of frailty, which should be taken into account when interpreting model performance. Finally, this study did not conduct subgroup analyses by age, sex, disease category, or socioeconomic status. Subgroup analyses involve multiple statistical comparisons, which may increase the risk of false positives, and there is currently no unified standard for the clinical significance of AUC differences between subgroups. Therefore, the fairness and robustness of the model across the aforementioned subgroups remain to be evaluated.
+Conclusions
+Based on the CHARLS database and externally validated using the NHANES database, this study developed seven machine learning models to predict the risk of frailty in patients with chronic disorders. The prediction model based on the GBDT algorithm demonstrated superior overall performance compared to other models. SHAP analysis untangled the importance of key features, including sleep duration, education level, cognitive impairment, age, and visual impairment, in predicting the outcome. These findings suggest that targeted interventions addressing modifiable factors are required to mitigate the risk of frailty in patients. Future research should further integrate physiological or clinical indicators to enhance prediction accuracy and validate the generalizability of the models across more diverse cultural and ethnic populations.
+Supplemental material
+Supplemental material - Developing and validating an interpretable machine learning model for frailty risk prediction in patients with chronic diseases
+Supplemental material for Developing and validating an interpretable machine learning model for frailty risk prediction in patients with chronic diseases by Yangyan Fan, Lihong Hou, Jie Zheng, Qifan Yang, Bin Liu, Dai Zhang, Zhiping Yang and Daiming Fan in Digital Health.
