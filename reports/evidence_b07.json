@@ -1,0 +1,55 @@
+{
+  "batch": "b07",
+  "date": "2026-12-20",
+  "schools": {
+    "邢台医学院": {
+      "roster_sources": [
+        {"url": "https://www.xtsdsyy.com/Html/Hospitals/Doctors/Overview0.html", "type": "hospital", "content": "附属医院（邢台市中心医院）专家介绍，Overview0/1 两页 177 个医生详情链接，去重 171 人"},
+        {"url": "https://linchuang.xtmc.edu.cn/jxgz/szdw.htm", "type": "school", "content": "临床医学系「师资队伍」实为新闻列表，无姓名+职称条目"},
+        {"url": "https://jcb.xtmc.edu.cn/szdw/szgk.htm", "type": "school", "content": "基础医学部「师资概况」只有人数与荣誉描述（副高以上 51 人、硕士以上 79 人），无名单"}
+      ],
+      "gaps": [
+        {"item": "院系在编教师名录", "evidence": "临床医学系、基础医学部、护理系、中医系、药学系等 11 个系部站点均 200，但师资栏目只放概况文字或新闻，无逐人名单；renshi.xtmc.edu.cn 只有师德建设/人才招聘", "impact": "校部教师未入册，名册以附属医院临床专家为主"},
+        {"item": "第二附属医院/附属中医医院", "evidence": "官网机构页对应条目为「#」占位，无链接", "impact": "两院人员未入册"}
+      ]
+    },
+    "山西医科大学": {
+      "roster_sources": [
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/bsssds.htm", "type": "school", "content": "药学院博硕士生导师 94 条"},
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/zrjs.htm", "type": "school", "content": "药学院专任教师 81 条"},
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/syjs.htm", "type": "school", "content": "药学院实验教师 11 条"},
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/jzjs.htm", "type": "school", "content": "药学院兼职教师 4 条"},
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/glry.htm", "type": "school", "content": "药学院管理人员 7 条"},
+        {"url": "http://www.sxmu.edu.cn/yxy/szdw1/szfdy.htm", "type": "school", "content": "药学院思政辅导员 17 条"},
+        {"url": "http://www.sxmu.edu.cn/fy/dsfengca.htm", "type": "school", "content": "法医学院导师风采，博导 14 + 硕导 12，锚点可解析"}
+      ],
+      "gaps": [
+        {"item": "教师主页平台", "evidence": "https://teacher.sxmu.edu.cn/college/10415/ 302 跳转 aTrust 2.0 登录页，属校内 VPN，按访问控制不绕", "impact": "全校教师总表不可得"},
+        {"item": "研究生学院导师查询", "evidence": "http://www.sxmu.edu.cn/yjs/xwgz/dscx.htm 打开为「共0条 0/0」，需表单条件查询，无公开全量列表", "impact": "导师总表不可得"},
+        {"item": "附属医院站点", "evidence": "第一医院 sydyy.com https 证书错误、http 502；第二医院 sydey.com 无专家栏目；第三医院 sxbqeh.com.cn 首页仅 2KB 框架页；第五医院 sxsrmyy.com 返回 420", "impact": "临床专家未入册，本批以药学院与法医学院为主"},
+        {"item": "基础医学院等学院", "evidence": "www.sxmu.edu.cn/jc 等站点 200 但首页无「师资」栏目链接，栏目结构未公开", "impact": "基础/公卫/护理等学院教师未入册"}
+      ]
+    },
+    "山西中医药大学": {
+      "roster": 0,
+      "evidence": [
+        {"url": "https://www.sxtcm.edu.cn/", "status": "302 → /wengine-auth/human-verify", "content": "主站跳转人机校验页（WAF），未通过校验不返回内容；按约定不绕"},
+        {"url": "https://yjsy.sxtcm.edu.cn/ 等子域", "status": "TLS 000", "content": "研究生学院等子域无法建立连接"},
+        {"url": "山西省中医院（附属医院）sxszyy.com.cn", "status": 200, "content": "新版站点为 Vue SPA，专家介绍由接口异步加载；首页与科室页静态 HTML 无医生姓名，未拿到可用名册接口"}
+      ],
+      "conclusion": "主域被 WAF 拦截、附属医院为 SPA 未暴露名册数据，按 0 人记录并留证，不以其他院校名册顶替。"
+    },
+    "山西医药学院": {
+      "roster_sources": [
+        {"url": "https://www.sxum.edu.cn/dsfc/bsyjsds.htm", "type": "school", "content": "博士研究生导师 4 人"},
+        {"url": "https://www.sxum.edu.cn/dsfc/xsxsssds.htm", "type": "school", "content": "学术型硕士生导师 16 人"},
+        {"url": "https://www.sxum.edu.cn/dsfc/zyxsssds.htm", "type": "school", "content": "专业型硕士生导师（与学硕部分重叠，去重后入册）"},
+        {"url": "https://www.sxum.edu.cn/jsdw/jxms.htm", "type": "school", "content": "教学名师"}
+      ],
+      "gaps": [
+        {"item": "专任教师名录", "evidence": "官网只有「教师队伍—队伍简介/导师风采/教学名师」三类，队伍简介为文字概述（专任教师 995 人含附院），无逐人名单", "impact": "名册仅覆盖导师与教学名师 30 人"},
+        {"item": "PubMed 覆盖", "evidence": "2025 年由山西医科大学汾阳学院转设，旧论文多署 Shanxi Medical University Fenyang College 或中文期刊；为避免与山西医科大学混淆，未把母体校英文串并入本校检索", "impact": "校准命中率低，如实计入未找到"}
+      ]
+    }
+  }
+}

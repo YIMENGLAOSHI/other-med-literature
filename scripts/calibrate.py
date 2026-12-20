@@ -112,6 +112,23 @@ SCHOOL = {
                   "Hebei University of Traditional Chinese Medicine",
                   "Hebei College of Traditional Chinese Medicine"],
     },
+    "邢台医学院": {
+        "unit_tokens": ["Xingtai Medical College", "Xingtai Medical University",
+                        "Xingtai Central Hospital", "Xingtai People's Hospital"],
+        "broad": ["Xingtai Medical College", "Xingtai Medical University",
+                  "Xingtai Central Hospital", "Xingtai People's Hospital"],
+    },
+    "山西医科大学": {
+        "unit_tokens": ["Shanxi Medical University", "Shanxi Medical University School of Pharmacy",
+                        "Shanxi Medical University School of Pharmaceutical Science",
+                        "Shanxi Medical University School of Forensic Medicine"],
+        "broad": ["Shanxi Medical University"],
+    },
+    "山西医药学院": {
+        "unit_tokens": ["Shanxi Medical College", "Shanxi Medical University Fenyang College",
+                        "Fenyang College of Shanxi Medical University"],
+        "broad": ["Shanxi Medical College", "Shanxi Medical University Fenyang College"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -189,6 +206,9 @@ HOSPITAL_TOKENS = {
         "Hebei Academy of Traditional Chinese Medicine",
         "Hebei Academy of Chinese Medicine Sciences",
         "Fourth Affiliated Hospital of Hebei University of Chinese Medicine"],
+    # b07
+    "邢台医学院附属医院（邢台市中心医院）": ["Xingtai Central Hospital", "Xingtai People's Hospital",
+                                  "Affiliated Hospital of Xingtai Medical College"],
 }
 
 
