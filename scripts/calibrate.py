@@ -146,6 +146,21 @@ SCHOOL = {
         "broad": ["Jinzhong Health College", "Jinzhong Health Vocational College",
                   "Shanxi Medical University Jinci College"],
     },
+    "山西大同大学医学院": {
+        "unit_tokens": ["Shanxi Datong University", "Medical College of Shanxi Datong University",
+                        "School of Medicine, Shanxi Datong University"],
+        "broad": ["Shanxi Datong University"],
+    },
+    "河北北方学院": {
+        "unit_tokens": ["Hebei North University", "School of Basic Medical Sciences, Hebei North University",
+                        "First Affiliated Hospital of Hebei North University"],
+        "broad": ["Hebei North University"],
+    },
+    "承德护理职业学院": {
+        "unit_tokens": ["Chengde Nursing Vocational College", "Chengde Nursing College",
+                        "Chengde Health School"],
+        "broad": ["Chengde Nursing Vocational College", "Chengde Nursing College"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
