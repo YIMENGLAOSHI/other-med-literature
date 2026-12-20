@@ -1,0 +1,622 @@
+PID: 39542940
+TITLE: Optimization and application of renal depth measurement method in the cadmium-zinc-telluride‑based SPECT/CT renal dynami
+AUTHOR: 王莘
+UNIT: 天津医科大学医学人文学院 / 
+JOURNAL: EJNMMI physics
+DOI: 10.1186/s40658-024-00702-7
+SOURCE: xml
+
+pmc
+EJNMMI Phys
+EJNMMI Phys
+2782
+ejnmmiphy
+101658952
+EJNMMI Physics
+2197-7364
+Springer
+PMC11564595
+PMC11564595.1
+11564595
+11564595
+39542940
+10.1186/s40658-024-00702-7
+702
+1
+Original Research
+Optimization and application of renal depth measurement method in the cadmium-zinc-telluride‑based SPECT/CT renal dynamic imaging
+Zheng
+Hongyuan
+Li
+Xiangxiang
+Wang
+Shen
+Hou
+Shasha
+Shi
+Chunling
+Li
+Xue
+Jia
+Qiang
+http://orcid.org/0000-0003-1206-9243
+Zheng
+Wei
+zhengw@tmu.edu.cn
+https://ror.org/003sav965
+grid.412645.0
+0000 0004 1757 9434
+Department of Nuclear Medicine,
+Tianjin Medical University General Hospital,
+Anshan Road No. 154, Heping District, Tianjin, 300052 People’s Republic of China
+15
+11
+2024
+12
+2024
+11
+452194
+96
+12
+7
+2024
+6
+11
+2024
+15
+11
+2024
+15
+11
+2024
+16
+11
+2024
+© The Author(s) 2024
+2024
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Purpose
+This study aims to evaluate the accuracy of four kidney depth measurement methods—nuclear medicine tomography, nuclear medicine lateral scanning, ultrasound, and Tonnesen’s formula-based estimation—using CT measurements as the reference standard. Additionally, it investigates the feasibility of utilizing nuclear medicine tomography and lateral scanning for measuring kidney depth in
+99m
+Tc-DTPA renal dynamic imaging.
+Methods
+Hollow kidney phantoms mimicking the shape and volume of adult kidneys were 3D printed and filled with
+99m
+TcO
+4
+−
+solution. These phantoms were then subjected to lateral scanning and nuclear medicine tomography using CZT (cadmium-zinc-telluride) SPECT/CT to determine the optimal post-processing method. Forty patients who underwent renal dynamic imaging were recruited for the study. Renal depths were derived from ultrasound, lateral imaging, nuclear medicine tomography, formula-based estimation, and CT measurements. The renal depths obtained through these four methods were for correlation with CT-measured renal depths. Additionally, the absolute differences between renal depths obtained by each method and the CT standard were analyzed and compared across groups.
+Results
+Using kidney phantoms, nuclear medicine tomography images were processed with a Butterworth filter (cutoff frequency = 0.6), and renal outlines in lateral images was manually delineated. In the clinical validation phase, correlation coefficients indicated strong associations between renal depths measured by nuclear medicine tomography (left kidney:
+R
+= 0.885,
+P
+< 0.05; right kidney:
+R
+= 0.927,
+P
+< 0.05) and lateral scanning (left kidney:
+R
+= 0.933,
+P
+< 0.05; right kidney:
+R
+= 0.956,
+P
+< 0.05) compared to CT measurements. The difference in kidney depth between nuclear medicine tomography and CT measurements were the smallest and statistically significant (left kidney: 0.69 ± 0.51; right kidney: 0.58 ± 0.41,
+P
+< 0.05).
+Conclusion
+Using ordered subset expectation maximization (OSEM) in conjunction with a Butterworth filter (fc = 0.6) as the post-processing method, nuclear medicine tomography enables more accurate renal depth measurements without increasing the radiation dose to patients.
+Keywords
+CZT SPECT/CT
+Renal dynamic imaging
+Renal depth
+3D printing
+Phantom imaging
+Filter
+Image post-processing
+http://dx.doi.org/10.13039/501100001809
+National Natural Science Foundation of China
+81601523
+82202205
+Hou
+Shasha
+Zheng
+Wei
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+no
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© Springer Nature Switzerland AG 2024
+Background
+Glomerular filtration rate (GFR) represents the volume of filtrate produced by both kidneys per unit of time and serves as an excellent indicator of renal function. In cases of chronic kidney disease, GFR tends to decline well before clinical symptoms manifest [
+1
+,
+2
+], highlighting the critical importance of accurately calculating GFR for renal function assessment. The current gold standard for GFR measurement is the determination of inulin clearance [
+3
+]. However, due to the complexity and invasiveness of the inulin clearance process, its implementation in routine clinical practice is challenging. Serum creatinine (Scr) is commonly used as an alternative to assess renal function and estimate GFR. Nonetheless, the accuracy of estimated GFR based on serum creatinine can be compromised by several factors, including age, height, weight, race, muscle mass, and the influence of various medications on creatinine concentration [
+4
+].
+99m
+Tc-DTPA renal dynamic imaging involves intravenous injection of
+99m
+Tc-DTPA, which is taken up by the kidneys and subsequently excreted through the renal calyces and pelvis into the bladder. During this process, dynamic radiographic images of the kidneys are acquired using SPECT/CT technology. The Gates method, which calculates split renal GFR in this imaging modality, is recognized for its convenience, reproducibility, and high accuracy. It has become a routine method in clinical practice for evaluating both total kidney and individual kidney function [
+5
+–
+7
+]. During renal dynamic imaging, attenuation correction is necessary due to γ-ray absorption by soft tissues [
+8
+], Renal depth is an important parameter for attenuation correction, as a 1 cm change in renal depth can result in a 14% alteration in GFR [
+9
+]. Tonnesen’s formula is more commonly used to estimate kidney depth, but it does not account for individuals with a BMI outside the normal range and generally underestimates kidney depth in the Chinese population [
+10
+]. Furthermore, it is unable to estimate the depth of transplanted or ectopic kidneys. CT provides more accurate kidney depth measurements but increases patient radiation exposure [
+11
+]. As conventional DTPA renal examination does not require CT but only dynamic planar scanning of the kidney, some patients with inaccurate renal depth estimation, such as obese, renal ectopic, and renal transplantation patients can measure the renal depth by adding an abdominal CT scan, which not only increases the radiation dose received by the patient, but also aggravates the patient’s financial burden, so we believe that nuclear medicine tomography is more beneficial to the patients.
+CZT SPECT equipped with cadmium-zinc-telluride probe which provides higher sensitivity and achieves shorter scanning times [
+12
+]. Therefore, we chose CZT SPECT to investigate the feasibility of measuring bilateral renal depth using nuclear medicine tomography and lateral scanning during
+99m
+Tc-DTPA renal dynamic imaging. Additionally, we explore the image post-processing conditions applicable to renal depth measurements based on phantom modeling.
+Materials and methods
+Phantom preparation
+After completing computer modeling (Fig.
+1
+), the human kidney phantoms were 3D printed using transparent resin (Fig.
+2
+) by Dongguan Dahe 3D Technology Co. These phantoms are hollow and resembling the shape and size of an adult kidney, featuring a circular hole at the top for injecting
+99m
+TcO
+4
+−
+solution. The dimensions of the three pairs of phantoms (length × width × thickness) are as follows: 10 cm × 5 cm × 3 cm, 11 cm × 5 cm × 4 cm, and 12 cm × 6 cm × 4 cm. The measured net water content for these phantoms is 120 ml, 180 ml, and 240 ml, respectively. Each phantom received
+99m
+TcO
+4
+−
+solution (Atomic Technology Corporation, China) at concentrations of 0.37 MBq/ml, 0.74 MBq/ml, and 1.01 MBq/ml, supplemented with a background activity of 0.10 MBq/ml. The target-to-body ratios of the three models were 4:1, 7:1, and 10:1(formulation based on clinical patients’ imaging)respectively, to simulate renal imaging conditions. The kidney phantoms were positioned within a Jaszczak phantom (Deluxe ECT Phantom, Model ECT/DLX/P, Data Spectrum Corporation, USA), and lateral scanning and nuclear medicine tomography were performed. Correction for the decay of
+99m
+TcO
+4
+−
+solution over time was applied.
+Fig. 1
+3D printed kidney model diagram
+Fig. 2
+3D printed kidney phantoms
+Phantom image acquisition
+Lateral scans and nuclear medicine tomography of the renal phantom were performed on the Discovery NM/CT 670 CZT (GE Healthcare, USA), which is equipped with a wide energy high resolution collimator. The phantom was positioned horizontally within the detector’s field of view. Lateral scanning was conducted with the probes in H-mode. The probes were placed as close to the phantom surface as possible to optimal signal detection. Acquisition ceased upon reaching 300k counts. For nuclear medicine tomography, the acquisition matrix was 128 × 128 pixels, with the detector rotating 6° per frame. Each frame had a duration of 20 s, as a total of 60 frames were collected. The acquisition energy was centered on the photoelectric peak of
+99m
+Tc, with a window width of 140 keV ± 10%.
+Image post-processing
+The kidney region of interest (ROI) was manually outlined on lateral images using the Xeleris 4.0 workstation (GE Healthcare, USA). This was done to confirm the central point of the ROI. Automatic delineation of the kidneys was then performed using threshold levels set at 30%, 40%, and 50% of the maximum uptake values in the target area. This ensured precise identification of kidney boundaries based on varying degrees of radiotracer uptake. Nuclear medicine tomography images were reconstructed using the ordered subset expectation maximization (OSEM) algorithm. The reconstruction was performed with 4 iterations and an order of 10, following manufacturer’s recommendations to achieve optimal image quality and accuracy. Both Butterworth and Gaussian filters were used to enhance the images. The Butterworth filter is known for its ability to suppress high-frequency noise while preserving the structure of the image. Various cutoff frequency (fc) were tested: 0.3, 0.4, 0.5, 0.6, and 0.7. The Gaussian filter helps in smoothing the image and reducing noise while maintaining the overall shape and details of the kidney region. For the Gaussian filter, different full-width at half-maximum (FWHM) values were applied: 2.5, 3.0, 3.5, 4.0, and 4.5. All images were not corrected for CT attenuation. After processing the tomographic images using optimal parameters with two different filters, the image quality was visually assessed in a blinded manner by two experienced nuclear medicine physicians and one nuclear medicine technologist. They focused on three main criteria: the visibility of the kidneys, the uniformity of the background, and the clarity of diagnosis, using a 1–5 scale (1, very poor; 2, poor; 3, fair; 4, good; 5, excellent) The visual scores for each criterion were determined by averaging the ratings from all three observers, ensuring a more objective evaluation.
+Clinical image validation
+Forty patients who underwent renal dynamic imaging at the Department of Nuclear Medicine, Tianjin Medical University General Hospital, were included (Table
+1
+). After completing the renal dynamic scans, both renal lateral scans and nuclear medicine tomography scans were performed. Renal depth was measured using ultrasound. Standardized renal depth values were determined based on abdominal CT images taken within the previous three months. General clinical data collected included age, sex, height, weight, and creatinine levels. The studies involving human participants were reviewed and approved by Ethics Committee of the Tianjin Medical University General Hospital (clinical trial number: IRB2024-YX-286-01). Patients all signed an informed consent form.
+Table 1
+General clinical data of the patient
+Variant
+Date
+Gender (Male/Female)
+(14/26)
+Age (
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\bar{\text{x}}}$$\end{document}
+± s, years)
+40.88 ± 11.80
+Height (
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\bar{\text{x}}}$$\end{document}
+± s, cm)
+1.67 ± 0.07
+Weight (
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\bar{\text{x}}}$$\end{document}
+± s, kg)
+74.40 ± 15.47
+Creatinine (
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$${\bar{\text{x}}}$$\end{document}
+± s, µmol/L)
+67.11 ± 17.39
+Renal depth measurement method
+CT measurement
+The renal depth was measured using CT by selecting a transverse section that included the kidney and the spleen. The vertical distance from both the anterior and posterior edges of the kidney to the back of the body was measured. The average of these distances was then calculated to determine the renal depth. (Fig.
+3
+a). CT images were performed on the GE Revolution EVO (manufactured by GE Healthcare and provided by the Department of Radiology, General Hospital of Tianjin Medical University, Tianjin, China). The CT scanning parameters were: tube voltage of 120 keV, tube current of 400 mA, layer thickness of 5 mm, pitch of 1.375:1, and matrix of 512 × 512. The quality control of the CT equipment was normal.
+Fig. 3
+Renal depth measurement methods:
+a
+CT measurement;
+b
+lateral scan;
+c
+ultrasound measurement;
+d
+nuclear medicine tomography(Butterworth filter, fc = 0.6)
+Lateral scanning
+After acquiring the image, the ROI of the kidney is outlined. Post-processing software is then used to confirm the center point of the ROI. A vertical line is drawn from this center point to the dorsal body surface, and the length of the line segment represents the depth of the kidney. (Fig.
+3
+b)
+Ultrasound measurement
+The patient was placed in the prone position, and the ultrasound probe was used to detect the distance from the renal hilus to the posterior body surface, which was recorded as the renal depth (Fig.
+3
+c). Ultrasound images were acquired on the mindray Resona 7EXP, equipped with a SC6-1U linear array transducer for abdominal scanning and operations were all performed by the same operator.
+Nuclear medicine tomography
+In nuclear medicine tomography, the process for measuring renal depth is the same as CT measurement (Fig.
+3
+d).
+Tonnesen’s formula estimation
+Tonnesen’s formula estimation involves substituting the patient’s height (H) and weight (W) into the following formula:
+Right kidney depth = 13.3 × W/H + 0.7.
+Left kidney depth = 13.2 × W/H + 0.7.
+Statistical analysis
+SPSS 25.0 software was used for statistical analysis, and the mean ± standard deviation (‾
+x ± s
+) of the measurements conforming to normal distribution were expressed, and the paired t-test was used for comparison between groups. Pearson’s correlation analysis was performed between the renal depths measured by the four measurement methods and the renal depths measured by CT, and
+P
+< 0.05 was taken as statistically significant difference.
+Results
+Lateral scanning
+In the post-processing of lateral scanning (Fig.
+4
+; Table
+2
+), the difference between manually outlined and actual kidney depths was smaller compared to automatic outlining based on the maximum uptake values in different target zones (30%, 40%, and 50%) (left kidney: 1.77 ± 0.16 vs. 2.15 ± 0.12, 1.77 ± 0.16 vs. 2.07 ± 0.07, the 1.77 ± 0.16 vs. 2.22 ± 0.22; right kidney: 1.93 ± 0.26 vs. 2.48 ± 0.19, 1.93 ± 0.26 vs. 2.58 ± 0.26, 1.93 ± 0.26 vs. 2.53 ± 0.12; all
+P
+< 0.05). It is noteworthy that the difference between the measured and actual depth was greater in the right kidney than in the left kidney for both automatic and manual outlining methods.
+Fig. 4
+Difference between renal depth derived from lateral scan and actual renal depth
+Table 2
+Difference between renal depths and standard renal depths obtained by different outlining methods
+Outlining methods
+Depth difference (cm)
+Left kidney
+Right kidney
+Automatic outlining (30%)
+2.15 ± 0.12
+a
+2.48 ± 0.19
+a
+Automatic outlining (40%)
+2.07 ± 0.07
+a
+2.58 ± 0.26
+a
+Automatic outlining (50%)
+2.22 ± 0.22
+a
+2.53 ± 0.12
+a
+Manual outlining
+1.77 ± 0.16
+1.93 ± 0.26
+a
+:
+P
+< 0.05, compared to manual outlining
+Nuclear medicine tomography
+OSEM reconstruction was used in the post-processing of tomographic images using 4 iteration and an order value of 10. A Butterworth filter was selected to smooth the tomographic images, and the difference between the measured kidney depths and the standard kidney depths was evaluated at various cutoff frequency(fc = 0.3, 0.4, 0.5, 0.6, 0.7). Ring artifacts were observed around the kidneys at lower cutoff frequencies, disappearing as the frequency increased, enhancing image contrast but also increasing noise. When fc = 0.7, the noise became excessively noticeable. Optimal results were achieved at fc = 0.6, showing clear kidney and background contours (Fig.
+5
+) with minimal deviation from the standard kidney depth (Fig.
+6
+; Table
+3
+).
+Fig. 5
+Nuclear medicine tomograms of phantoms processed with different filter parameters (High window: 1000; Low Window: 20). fc: cutoff frequency; FWHM: full width at half maximum.
+a
+Ordered subset expectation maximization + Butterworth filter;
+b
+Ordered subset expectation maximization + Gaussian filter
+Fig. 6
+Difference between the depth of the kidney measured by nuclear medicine tomography and the actual depth of the kidney.
+a
+Smoothing with Butterworth filter;
+b
+Smoothing with Gaussian filter
+Table 3
+Difference between renal depths and standard renal depths obtained by different filters
+Filter
+Depth difference (cm)
+Left kidney
+Right kidney
+BW(fc = 0.3)
+0.60 ± 0.42
+0.91 ± 0.42
+BW(fc = 0.4)
+0.53 ± 0.38
+0.26 ± 0.25
+BW(fc = 0.5)
+0.37 ± 0.35
+0.17 ± 0.18
+BW(fc = 0.6)
+0.43 ± 0.34
+0.14 ± 0.14
+BW(fc = 0.7)
+0.47 ± 0.18
+0.23 ± 0.11
+GS(FWHM = 2.5)
+0.41 ± 0.13
+0.25 ± 0.11
+GS(FWHM = 3.0)
+0.30 ± 0.15
+0.11 ± 0.08
+GS(FWHM = 3.5)
+0.81 ± 0.16
+0.26 ± 0.26
+GS(FWHM = 4.0)
+0.69 ± 0.06
+0.36 ± 0.30
+GS(FWHM = 4.5)
+0.86 ± 0.09
+0.40 ± 0.10
+Adjusting the FHWM in the Gaussian filter affects the image processing. As FWHM increases, the image gradually becomes smoother, resulting in decreased contrast. (Fig.
+5
+). The minimal deviation from the standard kidney depth was observed at FWHM = 3.0 (Fig.
+6
+; Table
+3
+).
+The visual scoring by nuclear medicine physicians and technicians indicates that the image quality after Butterworth filter processing is superior to that achieved with Gaussian filter (Table
+4
+). The Gaussian filter results in excessively smooth images with reduced contrast compared to the Butterworth filter, resulting in unclear visibility of kidney and background edges(Fig.
+5
+). Therefore, the recommended filter parameter is Butterworth filter(fc = 0.6).
+Table 4
+Nuclear medicine physicians and technician scores
+Filter
+Nuclear medicine physicians and technician scores
+Physician 1
+Physician 2
+Technician
+Total score
+BW(fc = 0.3)
+2
+2
+2
+6
+BW(fc = 0.4)
+3
+2
+2
+7
+BW(fc = 0.5)
+3
+3
+2
+8
+BW(fc = 0.6)
+4
+4
+3
+11
+BW(fc = 0.7)
+3
+3
+2
+8
+GS(FWHM = 2.5)
+3
+2
+3
+8
+GS(FWHM = 3.0)
+3
+3
+3
+9
+GS(FWHM = 3.5)
+4
+3
+3
+10
+GS(FWHM = 4.0)
+4
+3
+3
+10
+GS(FWHM = 4.5)
+3
+2
+2
+7
+Clinical image analysis
+Based on the imaging results from the phantoms, manual delineation was performed on the lateral images of the patient’s kidneys, followed by OSEM reconstruction combined with Butterworth filtering (fc = 0.6) applied to the tomographic images.
+Pearson’s correlation analysis was separately conducted to compare renal depths obtained from ultrasound, Tonnesen’s formula, lateral scanning, and nuclear medicine tomography, with CT-measured renal depths. Significant correlations were found between all four methods and CT-measured depths. Notably, high correlation coefficients were found for lateral scanning (left kidney:
+R
+= 0.921,
+P
+< 0.05; right kidney:
+R
+= 0.957,
+P
+< 0.05) and nuclear medicine tomography (left kidney:
+R
+= 0.910,
+P
+< 0.05; right kidney:
+R
+= 0.931,
+P
+< 0.05) with CT-measured depths (Fig.
+7
+). Absolute differences between each method and CT measured depths were analyzed. Nuclear medicine tomography showed the smallest absolute differences compared to the other methods (left kidney: 0.65 ± 0.50, right kidney: 0.55 ± 0.39) (Fig.
+8
+; Table
+5
+).
+Table 5
+Absolute value of the difference in renal depth between the four measurements and the CT measurement
+Measurement methods
+Depth difference (cm)
+Left kidney
+Right kidney
+Ultrasound
+0.89 ± 0.68
+a
+0.85 ± 0.70
+a
+Tonnesen's formula
+1.25 ± 0.99
+a
+1.32 ± 1.02
+a
+Lateral scan
+1.02 ± 0.60
+a
+0.85 ± 0.44
+a
+NM tomography
+0.65 ± 0.50
+0.55 ± 0.39
+a
+:
+P
+< 0.05, compared to NM tomography
+Fig. 7
+Pearson’s correlation analysis of renal depths obtained by four measurement methods with CT-measured renal depths (cm).
+a
+Left kidney ultrasound vs. CT.
+b
+Left kidney Tonnesen’s formula vs. CT.
+c
+Left kidney lateral scan vs. CT.
+d
+Left kidney NM tomography vs. CT.
+e
+Right kidney ultrasound vs. CT.
+f
+Right kidney Tonnesen’s formula vs. CT.
+g
+Right kidney lateral scan vs. CT.
+h
+Right kidney NM tomography vs. CT
+Fig. 8
+Absolute value of the difference in renal depth between the four measurements and CT measurement
+Discussion
+Renal dynamic imaging is a non-invasive nuclear medicine technique used to evaluate renal function and hemodynamics by injecting radiotracer agents. It assists clinicians in diagnosing and monitoring renal diseases, including measuring GFR, diagnosing renal obstruction, glomerulonephritis, renal cysts, and assessing renal transplant function. The Gates method incorporates the clearance rate and metabolic distribution of
+99m
+Tc-DTPA to accurately measure GFR [
+7
+], with renal depth being an essential parameter corrected for attenuation during GFR calculation using the Gates method. At present, the measurement of kidney depth in clinical work is mostly estimated by Tonnesen’s formula, which is derived from the seated ultrasound measurements of 55 adult patients, and the formula only incorporates the height and weight of the patients, without taking into account the influence of age and gender on the depth of the kidneys.
+In this study, we investigated the feasibility of measuring kidney depth using lateral scanning and nuclear medicine tomography. Manual outlining used for lateral scanning post-processing, while OSEM + BW (fc = 0.6) for nuclear medicine tomography in phantoms. In clinical patient validation, nuclear medicine tomography demonstrated superior accuracy in measuring kidney depth compared to lateral scanning, ultrasound measurements, and formula estimation, consistent with our phantom scanning results (Fig.
+8
+).
+A study has pointed that Tonnesen’s formula significantly underestimates the actual depth of the kidneys [
+13
+], which is consistent with the results of our study. Sugawara et al. [
+14
+] explored the feasibility of measuring renal depth via lateral scanning, and showed that the depth of both kidneys measured laterally was comparable to that measured by CT. However, in this study, the patients were in prone position during the acquisition of lateral images, which is inconsistent with the standard supine position typically used for renal dynamic imaging [
+15
+]. CT is the most visual and accurate way to measure kidney depth. However, the additional dose of radiation often becomes a psychological burden for patients [
+16
+]. Wei et al. [
+17
+] developed an anterior probe rotation method for kidney depth measurement, involving scanning renal images from multiple angles to determine the kidney center. Despite its effectiveness, this method is limited in its ability to measure renal depth in patients with ectopic or transplanted kidneys. Hence, there is a need for novel methods capable of accurately measuring kidney depth across diverse patient conditions.
+CZT SPECT/CT utilizes semiconductor material (cadmium-zinc-telluride) as detectors, which directly convert incident γ-rays into electronic signals, offering high spatial resolution [
+18
+], which means it can acquire tomographic images with enhanced detail in a shorter time. This enables the provision of renal function and metabolic information in renal dynamic imaging. In phantom imaging, the accuracy of kidney depth measured by manual outlining on lateral images was better than automatic outlining, which may be due to the inaccuracy of automatic outlining according to the maximum uptake value of the target area caused by the overlapping of the contralateral kidney images, resulting in the offset of the kidney center, which affects the measurement of kidney depth. It is noteworthy that across all three phantoms, the difference between the measured and actual kidney depths of the right kidney is higher than that of the left kidney. This difference may be explained by the intentional design of the kidney phantoms, where the right kidney was set slightly deeper than the left kidney, during the measurement of right kidney depth, interference from contrast imaging of the contralateral kidney resulted in larger errors. However, this phenomenon was not observed consistently in clinical patients, as not all patients exhibited a deeper right kidney compared to the left.
+Nuclear medicine tomography imaging typically involves applying filters for edge enhancement, noise reduction, and resolution enhancement [
+19
+,
+20
+]. Depending on specific clinical requirements, appropriate filters and parameters should be selected to balance image contrast and signal-to-noise ratios effectively. The Butterworth filter is a low-pass filter, which is capable of retaining the low-frequency signals of the noise and suppressing the high-frequency signals of the noise. Lower cutoff frequency reduce noise but may overly smooth the image, thereby diminishing contrast [
+21
+]. Conversely, higher cutoff frequency can enhance detectability and sharpen the edges of regions of interest, but at the cost of reduced signal-to-noise ratio [
+22
+]. In this study, at lower cutoff frequency, the overall image appears smoother, but with less distinct edge definition and the presence of circular artifacts around the kidneys. As the cutoff frequency increases, image contrast improves and edges become sharper; however, excessively high cutoff frequencies lead to increased noise levels. Therefore, combined with Table
+3
+, when the cutoff frequency is set to 0.6, the edges of the kidneys and background are clearer, enabling more accurate measurement of renal depth.
+The Gaussian filter, a linear smoothing filter, is widely utilized in quantitative studies of various nuclides due to its effective strong ability to remove artifacts and suppress noise [
+23
+–
+25
+]. This filter suppresses noise by averaging neighboring pixels by weighting the value of the pixel itself and other pixel values within the neighborhood, but it has the inherent defect of blurring edges [
+26
+,
+27
+]. Figure
+5
+illustrates that the tomographic image of the kidney phantom smoothed with the Gaussian filter appears notably smoother compared to the image processed with the Butterworth filter, resulting in blurred edges of the kidney hot zone and background. Although there were no statistically significant quantitative differences in measured kidney depth between the two filters, this may be attributed to the regular shape of the kidney phantom used in the study. However, in clinical practice, where kidneys often exhibit irregular shapes, the excessively smooth output of the Gaussian filter may obscure kidney boundaries, potentially compromising the accuracy of depth measurements [
+28
+,
+29
+]. Therefore, based on the scoring by nuclear medicine physicians and technicians, we recommend using the Butterworth filter with a cutoff frequency of 0.6 for image smoothing. This filter strikes a balance by enhancing edge clarity and maintaining sufficient image contrast, critical for precise kidney depth measurement in varied clinical scenarios.
+According to the post-processing conditions derived from the kidney phantom, the depths of kidneys measured using lateral scanning, nuclear medicine tomography, ultrasound, and formula estimation were compared with the standard renal depths obtained from CT scans. Among these methods, measurements from lateral scans and nuclear medicine tomography showed good correlation with CT measurements. Specifically, the measurements from nuclear medicine tomography were closer to those from CT scans, consistent with the results obtained from the phantom scans. Lateral scans of patients frequently overestimate renal depth, likely due to the post renal dynamic imaging. At this stage,
+99m
+Tc-DTPA primarily accumulates in the renal pelvis and calyces, with less distribution in the renal cortex [
+30
+], resulting in higher measured depths compared to actual values. When measuring renal depth with ultrasound, patients are positioned prone, which differs from the position during renal dynamic imaging. Accuracy can be affected by the operator technique, potentially causing measurement errors. Nuclear medicine tomography enables cross-sectional visualization of kidneys without increasing patient radiation exposure, accurately measuring kidney depth, and proving suitable for assessing ectopic and transplanted kidneys.
+The limitation of this study is that nuclear medicine imaging relies on renal uptake of imaging agents, making it impossible to measure kidney depth in patients with complete renal function loss who cannot uptake these agents; Additionally, we did not compare the differences in GFR derived from four different renal depth measurements, and there was a lack of external validation.
+In conclusion, when using OSEM reconstruction combined with Butterworth filtering (fc = 0.6) as the post-processing method, the nuclear medicine tomographic images achieved more accurate renal depth measurements without increasing patient radiation exposure.
