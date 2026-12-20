@@ -128,7 +128,14 @@ def fetch_one(p, pmcid, d):
             if st_cool.get("until", 0) > time.time():
                 break
         time.sleep(3 if attempt == 0 else (6 if attempt == 1 else 12))
-    # 通道 2/3：Unpaywall → OpenAlex（机构仓库、Zenodo、Figshare 等）
+    # 通道 2：NCBI PMC efetch（与 EBI 同一全文库，但走 eutils 主机，EBI 限流时可继续取）
+    if pmcid:
+        got, st, why = fetch_ncbi_pmc(pmcid, pid, d)
+        if got:
+            kind, fp, data, href = got
+            return {"pid": pid, "path": os.path.relpath(fp, ROOT), "content_type": kind,
+                    "bytes": len(data), "status": "ok", "src": href, "channel": "ncbi_pmc"}
+    # 通道 3/4：Unpaywall → OpenAlex（机构仓库、Zenodo、Figshare 等）
     for fn, ch in ((unpaywall, "unpaywall"), (openalex, "openalex")):
         got = fn((p.get("doi") or "").strip(), pid, d, s)
         if got and got[1]:
@@ -211,6 +218,30 @@ def openalex(doi, pid, d, s):
         return (u, try_url(u, pid, d, s)) if u else None
     except Exception:
         return None
+
+
+def fetch_ncbi_pmc(pmcid, pid, d):
+    """NCBI PMC 全文（eutils efetch db=pmc）：返回 (kind, path, bytes, url) 或 (None, status, reason)。
+
+    与 EBI fullTextXML 同源，但走 eutils 主机；只在返回里含 <body 时认全文，
+    后续仍走 verify() 的 DOI/标题回验，防止拿到勘误或他人文章。
+    """
+    s = sess()
+    u = f"{EUTILS}/efetch.fcgi?db=pmc&id={pmcid}&retmode=xml"
+    try:
+        r = s.get(f"{EUTILS}/efetch.fcgi", params={"db": "pmc", "id": pmcid, "retmode": "xml"},
+                  timeout=30)
+    except Exception as e:
+        return None, "throttled", type(e).__name__
+    if r.status_code == 403:
+        return None, "http_403", u
+    if r.status_code != 200:
+        return None, "throttled", f"http {r.status_code}"
+    if b"<body" not in r.content:
+        return None, "no_body", u
+    fp = os.path.join(d, pid + ".xml")
+    open(fp, "wb").write(r.content)
+    return ("xml", fp, r.content, u), "ok", ""
 
 
 def fetch_pmc_oa(pmcid, pid, d):
@@ -426,7 +457,7 @@ def main():
     t_pm = time.time() - t0
     print(f"pmcid 批量完成：{len(mp)}/{len(papers)} 有 PMC 记录，耗时 {t_pm:.1f}s", flush=True)
     res = []
-    with ThreadPoolExecutor(max_workers=3) as ex:
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("OA_WORKERS", 3))) as ex:
         futs = {ex.submit(fetch_one, p, mp.get(str(p["pid"]), ""), d): p for p in papers}
         for fu, p in futs.items():
             try:
