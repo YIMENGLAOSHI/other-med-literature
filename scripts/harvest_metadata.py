@@ -49,7 +49,7 @@ def epmc_oa(s, pmid):
 def main():
     key = sys.argv[1]
     inst = {"北医": "北京大学医学部", "中山医": "中山大学中山医学院",
-            "河北医科": "河北医科大学"}[key]
+            "河北医科": "河北医科大学", "同济": "同济大学", "同济大学": "同济大学"}[key]
     cal = load(f"metadata/calibration_v2_{key}.jsonl")
     ok = {r["name"]: r for r in cal if r.get("usable")}
     rows = []
