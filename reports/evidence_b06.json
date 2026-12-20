@@ -1,0 +1,42 @@
+{
+  "batch": "b06",
+  "date": "2026-12-20",
+  "schools": {
+    "承德医学院": {
+      "roster_sources": [
+        {"url": "https://yjs.cdmc.edu.cn/col/col148/index.html", "type": "gradschool", "content": "导师队伍栏目 3 篇导师简介（基础医学/生物学/护理）PDF，解析 63 人"},
+        {"url": "https://www.cyfy.cn/expert_introduction.html", "type": "hospital", "content": "附属医院专家介绍 37 个科室、158 个医生详情链接，去重后 150 人"}
+      ],
+      "gaps": [
+        {"item": "基础医学院/药学院等院系师资页", "evidence": "jcyxy.cdmc.edu.cn / yxy.cdmc.edu.cn / lcyxy.cdmc.edu.cn 返回 502（http）与 TLS EOF（https），jwc.cdmc.edu.cn 与 rsc.cdmc.edu.cn 可访问，说明是部分子站故障而非全域拦截", "impact": "院系在编教师只覆盖研究生院 3 份导师简介 PDF，非导师教师未入册"},
+        {"item": "研究生导师总库", "evidence": "研究生院仅 3 个学科发布导师简介（基础医学、生物学、护理），临床医学导师名单未公开发布", "impact": "临床导师可能被附属医院专家页部分覆盖，数量上无法对齐"}
+      ]
+    },
+    "河北中医药大学": {
+      "roster_sources": [
+        {"url": "https://www.hbszyy.cn/", "type": "hospital", "content": "第一附属医院（河北省中医院）首页专家库，按「姓名：X 科室：Y」抽取 214 人"},
+        {"url": "http://www.hbsdqrmyy.cn/zjjj.asp", "type": "hospital", "content": "第二附属医院（河北省第七人民医院）专家团队 267 人"},
+        {"url": "https://www.hbszyysy.cn/myfc/jhyq.htm", "type": "hospital", "content": "第四附属医院（河北省中医药科学院）名医风采"},
+        {"url": "https://yxy.hebcm.edu.cn/col/1404522873752/index.html", "type": "school", "content": "药学院硕导 70 人 + 博导 24 人"},
+        {"url": "https://ztxy.hebcm.edu.cn/col/1421203549078/index.html", "type": "school", "content": "针推学院硕导 9 人 + 博导 3 人"},
+        {"url": "https://hlxy.hebcm.edu.cn/col/1634203223021/index.html", "type": "school", "content": "护理学院教师风采 20 人"}
+      ],
+      "gaps": [
+        {"item": "研究生导师库（yjsxt）", "evidence": "https://yjsxt.hebcm.edu.cn/sshx/dsfc/list 前端可开，但 list_yx / getyxzy 接口返回 500「用户 'Hbzy_2204' 登录失败」，为校方数据库账号故障", "impact": "全校导师总表不可得，只能用学院分站与医院专家库拼"},
+        {"item": "中医学院、中西医结合学院师资", "evidence": "jcyxy.hebcm.edu.cn 与 jhxy.hebcm.edu.cn 均 200，但栏目只有学院概况/教学/科研/学生工作，无师资队伍列；研究生学院「导师风采」正文为空页", "impact": "两个学院在编教师未入册"},
+        {"item": "hebtcm.edu.cn 主域", "evidence": "https://www.hebtcm.edu.cn TLS 握手 EOF，http 返回 502；改用可访问的 hebcm.edu.cn 与新域 yjsxt 后继续", "impact": "主域不可用，已走备用域，未绕 WAF"}
+      ]
+    },
+    "河北医科大学": {
+      "note": "b03 已完成，名册 622 条、校准 50 例（usable 24）、论文 195 篇、OA 108 篇、全文 108/108 缺口 0，本批直接沿用既有 roster/metadata/oa_manifest，不重跑。"
+    },
+    "河北医科大学临床学院": {
+      "roster": 0,
+      "evidence": [
+        {"url": "https://lcxy.hebmu.edu.cn/", "status": 200, "content": "独立学院官网栏目：学院概况（简介/领导/教学设施/校园风光）、教育教学（教务公告）、招生信息、学生工作、红色导航、共青团、办公电话；无「师资队伍/教师名录/导师」栏目"},
+        {"url": "https://lcyxy.hebmu.edu.cn/", "status": "TLS EOF / http 502", "content": "旧子域不可用，按站点故障记录，不重试强绕"}
+      ],
+      "conclusion": "官网公开面不发布教师名录；独立学院师资由母体校河北医科大学承担，按约定不以母体校名册冒充，本批记 0 人并留证。"
+    }
+  }
+}
