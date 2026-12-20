@@ -71,6 +71,23 @@ def _first_token(seg):
     return best_tok
 
 
+def _rating_segment(s):
+    """截取评级关键词之后的片段，并把关键词本身剥掉。
+
+    只做 s[idx:] 不够：「可信度」三字里含「可信」，片段起点若正好是「可信度评级：中偏低」，
+    按位置取词会先命中「可信」而把每篇判成「高」。这里按关键词长度前移，剩下的才是评级值。
+    """
+    s = s.replace("*", "")
+    idx = max(s.rfind("评级"), s.rfind("可信度"))
+    if idx < 0:
+        return ""
+    rest = s[idx:]
+    for k in ("可信度评级", "可信度", "评级"):
+        if rest.startswith(k):
+            return rest[len(k):]
+    return rest
+
+
 def parse_rating(text):
     """从 verdict 中抽评级。返回 (原始词, 归一档位)。
 
@@ -90,16 +107,17 @@ def parse_rating(text):
     for i, line in enumerate(lines):
         if not RATING_LINE.match(line):
             continue
-        s = line.replace("*", "")
-        idx = max(s.rfind("评级"), s.rfind("可信度"))
-        if idx >= 0:
-            tok = _first_token(s[idx:])
+        seg = _rating_segment(line)
+        if seg:
+            tok = _first_token(seg)
             if tok:
                 return tok, RATING_NORM[tok]
         for nxt in lines[i + 1:i + 3]:
             if not nxt.strip():
                 continue
-            tok = _first_token(nxt.replace("*", ""))
+            # 评级值单独成行时也要先剥掉「可信度评级：」这类前缀，否则「可信」会被判成「高」
+            seg = _rating_segment(nxt) or nxt.replace("*", "")
+            tok = _first_token(seg)
             if tok:
                 return tok, RATING_NORM[tok]
             break
