@@ -1,0 +1,955 @@
+PID: 42135472
+TITLE: A foundational model encodes deep phenotyping data and enables diverse downstream applications.
+AUTHOR: 万沛星
+UNIT: 北京大学基础医学院 / 医学生物信息学系
+JOURNAL: NPJ digital medicine
+DOI: 10.1038/s41746-026-02736-w
+SOURCE: xml
+
+3605
+npjdigitmed
+NPJ Digital Medicine
+NPJ Digit Med
+Nature Publishing Group
+PMC13408667
+13408667
+13408667
+42135472
+10.1038/s41746-026-02736-w
+A foundational model encodes deep phenotyping data and enables diverse downstream applications
+Hong
+Qiyang
+1
+#
+Wang
+Cong
+1
+#
+Wu
+Wenqian
+1
+Li
+Yuyan
+1
+Sun
+Xinti
+1
+Huang
+Zigeng
+1
+Wang
+Jixin
+1
+2
+Zhang
+Mengyan
+1
+Wan
+Peixing
+3
+Ni
+Xiaolin
+1
+Yi
+Erkang
+4
+Pang
+Junling
+1
+✉
+Long
+Erping
+1
+✉
+1
+State Key Laboratory of Respiratory Health and Multimorbidity, Institute of Basic Medical Sciences & School of Basic Medicine, Chinese Academy of Medical Sciences & Peking Union Medical College, Beijing, China
+2
+School of Medicine, Tsinghua University, Beijing, China
+3
+School of Basic Medical Sciences, Peking University, Beijing, China
+4
+Guangzhou National Laboratory, Guangzhou International BioIsland, Guangdong, China
+✉
+Corresponding author.
+#
+Contributed equally.
+14
+5
+2026
+9
+576
+576
+29
+7
+2026
+© The Author(s) 2026
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Abstract
+Deep phenotyping data are essential for understanding disease mechanisms and individual health trajectories. However, its unprecedented scale and complexity pose significant analytical challenges that conventional approaches struggle to address. Here, we introduce ukbFound, a foundation model that encoded thousands of individual-level traits into language-like sequences. By incorporating domain-specific tokenization, position-free embedding, and interpretable reasoning, ukbFound effectively captures latent disease-trait relationships from 502,118 UK Biobank individuals. We demonstrate its versatility in three downstream applications. In disease stratification, ukbFound identifies distinct patient subgroups in 289 diseases, with 53/289 (18.3%) showing FDR-significant prognostic differences. Notably, ukbFound reveals two subgroups in chronic obstructive pulmonary disease distinguished by unique basophil count distributions, suggesting a novel indicator for lung function decline. In multimorbidity network analysis, ukbFound uncovers previously unreported associations (e.g., low platelet disorder and gout) and disease communities with shared etiological mechanisms. In disease prediction, ukbFound identified high-risk individuals based solely on lifestyle and dietary data, outperforming ten benchmark models by ΔAUC gains of +0.03 to +0.16. Notably, the highest-risk group showed 17.5-fold greater odds of developing gout up to 8 years in advance. Collectively, ukbFound provides a scalable and interpretable framework for modeling deep phenotyping data and advancing precision medicine.
+Subject terms:
+Biomarkers, Computational biology and bioinformatics, Diseases, Medical research
+status
+released
+display-pdf
+yes
+is-olf
+no
+is-manuscript
+no
+is-preprint
+no
+is-journal-matter
+no
+is-scanned
+no
+is-retracted
+no
+Received 2025 Aug 15; Accepted 2026 Apr 30; Collection date 2026.
+Introduction
+The characterization of phenotypic traits has long served as the cornerstone for understanding disease mechanisms and individual health trajectories. Deep phenotyping refers to the comprehensive characterization of individuals by integrating multidimensional data, capturing static baseline measurements that reflect complex physiological and behavioral traits
+1
+,
+2
+. Unlike traditional phenotyping, which relies on episodic clinical data from electronic health records (EHRs), deep phenotyping generates high-resolution, systematically acquired data, including detailed biomarker profiling, extensive lifestyle information, and environmental exposures
+3
+–
+5
+. This approach captures the continuum of individual variation and enables the detection of novel biomarkers and environmental risk factors for subtle disease mechanisms
+6
+–
+9
+. Globally, several deep phenotyping databases have emerged, such as the UK Biobank (UKB), the All of Us Research Program
+10
+, the China Kadoorie Biobank
+11
+, and Biobank Japan
+12
+, offering extensive biomedical resources. However, the unprecedented scale and complexity of deep phenotyping data pose analytical challenges that often hard to address by conventional approaches
+13
+,
+14
+.
+Recent advances in large language models have shown remarkable capabilities in extracting meaningful insights from diverse datasets
+15
+–
+17
+. Frameworks such as generative models (e.g., GPT, PaLM), encoder-decoder models (e.g., T5, BART), and encoder-only models (e.g., BERT), excel at capturing contextual relationships, hierarchical patterns, and latent knowledge representations
+18
+,
+19
+. However, applying these frameworks to deep phenotyping data presents unique challenges. The first challenge is tokenization complexity in transforming diverse data, including structured medical records, lifestyle factors, and biomarker profiles, into a unified format while preserving semantic relationships
+20
+. The second challenge is addressing positional inconsistencies during pretraining, as multi-choice/select responses and irregular trait ordering make it difficult to capture meaningful patterns
+21
+,
+22
+.
+In this study, we introduce ukbFound, a foundational language model with hierarchical tokenization, position-free embedding, and interpretable reasoning. Leveraging deep phenotyping data of ~500,000 individuals, ukbFound captures latent relationships across the phenotypic spectrum, encompassing both diagnosed diseases and other complex traits. As a scalable model, we applied ukbFound into three downstream tasks: 1) stratifying patients into disease subgroups, 2) inter-disease analysis to uncover multimorbidities and shared risk factors, and 3) disease prediction using behavioral and lifestyle information.
+Results
+Overview of the foundation model in encoding deep phenotyping data
+We propose a transformer-based language model, ukbFound, to encode the deep phenotyping data and to uncover the latent correlation across traits. The training data for ukbFound includes 18 major categories of 2781 traits from 502,118 individuals in UKB
+1
+, including comprehensive lifestyle factors, biomarkers, and disease information (Fig.
+1A
+, Table
+S1
+). We designed a hierarchical tokenization strategy, where both continuous traits and categorical traits are converted into standardized tokens. For a continuous trait, a single token represents the trait (e.g., standing height) while the numerical values were discretized into quartiles (Q1, Q2, Q3, Q4), generating 1324 trait tokens and 5296 value tokens. For categorical traits, we divided into multi-choice traits (single selection allowed) and multi-select traits (multiple selections allowed). For a multi-choice trait, a single trait token represents the trait, and all choices were directly mapped as value tokens (e.g., “male” and “female”), resulting in 859 trait tokens and 30,337 value tokens. For a multi-select trait, each choice is transformed into a single trait with binary token (selected = “yes”, not selected = “no”), yielding 598 trait tokens and 8652 value tokens. In total, this process produced a trait vocabulary comprising 2781 tokens and a value vocabulary of 44,285 tokens for a unified, standardized, and tokenized representation of the deep phenotyping data (Fig.
+1B
+).
+Fig. 1
+Overview of the transformer-based foundation model.
+A
+The data source of this study included 502,118 individuals covering 18 categories such as lifestyle, biomarkers, diet, and education.
+B
+A hierarchical tokenization strategy is designed, where both continuous traits and categorical traits are converted into standardized tokens. Two vocabularies were created: “trait vocab” to assign unique tokens to each trait, and “value vocab” to encode the corresponding values.
+C
+Pretrained model structure and downstream application. The individual data are processed through a position-free input embedding module, in which trait tokens and value tokens are embedded using two separate vocabularies. For each data field, the corresponding trait and value embeddings are combined via element-wise summation to yield a unified feature vector, preserving the distinction between trait identity and its observed value. The resulting sequence of fused embeddings is then passed to a transformer encoder composed of multi-head attention, normalization, and feed-forward networks. The final transformed embeddings capture latent relationships across traits and values, enabling three downstream applications: disease stratification, multimorbidity network construction, and disease prediction.
+We then converted each trait token and value token into corresponding embedding. To allow for variable numbers of traits and to eliminate dependence on trait order, we designed a position-free embedding approach (Methods). In brief, each individual’s input is represented by the sum of its value embedding and the corresponding trait embedding, aligned via a Cartesian product. This additive fusion follows standard Transformer practice for combining multiple embedding components and preserves the linear compositionality of the embedding space without introducing additional rescaling
+17
+,
+23
+. This design allows flexible trait inputs and excludes the impact from positional inconsistencies. A transformer architecture of ~25.3 million parameters is pretrained using a masked language model (MLM) strategy (Methods). The training loss stabilizes and reaches a plateau by epoch 40 (Fig.
+S1
+). Together, we obtained transformed embeddings for 2781 trait tokens and 44,285 value tokens from the final hidden layer output of the pre-trained ukbFound for downstream applications (Fig.
+1C
+), capturing the latent relationships among traits in deep phenotyping data.
+Stratification of prognostically distinct disease subgroups
+The first application of ukbFound is disease subgroup stratification. This involves clustering patients using transformed disease embeddings and the Leiden algorithm
+24
+, followed by survival analysis to evaluate differences in prognosis (Fig.
+2A
+, Methods). We applied this approach to 471 diseases with sufficient sample size (
+n
+> 30) and identified distinct subgroups in 289 diseases, with 177 dividing into two subgroups, 64 into three, 21 into four, and 27 into more than four (Fig.
+S2A
+). Diseases characterized by complex and heterogeneous etiologies, such as asthma, depression, angina and migraine, showed especially high subgroup diversity (> 4 subgroups) (Fig.
+S2B
+). In contrast, 182 diseases did not yield discernible subgroups, such as four different types of fractures (tibia, leg ankle, forearm wrist, and nose) with well-defined and localized etiologies (Fig.
+S2C
+).
+Fig. 2
+Stratification of prognostically distinct disease subgroups.
+A
+The workflow of disease stratification. Specific disease cohorts were extracted and tokenized, which were processed into transformed patient embeddings. These embeddings were used to construct k-nearest neighbor (KNN) graphs and clustered using the Leiden algorithm to stratify patients into subgroups. Kaplan-Meier survival curves for breast cancer (
+B
+), hypertension (
+C
+), type 2 diabetes (
+D
+), and chronic obstructive pulmonary disease (COPD) (
+E
+). The x-axis represents time (in years), and the y-axis represents survival probability. The shaded area represents the 95% confidence interval. The
+q
+-value was calculated using a log-rank test by comparison across subgroups.
+F
+Heatmap of the key traits distinguishing the “middle basophil” and “polarized basophil” COPD subgroups. Each row represents a trait, and the color intensity shows the z-score scaled by each trait’s null distribution.
+G
+Density distribution of basophil counts between the two COPD subgroups. Density plot shows the distribution of basophil counts for subgroups of “middle basophil” (orange) and “polarized basophil” (blue). The x-axis represents basophil count, while the y-axis shows the density.
+H
+Relationship between basophil count and decline of forced expiratory volume in 1 second (FEV
+1
+). Individuals were categorized into “middle percentile” (Q2&3, orange) and “polarized percentile” (Q1&4, blue) based on their basophil counts at baseline visit. The x-axis represents time, and the y-axis represents FEV
+1
+. The error bar represents the 95% confidence interval. The
+P
+-value was calculated by two-tailed unequal variance
+t
+-test.
+Notably, we identified prognostically distinct subgroups in 53 diseases (FDR < 0.05), which demonstrated significant survival differences after Benjamini-Hochberg correction across the 289 tested diseases (Table
+S2
+). All 53 FDR-significant diseases demonstrated strong robustness under 1000 bootstrap resampling, with both bootstrap significance rates and direction-consistency measures exceeding 80%. In addition, a permutation-based negative-control analysis (Methods) confirmed that the 53 prognostically distinct diseases could not be explained by random cluster assignments. For every disease, the observed log-rank
+P
+-value was more extreme than all permuted values (empirical
+P
+< 0.001,
+n
+= 1000), indicating that the observed survival separations were not reproducible under the null distribution of random clustering (Table
+S2
+). This included 2 cancers, such as breast cancer, which exhibited two subgroups with statistically prognostic difference (FDR
+q
+-value = 1.7 × 10
+-2
+), showing an absolute survival difference of 2.1% after 10 years (Fig.
+2B
+). The remaining 51 diseases were non-cancer conditions, including common complex diseases like hypertension, type 2 diabetes, and chronic obstructive pulmonary disease (COPD). For example, hypertension was stratified into seven subgroups with distinct prognoses (FDR
+q
+-value = 3.4 × 10
+-101
+), where the best-prognosis subgroup showed an at-least 2.3% improvements in 10-year survival compared to other subgroups (Fig.
+2C
+). Similarly, patients with type 2 diabetes were stratified into four subgroups with distinct survival trajectories (FDR
+q
+-value = 7.6 × 10
+-6
+, Fig.
+2D
+). For COPD, a major global health burden with no widely accepted molecular subtypes
+25
+, we identified two subgroups with a clear separation along the linear-reduced two-dimensional embedding space (Fig.
+S3
+), and these two subgroups presented distinct prognosis (FDR
+q
+-value = 2.7 × 10
+-2
+) with an absolute survival difference of 4.5% at 10 years (Fig.
+2E
+). After adjusting for baseline age using Cox proportional hazards models, these prognostic differences remained significant in clusters in breast cancer, hypertension, COPD, and for one high-risk cluster in type 2 diabetes (Table
+S3
+).
+We further characterized two COPD subgroups based on their distinct basophil count distribution, labeling them as “middle basophil” and “polarized basophil”. Basophil count emerged as the most discriminate biomarker trait between these subgroups (Fig.
+2F
+). The “middle basophil” subgroup exhibited a unimodal distribution (interquartile range (IQR) = 0.03) while the “polarized basophil” subgroup showed a bimodal distribution (IQR = 0.06, Fig.
+2G
+). Beyond basophil counts, the “middle basophil” subgroup demonstrated elevated sphered cell volume (median 84.9 vs. 83.6 femtolitres,
+P
+= 2.0×10
+-5
+) and reticulocyte volume (median 109.3 vs. 107.2 femtolitres,
+P
+= 1.2×10
+-4
+); In terms of lifestyle and clinical traits, individuals in the “polarized basophil” group reported significantly more time spent watching television (median 4.0 vs. 3.0 hours/day,
+P
+= 1.8×10
+-3
+) and had a higher prevalence of eye problems (54.6% vs. 24.7%,
+P
+= 1.6×10
+-17
+) (Fig.
+2F
+), possibly linked to systemic inflammation and microvascular changes
+26
+,
+27
+. Overall, these two subgroups exhibited systematic differences across biological, behavioral, and clinical dimensions.
+To further investigate whether basophil count distribution is associated with longitudinal decline in lung function, we focused on 40,289 individuals with available FEV
+1
+measurements from prospective follow-up. Individuals were categorized into “middle percentile” (Q2&3) and “polarized percentile” (Q1&4) based on their basophil counts at baseline visit. Notably, baseline FEV
+1
+were already lower in the “polarized percentile” individuals, and the disparity widened over time (Fig.
+2H
+). At the 2nd follow-up visit (at least 4 years after baseline), the decline in FEV
+1
+was significantly more pronounced in the “polarized percentile” individuals compared to “middle percentile” individuals (
+P
+= 8.3 × 10
+-15
+, Fig.
+2H
+), achieving the clinically meaningful difference of 0.04 liters
+28
+.
+In total, 53 diseases showed significant survival differences after Benjamini-Hochberg correction (FDR < 0.05). This enabled finer-grained disease subtyping, exemplified by COPD, where biologically distinct subgroups revealed systematic differences across multiple domains and suggested a potential new biomarker (basophil count distribution) for lung function decline.
+Identification of disease correlation and communities
+To capture the latent correlations among diseases, we analyzed 445 non-cancer diseases spanning 11 organ systems, classified based on etiology and anatomy (Table
+S4
+). On the basis of transformed embeddings, we computed cosine similarities and applied Leiden clustering to quantify both inter-system and inter-disease correlations (Fig.
+3A
+, Methods). At the system level, we observed that respiratory and immune systems are co-clustered at the terminal branches of the hierarchy, as did the renal and endocrine systems (Fig.
+S4
+), consistent with previous findings
+29
+,
+30
+.
+Fig. 3
+Identification of disease correlation and communities.
+A
+Workflow for disease network. Disease embeddings were extracted from ukbFound to construct disease network, enabling the identification of disease communities through community detection algorithms.
+B
+Overlap of multimorbidity pairs with three published studies. The x-axis represents disease categories, and the y-axis represents the count of multimorbidity pairs.
+C
+Two prototypical communities of the respiratory and cardiovascular systems were shown. The nodes represent different diseases, and the edge weights (numbers next to the edges) represent the cosine similarity between the embeddings of disease pairs. Previously reported associations are coloured separately from novel embedding-derived connections, enabling a direct visual comparison of known versus newly uncovered multimorbidity structure.
+D
+The forest plots illustrate the odds ratios (OR) and 95% confidence intervals (CI) for traits (risk or protective factors) in the respiratory (top) and cardiovascular (bottom) systems. Red markers indicate risk factors (OR > 1), while green markers represent protective factors (OR < 1).
+At the disease level, we identified a total of 31,676 multimorbidity pairs (Table
+S5
+, Fig.
+S5B
+), capturing diverse patterns of co-occurrence. Among these, 3613 pairs occurred within the same system, while the majority (28,063 pairs) spanned multiple systems, underscoring the complexity of cross-system disease interactions. Our results demonstrate substantial concordance with prior studies: 52.0% overlapped with genetically informed pairs
+7
+, 36.1% with medical-record-based pairs
+31
+,
+32
+, and 70.0% with progression-trajectories-like pairs
+27
+(Fig.
+3B
+). This concordance remained robust when analyzed at the system-specific level (Fig.
+3B
+), lending further support to the validity of our findings. We proposed 1239 novel multimorbidity pairs (Table
+S6
+), defined as those tested but not previously reported in prior studies. The strongest novel association was between low platelet disorder and gout, likely reflecting shared inflammatory processes, such as colchicine related to gout treatment. The second strongest pair, Graves’ disease and myocarditis, is biologically plausible due to the autoimmune nature of both conditions and the known cardiac involvement in thyrotoxicosis. These novel pairs warrant further investigations.
+We then identified 93 disease communities in 11 systems (Methods), ranging from 5 to 14 with median of 6 communities (Table
+S7
+). To illustrate the structure captured by ukbFound, we highlight two prototypical examples. In Fig.
+3C
+, we explicitly distinguish literature-supported multimorbidity edges from those uniquely revealed by the embedding geometry. The respiratory community (COPD-sleep apnea-pleurisy-bronchitis-nasal polyps, Fig.
+3C
+) demonstrates a self-reinforcing pathophysiological cycle driven by chronic hypoxemia, systemic inflammation, and bidirectional airway obstruction. Within this community, ukbFound identifies several novel edges, for example, the COPD—nasal polyp association (cosine = 0.38), which are biologically plausible given the shared upper–lower airway inflammatory axis reported in prior studies
+33
+,
+34
+. The cardiovascular community (hypertension-vascular disease-arrhythmia-cardiomyopathy-aortic aneurysm, Fig.
+3C
+) exhibits a hypertension-centric cascade where endothelial dysfunction and hemodynamic stress propagate multi-organ damage. These distinct yet internally coherent communities highlight how shared mechanisms can generate disease-specific interaction networks, and how ukbFound extends these structures by revealing additional, previously under-recognized relationships.
+We further revealed the community-shared risk or protective factors. In the respiratory community, smoked all days, morning fatigue, the counts of monocytes, leukocytes, and neutrophil were top risk factors (Fig.
+3D
+), implicating chronic inflammation and hypoxia-mediated damage. In the cardiovascular community, we observed distinct profiles. Protective factors included lean body composition (low arm predicted mass), and active lifestyle (usual walking brisk pace) while risk factors included male sex (mean OR = 2.77, the strongest effect size) and obesity indicators (weight, leg predicted mass, and basal metabolic rate) (Fig.
+3D
+).
+Together, we characterize the disease-disease correlation and extend to the scale of community, revealing shared mechanisms and risk profiles in a community-specific style.
+Disease prediction based on lifestyle and dietary habit traits
+To evaluate the utility of ukbFound in disease prediction, we trained an independent classification model using transformed embeddings of 465 lifestyle and dietary habit traits (Table
+S8
+) from 50,000 randomly selected individuals (Fig.
+4A
+, Methods). The remaining 452,118 individuals were used for validation. This model was applied to predict 143 diseases with sufficient sample sizes (
+n
+> 100 in the validation set). For benchmarking, we compared ukbFound against 10 standard machine-learning models (Methods). Overall, ukbFound demonstrated robust predictive performance across all 143 diseases (area under curve (AUC) range from 0.72 to 0.96, with average AUC of 0.82). In head-to-head comparison with benchmark models, ukbFound demonstrated superior discriminative performance by ΔAUC gains of +0.03 to +0.16 (Fig.
+4B
+). It ranked first in performance for 49.3% of diseases, the highest proportion among the models. Moreover, ukbFound demonstrated stable performance across different disease systems, with AUC values ranging from 0.75 to 0.88 (Fig.
+4B
+).
+Fig. 4
+Disease prediction based on lifestyle and dietary habit traits.
+A
+A customized classifier and transformed embeddings were used to establish the disease prediction model, using exclusively lifestyle and dietary traits.
+B
+The performance of ukbFound against 10 benchmark models was presented in average AUC (left), the proportion of ranking first (middle), and average AUC in each disease system (right). Error bar represents the standard deviation.
+C
+The predictive performance of average AUC in three representative diseases (gout, breast cancer, and cervical cancer). Error bar represents the standard deviation.
+D
+The absolute shapley (SHAP) values of top 10 statistically significant traits contributing to the prediction of gout (left), breast cancer (middle), and cervical cancer (right).
+E
+Individuals were stratified into quartiles (Q1–Q4) based on their baseline prediction probability from ukbFound. Individuals who were disease-free at baseline (enrolled between 2006-2010) were included. Incident cases were tracked through two follow-up visits (1st in 2012–2013; 2nd in 2014 and beyond). Positive predictive values (PPVs) were calculated for each quartile and odds ratios (ORs) were relative to Q1.
+Beyond ROC-AUC, we systematically assessed model behavior under severe class imbalance (median prevalence 0.26%). All evaluations were carried out on the full imbalanced cohort. Across 143 diseases, ukbFound demonstrated reliable precision–recall performance (median PR-AUC 0.0266; IQR 0.0147–0.0646), representing ~10-fold improvement over the prevalence baseline. Risk estimates were well calibrated, with a median Brier score of 0.0021 (IQR 0.0008–0.0053), slightly below the no-skill baseline p(1−p). Calibration curves (Figure
+S6
+) displayed close alignment between predicted and observed risks across ten probability bins, with deviation only in extremely low-risk regions consistent with finite-sample variability. Quartile-based stratification further revealed meaningful risk gradients: the highest-risk quartile achieved a median PPV of 0.0074 (2.9-fold enrichment over prevalence), whereas the lowest-risk quartile showed excellent rule-out performance (median NPV 0.9998). Detailed summary statistics are provided in Table
+S9
+.
+To dissect the most influential predictive traits, we focused on three exemplar diseases where ukbFound achieved top-tier accuracy (#1 rankings): gout, breast cancer, and cervical cancer (Fig.
+4C
+). Using Shapley value analysis
+35
+(Methods), our results revealed disease-specific pattern of lifestyle and dietary habit traits. For gout, two key predictors stood out: frequent beer consumption (54.1% of cases vs 19.9% controls,
+P
+< 1 × 10
+-300
+) and low water intake (28.2% vs 33.4% controls,
+P
+= 5.3 × 10
+-18
+) (Fig.
+4D
+), both consistent with known role of alcohol and hydration in urate metabolism
+36
+. Interestingly, we observed an inverse association between childhood sun exposure and breast cancer, where only 18.5% of cases reported more than one sunburn event in childhood, compared to 23.7% of controls (
+P
+= 2.2 × 10
+-33
+) (Fig.
+4D
+), suggesting potential vitamin D-mediated protective effects
+37
+. For cervical cancer, sex behavior emerged as the dominant factor, with 29.6% of cases reporting > 6 lifetime sexual partners compared to 22.1% of controls (
+P
+= 3.4 × 10
+-13
+), aligning with established HPV transmission risks (Fig.
+4D
+).
+To evaluate ukbFound’s predictive capacity in a prospective setting, we conducted a longitudinal analysis among initially disease-free individuals at baseline (enrolled between 2006–2010). Incident cases were tracked through two follow-up visits (1st in 2012–2013; 2nd in 2014 and beyond). Individuals were stratified into quartiles (Q1–Q4) based on their baseline prediction probability from ukbFound. The highest-risk quartile (Q4) showed significantly elevated disease incident cases. For example, gout occurred in 5.6% (680/12,241) of Q4 individuals (OR = 17.5 vs Q1), while breast cancer and cervical cancer also showed elevated risks (OR = 17.4 and 9.6, respectively, Fig.
+4E
+). These results demonstrate ukbFound’s robust ability to stratify long-term disease risk using lifestyle-derived predictors, with consistent monotonic risk gradients across quartiles suggesting the model captures biologically meaningful progression signals.
+Discussion
+This study introduces ukbFound, a foundational language model designed to leverage the deep phenotyping data of ~500,000 individuals, to encode phenotypes to embeddings and unveil the patterns encoded in such data. These embeddings represent a new type of comprehensive linkage between phenotypes and healthcare outcomes, offering a powerful tool to unravel complex biomedical insights. The results demonstrated ukbFound’s versatility and effectiveness across three core applications: disease stratification, multimorbidity network analysis, and disease prediction.
+A key innovation of ukbFound is its hierarchical tokenization strategy, which standardizes embeddings for over thousands of human traits without relying on positional information. Compared to previously published models such as Med-BERT
+19
+, BEHRT
+23
+and G-BERT
+38
+, which primarily rely on EHR and use ICD-9/ICD-10 codes as tokens, ukbFound extends tokenization to lifestyle factors, dietary habits, biomarkers, and other patient characteristics. This framework also addresses common challenges in handling mixed data types (categorical, continuous, and multi-class variables) by transforming them into a unified token space. For categorical variables, each unique value is assigned a distinct token, ensuring precise representation of discrete attributes across individuals. Continuous variables are discretized using a quantization approach, dividing values into quartiles (Q1–Q4) and assigning corresponding tokens. This preserves interindividual variations while maintaining interpretability. Although the quartile-based discretisation strategy has precedent in biomedical and tabular deep-learning studies
+39
+–
+41
+, it inherently involves a trade-off between capturing fine-grained variation and avoiding data sparsity. Continuous variables were not used directly because their wide and heterogeneous numeric ranges could lead to unstable embeddings during pretraining. Discretisation therefore offers a standardized and interpretable representation that aligns with the model’s token-based design. Future versions of ukbFound may explore adaptive or data-driven binning to enhance representation granularity. For multi-class variables, the framework applies the Cartesian product-based alignment of value and trait embeddings to ensure robustness to feature arrangement. The model exhibited stable convergence during pre-training, with the training loss plateauing after approximately 40 epochs, indicating that the proposed tokenization scheme could be optimized consistently across trait and value tokens without instability or divergence. Importantly, ukbFound is permutation-invariant by design, as traits are treated as an unordered set of tokens without positional indices. This concept aligns with established permutation-invariant architectures such as Deep Sets
+42
+and Set Transformers
+43
+, which also aim to model exchangeable inputs. These architectures provide alternative formulations for permutation-invariant modelling, and help situate ukbFound within the broader family of set-based representation learning methods.
+In the application of patient stratification, ukbFound introduces a novel approach to incorporate a broader range of characteristics, enabling more nuanced disease subtyping with prognostic differences. As demonstrated in a severe respiratory disease COPD, ukbFound identified two COPD subgroups differentiated by basophil count distributions—a factor overlooked in current COPD classification system. Our findings suggest that the distribution pattern of basophil counts, rather than absolute levels, may serve as a novel biomarker for COPD stratification. Notably, this distribution was prospectively associated with lung function decline, underscoring its potential in predicting disease progression.
+While conventional models mainly depend on clinical or genetic markers in disease prediction, ukbFound achieves comparable performance using solely modifiable lifestyle and dietary factors. It acts as a population-wide early-warning system, identifying individuals at risk based on modifiable lifestyle patterns. Using Shapley value analysis, ukbFound offers transparent predictions by quantifying the influence of individual factors. It accurately identified established risk factors (e.g., alcohol for gout, sexual behavior for cervical cancer, and sun exposure for breast cancer), reinforcing its validity. Notably, ukbFound predicts disease onset years in advance, even in disease-free individuals. For example, individuals in the highest-risk quartile (Q4) exhibited 17.5-fold increased odds of developing gout within 8 years compared to the lowest-risk group (Q1), highlighting its potential for early intervention.
+The implications of this study extend directly to clinical practice. First, the proposed analytical framework is highly transferable. In practice, ukbFound is robust to moderate levels of data noise and missingness, and can be efficiently updated as new biobank features become available without full retraining, reflecting its modular architecture. Its modular architecture also allows incremental extension when new biobank features are added, typically without requiring full encoder retraining. With deep phenotyping data becoming increasingly available in clinical settings, our efficient, low–computational-cost approach can be readily applied to large-scale patient data analysis. Second, the disease subtypes uncovered (e.g., the COPD subgroups defined by basophil count distributions) illustrate how this framework can reveal previously unrecognized patient heterogeneity, offering new leads for precision diagnosis and personalized treatment across a wide spectrum of conditions. Third, by enabling disease risk prediction based solely on modifiable lifestyle and behavioral factors, our approach provides actionable guidance for prevention, facilitating early, scalable interventions that may reduce disease incidence and healthcare burden.
+We acknowledge the existence of limitations in the present study. First, although ukbFound was trained on UK Biobank, a predominantly European-ancestry cohort with known volunteer bias, its encoder is designed to learn phenotypic correlation structures rather than ancestry-specific genetic signals. Nonetheless, differences in environment, culture, and healthcare access across populations can reshape trait distributions and community organization. Therefore, while the general modelling framework is transferable, cohort-specific reassessment, and likely fine-tuning, will be necessary when applying ukbFound to more diverse biobanks such as All of Us, Biobank Japan, or the China Kadoorie Biobank. Clarifying these population dependencies is important for ensuring broad applicability of the inferred phenotypic and multimorbidity structures. Second, although ukbFound captures structured phenotypic dependencies, it remains a correlational framework rather than a causal one. The embedding space can nevertheless highlight patterns consistent with known biological progressions and thus help prioritize plausible causal directions. Embedding-derived subtypes display distinct temporal profiles (e.g., longitudinal FEV
+1
+decline in COPD), providing candidate strata that may inform downstream causal analyses. In addition, the learned representations can be potentially incorporated as informative priors or covariates in established causal inference frameworks. These utilities are exploratory in nature, and dedicated causal designs are required to establish directional relationships.
+In conclusion, ukbFound effectively integrates structured health records, lifestyle information, and disease data and enables prognostically relevant patient stratification, inter-disease relationship analysis, and disease prediction with enhanced interpretability. These capabilities position ukbFound as a valuable tool in deep phenotyping data to understand mechanisms and optimize early intervention strategies.
+Methods
+Data source
+The UK Biobank dataset served as the data source for this study. Initially, data from 502,505 individuals were available. To ensure data quality and consistency, we excluded 373 individuals who left the cohort, 7 individuals who were younger than 40 years at recruitment, and 7 individuals who were older than 70 years at recruitment. This filtering process yielded a final cohort of 502,118 individuals for subsequent analyses. The dataset contains a wide range of phenotypic information, including lifestyle factors, dietary habits, medical records, and derived imaging variables. No raw imaging or bulk data were used. Instead, all variables were obtained from UK Biobank’s preprocessed and tabular data fields, covering categories such as “socio-demographics”, “lifestyle”, “family history”, “biomarkers”, “primary demographics”, “early life”, “self-reported medical conditions”, “diet and alcohol summary”, “cognitive function summary”, “physical measure summary”, “education and employment”, “brain MRI” (derived measures only), “heart MRI” (derived measures only), “main abdominal MRI fields” (derived measures only), “mental health”, “linked health outcomes”, “genomic quality metrics”, and “geographical and location” (Table
+S1
+).
+The input feature set included canonical demographic variables, such as age, sex, body mass index (BMI), and self-reported ethnicity. At baseline, the cohort had a mean age of 56.3 ± 8.1 years (range 40–70), 54.2% were female, and a mean body mass index (BMI) of 27.4 ± 4.8 kg/m². Self-reported ethnicity distribution was 94.1% White, 2.1% Asian, 1.6% Black, and 2.2% other. Recruitment occurred between 2006 and 2010 across 22 UK Biobank assessment centers in England, Scotland, and Wales. Missingness across all traits averaged 3.7%, most commonly in lifestyle questionnaire items. Missing values were handled via a dedicated <pad> token during tokenization. Disease labels were primarily derived from linked electronic health records (ICD-10 codes) verified by self-reported medical conditions.
+Ethics approval and consent
+All analyses in this study were conducted under the UK Biobank approval (Application Number 150455). UK Biobank has obtained informed consent from all participants at recruitment, and all data were provided in de-identified form. No new recruitment or direct interaction with human participants occurred in this study. The use of UK Biobank data was performed in accordance with the Declaration of Helsinki and relevant guidelines and regulations. As the study involved secondary analysis of an existing anonymized dataset, no additional institutional review board (IRB) approval or informed consent was required.
+Hierarchical tokenization strategy
+The heterogeneous data types underwent standardization through a dual-vocabulary tokenization framework comprising trait and value vocabularies. For continuous traits, numerical values were discretized into quartile categories (Q1, Q2, Q3, Q4) using an equal-frequency binning strategy, which aims to ensure exhaustive coverage of value tokens, to reduce the impact of extreme values, and to improve interpretability
+44
+. For categorical traits, we distinguished between multi-choice traits and multi-select traits. Multi-choice traits were transformed into trait tokens with choices directly mapped as value tokens (e.g., ‘male’ and ‘female’). For multi-select traits, each choice was converted into a binary single-select trait using ‘yes’ or ‘no’ tokens. Missing values were replaced with a dedicated “<pad > “ token to maintain sequence integrity. For clarity, a toy example illustrating how continuous, multi-choice, and multi-select traits are tokenised into the unified vocabulary is provided in Fig.
+S7
+. The example shows the mapping from raw input values to their corresponding trait tokens, value tokens, and fused embedding representations, clarifying how heterogeneous variable types are standardised for model input.
+Vocabulary generation
+For trait vocab, let CT, MCT and MST denote the sets of continuous traits, multi-choice traits and multi-select traits, respectively. For value vocab, let QV, CV and SV denote the sets of quartile values, choice values for multi-choice traits and select values for multi-select traits. To generate all possible trait-value combinations, we employed a cartesian product-based approach to systematically map three trait sets (CT, MCT and MST) to their corresponding value sets (QV, CV, and SV). The union of the corresponding Cartesian products constitutes all tokens vocabulary V.
+1
+V
+=
+CT
+×
+QV
+∪
+MCT
+×
+CV
+∪
+MST
+×
+SV
+Position-free input embedding module
+In the ukbFound framework, each trait is considered the smallest unit of information. We assign each trait t
+j
+a unique integer identifier id(t
+j
+). These ordered identifiers form the sequence of input tokens and offer great flexibility to input tokens’ order. The input trait tokens of each individual l are hence represented by an order vector,
+2
+x
+t
+(
+l
+)
+=
+[
+id
+(
+t
+1
+(
+l
+)
+)
+,
+id
+(
+t
+2
+(
+l
+)
+)
+,
+.
+.
+.
+,
+id
+(
+t
+M
+(
+l
+)
+)
+]
+where M is a predefined maximum input length.
+We use the conventional embedding layers (PyTorch embedding layer) emb
+t
+and emb
+v
+for the trait tokens and value tokens respectively to facilitate the mapping of each token to a fixed-length embedding vector of dimension D. The embedding of continuous traits and corresponding quartile values for individual l can be represented as:
+3
+emb
+(
+CT_QV
+(
+l
+)
+)
+=
+∪
+n
+i
+(
+l
+)
+emb
+t
+(
+CT
+i
+(
+l
+)
+)
++
+emb
+v
+(
+QV
+i
+(
+l
+)
+)
+where
+n
+i
+(
+l
+)
+is the count of continuous traits of individual l.
+The embedding of multi-choice traits and corresponding choice values for individual l can be represented as:
+4
+emb
+(
+MCT_CV
+(
+l
+)
+)
+=
+∪
+n
+j
+(
+l
+)
+emb
+t
+(
+MCT
+j
+(
+l
+)
+)
++
+emb
+v
+(
+C
+V
+j
+(
+l
+)
+)
+where
+n
+j
+(
+l
+)
+is the count of multi-choice traits of individual l.
+The embedding of multi-select traits and corresponding select values for individual l can be represented as:
+5
+emb
+(
+MST_SV
+(
+l
+)
+)
+=
+∪
+n
+k
+(
+l
+)
+emb
+t
+(
+MST
+k
+(
+l
+)
+)
++
+emb
+v
+(
+SV
+k
+(
+l
+)
+)
+where
+n
+k
+(
+l
+)
+is the count of multi-select traits of individual l.
+Thus the final input embedding h
+l
+for individual l is defined as:
+6
+h
+(
+l
+)
+=
+emb
+(
+CT_QV
+(
+l
+)
+)
++
+emb
+(
+MCT_CV
+(
+l
+)
+)
++
+emb
+(
+MST_SV
+(
+l
+)
+)
+Trait–value fusion and token-type distinction
+Trait and value tokens are embedded by two separate lookup tables (embₜ for traits and embᵥ for values). For each observed item, the final token representation is the element-wise sum of its trait embedding and the corresponding value embedding. This preserves token-type information while yielding a single contextual vector per item for the transformer encoder.
+ukbFound transformer
+We employ a self-attention transformer architecture
+17
+,
+45
+to encode the comprehensive input embedding
+h
+(
+l
+)
+(D = 256) (Eq.
+6
+). The encoder comprises eight stacked transformer blocks, each with eight self-attention heads, 256-dimensional token/trait embeddings, and a 1,024-dimensional feed-forward network with Gaussian error linear unit (GELU) activation and a dropout rate of 0.15. Layer normalization is applied before each attention and feed-forward sublayer. A special <CLS> token is prepended to each sequence, and its final-layer embedding
+h
+CLS
+(
+l
+)
+is used as the aggregate individual representation. The total parameter count is approximately 25.3 million.
+The output of the stacked transformer blocks can be defined as follows:
+7
+h
+0
+(
+l
+)
+=
+h
+(
+l
+)
+8
+h
+m
+(
+l
+)
+=
+transformer
+_
+block
+(
+h
+m
+−
+1
+(
+l
+)
+)
+∀
+m
+∈
+[
+1
+,
+n
+]
+For an input of M trait tokens (Eq.
+2
+), the (m + 1)-th transformer block applies the multi-head self-attention on its input
+h
+m
+(
+l
+)
+∈
+R
+M
+×
+D
+of M tokens. Specifically, each self-attention operation is computed as follows:
+9
+Q
+=
+h
+m
+(
+l
+)
+W
+q
+,
+K
+=
+h
+m
+(
+l
+)
+W
+k
+,
+V
+=
+h
+m
+(
+l
+)
+W
+v
+,
+10
+Attention
+(
+Q
+,
+K
+,
+V
+)
+=
+softmax
+(
+Q
+K
+T
+d
+)
+V
+The final patient representation is thus defined as the final-layer embedding of the <CLS> token:
+11
+h
+i
+n
+d
+(
+l
+)
+=
+h
+C
+L
+S
+(
+l
+)
+,
+As a sensitivity analysis, we additionally computed a mean-pooled representation from final-layer embeddings. Clustering quality was quantified using the average Silhouette coefficient (-1 to 1; higher is better)
+46
+, subgroup discovery performance was assessed by the number of stable disease subgroups identified, and prognostic separation was evaluated using the proportion of diseases exhibiting significant survival differences (log-rank test with Benjamini-Hochberg correction
+47
+). A head-to-head comparison is provided in Table
+S11
+.
+ukbFound pretraining
+The ukbFound model is configured with a maximum sequence length M = 3000, a masking ratio of 15%, a batch size of 100, a dropout rate of 0.15, and a learning rate of 0.0001. A masked language modeling (MLM) objective was applied using cross-entropy loss in training with 50 epochs. The cross-entropy loss
+16
+between the predicted probability distribution over the vocab and the true (masked) token for MLM is:
+12
+L
+MLM
+=
+−
+1
+N
+∑
+i
+=
+1
+N
+log
+P
+(
+t
+i
+|context
+)
+where N is the number of masked tokens in a batch,
+t
+i
+is the ground-truth token at the i-th masked position,
+P
+(
+t
+i
+)
+is the model’s predicted probability for the ground-truth token. To address the sparsity of disease-related information, confirmed disease entries were forcibly masked during training to prevent the model from learning a bias toward non-disease states. The model was implemented in PyTorch v1.13.1 and trained on four NVIDIA A6000 GPUs (48 GB each) over ~72 h (50 epochs, batch size = 100) using the Adam optimizer (β₁ = 0.9, β₂ = 0.999). A special <CLS> token was prepended to each sequence, and its final-layer embedding was used as the aggregate individual representation. The total parameter count was approximately 25.3 million.
+Masked language modeling and stratified masking
+During pretraining we explicitly preserved the distinction between traits and values. Masked positions were sampled in a stratified manner across token types: within each sequence, the mask budget (15%) was split equally between trait tokens and value tokens whenever both were present (falling back to the available type if only one existed). To avoid over-emphasis on the smaller vocabulary, the MLM loss was computed on the union of masked positions but with token-type balancing, ensuring comparable learning signal from both vocabularies across minibatches.
+Disease subgroup stratification and survival analysis
+For each disease, we extracted the corresponding patient cohort, which was tokenized by trait and value vocabularies. These tokenized inputs were then processed through the pre-trained ukbFound model, which iteratively refines each disease’s embedding by incorporating contextual information from all other traits, yielding high-dimensional disease-specific embedding matrices. We then applied the Leiden algorithm
+48
+to cluster these embeddings into distinct patient subgroups. Only diseases that produced at least two subgroups were considered eligible for downstream survival analysis. Finally, Kaplan–Meier survival curves (using KaplanMeierFitter) were generated for descriptive visualization of survival patterns across subgroups, and differences were initially assessed using log-rank tests. To control for multiple testing across diseases, all log-rank
+P
+values were adjusted using the Benjamini–Hochberg false discovery rate (FDR) procedure, and significance was defined as FDR < 0.05 (Table
+S2
+). To further evaluate the robustness of prognostic subgroup separations, we performed 1000 bootstrap resamples per disease, sampling individuals with replacement while keeping the Leiden-derived subgroup assignments fixed. For each bootstrap replicate, two statistics were computed: (i) whether the global log-rank test remained nominally significant (
+P
+< 0.05), yielding a bootstrap significance rate; and (ii) whether the same subgroup retained the best and worst survival ordering as in the original data, yielding a direction-consistency measure. “Bootstrap-stable prognostic stratification” was defined as FDR < 0.05 together with a bootstrap significance rate ≥ 80% and direction consistency ≥ 80%. To account for potential confounding by age, baseline age was included as a covariate in multivariate Cox proportional hazards models and adjusted hazard ratios (HRs) with 95% confidence intervals were reported. Follow-up time was defined from baseline assessment to the date of the first recorded event or the last available follow-up for censored individuals. Right-censoring was explicitly accounted for in all Cox proportional hazards models, ensuring that individuals without the event contributed person-time until their censoring date. These Cox models served as the primary framework for adjusted survival comparisons, while KM curves and log-rank tests provided unadjusted visual and statistical contrasts. Importantly, the analysis of disease subgroup stratification excluded any prior information of prognostic outcomes. To further explore the prospective effects of basophil counts on lung function decline, we analyzed 40,289 individuals from the UKB who had longitudinal measurements of forced expiratory volume in 1 second (FEV
+1
+). Individuals with basophil counts at baseline between the 25th and 75th percentiles (0.01×10
+9
+- 0.04×10
+9
+cells/L) were categorized as the “middle percentile” (Q2 & Q3), while others were classified as the “polarized percentile” (Q1 & Q4).
+Permutation-based negative-control analysis
+To evaluate whether the subgroup-specific survival differences could arise from random clustering, we performed a permutation-based negative-control analysis on the 53 diseases that remained significant after FDR correction. For each disease, individual subgroup labels were randomly permuted 1000 times while preserving the original subgroup-size distribution, generating 1000 null clusterings matched in size and structure to the observed partition. For each permuted clustering, we recomputed the log-rank statistic to derive a permutation-based null distribution. The empirical permutation
+P
+value was defined as the proportion of permutations whose log-rank statistic was at least as extreme as the observed statistic.
+Disease correlation and community analysis
+To investigate system-level correlations, mean disease embeddings within each system were computed and hierarchically clustered based on cosine similarity. The resulting relationships were visualized using clustermap function of seaborn (v0.13.2). The disease-level correlations were calculated by disease embedding’s cosine similarity and multimorbidity pairs were defined using an average similarity threshold above 0.36. The reference threshold of 0.36 was selected because it lies near a local minimum of the empirical similarity distribution, providing a natural separation point between low- and high-similarity disease pairs (Fig.
+S5A
+). To enable cross-study comparison with existing multimorbidity research, disease classifications were standardized using ICD-10 codes through translation into 24 predefined disease categories. For detailed community detection within systems, we established a similarity network through Leiden clustering in igraph (v0.11.5), where nodes represented individual diseases and edges were weighted by the pairwise cosine similarity between their transformed embeddings; only edges with similarity scores above 0.36 were retained, and communities were identified using the ModularityVertexPartition method, with network visualization implemented via networkx (v3.2.1).
+For identifying risk/protective factors in each community, we first applied the Chi-square test to detect significant risk and protective factors for each disease type
+49
+. Subsequently, community-level risk/protective factors were generated by calculating the arithmetic mean of odds ratios (ORs) and corresponding
+P
+-values for all diseases within each community. Multiple testing correction was performed using the Benjamini-Hochberg method to control the false discovery rate (FDR). The top 10 statistically significant factors were ultimately selected through ranking based on adjusted FDR-values.
+To evaluate robustness, we conducted sensitivity analyses over key graph-construction parameters. Cosine similarity thresholds were varied from 0.30 to 0.50 (step = 0.03), and multimorbidity edges and literature concordance were recomputed across each threshold. In addition, community stability was assessed across Leiden resolutions (0.8–1.2) and k-nearest-neighbor sizes (20–40), and cluster agreement was quantified using the adjusted Rand index (ARI). These analyses ensured that the reported network structure and community assignments are not driven by a single hyperparameter choice, and we interpret the multimorbidity pairs in the context of their threshold dependence. Full sensitivity analyses for threshold sweeps, community stability, and literature agreement are provided in Fig.
+S5
+.
+Disease prediction based on lifestyle and dietary habit traits
+For the disease prediction task, positive samples were defined as individuals who have the target diseases. Negative samples were randomly selected from individuals who did not have the target disease. Balanced datasets were created by selecting an equal number of positive and negative samples for each disease prediction task. Balanced sampling was used only during model training; all evaluations were performed on the full imbalanced population to ensure that reported metrics reflect true disease prevalence and avoid optimistic bias. All prediction models incorporated demographic and clinical covariates (e.g., age, sex, BMI, smoking status) alongside lifestyle and dietary factors as input features, enabling the model to account for potential confounding effects. To mitigate potential bias from uneven multimorbidity pair distributions, diseases were predicted independently in a one-vs-rest framework without incorporating direct disease–disease co-occurrence features, ensuring that predictive performance was not inflated by over-represented comorbid clusters. The disease classifier architecture comprises four core components: input embedding layer, convolutional blocks, pooling layer, and classification head. First, the pre-trained ukbFound model generates a 2D feature matrix where rows represent trait embedding vectors. Three parallel convolutional branches with kernel sizes corresponding to 2-, 3-, and 4-gram patterns then extract position-invariant local features. Each branch undergoes max-pooling to capture the most discriminative activation patterns from respective feature maps. These pooled representations are concatenated and processed through ReLU-activated dense layers with dropout regularization to prevent overfitting. The final classification layer produces disease predictions through individual sigmoid output units
+50
+.
+The performance of ukbFound was compared against 10 benchmark machine learning models, including xgboost (XGB), lightgbm (LGBM), support vector machines with a linear kernel (SVM-L), multilayer perceptron (MLP), random forest (RF), logistic regression (LR), quadratic discriminant analysis (QDA), k-nearest neighbors (KNN), naive bayes (NB) and support vector machine with a radial basis function kernel (SVM-R). These models were evaluated using the integrated software FASTML (v0.5.0) with recommended parameters (Table
+S10
+). To ensure stable and representative evaluation, we employed stratified five-fold cross-validation based on disease prevalence and key lifestyle features, and reported average performance across folds to reduce the influence of over- or under-representation of traits in any single split. The area under the receiver operating characteristic curve (AUC-ROC) was used as the primary metric for evaluation.
+To evaluate the predictive contributions of input traits, we used Shapley value analysis
+28
+through the SHAP library (v0.46.0). The KernelExplainer method was specifically applied to quantify the marginal influence of features by averaging contributions across all feature permutations
+51
+. To evaluate the predictive ability of ukbFound in forecasting disease onset, we included the individuals who were disease-free at the beginning of the study (baseline 2006 to 2010) and then developed the disease in a follow-up period (1st visit 2012 to 2013, and 2nd visit beyond 2014). We generated prediction probability using ukbFound based on lifestyle and dietary data and analyzed their association with subsequent disease occurrence using survival models. This longitudinal analysis tracked the individuals for years after the initial baseline assessment, allowing assessment of how well the model could predict disease onset over time. Prediction performance was assessed using standard discrimination and calibration metrics, including ROC-AUC, PR-AUC, Brier score, and reliability diagrams with Wilson confidence bands. All metrics were computed on the full imbalanced cohorts, and PR-AUC, PPV, and Brier scores were interpreted relative to their corresponding no-skill baselines (prevalence for PR-AUC and PPV; p(1−p) for Brier score), ensuring meaningful comparisons under strong class imbalance. We further quantified clinical risk stratification using positive predictive value (PPV) in the top prediction quartile (Q4) and negative predictive value (NPV) in the bottom quartile (Q1), reflecting enrichment of incident cases among high-risk individuals and reliable exclusion among low-risk individuals.
+Statistical analysis
+All analyses were conducted using Python (v3.8) and R (v4.0). For categorical variables, chi-square tests (if all expected frequencies were ≥ 5) or Fisher’s exact tests (if any expected frequency was < 5) were applied. When analyzing continuous variables, parametric tests (t-tests) or non-parametric tests (Mann-Whitney U test) were applied based on the data distribution. Odds ratios (OR) with 95% confidence intervals were calculated to quantify associations between categorical factors. Survival analyses were performed with Kaplan-Meier curves, and statistical differences were evaluated via log-rank tests.
+Supplementary information
+ukbFound_SI
+ukbFound_STables
+Acknowledgements
+This study supported by the Noncommunicable Chronic Diseases-National Science and Technology Major Project (2024ZD0528500), National Natural Science Foundation of China (82441002, 32300483, 32470635), State Key Laboratory Special Fund (2060204), and Chinese Academy of Medical Sciences Innovation Fund (2023-I2M-3-010, 2025-I2M-XHXX-069), and the Non-profit Central Research Institute Fund of Chinese Academy of Medical Sciences (2023-JKCS-20). We thank Tongwu Zhang, Qingyu Chen, and Long lab members for valuable comments. We thank the Bioinformatics Center of Institute of Basic Medical Sciences and Biomedical High Performance Computing Platform of CAMS for computing support.
+Author contributions
+Q. Hong and E. Long conceived and designed the study. J. Pang contributed to project supervision and critical revision of the manuscript. Q. Hong and C. Wang contributed to data acquisition, curation, and analysis. C. Wang, W. Wu, Y. Li, X. Sun, Z. Huang, J. Wang, M. Zhang, P. Wan, X. Ni, and E. Yi assisted with data interpretation and manuscript editing. All authors reviewed and approved the final manuscript.
+Data availability
+The individual-level data used in this study were accessed through the UK Biobank Research Analysis Platform under Application Number 150455. Data are available from UK Biobank upon application and completion of the required institutional procedures. All derived data objects generated during this study, including data transformations, token vocabularies, and model inputs, are available from the corresponding author upon reasonable request and in accordance with UK Biobank’s data sharing policies.
+Code availability
+The full source code for data preprocessing, model training, evaluation, and replication of the analyses is publicly available at
+https://github.com/qiyanghong2020/ukbFound.git
+. To support reproducibility without requiring access to restricted UK Biobank data, the repository also includes a synthetic UKB-like dataset, a lightweight demonstration model, end-to-end executable scripts, and introductory notebooks illustrating the tokenisation and inference workflow. All analyses were conducted using publicly available scientific software libraries, including Python (v3.8), FASTML (v0.5.0), SHAP (v0.46.0), seaborn (v0.13.2), igraph (v0.11.5), and networkx (v3.2.1).
+Competing interests
+The authors declare no competing interests.
+Footnotes
+Publisher’s note
+Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.
+These authors contributed equally: Qiyang Hong, Cong Wang.
+Contributor Information
+Junling Pang, Email: pjl_happy@ibms.pumc.edu.cn.
+Erping Long, Email: erping.long@ibms.pumc.edu.cn.
+Supplementary information
+The online version contains supplementary material available at 10.1038/s41746-026-02736-w.
+References
+Associated Data
+Supplementary Materials
+ukbFound_SI
+ukbFound_STables
+Data Availability Statement
+The individual-level data used in this study were accessed through the UK Biobank Research Analysis Platform under Application Number 150455. Data are available from UK Biobank upon application and completion of the required institutional procedures. All derived data objects generated during this study, including data transformations, token vocabularies, and model inputs, are available from the corresponding author upon reasonable request and in accordance with UK Biobank’s data sharing policies.
+The full source code for data preprocessing, model training, evaluation, and replication of the analyses is publicly available at
+https://github.com/qiyanghong2020/ukbFound.git
+. To support reproducibility without requiring access to restricted UK Biobank data, the repository also includes a synthetic UKB-like dataset, a lightweight demonstration model, end-to-end executable scripts, and introductory notebooks illustrating the tokenisation and inference workflow. All analyses were conducted using publicly available scientific software libraries, including Python (v3.8), FASTML (v0.5.0), SHAP (v0.46.0), seaborn (v0.13.2), igraph (v0.11.5), and networkx (v3.2.1).

@@ -1,0 +1,805 @@
+PID: 41399512
+TITLE: Toward neuroimaging-based diagnostic support: a deep learning approach with a closed-loop system for psychiatric classif
+AUTHOR: 盛建华
+UNIT: 精神卫生中心 / 
+JOURNAL: iScience
+DOI: 10.1016/j.isci.2025.114100
+SOURCE: xml
+
+pmc
+iScience
+iScience
+3532
+isci
+101724038
+iScience
+2589-0042
+Elsevier
+PMC12702231
+PMC12702231.1
+12702231
+12702231
+41399512
+10.1016/j.isci.2025.114100
+S2589-0042(25)02361-2
+114100
+1
+Article
+Toward neuroimaging-based diagnostic support: a deep learning approach with a closed-loop system for psychiatric classification
+Li
+Qingfeng
+1
+9
+Wang
+Wengzheng
+1
+9
+Guo
+Qian
+1
+9
+Jiang
+Lijuan
+1
+Qiao
+Kaini
+1
+Hu
+Yang
+1
+Zhang
+Xiaochen
+1
+Wang
+Zhen
+1
+2
+Peng
+Daihui
+1
+Fan
+Qing
+1
+Zhao
+Min
+1
+Fang
+Yiru
+1
+Wang
+Jijun
+1
+Qiu
+Hong
+1
+Wang
+Jinhong
+1
+Li
+Guanjun
+liguanjun66@126.com
+1
+∗
+Sheng
+Jianhua
+shengjianhua66@163.com
+1
+∗∗
+Tang
+Yingying
+1
+Jin
+Cheng
+3
+Shen
+Dinggang
+4
+5
+Niznikiewicz
+Margaret A.
+6
+Li
+Chunbo
+1
+2
+Yang
+Zhi
+yangz@mail.ccmu.edu.cn
+1
+7
+8
+10
+∗∗∗
+1
+Shanghai Mental Health Center, Shanghai Jiao Tong University School of Medicine, Shanghai 200030, China
+2
+Institute of Psychological and Behavioral Science, Shanghai Jiao Tong University, Shanghai 200030, China
+3
+School of Biomedical Engineering, Shanghai Jiao Tong University, Shanghai 200030, China
+4
+School of Biomedical Engineering, Shanghai Technology University, Shanghai 201210, China
+5
+United Imaging Intelligence, Shanghai 200030, China
+6
+Harvard Medical School, Boston, MA 02115, USA
+7
+Beijing Key Laboratory of Mental Disorders, National Clinical Research Center for Mental Disorders & National Center for Mental Disorders, Beijing Anding Hospital, Capital Medical University, Beijing 100088, China
+8
+Advanced Innovation Center for Human Brain Protection, Capital Medical University, Beijing 100088, China
+∗
+Corresponding author
+liguanjun66@126.com
+∗∗
+Corresponding author
+shengjianhua66@163.com
+∗∗∗
+Corresponding author
+yangz@mail.ccmu.edu.cn
+9
+These authors contributed equally
+10
+Lead contact
+19
+12
+2025
+18
+11
+2025
+28
+12
+501445
+114100
+19
+4
+2024
+13
+10
+2024
+13
+11
+2025
+18
+11
+2025
+15
+12
+2025
+16
+12
+2025
+© 2025 The Author(s)
+2025
+https://creativecommons.org/licenses/by-nc/4.0/
+This is an open access article under the CC BY-NC license (http://creativecommons.org/licenses/by-nc/4.0/).
+Summary
+While neuroimaging offers valuable insights into brain alterations associated with psychiatric disorders, its translation into routine clinical practice remains challenging. we developed the patch-based hierarchical network (PHN), a deep learning framework for classifying multiple psychiatric disorders from structural MRI. Trained on a large, curated dataset (
+n
+= 2,490) of four major disorders and controls, the PHN’s generalizability was confirmed on independent research datasets (
+n
+= 1,346) and real-world clinical data (
+n
+= 344). The model demonstrated robust performance, showing promise in real-world evaluations by reflecting complex presentations such as comorbidities. A key contribution is the implementation and deployment of a closed-loop, neuroimaging-based diagnostic support system integrating the PHN into an active clinical workflow. This work provides a tangible step toward bridging the research-to-practice gap, leveraging artificial intelligence to provide objective support for psychiatric diagnosis.
+Graphical abstract
+Highlights
+•
+A patch-based network (PHN) classifies brain images of multiple mental disorders
+•
+Differentiates four major psychiatric disorders based on structural MRI scans
+•
+Validated on large-scale independent and real-world clinical datasets
+•
+A closed-loop AI system is implemented for real-world clinical support
+Artificial intelligence; Neuroscience
+Subject areas
+artificial intelligence
+neuroscience
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC
+Published: November 18, 2025
+Introduction
+Mental disorders represent a leading cause of disability worldwide, imposing a substantial burden on individuals and healthcare systems.
+1
+Severe psychiatric conditions such as schizophrenia (SZ), bipolar disorder (BD), major depressive disorder (MDD), and obsessive-compulsive disorder (OCD) often necessitate complex and long-term treatment strategies.
+2
+Despite significant advancements in neurobiological research, the clinical diagnosis of these disorders remains heavily reliant on subjective evaluations of behavioral symptoms.
+3
+This reliance, coupled with the complexity and overlap of symptoms
+4
+,
+5
+,
+6
+among these conditions, frequently leads to diagnostic uncertainty and inconsistencies, highlighting the urgent need for objective diagnostic tools.
+Structural magnetic resonance imaging (sMRI), a non-invasive technique for measuring brain morphology with high precision, offers the potential to provide such objective, quantitative information that could aid in the clinical diagnosis of mental disorders. Early studies have demonstrated the feasibility of using machine learning approaches, such as support vector machines (SVMs),
+7
+,
+8
+,
+9
+to classify individuals with mental disorders based on structural brain imaging data. More recently, deep learning algorithms, particularly convolutional neural networks (CNNs),
+10
+,
+11
+,
+12
+have shown remarkable success in natural image recognition tasks, leading to their increasing application in brain disease diagnosis. For example, previous research has achieved high accuracy in classifying SZ from healthy controls (HC) using a 3D convolutional neural network.
+13
+Similarly, other studies have demonstrated high accuracy on multiple public datasets for SZ vs. HC classification using interpretable CNN models.
+14
+Hybrid GAN-CNN models have been proposed for diagnosing BD from 3D sMRI images, achieving considerable accuracy on the BD vs. HC task.
+15
+Furthermore, researchers have utilized pre-trained 2D networks with fine-tuning for MDD vs. HC classification, also achieving notable accuracy.
+16
+Despite these promising advancements, significant challenges hinder the translation of these models into clinical practice. Notably, the structural brain changes associated with mental disorders are often subtle, widespread, and heterogeneous across individuals,
+8
+,
+13
+making feature extraction from whole-brain sMRI data a complex undertaking. Furthermore, most existing studies have primarily focused on classifying individual disorders against healthy controls, neglecting the clinically crucial task of differentiating among multiple psychiatric conditions.
+7
+,
+17
+This limitation is particularly problematic given the frequent symptom overlap
+4
+,
+6
+and high rates of comorbidity
+18
+observed in real-world clinical settings, where accurate differential diagnosis, especially between disorders such as BD and MDD,
+17
+is paramount for effective treatment planning.
+Moreover, current classifiers are typically trained and validated on highly curated “clean” datasets, often collected under strict inclusion and exclusion criteria, which may exclude individuals with comorbid conditions or atypical presentations. While valuable for initial model development, these datasets often fail to reflect the complexity and heterogeneity of real-world clinical populations, raising concerns about the generalizability and clinical applicability of such models.
+To bridge this gap between research and clinical practice, the current study aimed to develop a neuroimaging-based framework capable of aiding in the classification of SZ, BD, MDD, OCD, and healthy controls, while considering the complexities of real-world clinical presentations, including comorbidities and symptom overlap. We hypothesized that a spatial patch-based hierarchical deep learning network (PHN) could effectively capture the subtle and distributed structural brain changes associated with these disorders. This patch-based approach was chosen to enhance the model’s ability to learn from local patterns within the brain, potentially increasing its robustness to inter-individual variability in brain morphology. We further anticipated that this framework would demonstrate robust classification performance on well-controlled scientific datasets and achieve clinically meaningful performance on diverse, real-world clinical datasets.
+We designed our framework with a focus on potential clinical integration, incorporating tools to assist clinicians in identifying brain morphometric patterns and generating probabilities for both primary diagnoses and potential comorbidities. Importantly, the framework is designed with a closed-loop system, allowing for iterative refinement and improvement based on clinician feedback and the accumulation of clinical data. This emphasis on adaptability and real-world practicality aims to contribute to the development of neuroimaging tools that can effectively address the complexities of clinical settings and enhance diagnostic accuracy.
+This study utilized three distinct datasets to train, validate, and evaluate the performance of the proposed PHN for the classification of psychiatric disorders. These datasets included a primary, well-controlled dataset collected at the Shanghai Mental Health Center (SMHC dataset,
+n
+= 2,490), an independent cross-site validation dataset from the Japanese Strategic Research Program for the Promotion of Brain Science (SRPBS dataset,
+n
+= 1,346),
+19
+and a real-world clinical dataset collected at SMHC (Real-world dataset,
+n
+= 344).
+Results
+Model architecture of the patch-based hierarchical neural network
+We designed a patch-based hierarchical neural network (PHN) that was augmented with a pre-attention stage (PHN-stage1) and a local feature extraction and classification stage (PHN-stage2;
+Figure 1
+). PHN-stage1 determines potential disease-related brain regions to reduce the amount of redundant information in PHN-stage2.
+Figure 1
+Design of patch-based hierarchical network
+(A) The workflow of the PHN. PHN-stage1 randomly samples image patches (allowing for overlap) and inputs them into the P-FEN. For each image patch, P-FEN generates a disease prediction probability, and the probabilities from all the patches are then pooled to form an attention map. PHN-stage2 focuses on the image patches with peak prediction probability in the attention map. It applies LSTM models to fuse the features, which are generated by the last layer of P-FEN, of the top 10 spatially separated patches with the highest prediction probabilities to obtain the final prediction. The detailed structure of the P-FEN, which is the core component of the PHN, is also shown in (A). The P-FEN accepts a 3-dimensional image block as input and obtains the predicted disease probability after several feature extraction filters, including convolutional and pooling layers. The number of layers in each U-block is equal to the number of output channels in the input, output, and hidden layers.
+(B) Model structure of the PHN multi-disease classifier.
+The core component of the PHN is a patch-based feature extraction network (P-FEN) that obtains diagnosis-sensitive features and evaluates disease probability according to the input image patch. Unlike the commonly used convolutional neural networks (CNNs), the P-FEN uses stacked U-structures for latent feature extraction. This design is based on a natural image segmentation model,
+20
+which enables extensive multiscale feature extraction at relatively low computational and memory costs. Specifically, the P-FEN includes five U-blocks that contain convolutional layers, batch normalization layers, rectified linear unit (ReLU) layers, and max-pooling layers (if necessary). The feature vectors derived by the global max-pooling layer are fed into a one-layer perceptron for feature fusion, followed by a SoftMax process that generates normalized probability values. Technical details are presented in the
+STAR Methods
+.
+Experimental setup and cross-validation performance
+The performance of the PHN classifiers was evaluated using a 5-fold cross-validation procedure on the SMHC dataset (See
+STAR Methods
+).
+Figure 2
+A illustrates the results of pairwise classification tasks. The PHN achieved an AUC of 0.90 or greater in 7 out of 10 pairwise comparisons, including BD-HC, BD-MDD, BD-OCD, SZ-HC, SZ-MDD, SZ-OCD, and OCD-HC. The lowest AUC (0.68) was observed in the BD-SZ classification, reflecting the known challenges in differentiating these two disorders based on neuroimaging data alone, likely due to overlapping neurobiological features.
+Figure 2
+Binary classification performance of the PHN classifiers
+(A) ROC curves for all binary classifiers. The blue curves represent the average ROC, and the gray bands represent the standard deviation of the ROC curves among the 5-fold cross-validations. (a) Classifications between two diagnostic groups and (b) identification of specific diagnostic categories.
+(B) Comparisons of the area under the ROC curve (AUC) between the PHN classifiers and other commonly used classification algorithms. The AUCs are presented as the mean (bar) ± standard deviation (error bar). SVM: support vector machine; XGBoost: extreme gradient boosting, GBDT: gradient boosting decision tree; VGG: 3D visual geometry group network; ResNet: 3D residual network; PHN: patch-based hierarchical network.
+Beyond pairwise comparisons, the PHN was also evaluated on the more clinically relevant task of multi-class classification, where the goal was to identify a specific diagnostic category from among all five groups (HC, BD, MDD, SZ, and OCD). As shown in
+Figure 2
+A(b), the PHN achieved AUCs of 0.90 for HC, 0.73 for BD, 0.91 for MDD, 0.84 for SZ, and 0.93 for OCD. These results demonstrate the PHN’s robust performance in both pairwise and multi-class classification settings within the context of cross-validation on the training dataset. Furthermore, when compared to alternative classification algorithms (Support Vector Machine, Random Forest, and a baseline CNN), the PHN exhibited superior performance across all 15 classification tasks (
+Figure 2
+B,
+Table S9
+), highlighting the advantages of its patch-based hierarchical architecture.
+Attention maps
+To gain insights into the decision-making process of the PHN, we generated average attention maps from the first stage of the network (PHN-stage1) for each of the one-vs.-other classification tasks across the four groups (
+Figure 3
+).
+21
+These attention maps highlight the regions within the input images where the model focused most strongly when making its classifications. It is crucial to emphasize that these maps are derived from the model’s internal activations and do not directly represent raw volumetric or microstructural differences between groups. Instead, they indicate areas where the patterns of image features, learned by the model during training, are most discriminative for distinguishing between the diagnostic groups.
+Figure 3
+Visualization of discriminative image features using average attention maps from PHN-stage1
+The average attention maps generated from the first stage of the patch-based hierarchical network (PHN-Stage1) for each one-vs-other classification task are displayed. These maps highlight regions within the input images where the model focused most strongly when making its classifications during the 5-fold cross-validation on the SMHC dataset. The color scale represents the relative strength of the attention weights, with warmer colors indicating regions of higher importance for the model’s classification decision. (A) Bipolar Disorder (BD) vs. others; (B) Major Depressive Disorder (MDD) vs. others; (C) Schizophrenia (SZ) vs. others; (D) Obsessive-compulsive Disorder (OCD) vs. others. While these maps provide insights into the model’s decision-making process, they should be interpreted cautiously and in conjunction with existing neuroimaging literature, as further research is needed to elucidate the precise neurobiological correlates of these discriminative features.
+While the attention maps are generated for each subject, the averaged maps, presented in
+Figure 3
+, reveal distinct spatial patterns of discriminative features for each diagnostic category, contributing to the interpretability of the PHN. For example, the attention map for SZ exhibited a widespread distribution of high attention weights across the brain. While not directly indicative of specific structural abnormalities, this pattern suggests that the model learned to utilize distributed features across multiple brain regions for SZ classification, which may align with the understanding of SZ as a disorder characterized by widespread neuroanatomical alterations.
+In contrast, the attention map for MDD showed more localized areas of high attention weights in visual and motor-related regions. This pattern suggests that the model identified features in these regions as particularly relevant for distinguishing MDD from other groups. The BD map highlighted parietal associative regions. The map for OCD displayed strong weights in the frontal midline structures and the temporal-parietal junction.
+Ablation studies
+To evaluate the contribution of individual components to the overall performance of the PHN, we conducted a series of ablation studies using the HC-Other classification task as a benchmark. First, we replaced the attention-based patch selection module in PHN-stage1 with a random patch selection mechanism. This modification resulted in a significant decrease in classification performance, as reflected by the lower AUC (
+Figure 4
+A), underscoring the importance of the pre-attention stage in identifying and selecting the most informative image patches.
+Figure 4
+Ablation studies evaluate the contribution of key components of the PHN on the healthy control (HC) vs. others classification task
+(A) Comparison of the performance of the PHN with attention-based patch selection (PHN) and the PHN with random patch selection in Stage 2 (PHN_random).
+(B) Comparison of the performance of the PHN with the original patch-wise feature extraction network (P-FEN) module, and the PHN with the P-FEN module replaced by VGG (PHN_VGG) and ResNet (PHN_ResNet) architectures.
+(C) Performance of the PHN across different numbers of input image patches selected in Stage 2, ranging from 10 to 25 (default is 10).
+(D) Performance of the PHN across different input image patch sizes, ranging from 32x32 to 80x80 pixels (default is 48x48). Performance metrics shown are accuracy (ACC), sensitivity (SEN), specificity (SPE), and area under the receiver operating characteristic curve (AUC). These results highlight the importance of the attention-based patch selection mechanism in PHN-Stage1, the effectiveness of the specialized P-FEN module, and the relative robustness of the model to variations in the number and size of input patches within the tested ranges.
+Second, we substituted the patch-wise feature extraction network (P-FEN) module, with other commonly used neural network architectures, namely VGG and ResNet. This substitution led to a degradation in classification performance (
+Figure 4
+B), demonstrating the critical role of the specifically designed P-FEN in extracting relevant features from the selected patches.
+Third, we replaced the long short-term memory (LSTM) network in PHN-stage2, responsible for integrating information across patches, with a multi-layer perceptron (MLP). This change resulted in a reduction in AUC values for 12 out of the 15 classification tasks (
+Table S9
+), confirming the importance of the LSTM’s ability to capture sequential dependencies and long-range relationships between patches.
+Furthermore, the ablation studies demonstrated that the PHN’s performance was relatively stable across a range of patch numbers selected in PHN-stage2 (10–25, with a default of 10,
+Figure 4
+C), indicating that the model is robust to variations in this parameter. Similarly, the PHN exhibited robustness to a wide range of input patch sizes (32–80, with a default of 48,
+Figure 4
+D), suggesting that the model is not overly sensitive to this specific parameter within the tested range.
+Multi-category classification
+While the primary focus of this study was on pairwise and one-vs-other classifications, we also explored the feasibility of using the PHN for a more complex five-category classification task, which may be encountered in certain clinical scenarios. In this setting, the PHN framework was adapted to combine features extracted by both the pairwise and one-vs-other PHN binary classifiers (as depicted in
+Figure 1
+B). Specifically, each image was processed by the 10 pairwise PHN classifiers and the 5 one-vs-other PHN models to extract relevant features. These extracted features, along with demographic information (age and sex), were then concatenated and fed into a five-layer perceptron to generate the final five-category classification.
+As shown in
+Figure 5
+A, the sensitivity for each of the five categories (HC, BD, MDD, SZ, and OCD) was significantly higher than the random-guess probabilities (0.12, 0.19, 0.07, 0.52, and 0.11, respectively). The overall classification accuracy also exceeded 50%, indicating that the model performed better than chance. The distribution of sensitivity and accuracy was stable across the 5-folds of the cross-validation procedure, suggesting good generalization within the training dataset.
+Figure 5
+Performance of the five-category classification model on the SMHC dataset using cross-validation
+(A) Sensitivity for each diagnostic category (healthy control (HC), bipolar disorder (BD), major depressive disorder (MDD), schizophrenia (SZ), and obsessive-compulsive disorder (OCD)) and overall classification accuracy. Boxplots depict the distribution of sensitivity (SEN) and accuracy (ACC) values across the 5-folds of cross-validation, where the median is indicated by an orange line, the upper and lower quartiles are represented by the top and bottom edges of the box, respectively, the upper and lower outlier quantiles are shown by the whiskers, and any values outside these quantiles are depicted as open circles (if present).
+(B) Confusion matrix summarizes the classification results, averaged across the 5-folds of cross-validation. Columns represent the true (clinically determined) diagnostic categories, while rows represent the model’s predicted diagnostic categories. Each cell within the matrix represents the proportion of individuals from a given true diagnostic category (column) that were classified into a particular predicted category (row). The values on the diagonal represent the proportions of correctly classified individuals for each category, while the off-diagonal values represent misclassifications. The proportions in each column sum to 1. These results demonstrate the model’s ability to distinguish between the five categories beyond chance level, while also highlighting specific areas of confusion between certain diagnostic pairs.
+The confusion matrix (
+Figure 5
+B) reveals that the five-category classifier correctly identified the majority of individuals within each diagnostic category (with the highest proportions along the diagonal). Misclassifications were most common between specific category pairs, such as OCD-HC, BD-SZ, and MDD-HC, highlighting the inherent challenges in distinguishing these conditions, even in a multi-class setting. This pattern of errors suggests potential avenues for further improvement by combining disease-specific classifiers with complementary strengths.
+Generalizability
+To assess the generalizability of the PHN beyond the training dataset, we evaluated its performance on an independent validation dataset from the SRPBS (see
+STAR Methods
+). As shown in
+Figure 6
+A, the AUC values for all classification tasks on the SRPBS dataset were greater than 0.78, except for the HC-Others (0.68) and MDD-SZ (0.69) classifications. These results provide evidence for the domain adaptation of the PHN, albeit with some variability in performance across tasks. Notably, the pattern of results on the SRPBS dataset largely mirrored the relative strengths and weaknesses observed in the cross-validation on the SMHC dataset, suggesting that the model’s performance characteristics are consistent across datasets.
+Figure 6
+Performance of the PHN classifiers on the independent SRPBS dataset and the real-world clinical dataset
+(A) Receiver operating characteristic (ROC) curves and corresponding area under the curve (AUC) values for the PHN classifiers on various classification tasks using the independent SRPBS dataset. The tasks include one-vs-other classifications for healthy controls (HC), bipolar disorder (BD), major depressive disorder (MDD), and schizophrenia (SZ), as well as pairwise classifications between BD and MDD, BD and SZ, MDD and HC, MDD and SZ, and SZ and HC.
+(B) ROC curves and AUC values for the PHN classifiers on the real-world clinical dataset. (a) Performance on one-vs-other classification tasks for BD, MDD, and SZ. (b) Performance on pairwise classification tasks between BD and MDD, BD and SZ, and MDD and SZ. The dashed gray line in each plot represents the chance level (AUC = 0.5). These results demonstrate the generalizability of the PHN to an independent dataset and provide an initial assessment of its performance in a real-world clinical setting, highlighting the potential and challenges of applying this approach in clinical practice.
+To evaluate the clinical utility of the PHN in a practical setting, we assessed its performance on a real-world dataset collected at the Shanghai Mental Health Center. In this setting, the PHN achieved AUC values of 0.748 for distinguishing MDD from BD and SZ, 0.640 for distinguishing SZ from BD and MDD, and 0.619 for distinguishing BD from MDD and SZ (
+Figure 6
+B). In pairwise classifications, the AUC values were 0.721 for BD vs. MDD, 0.610 for BD vs. SZ, and 0.737 for MDD vs. SZ. Detailed inferences for each patient (
+n
+= 344) in the real-world dataset are provided in
+Table S10
+.
+Clinical translation and real-world evaluation
+We further analyzed the PHN’s ability to identify potential comorbid conditions, a common challenge in real-world clinical settings. Among the 84 patients in the real-world dataset with documented potential comorbidities in their medical records, the PHN’s findings fully agreed with the clinical diagnoses in 32.1% of cases. In another 22.6% of cases, the PHN’s results partially aligned with the clinical diagnoses, either by omitting one diagnosis or inaccurately including an additional comorbidity. While these results highlight the potential of the PHN to assist in identifying comorbidities, they also underscore the need for further refinement in recognizing complex clinical presentations.
+The PHN classifiers were also evaluated for their accuracy in identifying core symptoms, including psychosis, depression, and mania, which may be present across different diagnostic categories. The accuracies for these classifications were 0.689 for psychosis, 0.904 for depression, and 0.581 for mania. The relatively lower accuracies for psychosis and mania can be attributed to misclassifications between these symptom categories, indicating the need for further refinement of the classifiers to address overlapping symptomatology and improve differentiation based on symptom profiles.
+Building upon the PHN classifiers, we implemented a real-world, automated neuroimage report system at the Shanghai Mental Health Center (
+Figure 7
+A).
+22
+This system integrates physicians' workstations, an MRI workstation, and an image processing server, automating the workflow from image acquisition to report generation. The system’s output includes visualizations of the PHN’s inferences, such as radar plots that display one-vs-other predictions, accommodating potential comorbidities. Additionally, bar charts provide pairwise comparisons to aid in distinguishing between specific diagnoses (
+Figure 7
+B).
+Figure 7
+Implementation and example output of the Neuroimage Report System for Mental Disorders at the Shanghai Mental Health Center
+(A) Overall system architecture, illustrating the workflow from patient scan reservation to the generation of a computer-aided neuroimage report. The system integrates an MRI workstation, an image analysis server, and a physician workstation, enabling a closed-loop process that includes image acquisition, quality control, analysis using the patch-based hierarchical network (PHN) model, report generation, physician feedback, and model tuning.
+(B) Example output of the neuroimage report system for an individual patient, demonstrating: (a) a radar plot providing the predicted probability profile across multiple diagnostic categories (HC, BD, MDD, SZ, and OCD), allowing for the possibility of comorbid conditions, (b) bar charts comparing the relative probabilities of specific pairs of diagnoses, and (c) a structured report summarizing brain morphometry findings, including volumetric measurements of specific brain regions, their deviation from the normal range (based on healthy control data), and their association with different diagnoses as quantified by odds ratios.
+(C) Screenshot of the web-based interface of the neuroimage report system, showing a list of patients, their basic demographic information, initial clinical diagnoses, system status, and options for report downloading and feedback submission.
+(D) Screenshot of the data statistics interface of the system, displaying the number of scans processed over a specified time period, categorized by system status (e.g., awaiting analysis, running, done, and failed). This system demonstrates the feasibility of integrating a deep learning-based neuroimaging analysis pipeline into a real-world clinical setting, with the potential to enhance diagnostic accuracy and efficiency.
+Importantly, the system operates within a closed-loop framework, linking psychiatrist requests, MRI acquisition, automated analyses, results delivery, and feedback collection. By continuously incorporating new brain images and diagnostic feedback from psychiatrists, the system facilitates iterative learning and improvement of the model’s performance over time. Specifically, cases where the consensus clinical diagnoses (established by psychiatrists) diverge from the PHN’s predictions are identified and collected. This feedback dataset, comprising these discordant cases along with their confirmed clinical diagnoses, is then utilized to fine-tune the existing PHN model parameters. The fine-tuning process involves retraining the relevant model components for a fixed number of epochs (currently set to 100). Following this fine-tuning, the updated model parameters are deployed back into the clinical support system. Based on current data accumulation rates at our institution, we anticipate updating the deployed model at approximately three-month intervals. This real-world implementation demonstrates the feasibility of integrating PHN-based classifiers into clinical workflows to support psychiatric diagnosis and highlights the potential for ongoing refinement and optimization through continuous data integration and feedback.
+Discussion
+The significant overlap in symptoms among mental disorders, coupled with the lack of objective diagnostic tools, poses challenges for accurate psychiatric diagnoses. This study demonstrates that combining structural brain imaging with deep learning models can offer objective, biologically grounded support for diagnosing a range of psychiatric disorders in real-world settings. Specifically, we propose a deep learning network, the PHN, and apply it to a large-scale, multi-disease brain imaging dataset to train classifiers capable of distinguishing among HC, MDD, BD, SZ, and OCD. These classifiers exhibited promising performance in both cross-validation and independent validation using multisite research data. Additionally, we developed and implemented a closed-loop system for the neuroimaging-assisted identification of major psychiatric disorders and validated its applicability in real-world clinical scenarios. This study advances brain research by introducing a practical tool to support psychiatric diagnoses while addressing critical real-world needs.
+A key strength of the PHN, tailored to the needs of clinical practice, is its ability to differentiate among multiple diagnostic categories simultaneously, including healthy individuals. This capability is crucial for psychiatrists, who often need to consider a range of potential diagnoses when evaluating a patient. While many previous studies have focused on binary classifications (e.g., a specific disorder vs. healthy controls), the PHN enables simultaneous inference across multiple diagnostic categories. This is more reflective of real-world clinical scenarios, where patients often present with complex symptom profiles and comorbidities are common.
+4
+,
+5
+,
+6
+,
+18
+By providing probabilities for multiple diagnoses, the PHN’s output can better inform clinical decision-making, especially in cases with diagnostic uncertainty.
+Moreover, the PHN classifiers demonstrate strong performance on pairwise classification tasks, offering valuable insights when comparing two specific diagnostic possibilities. This multi-faceted approach, combining both multi-class and pairwise classification capabilities, allows the PHN to leverage features extracted from multiple binary classifiers, ultimately achieving higher performance by addressing the inherent complexity of feature extraction for diverse psychiatric conditions.
+Our initial experiments indicated that training a single multi-classifier directly resulted in significantly lower classification accuracy compared to integrating multiple binary classifiers, as implemented in the PHN. This is likely due to the subtle and distributed nature of the brain structural alterations associated with mental illnesses, which pose challenges for feature extraction in a single multi-class model. By employing an ensemble of pre-trained binary classifiers to extract features and subsequently fusing these features, the PHN effectively reduces the complexity of the learning task and improves classification performance while maintaining clinical relevance.
+Traditional machine learning approaches applied to brain structural imaging in SZ, MDD, BD, or OCD have often relied on conventional classifiers combined with hand-crafted features, such as those derived from voxel-based morphometry or gray matter volume analyses.
+8
+,
+9
+,
+17
+,
+18
+,
+23
+,
+24
+While these methods have shown some success, they are limited by their dependence on predefined features, potentially overlooking the complex, subtle, and spatially distributed patterns of brain abnormalities that may be crucial for accurate classification.
+Although deep learning models have demonstrated superior performance in various neuroimaging classification tasks,
+25
+,
+26
+many still rely on hand-crafted features
+27
+or process the brain in a uniform, whole-brain manner.
+13
+This can obscure fine-grained structural differences that may be critical for differentiating between disorders. The PHN overcomes these limitations through its patch-based feature extraction network (P-FEN). The P-FEN evaluates and selects local features from spatial patches without interpolation or averaging, preserving voxel-level information that is crucial for capturing subtle abnormalities.
+28
+This approach leads to superior classification performance compared to models relying on hand-crafted features or whole-brain analysis (
+Table S9
+).
+The P-FEN incorporates several design choices, including the number and size of spatial patches, which were optimized through preliminary testing and further validated in our ablation studies. These studies confirmed the robustness of the PHN to variations in these parameters, demonstrating its adaptability across different configurations. Furthermore, the attention mechanism within the P-FEN plays a crucial role in prioritizing relevant features and reducing redundancy during training, addressing common challenges associated with limited sample sizes in neuroimaging datasets.
+The brain functions as a highly interconnected and integrated system, with abnormalities in one region often linked to functional or structural alterations in other regions.
+29
+,
+30
+,
+31
+,
+32
+The PHN’s LSTM module explicitly models these interdependencies by treating spatially distributed abnormalities as sequences rather than independent predictors. This approach allows the model to capture crucial relationships among brain regions, leading to improved classification accuracy. Moreover, this design aligns with established neuroscientific principles that emphasize the interconnected nature of brain function and the importance of considering distributed networks in understanding the pathophysiology of psychiatric disorders.
+The attention maps generated by the PHN provide a visualization of the model’s internal decision-making process, highlighting the image features and corresponding brain regions that the network deemed most influential when differentiating between diagnostic categories. It is crucial to understand that these maps reflect the distribution of learned weights within the model and are primarily indicators of where the PHN “looks” in the input images to make its classifications. They do not, and should not be interpreted as, direct representations of underlying neuroanatomical abnormalities, volumetric differences, or specific pathophysiological processes. The features the model learns to attend to are those that aid its discrimination task based on the patterns present in the image data; these may or may not directly correspond to well-understood biological markers in a straightforward manner. Therefore, insights derived from these attention maps regarding specific brain regions should be considered purely as reflections of the model’s learned feature importance for its classification task, and any neurobiological interpretation remains highly speculative at this stage.
+A key strength of this study is the use of a large, cross-disease dataset for training the PHN. This dataset was collected using the same scanner and consistent imaging protocols, minimizing variability due to scanner differences and acquisition parameters. Moreover, the relatively homogeneous sociocultural background of the participants reduces potential confounding factors that can arise in multi-site studies.
+33
+Training on a diverse dataset encompassing multiple diagnostic categories further allowed the PHN to learn features that are specific to each individual disorder, enhancing its ability to differentiate between them.
+The generalizability of the PHN was demonstrated through validation on the independent, multi-site SRPBS dataset. Notably, fine-tuning the model on a small subset of the SRPBS data enabled it to adapt to the subtle differences in data acquired from different scanners and sites. This finding suggests that the PHN is not overly reliant on site-specific image characteristics and can be adapted to new datasets with relatively modest effort. Unlike methods that depend on explicit image segmentation or registration to a common template,
+8
+,
+9
+,
+17
+,
+18
+the PHN’s patch-based approach may embed potential side effects within the learned local features, potentially reducing systematic biases that can arise from differences in acquisition protocols.
+While the PHN’s performance on the complex real-world clinical dataset was lower than that observed on the more curated research datasets, its discriminant probabilities nonetheless reflected potential comorbidities and overlapping symptoms, underscoring its potential utility as an objective diagnostic reference. This suggests that the PHN, even at its current stage of development, can provide valuable information in clinically complex scenarios, bridging the gap between research and clinical practice. Further optimization and training on larger, more diverse real-world datasets are expected to enhance its performance and clinical applicability.
+A significant contribution of this work is the implementation of a closed-loop, neuroimage report system that incorporates the PHN as its core. This system has been integrated into the clinical workflow at the Shanghai Mental Health Center,
+22
+providing clinicians with neuroimaging-based diagnostic cues while continuously improving through feedback and the accumulation of patient data. To our knowledge, this represents the first implementation of a deep learning-based, cross-disease, neuroimage report system in a real-world clinical setting. As this system evolves and accumulates more data, it promises to become a robust and objective AI-powered tool for supporting psychiatric diagnosis.
+In conclusion, this study demonstrates the significant potential of integrating deep learning with brain structural imaging to improve the objectivity and accuracy of psychiatric diagnoses. The primary contribution of this work is the development and validation of the PHN, a deep learning model capable of differentiating among multiple psychiatric disorders and identifying potential comorbidities. The PHN was validated on independent datasets and successfully implemented in a real-world clinical setting, demonstrating its initial feasibility and laying the foundation for the development of practical neuroimaging-aided diagnostic tools. While further optimization and validation are needed, this work represents a significant step toward bridging the gap between research and practice, with the ultimate goal of leveraging neuroimaging and AI to improve the lives of individuals affected by mental illness.
+Limitations of the study
+This study has several limitations that warrant acknowledgment and will guide future research. First, and most critically, the current performance of the PHN, particularly for diagnostically challenging comparisons such as BD versus other disorders (AUC of 0.619 on the real-world dataset) and differentiating BD from SZ, constitutes a significant practical bottleneck. The system in its current state is therefore not sufficiently robust for reliable, independent diagnostic decision-making in routine clinical practice. The observed lower accuracy for these specific classifications aligns with previous literature highlighting the subtle neurobiological distinctions between MDD and HC
+34
+and the considerable overlap in neurobiological features between BD and SZ,
+35
+making them inherently difficult to differentiate using neuroimaging data alone. To address this critical limitation and enhance clinical utility, several strategies should be prioritized in future work: substantially increasing the sample size, particularly for underperforming categories such as BD, and including more diverse clinical presentations; integrating other imaging modalities (e.g., fMRI, DTI) and non-imaging data (e.g., genetic, cognitive, clinical scales) that may offer complementary information and be more sensitive to the nuances of disorders such as MDD and BD
+9
+,
+36
+; exploring more sophisticated network designs, potentially including hybrid models or ensemble approaches specifically tailored for challenging differentiations; and augmenting the PHN with specialized classifiers designed for particularly difficult binary or multi-class decisions (e.g., a dedicated BD vs. SZ model).
+Second, due to the absence of OCD cases in the independent validation dataset (SRPBS), the performance of the PHN classifier specifically for identifying OCD could not be independently validated in this study. Future efforts will aim to secure or collect suitable independent data for this purpose.
+Third, this study did not explore the explicit application of raw data harmonization techniques to further improve classifier performance, particularly for multi-site datasets such as SRPBS. While our primary training (SMHC) and real-world datasets were acquired on the same scanner, minimizing site-specific bias, the SRPBS dataset inherently includes site-related variability. Although our preprocessing steps likely provided some implicit harmonization, future research should rigorously investigate various advanced harmonization methods
+37
+,
+38
+,
+39
+and systematically evaluate their impact on the performance and generalizability of deep learning models in multi-site neuroimaging contexts.
+Finally, while the implementation of the closed-loop system is a promising step toward clinical integration, its true clinical benefit and impact remain to be comprehensively examined. Prospective clinical trials are essential to rigorously assess not only improvements in diagnostic accuracy attributable to the system but also its influence on clinician decision-making processes, workflow efficiency, and ultimately, patient outcomes. Such trials will be critical in establishing the real-world value and responsible deployment of this neuroimaging-aided diagnostic support tool.
+Resource availability
+Lead contact
+Further information and requests for data should be directed to and will be fulfilled by the lead contact, Prof. Zhi Yang (
+yangz@mail.ccmu.edu.cn
+).
+Materials availability
+This study did not generate new unique materials.
+Data and code availability
+•
+Data: The SMHC Dataset can be obtained from the corresponding author upon reasonable request, after approval by the Psychiatric Imaging Consortium of SMHC. The raw data of the Independent Multi-site Validation Dataset (SRPBS, n = 1,346) are available through the official website (
+https://bicr-resource.atr.jp/srpbsopen/
+) upon application. The real-world dataset is not available due to patient privacy protection.
+•
+Code: The pipeline used for preprocessing the raw data is available in the GitHub repository:
+https://github.com/phi-group/PhiPipe-release
+. The code for radiomics-based feature extraction is derived from PyRadiomics (version 3.0.1):
+https://github.com/AIM-Harvard/pyradiomics
+. The code for implementing PHN, conducting performance tests, and generating the figures in this article is archived in the GitHub repository:
+https://github.com/BMEQingfengLi/PHN_Classifier
+. The code for implementing other classifiers is sourced from Scikit-learn:
+https://github.com/scikit-learn/scikit-learn
+.
+•
+Additional information: Any additional information required to re-analyze the data reported in this article is available from the
+lead contact
+upon request.
+Acknowledgments
+The authors would like to thank members of the Psychiatric Imaging Consortium for sharing research data and mental health professionals in Shanghai Mental Health Center who test-drove the system and provided valuable feedback. The research is supported by
+10.13039/501100001809
+the National Natural Science Foundation of China
+(
+82471576
+,
+81971682
+,
+81571756
+,
+82501804
+), the
+Beijing Research Ward Excellence Program
+(BRWEP
+2024W072120106
+), the
+Capital Medical University Laboratory for Clinical Medicine
+, the
+Clinical Research Project of Shanghai Mental Health Center
+(
+CRC2018DSJ01-5
+), and the
+Shanghai Mental Health Center Hospital Level Key Projects
+(
+2021zd02
+).
+Author contributions
+Conceptualization, Z.Y., Q.L., C.L., J. S., and G. L.; methodology, Z.Y., Q.L., K.Q., Y. H., and X. Z.; software, Q.L. and H.Q.; resources, W.W., Q.G., L.J., Z.W., D.P., Q.F., M.Z., Y.F., J.W., J.W., G.L., J.S., Y.T., and C.L.; writing – original draft, Q.L., W.W., and Q.G.; writing – review and editing, all authors; supervision, Z.Y.; funding acquisition, Z.Y.
+Declaration of interests
+The authors declare no competing interests.
+STAR★Methods
+Key resources table
+REAGENT or RESOURCE
+SOURCE
+IDENTIFIER
+Deposited data
+the Japanese Strategic Research Program for the Promotion of Brain Science (SRPBS)
+SRPBS Multidisorder MRI Dataset
+https://bicr-resource.atr.jp/srpbsopen/
+Software and algorithms
+Python version 3.7
+Python Software
+https://www.python.org/
+PyTorch version 1.6.0
+PyTorch Software
+https://pytorch.org/
+Scikit-learn version 0.22.1
+Scikit-learn Software
+https://scikit-learn.org/0.22/
+FreeSurfer version 6.0.0
+FreeSurfer Toolkit
+https://www.freesurfer.net/
+PyRadiomics version 3.0.1
+PyRadiomics Software
+https://github.com/AIM-Harvard/pyradiomics/
+XGBoost version 1.1.1
+XGBoost Software
+https://github.com/dmlc/xgboost
+PhiPipe
+The pipeline used for preprocessing the raw MR image data
+https://github.com/phi-group/PhiPipe-release
+Patch-based hierarchical network
+The code for implementing PHN
+https://github.com/BMEQingfengLi/PHN_Classifier
+Experimental model and study participant details
+SMHC dataset (training dataset)
+The SMHC dataset comprised high-resolution T1-weighted structural MRI scans from 2,490 participants, including healthy controls (HC) and individuals diagnosed with bipolar disorder (BD), major depressive disorder (MDD), schizophrenia (SZ), and obsessive-compulsive disorder (OCD). All participants signed written informed consent forms during study recruitment. The Institutional Review Board committee of the Shanghai Mental Health Center approved this study and permitted the use of measures extracted from the coded data (No. IRB2020-15).
+Data were collected at the Shanghai Mental Health Center using a Siemens 3.0 T Verio scanner with highly consistent acquisition parameters across participants (detailed in
+Table S1
+). Participants were aged 18–59 years. Patients were diagnosed according to the Diagnostic and Statistical Manual of Mental Disorders (DSM)-5,
+40
+DSM-IV, or the International Classification of Diseases (ICD)-10 criteria (see
+Table S2
+for diagnostic criteria distribution).
+All participants underwent a structured clinical interview using the Mini-International Neuropsychiatric Interview (MINI)
+41
+to exclude individuals with current or past Axis I psychiatric disorder comorbidity, or a history of substance abuse or serious physical illness. Healthy controls were recruited from the local community and also underwent the MINI interview to confirm the absence of any history of mental disorders or antipsychotic medication use, as well as any serious physical illnesses.
+Table S1
+presents image acquisition parameters of the SMHC dataset. There was no clear correspondence between the group of subjects and the six sets of scanning parameters used. The main differences in scanning parameters were reflected in small differences in flip angle (7–9°) and differences in field of view (FOV), but all parameter sets covered the entire brain and all had an image resolution of 1 × 1 × 1mm.
+Senior radiologists first verified all images included in this study to exclude obvious brain structural abnormalities, such as tumors, and imaging artifacts. The quality of the images was further quantified using the CAT12.6 toolbox
+42
+based on the resolution, intensity bias, and noise level. Images with a quality grade lower than ‘B-’ were excluded from further analyses.
+Following the above quality control procedures, a total of 2,490 participants were included in the final analysis, comprising 300 HC, 468 BD, 169 MDD, 1,285 SZ, and 268 OCD individuals. Demographic characteristics of this dataset are presented in
+Table S3
+. Preprocessing of the T1-weighted images involved intensity inhomogeneity correction using the N4 algorithm (updated from N3, more robust)
+43
+and skull stripping using the watershed algorithm,
+44
+followed by manual inspection to ensure accurate skull removal. These preprocessing steps were performed consistently across all images using a standardized pipeline implemented on the same hardware and software platform.
+22
+SRPBS dataset (independent validation dataset)
+The SRPBS dataset served as an independent, cross-site dataset for validation and generalization testing (domain adaptation) of the PHN. This dataset includes T1-weighted MRI scans from 926 HC, 38 BD, 237 MDD, and 145 SZ participants. Detailed demographic information for the SRPBS dataset is provided in
+Table S4
+, and further details regarding data acquisition and quality have been previously reported.
+19
+The SRPBS images underwent the same quality control and preprocessing procedures as the SMHC dataset. To mitigate the potential influence of scanner and acquisition parameter differences between the SMHC and SRPBS datasets, the PHN was first initialized using the model parameters obtained from training on the SMHC dataset. Subsequently, 20% of the SRPBS dataset was randomly sampled for fine-tuning the PHN parameters, while the remaining 80% was used as a held-out test set for independent validation.
+Real-world clinical dataset (real-world validation dataset)
+To assess the performance of the PHN in a more ecologically valid setting, a third dataset was collected from several psychiatric wards at the Shanghai Mental Health Center. This dataset comprised T1-weighted 3D MRI scans from 344 patients (94 BD, 33 MDD, and 217 SZ) acquired using imaging parameters identical to the majority of images in the SMHC dataset. Detailed demographic information for the real-world dataset is provided in
+Table S5
+.
+Unlike the SMHC dataset, patients in the real-world dataset received consensus diagnoses from a team of psychiatrists based on comprehensive examinations and clinical observations, according to ICD-10 criteria, but without applying the additional strict inclusion and exclusion criteria used for the SMHC dataset. The consensus diagnoses with comorbidity specifiers, such as ‘Major depressive episode with psychotic symptoms’, were determined by psychiatrists and were extracted from the structured record from hospital information system (HIS). This approach aimed to create a dataset more representative of the heterogeneous patient populations encountered in routine clinical practice. The same quality control and preprocessing steps were applied to this dataset as described for the SMHC and SRPBS datasets.
+Method details
+Technical details of PHN
+As demonstrated in
+Figure 1
+A, the PHN contains two stages: PHN-stage1 detects diagnosis-sensitive brain locations, and PHN-stage2 performs local feature extraction and classification. The rationale behind this design is that predetermining potential disease-related brain regions (PHN-stage1) may help reduce redundant information and improve classification performance (PHN-stage2).
+PHN-stage1 randomly extracts 300 different image patches (allow overlap between patches) of size 48 × 48 × 48 from the input image and feeds them into the trained P-FEN model to obtain the disease probabilities. The details of the P-FEN are shown in
+Table S6
+. The centers of the patches are constrained within the brain. Based on the predicted probabilities of the 300 patches, individual-specific confidence maps (i.e., attention maps) are generated. Specifically, the diagnosis confidence with respect to the
+i
+-th voxel in the brain image is defined as
+C
+i
+, which is calculated as follows:
+C
+i
+=
+1
+K
+i
+[
+∑
+k
+=
+1
+K
+i
+M
+k
+(
+‖
+0.5
+−
+P
+(
+x
+k
+)
+‖
++
+0.5
+)
+]
+i
+where
+K
+i
+denotes the frequency of the
+i
+-th voxel in the 300 patches,
+M
+k
+(
+t
+)
+:
+[
+0.5
+,
+1
+]
+→
+R
+256
+×
+256
+×
+256
+refers to the operator that adds the value of
+t
+∈[0.5, 1] to the patch according to an appropriate location in a zero-padded image in
+R
+256
+×
+256
+×
+256
+, and
+P
+(
+x
+k
+)
+∈
+[
+0
+,
+1
+]
+denotes the disease prediction probability of the
+k
+-th image patch. Here,
+‖
+0.5
+−
+P
+(
+x
+k
+)
+‖
+represents the distance between 0.5 and
+P
+(
+x
+k
+)
+. A prediction probability of 0.5 indicates a random guess, while probabilities close to 0 and 1 indicate predictions with high confidence; 0.5 was added to ensure the calculated confidence values range between 0.5 and 1, where 0.5 indicates the absence of any categorical tendency, while 1 indicates a strong categorical tendency.
+Two hyper-parameters for the model are patch size and number of patches. The size of the input image patches in the PHN plays a crucial role in determining the model’s effective receptive field – that is, the spatial extent of the brain region that influences each unit in the network. An adequately sized receptive field is essential for capturing sufficient contextual information for accurate classification. Therefore, the patches cannot be too small, as this would limit the contextual information available to the model. Conversely, excessively large patches would encompass a larger receptive field but introduce redundant information, potentially increasing the difficulty of model training and incurring unnecessary computational costs. The architecture of the PHN incorporates four instances of 2x downsampling (as depicted in
+Figure 1
+A). Consequently, the selectable patch sizes must satisfy two criteria: 1) they must be greater than or equal to 16, and 2) they must be divisible by 16. To determine the optimal patch size, we conducted ablation experiments using the HC vs. Others classification task, evaluating sizes ranging from 16 to 96 that met these criteria. Our results indicated that a patch size of 48 × 48 × 48 voxels yielded the best performance in terms of both AUC and ACC.
+Regarding the number of patches, the selection of 300 patches for generating attention maps was based on the need to ensure comprehensive coverage of the entire brain. While a larger number of patches could theoretically provide finer-grained attention maps, it would also significantly increase computational demands. Our preliminary investigations, exploring a range of 100 to 1,000 randomly selected patches, suggested that approximately 300 patches were sufficient to achieve complete brain coverage. This number represents a balance between ensuring adequate spatial sampling for generating meaningful attention maps and maintaining computational feasibility.
+According to the attention map, PHN-stage2 selects ten image patches centered on voxels with peak disease prediction confidence values. The image patches selected by the algorithm are allowed to overlap with each other, but the center distance between the image patches is not less than 24 voxels. The selected image patches are ranked according to their prediction confidence and input into the P-FEN model. The feature vectors derived by the P-FEN (after the global max-pooling layer) are concatenated into a 256 × 10 matrix. The two dimensions of the matrix reflect the number of local features in each patch and the order of the spatially separated patches, respectively. This information is then processed by a long short-term memory model (LSTM),
+45
+which treats the spatially separated patches as a sequence, capturing their interdependencies. The LSTM model integrates features from different image patches by utilizing its mechanisms for forgetting and remembering, thereby effectively handling the sorted features as a sequence. The LSTM cell in the model has two hidden layers with a dropout rate of 0.5, and each layer has 16 neurons. The LSTM model generates a 160-dimensional vector that combines local features at multiple brain locations. Age and sex are concatenated in the LSTM output, and the final disease prediction probability is derived through a one-layer perceptron. To ensure that the age and sex are consistent with the LSTM features, the age is divided by 100, and the gender is set to 0.4 for males and 0.6 for females.
+We then applied the trained P-FENs to the abovementioned two stages of PHN. PHN-stage1 randomly samples image patches (allowing for overlap) and inputs them into the P-FEN. For each image patch, P-FEN generates a disease prediction probability, and the probabilities from all the patches are then pooled to form an attention map. PHN-stage2 focuses on the image patches with peak prediction probability in the attention map. It applies LSTM models to fuse the features, which are generated by the last layer of P-FEN, of the top 10 spatially separated patches to obtain the final prediction. We used LSTM for feature fusion, because it has forgetting and remembering mechanisms for further refining important features while keeping the coarse importance rank derived from the attention map. More technical details of PHN are presented in
+Table S6
+.
+Model training and cross-validation
+Using the SMHC dataset, we developed classifiers to differentiate between pairs of the HC, BD, MDD, SZ, and OCD groups, as well as classifiers to distinguish each group from the others (including healthy controls and other disease groups). We implemented a 5-fold cross-validation approach for training and testing the classifiers, where each fold involved partitioning the samples from each diagnostic group into an 80% training set and a 20% testing set. The P-FEN model was trained for 300 epochs using 2/3 of the samples in the training set, while preserving the group ratio, and the remaining 1/3 of the samples were utilized for performance evaluation and model selection. We implemented a balanced sampling strategy, which ensures that each batch in the training process contains an equal number of positive and negative samples.
+Subsequently, the trained P-FEN was applied to PHN-stage2, and the same process and data were employed for its training. We used the adaptive moment estimation algorithm (ADAM)
+46
+as the optimizer, with a learning rate of 1 × 10
+−4
+and a batch size of 28.
+The PHN model was implemented using Python 3.7 based on PyTorch 1.6.0. The model was trained on a workstation with a single GPU (i.e., NVIDIA Quadro P5000 16 GB) and a CentOS 7.9 operating system.
+Quantification and statistical analysis
+Comparisons with other methods
+We compared the performance of the PHN with the performance of five widely used machine learning methods, including 1) logistic regression, with an L2 penalty, C = 1, and a stopping tolerance of 1e-4; 2) support vector machine (SVM),
+47
+with a linear kernel, C = 1, and a stopping tolerance of 1e-3; 3) a random forest classifier,
+48
+with 100 trees, Gini impurity as split criteria, a minimum of 2 samples required to split an internal node, and a minimum of 1 sample required to be at a leaf node; 4) extreme gradient boosting (XGBoost),
+49
+with a maximum tree depth of 2, learning rate of 0.1, and 5 estimators; and 5) a gradient boosting decision tree (GBDT),
+50
+with deviance as the loss, a learning rate of 0.1, 100 estimators, and Friedman-MSE as the criterion.
+To derive the imaging features for these methods, we used FreeSurfer (version 6.0.0)
+51
+to compute the volume, cortical thickness (for cortical structures only), and cortical surface area (for cortical structures only) of the brain regions (87 regions) defined in the Desikan-Killiany atlas
+52
+and the ‘aseg’ subcortical atlas.
+53
+In addition, we extracted 3D image histological features for the 87 brain regions by using PyRadiomics (version 3.0.1).
+54
+To prevent overfitting, the two sets of features were separately reduced to eight dimensions by principal component analysis and combined into a 16-dimensional feature set.
+We also compared the PHN with two deep learning models: a 3D visual geometry group network (VGG),
+55
+which has been widely used in brain disease diagnosis,
+56
+,
+57
+,
+58
+and a 3D residual network (ResNet),
+10
+which has been proven to be the most effective convolutional neural network in computer vision tasks. We slightly modified the structures of the VGG and ResNet models (see
+Tables S7
+and
+S8
+) to make the networks similar to those used in existing studies
+59
+,
+60
+,
+61
+and reduce computational costs. The above 2 deep learning models used 3-D brain images as input.
+Multi-class classification
+We further evaluated the capability of PHN to solve the five-class problem by combining the features extracted by different PHN classifiers (
+Figure 1
+B). Each image was input into the ten aforementioned PHN binary classifiers between different diagnosis labels and the 5 PHN recognition model for each disease label (i.e., the current label vs. others). Each of the 15 PHN models extracted a 160-dimensional feature set, and these sets, as well as age and gender information, were concatenated. Then, the concatenated features (dimension is 160 × 15 + 2 = 2402) were fed into a 5-layer perceptron to obtain the final 5-class classification results.
+Ablation studies on the framework structure
+To evaluate the PHN model, we conducted a series of ablation studies on its network structure. Firstly, we trained a 2-stage PHN model for the HC vs. others task to validate the two-stage framework’s effectiveness. In this model, ten image patches in PHN-stage2 were randomly selected for feature extraction. Next, we assessed the effectiveness of the P-FEN structure by substituting it with VGG and ResNet models in the PHN. Furthermore, we conducted experiments to test the robustness of the PHN to the size and number of image patches, specified as 48 × 48×48 and top 10, respectively. Subsequently, we replaced the LSTM model with a multilayer perceptron to validate its effectiveness in PHN-stage2. Finally, we explored the impact of including age and sex information by removing these inputs from the final perceptron in PHN-stage2.
+Adaptation and validation on the SRPBS dataset
+To assess the PHN’s performance on data from different acquisition sites, we utilized the SRPBS dataset. Recognizing the potential influence of scanner and site-specific differences, we employed a fine-tuning strategy. The PHN model, initially trained on the SMHC dataset, was fine-tuned using a randomly selected 20% subset of the SRPBS data. The remaining 80% of the SRPBS dataset served as an independent test set to evaluate the adapted model’s classification performance across various diagnostic tasks.
+Validation on the real-world clinical dataset
+We further evaluated the PHN’s performance in a setting reflective of routine clinical practice using the Real-World dataset. The PHN predicted diagnostic labels based solely on the input brain images, and its performance was assessed by comparison with consensus clinical diagnoses established by a team of psychiatrists. This evaluation comprised three specific analyses.
+a.
+Classification Performance
+: We calculated Receiver Operating Characteristic (ROC) curves and Area Under the Curve (AUC) values for pairwise classification tasks (SZ vs. BD; BD vs. MDD; SZ vs. MDD) and for one-vs-others tasks (SZ vs. Others; BD vs. Others; MDD vs. Others), where “Others” referred to the remaining diagnostic groups within this specific dataset.
+b.
+Concordance with Clinical Diagnoses in Comorbid Cases
+: For patients within the Real-World dataset who had explicit medical records documenting comorbid conditions, we examined the agreement between the PHN-predicted diagnoses and the consensus clinical diagnoses. For the one-vs-others tasks, a PHN-predicted diagnosis was considered positive if its output probability exceeded 0.5. A “complete match” was defined as perfect agreement between all PHN-predicted diagnoses and all consensus diagnoses for a given patient. A “partial match” was defined when there was agreement on any one diagnostic label, while other consensus diagnoses were either missed by the PHN or additional incorrect diagnoses were predicted by the PHN. The proportions of complete and partial matches were then calculated.
+c.
+Association with Core Symptom Clusters
+: To further explore the clinical relevance of the PHN’s outputs, we investigated whether its diagnostic predictions aligned with the presence of core symptom clusters (psychosis, mania, depression) documented in the Real-World dataset. For this analysis, specific PHN diagnostic predictions were mapped to corresponding core symptoms: a PHN prediction of ‘Schizophrenia’ was evaluated against the presence of psychosis; a prediction of ‘Bipolar Disorder’ against mania; and a prediction of ‘Major Depressive Disorder’ against depression (all diagnostic predictions determined using a probability >0.5 threshold as in analysis ‘b’). We then calculated the accuracy of these symptom-mapped PHN predictions in correctly identifying patients documented to exhibit psychosis, mania, or depression, respectively. Crucially, this evaluation was performed irrespective of the patients' primary consensus clinical diagnoses, aiming to assess if the PHN captures these fundamental symptom dimensions even if its specific diagnostic label prediction differs from the primary clinical one.
