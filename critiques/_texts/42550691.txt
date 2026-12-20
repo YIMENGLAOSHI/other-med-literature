@@ -1,0 +1,720 @@
+PID: 42550691
+TITLE: Explainable Machine Learning for Perioperative Risk Stratification of Radiographic Adjacent Segment Degeneration After S
+AUTHOR: 鲁世保
+UNIT: 首都医科大学宣武医院 / 
+JOURNAL: Spine
+DOI: 10.1097/brs.0000000000005802
+SOURCE: xml
+
+pmc
+Spine (Phila Pa 1976)
+Spine (Phila Pa 1976)
+2035
+lwwopen
+7610646
+BRS
+Spine
+0362-2436
+1528-1159
+pmc-is-collection-domain
+yes
+pmc-collection-title
+Lippincott Open Access
+PMC13781399
+PMC13781399.1
+13781399
+13781399
+42550691
+10.1097/BRS.0000000000005802
+SPINE170799
+1
+3
+Deformity
+Explainable Machine Learning for Perioperative Risk Stratification of Radiographic Adjacent Segment Degeneration After Short-Segment Lumbar Fusion
+Yao
+Ruizhang
+MD
+a
+b
+yrz0116@163.com
+Wang
+Dongfan
+MD
+a
+b
+wdfdoctor@126.com
+Cui
+Peng
+MD
+a
+b
+cyspine@163.com
+Fan
+Zuoran
+MD
+a
+b
+fzr15215486056@163.com
+Wang
+Qijun
+PhD
+a
+b
+mrwangqj0428@163.com
+Chen
+Xiaolong
+PhD
+a
+b
+chensmalldragon@163.com
+Lu
+Jie
+PhD
+b
+c
+1831327488@qq.com
+Lu
+Shibao
+PhD
+a
+b
+445119837@qq.com
+a
+Department of Orthopedics and Elderly Spinal Surgery, Xuanwu Hospital of Capital Medical University, National Clinical Research Center for Geriatric Diseases, Beijing, China
+b
+Laboratory for Clinical Medicine, Capital Medical University, Beijing, China
+c
+Department of Radiology and Nuclear Medicine, Xuanwu Hospital of Capital Medical University, National Clinical Research Center for Geriatric Diseases, Beijing, China
+Address correspondence and reprint requests to Xiaolong Chen, PhD (
+chensmalldragon@163.com
+), Jie Lu, PhD (
+imaginglu@hotmail.com
+), Shibao Lu, PhD (
+shibaolu@xwh.ccmu.edu.cn
+), Xuanwu Hospital of Capital Medical University, No. 45 Changchun Street, Beijing 100053, China.
+15
+12
+2026
+3
+8
+2026
+51
+24
+525606
+E622
+E633
+26
+5
+2026
+16
+7
+2026
+18
+11
+2026
+19
+11
+2026
+29
+11
+2026
+Copyright © 2026 The Author(s). Published by Wolters Kluwer Health, LLC.
+2026
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+This is an open access article distributed under the terms of the
+Creative Commons Attribution-Non Commercial-No Derivatives License 4.0 (CCBY-NC-ND)
+, where it is permissible to download and share the work provided it is properly cited. The work cannot be changed in any way or used commercially without permission from the journal.
+Study Design.
+Retrospective cohort study.
+Objectives.
+To develop and externally validate an explainable machine-learning framework for perioperative risk stratification of radiographic adjacent segment degeneration (ASDeg) after short-segment lumbar fusion.
+Summary of Background Data.
+Radiographic ASDeg is frequently observed after lumbar fusion and may represent an early structural phenotype preceding symptomatic adjacent segment disease (ASDis) in some patients. However, existing risk assessment approaches are limited by heterogeneous risk factors, insufficient model interpretability, and limited external validation. Machine-learning methods may improve perioperative risk stratification by integrating clinical, radiographic, surgical, and functional variables.
+Methods.
+Clinical data were retrospectively collected from two hospitals. The internal cohort included 570 patients who underwent posterior short-segment lumbar fusion for lumbar degenerative disease, and an independent cohort of 150 patients from another institution was used for external validation. The internal cohort was randomly divided into training and internal test sets at a 7:3 ratio using stratified sampling according to ASDeg status. Feature selection was performed exclusively in the training set using least absolute shrinkage and selection operator regression (LASSO), random forest-recursive feature elimination (RE-RFE), and Boruta. Five algorithms were developed and compared: logistic regression, random forest (RF), extreme gradient boosting (XGBoost), light gradient boosting machine (LightGBM), and multilayer perceptron (MLP). Model performance was evaluated using discrimination, calibration, precision-recall (P-R) analysis, and decision-curve analysis (DCA). Shapley additive explanations (SHAP) were used for model interpretation.
+Results.
+Radiographic ASDeg occurred in 212 of 570 patients in the internal cohort. Five perioperative variables were retained for model construction: preoperative intervertebral space height (ISH), postoperative pelvic incidence-lumbar lordosis (PI-LL) mismatch, frailty, Coflex implantation, and preoperative Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC)-defined lower-extremity dysfunction. Among the candidate algorithms, the RF model showed the highest discriminative performance, with an AUROC of 0.782 in the internal test set and 0.749 in the external validation cohort. SHAP analysis identified preoperative ISH as the strongest contributor to model output.
+Conclusions.
+This externally validated RF-based model provides a structured and interpretable framework for postoperative radiographic ASDeg risk stratification after short-segment lumbar fusion. By integrating clinically accessible perioperative variables, the model may support individualized imaging follow-up and provide a preliminary basis for future studies using symptomatic adjacent segment disease or revision surgery as clinically oriented endpoints.
+Key Words:
+lumbar fusion
+adjacent segment degeneration
+machine learning
+perioperative risk stratification
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+no
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+SDC
+T
+OPEN-ACCESS
+TRUE
+STATUS
+ONLINE-ONLY
+Lumbar degenerative diseases (LDD) represent a leading cause of low back pain and functional disability among middle-aged and elderly populations. For severe cases refractory to conservative management, lumbar fusion surgery has become a well-established and effective intervention.
+1
+The procedure aims to stabilize the affected segment, restore disc height and spinal alignment, and achieve neural decompression with concomitant pain relief.
+2
+However, with the growing number of procedures and the accumulation of long-term follow-up data, a major concern has arisen: adjacent segment disease (ASD).
+ASD encompasses accelerated degenerative changes in the mobile segments adjacent to a fusion construct, driven by altered biomechanics. It is broadly divided into radiographic adjacent segment degeneration (ASDeg) and clinical adjacent segment disease (ASDis). ASDeg is frequently detected on follow-up imaging, yet only a subset of cases progress to symptomatic ASDis, which may eventually require revision surgery.
+3
+–
+5
+Such progression impairs quality of life and increases health care expenditure. Nonetheless, ASDeg retains clinical relevance, as it can signal early structural deterioration at the adjacent motion segment and help identify patients subjected to a biomechanically unfavorable postoperative environment. Therefore, elucidating the pathophysiology of ASDeg, identifying high-risk factors, and implementing targeted preventive strategies are crucial. Developing a predictive tool that can stratify risk and shed light on the underlying mechanisms is vital for advancing precision medicine, optimizing resource utilization, and achieving better long-term outcomes.
+Prior research into ASDeg risk factors has predominantly relied on conventional statistical methods, such as univariate analyses and multivariable logistic regression. These studies have pinpointed several potential risk factors, including patient characteristics, surgical variables, and pre-existing adjacent-segment degeneration.
+6
+–
+8
+However, important gaps remain. Traditional models often fail to capture complex nonlinear relationships and higher-order interactions,
+9
+and the marked heterogeneity and occasionally contradictory findings across studies limit their clinical applicability.
+10
+Recent advances in artificial intelligence have fueled the application of machine learning algorithms for disease risk prediction, owing to their superior pattern-recognition and predictive capabilities.
+11
+Nevertheless, the use of these models to predict ASDeg after short-segment lumbar fusion—particularly those that integrate clinical, radiological, and surgical data—remains in its infancy.
+Therefore, this study aims to develop and validate a machine learning model to predict ASDeg risk after short-segment lumbar fusion surgery, thereby overcoming the limitations of traditional methods and capturing the complex interplay of risk factors.
+MATERIALS AND METHODS
+Study Design and Patient Population
+We retrospectively collected clinical data from patients with LDD between January 2016 and December 2022 at two Chinese hospitals. Patients were included if they met the following criteria: (1) first-time posterior short-segment transforaminal lumbar interbody fusion (TLIF) involving one or two motion segments; (2) age of 18 years or older; (3) comprehensive baseline clinical and imaging data, including preoperative anteroposterior and lateral lumbar radiographs, flexion-extension radiographs, CT, MRI, and corresponding follow-up imaging; and (5) a minimum follow-up of 2 years. Exclusion criteria were: (1) prior lumbar or other spinal surgery; (2) a history of lumbar fracture, infection, tumor, congenital spinal or pelvic deformity, or surgery for these conditions; and (3) severe systemic disease that could substantially interfere with functional assessment or follow-up.
+Surgical Procedures
+Patients were placed in the prone position with abdominal suspension after general anesthesia. A posterior midline approach was performed, and paravertebral muscles were dissected subperiosteally to expose the laminae, facet joints, and transverse process roots of the target segments. Under C-arm fluoroscopic guidance, bilateral pedicle screws were inserted and temporarily fixed to maintain segmental alignment. Partial facetectomy was conducted on the symptomatic side to achieve foraminotomy and lateral recess decompression. The intervertebral disc tissue was removed, and the cartilaginous endplates were curetted while preserving the integrity of the bony endplates. Autologous and/or allogeneic bone granules were packed into the anterior intervertebral space, followed by implantation of an interbody fusion cage filled with bone graft material. The position of the cage and the restoration of intervertebral height were verified by fluoroscopy. The internal fixation system was subsequently tightened. After thorough hemostasis, a drainage tube was placed, and the incision was sutured layer by layer.
+Outcome Definition
+The primary endpoint was the occurrence of ASDeg, which was defined by the presence of at least one of the following radiographic changes at the cephalad adjacent segment during follow-up: (1) a change in intervertebral angulation >10° on flexion-extension radiographs; (2) vertebral slippage >4 mm; or (3) a reduction in adjacent intervertebral disc height of ≥50% on standing lateral radiographs.
+12
+,
+13
+Two senior orthopedic surgeons with over 15 years of experience, blinded to patient characteristics, evaluated the occurrence of ASDeg. We focused on the cephalad adjacent segment for two reasons: first, upper-level adjacent degeneration is more common than caudal degeneration;
+14
+second, a substantial proportion of patients underwent fusion involving L5/S1, which limited meaningful evaluation of the caudal adjacent segment.
+Candidate Predictors and Data Preprocessing
+Candidate predictors were selected based on clinical relevance and perioperative availability. We collected 34 variables from the perioperative periods, encompassing demographics, radiographic parameters, surgical details, and functional assessments. Postoperative sagittal parameters were measured on standing radiographs obtained before discharge. All questionnaire-based variables, including frailty, the Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC), the Zung Self-Rating Anxiety Scale (SAS), and the Zung Self-Rating Depression Scale (SDS), were collected before the surgery. To enhance clinical interpretability, certain continuous or ordinal variables were dichotomized using predefined clinical thresholds: frailty was defined by ≥3 Fried criteria,
+15
+anxiety by SAS ≥50, and depression by SDS ≥53.
+16
+–
+18
+Preoperative knee dysfunction was indicated by a WOMAC total score ≥31,
+19
+and hip osteoarthritis by Kellgren-Lawrence grade ≥2.
+20
+Coflex implantation referred to dynamic stabilization at the cranial adjacent segment immediately above the fusion construct as part of a topping-off strategy, rather than implantation within the fused level.
+21
+Binary features were created using one-hot encoding, with positive events coded as 1 and negative events as 0. Only variables recorded before the outcome were considered as predictors. A complete-case analysis was performed because missing data accounted for <5%, a proportion deemed unlikely to materially affect model development.
+22
+,
+23
+Data Set Splitting, Feature Selection
+To prevent information leakage, we split the internal cohort into a training set (70%) and an internal test set (30%) using stratified sampling according to ASDeg status. Three machine learning-based feature selection methods, least absolute shrinkage and selection operator regression (LASSO), random forest-recursive feature elimination (RF-RFE), and Boruta, were applied to the training set to identify robust candidate predictors. Variables consistently retained across these methods were selected for subsequent model construction. All preprocessing, feature selection, and hyperparameter tuning were performed on the training set using five-fold cross-validation.
+Model Development, Internal Evaluation, and External Validation
+The internal test set was reserved exclusively for internal model evaluation and was not used during preprocessing, feature selection, or hyperparameter tuning. Five machine learning algorithms—logistic regression (LR), random forest (RF), extreme gradient boosting (XGBoost), light gradient boosting machine (LightGBM), and multilayer perceptron (MLP)—were trained and compared using the selected predictors. After training and tuning in the training set, each candidate model was evaluated on the internal test set. The area under the receiver operating characteristic curve (AUROC) was used as the primary performance metric. Additional metrics included accuracy, sensitivity, specificity, positive predictive value (PPV), and negative predictive value (NPV). Precision-recall (P-R) curves were used to further illustrate model performance, and calibration was assessed using calibration plots.
+24
+Decision curve analysis (DCA) was used to explore net clinical benefit across a range of threshold probabilities.
+25
+The model with the best internal test-set performance was selected as the final model. This locked model was subsequently applied to the independent external validation cohort without further feature selection, model refitting, or hyperparameter adjustment. The same performance metrics, calibration assessment, and DCA were used to evaluate model transportability and generalizability.
+Model Interpretation
+To interpret the final predictive model, Shapley additive explanations (SHAP) values were used to quantify the contribution of each predictor to model output. At the cohort level, feature importance was ranked by the mean absolute SHAP value across all patients, with larger mean |SHAP| values signifying a stronger influence on the model’s output.
+26
+All machine learning analyses were performed using R version 4.4.0, with the following packages: tidymodels, caret, mlbench, Boruta, glmnet, and fastshap.
+Statistical Analysis
+Conventional statistical analyses were conducted using SPSS Statistics version 26 (IBM, USA). The normality of continuous data was assessed with the Kolmogorov-Smirnov test. Between-group comparisons of continuous variables were performed using independent-samples
+t
+tests or the Mann-Whitney
+U
+test, as appropriate. Categorical variables were compared using the χ
+2
+test or Fisher exact test. Normally distributed continuous data are presented as mean±SD, and non-normally distributed data as median (interquartile range). Categorical variables are expressed as n (%). A two-sided
+P
+<0.05 was considered statistically significant.
+RESULTS
+Patient Cohort and Data Split
+The internal cohort comprised 570 patients who underwent first-time short-segment TLIF for LDD between January 2016 and December 2022 at center I and was used for model development and internal evaluation. Within the internal cohort, 212 individuals (37.2%) developed radiographic ASDeg after surgery over a mean follow-up of 41.6 months. Among ASDeg patients, 77 cases (13.5% of the whole internal cohort) developed symptomatic ASDis during the follow-up period. Of these ASDis patients, 29 cases (5.1% of the whole internal cohort) underwent revision surgery. The indications for revision were as follows: adjacent-segment stenosis (including central canal, lateral recess, or foraminal stenosis, n=18, 62.1%), adjacent degenerative instability or spondylolisthesis (n=5, 17.2%), adjacent disc herniation (n=3, 10.3%), and mixed adjacent-segment pathology (n=3, 10.3%). After stratified random splitting by outcome status, 399 patients were assigned to the training set (148 with ASDeg, 251 without), and the remaining 171 formed the test set (63 with ASDeg, 108 without). Baseline demographic, clinical, surgical, and radiographic characteristics were compared between patients with and without ASDeg in the internal cohort (Table
+1
+). An external validation cohort of 150 patients from center II was enrolled using identical criteria. All patients included in this study underwent open TLIF through a posterior approach (Figure
+1
+).
+TABLE 1
+Sociodemographic, Clinical, and Radiological Characteristics of the Study Patients
+Variables
+Total (n=570)
+N-ASDeg (n=358)
+ASDeg (n=212)
+P
+Age, mean±SD
+67.77±10.29
+66.40±12.09
+70.09±5.48
+<0.001
+*
+BMI (Q₁, Q₃)
+25.60±3.79
+25.52±3.60
+25.73±4.11
+0.530
+‡
+Coflex, n (%)
+142 (24.91)
+105 (29.33)
+37 (17.45)
+0.002
+Frailty, n (%)
+221 (38.77)
+116 (32.40)
+105 (49.53)
+<0.001
+†
+Anxious, n (%)
+128 (22.46)
+65 (18.16)
+63 (29.72)
+0.001
+†
+Depression, n (%)
+105 (18.42)
+59 (16.48)
+46 (21.70)
+0.120
+†
+Lower-extremity knee dysfunction as defined by the WOMAC, n (%)
+162 (28.42)
+81 (22.63)
+81 (38.21)
+<0.001
+†
+Hip joint space narrowing or osteoarthritis, n (%)
+50 (8.77)
+27 (7.54)
+23 (10.85)
+0.177
+†
+Mean preoperative radiological measures
+FH (cm), mean±SD
+1.93±0.26
+1.89±0.26
+1.99±0.25
+<0.001
+‡
+Fusion Cobb, mean±SD
+19.36±5.12
+19.46±5.94
+19.18±3.31
+0.471
+‡
+PI (°), mean±SD
+50.85±9.24
+50.92±10.05
+50.74±7.70
+0.816
+‡
+PT (°), mean±SD
+21.64±6.93
+21.38±7.61
+22.07±5.60
+0.218
+‡
+SS (°), mean±SD
+29.21±6.25
+29.53±6.47
+28.67±5.85
+0.112
+‡
+LL (°), mean±SD
+26.92±8.99
+27.00±9.99
+26.77±6.99
+0.744
+‡
+PI-LL (°), mean±SD
+23.93±11.65
+23.91±12.31
+23.97±10.47
+0.952
+‡
+SVA (C-S) (cm), mean±SD
+1.02±1.59
+0.99±1.69
+1.06±1.42
+0.613
+‡
+SVA (L-S) (cm), mean±SD
+1.54±1.70
+1.55±1.92
+1.53±1.27
+0.899
+‡
+C7-CSVL (cm), (Q₁, Q₃)
+0.07±1.07
+0.06±1.22
+0.08±0.73
+0.846
+*
+ISH (cm), mean±SD
+1.21±0.35
+1.27±0.25
+1.10±0.46
+<0.001
+‡
+Spondylolisthesis, n (%)
+162 (28.42)
+83 (23.18)
+79 (37.26)
+<0.001
+†
+VR, n (%)
+303 (53.16)
+195 (54.47)
+108 (50.94)
+0.415
+†
+ISC (cm), mean±SD
+8.70±3.13
+8.80±3.46
+8.53±2.49
+0.285
+‡
+Modic, n (%)
+<0.001
+†
+0
+261 (45.79)
+193 (53.91)
+68 (32.08)
+1
+124 (21.75)
+63 (17.60)
+61 (28.77)
+2
+146 (25.61)
+87 (24.30)
+59 (27.83)
+3
+39 (6.84)
+15 (4.19)
+24 (11.32)
+Pirffmann, n (%)
+<0.001
+†
+1
+352 (61.75)
+262 (73.18)
+90 (42.45)
+2
+127 (22.28)
+65 (18.16)
+62 (29.25)
+3
+91 (15.96)
+31 (8.66)
+60 (28.30)
+Mean postoperative radiological measures
+Fusion Cobb (°), mean±SD
+25.94±9.95
+27.21±9.48
+23.80±10.36
+<0.001
+‡
+PI (°), mean±SD
+50.73±10.65
+50.44±11.25
+51.21±9.56
+0.386
+‡
+PT (°), mean±SD
+19.37±7.30
+18.92±7.82
+20.14±6.27
+0.041
+‡
+SS (°), mean±SD
+31.36±8.36
+31.53±8.78
+31.07±7.62
+0.529
+‡
+LL (°), (Q₁, Q₃)
+32.27±10.26
+33.73±10.37
+29.80±9.61
+<0.001
+*
+PI-LL (°), (Q₁, Q₃)
+18.46±14.50
+16.71±15.07
+21.41±12.97
+<0.001
+*
+SVA (C-S) (cm), mean±SD
+1.06±1.49
+1.12±1.54
+0.95±1.40
+0.185
+‡
+SVA (L-S) (cm), mean±SD
+1.48±2.00
+1.50±1.97
+1.44±2.04
+0.700
+‡
+C7-CSVL (cm), mean±SD
+0.04±1.52
+0.03±1.55
+0.05±1.48
+0.888
+‡
+*
+Mann-Whitney
+U
+test.
+†
+χ
+2
+test.
+‡
+Independent-samples
+t
+test.
+BMI indicates body mass index; CSVL, center sacral vertical line; FH, foraminal height; ISC, intervetebral space Cobb; ISH,intervetebral space height; LL, lumbar lordosis; PI, pelvic incidence; PI-LL, pelvic incidence minus lumbar lordosis; PT, pelvic tilt; SS, sacral slope; SVA, sagittal vertical axis; VR, vertebral rotation.
+Figure 1
+Study design and patient flowchart. ASD indicates adjacent segment degeneration; LDD, lumbar degenerative diseases; LightGBM, light gradient boosting machine; LR, logistic regression; MLP, multilayer perceptron; RF, random forest; SHAP, Shapley additive explanations; XGBoost, extreme gradient boosting.
+Feature Selection in the Training Set
+Among the three feature selection methods applied to the training set (n=399), the Boruta, RF-RFE, and LASSO algorithm screened out 13, 10, and 10 variables, respectively. To streamline the model structure, reduce the risk of overfitting, and improve the clinical interpretability of the results, only variables consistently retained across all three feature selection methods were included in the final model, namely, preoperative intervertebral space height (pre-op ISH), postoperative pelvic incidence minus lumbar lordosis mismatch (post-op PI-LL mismatch), frailty, Coflex implantation, and preoperative lower-extremity knee dysfunction defined by the WOMAC. These five variables were used as predictors for all subsequent modeling analyses. They respectively correspond to baseline adjacent segment morphology, postoperative sagittal loading, systemic frailty status, lower extremity functional chain, and surgery-related factors, all with explicit clinical interpretability. Detailed feature-selection results are provided in Supplementary File, Supplemental Digital Content 1,
+https://links.lww.com/BRS/D204
+Model Performance in the Internal Test Set and External Validation Cohort
+Of the five machine-learning algorithms evaluated on the internal test set, RF yielded the highest performance, attaining an AUROC of 0.782 (95% CI: 0.708–0.856), accuracy of 0.750, sensitivity of 0.750, specificity of 0.750, PPV of 0.640, and NPV of 0.835. Performance metrics for all five models are summarized in Table
+2
+and Figure
+2
+.
+TABLE 2
+Performance Metrics of the Prediction Models in the Test Set
+Model
+AUROC (95% CI)
+Accuracy
+Sensitivity
+Specificity
+PPV
+NPV
+PLR
+NLR
+Precision
+Recall
+F1 score
+Logistic
+0.703 (0.618-0.789)
+0.715
+0.531
+0.824
+0.642
+0.748
+3.017
+0.569
+0.642
+0.531
+0.581
+RF
+0.782 (0.708-0.856)
+0.750
+0.750
+0.750
+0.640
+0.835
+3.000
+0.333
+0.640
+0.750
+0.691
+XGBoost
+0.744 (0.664-0.825)
+0.709
+0.688
+0.722
+0.595
+0.796
+2.475
+0.432
+0.595
+0.688
+0.638
+LightGBM
+0.738 (0.659-0.817)
+0.703
+0.625
+0.750
+0.597
+0.771
+2.500
+0.500
+0.597
+0.625
+0.611
+MLP
+0.730 (0.646-0.814)
+0.709
+0.547
+0.806
+0.625
+0.750
+2.820
+0.562
+0.625
+0.547
+0.583
+AUROC indicates area under the receiver operating characteristic curve; NLR, negative likelihood ratio; NPV, negative predictive value; PLR, positive likelihood ratio; PPV, positive predictive value.
+Figure 2
+Multiple model performance parameters for the internal test set. (A) Receiver operating characteristic curve. (B) Precision-recall curve. (C) Calibration curves. (D) Decision curve analysis.
+When applied to the external validation cohort, the RF model produced an AUROC of 0.749 (95% CI: 0.667–0.831), with an accuracy of 0.687, sensitivity of 0.661, specificity of 0.702, PPV of 0.569, and NPV of 0.776. Detailed metrics for the RF model are shown in Table
+3
+and Figure
+3
+.
+TABLE 3
+Performance Metrics of the Prediction Models in the External Validation Set
+Model
+AUROC (95% CI)
+Accuracy
+Sensitivity
+Specificity
+PPV
+NPV
+PLR
+NLR
+Precision
+Recall
+F1 score
+RF
+0.749 (0.667-0.831)
+0.687
+0.661
+0.702
+0.569
+0.776
+2.218
+0.483
+0.569
+0.661
+0.612
+AUROC indicates area under the receiver operating characteristic curve; NLR, negative likelihood ratio; NPV, negative predictive value; PLR, positive likelihood ratio; PPV, positive predictive value.
+Figure 3
+RF model performance parameters for the external validation set. (A) Receiver operating characteristic curve. (B) Precision-recall curve. (C) Calibration curves. (D) Decision curve analysis.
+Model Interpretation
+SHAP analysis of the final RF model identified pre-op ISH as the strongest contributor to model predictions, followed by post-op PI-LL mismatch, frailty, preoperative WOMAC-defined knee dysfunction, and Coflex implantation (Figure
+4
+).
+Figure 4
+SHAP summary plot of variable importance for the ideal surgical outcome prediction model.
+Online Risk-Stratification Calculator and Patient Illustration
+Using the final RF model and its retained predictors, we constructed an online risk-stratification calculator designed to assist with postoperative radiographic follow-up stratification, patient risk communication, and the selection of study populations for future research. The calculator, accessible through the QR code in Figure
+5
+, incorporates individualized SHAP values that show the direction and relative magnitude of each variable’s contribution to an individual’s predicted risk, thereby aiding clinical interpretation.
+Figure 5
+Online risk stratification calculator along with sample patients.
+A representative case is shown in Figure
+5
+: a patient who underwent short-segment TLIF presented with preoperative frailty, no WOMAC-defined lower-extremity dysfunction, a pre-op ISH of 1.6 cm, Coflex implantation, and a post-op PI-LL of 20°. The calculator estimated a predicted probability of ASDeg of 20.4%. Individualized SHAP analysis revealed that frailty and post-op PI-LL mismatch increased the model-predicted risk, whereas the absence of knee dysfunction, Coflex implantation, and greater pre-op ISH decreased the risk.
+DISCUSSION
+In this retrospective study incorporating model development and external validation, we developed machine-learning models for postoperative radiographic ASDeg risk stratification after short-segment lumbar fusion. Five perioperative variables were retained in the final model: preoperative ISH, postoperative PI-LL mismatch, frailty, preoperative WOMAC-defined lower-extremity dysfunction, and Coflex implantation. Among the candidate algorithms, the RF model was selected as the final model because it achieved the highest AUROC in both the internal test set and the external validation cohort. These findings suggest that the model may provide a preliminary framework for individualized radiographic follow-up stratification after short-segment lumbar fusion. However, radiographic ASDeg is distinct from symptomatic ASDis and reflects structural degeneration at the adjacent segment. Therefore, this model should not be interpreted as a stand-alone tool for predicting symptomatic ASDis, determining the need for reoperation, or guiding treatment selection. Nevertheless, ASDeg remains an important research endpoint because it represents an early structural phenotype preceding ASDis in some patients and is generally more prevalent than ASDis.
+27
+Consequently, although ASDeg risk stratification cannot directly determine treatment, it may help identify patients who warrant closer imaging surveillance and provide a foundation for future studies investigating the transition from radiographic ASDeg to symptomatic ASDis.
+In our cohort, frailty was present in 49.5% of patients with ASDeg compared with 32.4% of those without ASDeg, revealing a marked disparity in postoperative functional status and underscoring the profound impact of frailty on long-term outcomes. Previous research has demonstrated that frailty is closely associated with paraspinal muscle atrophy,
+28
+with the degree of fatty infiltration serving as a reliable surrogate marker.
+29
+In turn, paraspinal muscle degeneration has been identified as an independent risk factor for ASDeg.
+30
+Although lumbar surgery addresses the pathology of the operated segments, it also exacerbates iatrogenic paraspinal muscle injury, disrupts native biomechanical pathways, and increases stress and shear forces on adjacent segments.
+31
+Frail patients, in particular, often suffer from cognitive impairment, reduced motor capacity, and poor adherence to rehabilitation protocols,
+32
+which collectively hinder the attainment of optimal postoperative recovery and the effective restoration of paraspinal muscle strength and spinal stability. Moreover, this reduction in motor capacity can further aggravate the patient’s frailty,
+33
+creating a vicious cycle in which frailty diminishes functional capacity, leading to poor rehabilitation, persistent spinal imbalance, and worsening frailty. To our knowledge, this study is the first to identify frailty as a risk factor for ASDeg after lumbar surgery. Given the higher prevalence of frailty among older patients, screening is essential in elderly individuals undergoing lumbar fusion to potentially prevent or delay ASDeg.
+A high preoperative WOMAC score is not a direct indicator of knee osteoarthritis (OA); however, joint pain, a cardinal symptom of OA, is strongly linked to lower-extremity dysfunction. Limited knee extension forces compensatory adjustments in LL to maintain postural balance, which can increase intervertebral disc loading when LL is excessively reduced.
+34
+,
+35
+After short-segment fixation, the fused segments are unable to adequately absorb impact forces, transferring stress to the adjacent unfused levels. This elevates pressure within the neighboring intervertebral discs, accelerating disc dehydration, height loss, and structural fatigue. Because the overall physiological demands on the spine remain unchanged, the reduced range of motion (ROM) in the fixed segments obliges the adjacent unfused segments to increase their ROM to maintain global function.
+36
+Such excessive motion induces repetitive wear on the adjacent discs and damages supporting soft tissues, thereby accelerating degeneration. A similar mechanism may underlie preoperative disc degeneration: an inherent biomechanical imbalance present before surgery is exacerbated postoperatively, further hastening ASDeg.
+37
+Maintaining sagittal spinal balance and optimizing load distribution during surgery are of paramount importance. Since PI is a fixed anatomical parameter in adults, any reduction in LL inevitably worsens the PI-LL mismatch, thereby shifting the spinal gravity line. This shift prompts thoracic extension and posterior pelvic tilt, which collectively increase abnormal mechanical stress and accelerate ASDeg.
+38
+Consequently, the optimal target for PI-LL correction remains a subject of debate. Park
+et al.
+39
+study suggests that excessive PI-LL correction does not independently increase the risk of proximal junctional failure, whereas Chan
+et al.
+contend that it raises the risk of proximal junctional kyphosis.
+35
+Clinically, older patients with degenerative sagittal imbalance and LL loss may experience adverse effects if full LL restoration is pursued intraoperatively. Evidence indicates that the ideal PI-LL correction target varies with age: Zhang
+et al.
+,
+40
+using a two-piecewise regression model, reported an optimal range of 10° to 20° for patients aged 55 to 74 years and >20° for those above 75. Conversely, Wang
+et al.
+41
+recommended a PI-LL >20° for patients older than 60. In the present study, the ASDeg group had a mean age of 70.09 years with a postoperative PI-LL of 21.41°, whereas the control group averaged 66.40 years with a PI-LL of 16.71°, revealing significant intergroup differences. These findings align with prior work, suggesting that surgical decision-making should incorporate age, degenerative status, and individualized LL and PI-LL targets to achieve optimal load distribution.
+The topping-off technique refers to the implantation of a dynamic stabilization device (
+e.g.
+, the Coflex interlaminar stabilization system) at the cranial adjacent level of the lumbar fusion segment. It is designed to create a “transition zone” between the rigid fusion segment and the cranial mobile segment, thereby mitigating stress concentration at the superior adjacent segment.
+21
+Coflex, a dynamic stabilization device, preserves segmental motion while restricting excessive lumbar extension, thereby providing a degree of stability.
+42
+However, its efficacy in preventing ASDeg remains controversial. Some studies suggest that Coflex may offload stress on adjacent segments and reduce the risk of ASDeg,
+43
+whereas Lo
+et al.
+44
+noted that its inherent stiffness during axial rotation could paradoxically increase stress on adjacent discs. In the current study, Coflex implantation was associated with a lower incidence of ASDeg; however, the potential for indication bias must be carefully considered. The decision to implant Coflex is influenced by the surgeon’s preference and is tailored to each patient’s specific condition. As a result, patients receiving Coflex may possess baseline characteristics that differ systematically from those who do not. Therefore, our findings should be interpreted as reflecting an observed negative association rather than definitive evidence of a protective effect of Coflex against ASDeg. The complete biomechanical pathway is illustrated in Figure
+6
+.
+Figure 6
+ASDeg biomechanical mechanism pathway diagram.
+From a clinical standpoint, the primary value of this model resides in perioperative risk management. Preoperative frailty, reduced lower-extremity function, and adjacent disc degeneration may support preliminary ASDeg risk identification and inform patient education, preoperative optimization, and rehabilitation planning. For elderly patients scheduled for elective lumbar fusion, particularly those with concomitant frailty, a structured perioperative support strategy integrating preoperative prehabilitation with enhanced recovery after surgery (PREERAS) may be considered.
+45
+,
+46
+The inclusion of post-op PI-LL mismatch further underscores the importance of restoring or maintaining spinopelvic sagittal alignment during short-segment fusion. Preoperative planning and intraoperative correction guided by individualized lumbar lordosis targets may help mitigate abnormal mechanical loading at the adjacent segment.
+47
+For patients categorized by the model as being at relatively high risk, clinical management should not focus on immediate additional surgical intervention. Rather, attention should be directed toward closer radiographic surveillance and individualized rehabilitation management, including monitoring of adjacent-segment radiographic progression, reassessment of sagittal parameters, improvement of lower-extremity function, enhancement of spinal stability, and optimization of overall functional capacity. In patients with limited lower-extremity function or insufficient gluteal strength, targeted gluteal strengthening and patient education can be incorporated into postoperative rehabilitation programs.
+48
+In summary, the performance profile of the RF model further defines its current clinical role. The model achieved AUROCs of 0.782 and 0.749 in the internal test set and external validation cohort, respectively. Its relatively higher NPV compared with PPV suggests that the model may be more useful for identifying patients at lower radiographic risk than for definitively confirming high-risk individuals. Thus, the model is better positioned as an adjunctive tool for follow-up stratification rather than a diagnostic instrument.
+Limitations
+This study has several limitations. First, although the RF model was externally validated, the external validation cohort included only 150 patients; therefore, generalizability to broader populations, different institutions, and heterogeneous surgical practices requires further evaluation in larger multicenter cohorts. Second, the endpoint was restricted to radiographic ASDeg. Radiographic degeneration does not necessarily equate to symptomatic ASDis, pain progression, functional deterioration, or the need for revision surgery. Accordingly, the present model should be interpreted as a tool for radiographic risk stratification rather than a direct predictor of clinically meaningful adjacent segment disease. Third, despite incorporating clinically accessible perioperative variables, several potentially relevant factors were not included. Incorporating additional variables may improve model performance and clarify the biological and biomechanical pathways underlying ASDeg. Finally, given its moderate positive predictive value and sensitivity, the model has inherent limitations in accurately identifying high-risk patients. Future studies should further validate its clinical utility in prospective multicenter cohorts. Moreover, variables such as osteoporosis, paraspinal muscle degeneration, fusion status, postoperative activity behaviors, biomarkers, and radiomic features can be incorporated to refine model performance and to further explore its predictive value for symptomatic adjacent segment disease and reoperation risk.
+CONCLUSIONS
+In this study, we developed and externally validated an RF-based model for postoperative radiographic ASDeg risk stratification after short-segment lumbar fusion. By integrating five clinically accessible perioperative variables, the model provides a structured and interpretable framework for estimating radiographic ASDeg risk. As an adjunctive risk-stratification tool, this framework may support individualized imaging follow-up, improve patient risk communication, and help identify populations suitable for future studies investigating the progression from radiographic ASDeg to symptomatic ASDis.
+Key Points
+This study developed an explainable machine learning model for perioperative risk stratification of radiographic ASDeg after short-segment lumbar fusion.
+Five readily available perioperative variables were retained: preoperative frailty, poor knee-related lower-limb function, postoperative PI-LL mismatch, intraoperative Coflex use, and preoperative adjacent segment degeneration.
+The model showed preferable discrimination in both the internal test set and external validation set, with AUROCs of 0.782 and 0.749, respectively.
+The relatively higher negative predictive values suggest greater utility for identifying patients at lower risk and supporting routine follow-up pathways.
+This model should be used as a risk-stratification and surveillance-planning tool, not as a diagnostic tool or a stand-alone determinant of surgical strategy.
+Supplementary Material

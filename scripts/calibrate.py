@@ -66,6 +66,29 @@ SCHOOL = {
         "unit_tokens": ["Zhongshan School of Medicine"],
         "broad": ["Sun Yat-sen University"],
     },
+    "北京中医药大学": {
+        "unit_tokens": ["Beijing University of Chinese Medicine", "Dongzhimen Hospital"],
+        "broad": ["Beijing University of Chinese Medicine"],
+    },
+    "北京协和医学院": {
+        "unit_tokens": ["Peking Union Medical College Hospital", "Peking Union Medical College",
+                        "Chinese Academy of Medical Sciences", "CAMS"],
+        "broad": ["Peking Union Medical College", "Chinese Academy of Medical Sciences"],
+    },
+    "首都医科大学": {
+        "unit_tokens": ["Capital Medical University", "Xuanwu Hospital", "Beijing Chaoyang Hospital",
+                        "Chao-Yang Hospital", "Beijing Friendship Hospital", "Beijing Tiantan Hospital",
+                        "Tiantan Hospital", "Beijing Anzhen Hospital", "Anzhen Hospital"],
+        "broad": ["Capital Medical University"],
+    },
+    "天津中医药大学": {
+        "unit_tokens": ["Tianjin University of Traditional Chinese Medicine",
+                        "First Teaching Hospital of Tianjin University of Traditional Chinese Medicine",
+                        "Second Teaching Hospital of Tianjin University of Traditional Chinese Medicine",
+                        "First Affiliated Hospital of Tianjin University of Traditional Chinese Medicine",
+                        "Second Affiliated Hospital of Tianjin University of Traditional Chinese Medicine"],
+        "broad": ["Tianjin University of Traditional Chinese Medicine"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -104,12 +127,28 @@ HOSPITAL_TOKENS = {
     "上海中医药大学附属曙光医院": ["Shuguang Hospital"],
     "上海中医药大学附属龙华医院": ["Longhua Hospital"],
     "上海中医药大学附属岳阳中西医结合医院": ["Yueyang Hospital"],
+    # b04：北京/天津四校
+    "北京中医药大学东直门医院": ["Dongzhimen Hospital"],
+    "北京中医药大学东方医院": ["Dongfang Hospital", "Oriental Hospital"],
+    "北京协和医院": ["Peking Union Medical College Hospital", "PUMCH"],
+    "首都医科大学宣武医院": ["Xuanwu Hospital", "Xuan Wu Hospital"],
+    "首都医科大学附属北京朝阳医院": ["Beijing Chaoyang Hospital", "Chao-Yang Hospital"],
+    "首都医科大学附属北京友谊医院": ["Beijing Friendship Hospital", "Friendship Hospital"],
+    "首都医科大学附属北京天坛医院": ["Beijing Tiantan Hospital", "Tiantan Hospital"],
+    "首都医科大学附属北京安贞医院": ["Beijing Anzhen Hospital", "Anzhen Hospital"],
+    "天津中医药大学第一附属医院": [
+        "First Teaching Hospital of Tianjin University of Traditional Chinese Medicine",
+        "First Affiliated Hospital of Tianjin University of Traditional Chinese Medicine"],
+    "天津中医药大学第二附属医院": [
+        "Second Teaching Hospital of Tianjin University of Traditional Chinese Medicine",
+        "Second Affiliated Hospital of Tianjin University of Traditional Chinese Medicine"],
 }
 
 
 def hospital_hit(unit, affs):
     """返回 (命中/未命中/未映射, 依据串)。"""
-    toks = HOSPITAL_TOKENS.get(unit or "")
+    # 协和的名单按科室挂了「北京协和医院·心内科」这类后缀，取医院级前缀再查
+    toks = HOSPITAL_TOKENS.get(unit or "") or HOSPITAL_TOKENS.get((unit or "").split("·")[0])
     if not toks:
         return "unmapped", ""
     joined = " ".join(affs).lower()
@@ -168,6 +207,62 @@ DEPT_TOKENS = {
     "公共卫生与预防医学": ["Public Health", "Preventive Medicine"], "药学": ["Pharmacy", "Pharmaceutical"],
     "护理学": ["Nursing"], "中医学": ["Traditional Chinese Medicine"], "急诊医学": ["Emergency"],
     "皮肤病与性病学": ["Dermatology"], "精神病与精神卫生学": ["Psychiatry"], "全科医学": ["General Practice"],
+    # 医院专家页给的是临床科室名（不是教研室名），单列一套，避免与教研室名判成「院系冲突」
+    "心内科": ["Cardiology", "Cardiovascular"],
+    "心血管内科": ["Cardiology", "Cardiovascular"],
+    "呼吸与危重症医学科": ["Respiratory", "Pulmonary"],
+    "呼吸内科": ["Respiratory", "Pulmonary"],
+    "消化内科": ["Gastroenterology", "Digestive"],
+    "肾内科": ["Nephrology", "Renal"],
+    "血液内科": ["Hematology"],
+    "内分泌科": ["Endocrinology"],
+    "风湿免疫科": ["Rheumatology"],
+    "风湿免疫-变态反应科": ["Rheumatology", "Allergy"],
+    "变态反应科": ["Allergy"],
+    "感染内科": ["Infectious Diseases"],
+    "感染疾病科": ["Infectious Diseases"],
+    "普通内科": ["General Internal Medicine", "Internal Medicine"],
+    "老年医学科": ["Geriatrics", "Geriatric"],
+    "神经科": ["Neurology"],
+    "神经内科": ["Neurology"],
+    "心理医学科": ["Psychiatry", "Psychology"],
+    "皮肤科": ["Dermatology"],
+    "皮肤性病科": ["Dermatology"],
+    "急诊科": ["Emergency"],
+    "中医科": ["Traditional Chinese Medicine", "Chinese Medicine"],
+    "基本外科": ["General Surgery"],
+    "骨科": ["Orthopedics", "Orthopaedics"],
+    "高龄骨科中心": ["Orthopedics", "Orthopaedics"],
+    "心外科": ["Cardiac Surgery", "Cardiovascular Surgery"],
+    "胸外科": ["Thoracic Surgery"],
+    "泌尿外科": ["Urology"],
+    "神经外科": ["Neurosurgery"],
+    "血管外科": ["Vascular Surgery"],
+    "乳腺外科": ["Breast Surgery", "Breast"],
+    "肝脏外科": ["Liver Surgery", "Hepatobiliary"],
+    "麻醉科": ["Anesthesiology", "Anaesthesia"],
+    "妇产科": ["Obstetrics", "Gynecology"],
+    "眼科": ["Ophthalmology"],
+    "耳鼻喉科": ["Otolaryngology", "Otorhinolaryngology"],
+    "耳鼻咽喉-头颈外科": ["Otolaryngology", "Head and Neck"],
+    "口腔科": ["Stomatology", "Oral"],
+    "病理科": ["Pathology"],
+    "检验科": ["Clinical Laboratory", "Laboratory Medicine"],
+    "放射科": ["Radiology"],
+    "放射与核医学科": ["Radiology", "Nuclear Medicine"],
+    "放射治疗科": ["Radiation Oncology", "Radiotherapy"],
+    "介入放射科": ["Interventional Radiology", "Interventional"],
+    "核医学科": ["Nuclear Medicine"],
+    "超声诊断科": ["Ultrasound"],
+    "血管超声诊断科": ["Ultrasound", "Vascular"],
+    "输血科": ["Blood Transfusion", "Transfusion"],
+    "药剂科": ["Pharmacy"],
+    "病案科": ["Medical Record"],
+    "营养科": ["Nutrition"],
+    "肿瘤内科": ["Medical Oncology", "Oncology"],
+    "康复医学科": ["Rehabilitation"],
+    "健康管理科": ["Health Management"],
+    "甲状腺乳腺疾病诊疗中心": ["Thyroid", "Breast"],
 }
 
 
@@ -298,11 +393,13 @@ def grade(p, a, kind, ambiguous_var, school):
     mine = DEPT_TOKENS.get(p.get("department") or "", [])
     dept_hit = any(t.lower() in " ".join(cand).lower() for t in mine)
     others = []
+    mine_low = [t.lower() for t in mine]
     if p.get("department"):
         for dept, toks in DEPT_TOKENS.items():
             if dept == p.get("department"):
                 continue
-            if any(t.lower() in prim.lower() for t in toks):
+            # 与本人科室同词的关键词（如「妇产科」与「妇产科学」）不算冲突
+            if any(t.lower() in prim.lower() and t.lower() not in mine_low for t in toks):
                 others.append(dept)
     if ambiguous_var:
         return "ambiguous", "单字母缩写变体"
@@ -371,7 +468,9 @@ def main():
     if shards > 1:
         people = [p for i, p in enumerate(people) if i % shards == shard]
     os.makedirs(os.path.join(ROOT, "metadata"), exist_ok=True)
-    out = os.path.join(ROOT, "metadata", f"calibration_v2_{key}.jsonl")
+    # 分片并行时用 CALIB_SUFFIX 写各自文件（如 _s0），跑完再合并，避免并发追加互相截断
+    out = os.path.join(ROOT, "metadata",
+                       f"calibration_v2_{key}{os.environ.get('CALIB_SUFFIX', '')}.jsonl")
     done = set()
     if os.path.exists(out):
         for line in open(out, encoding="utf-8"):
