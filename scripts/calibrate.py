@@ -203,6 +203,37 @@ SCHOOL = {
                         "First Affiliated Hospital of Qiqihar Medical University"],
         "broad": ["Qiqihar Medical University"],
     },
+    # b12：按可枚举规模排序后的四校（中医类）
+    "山东中医药大学": {
+        "unit_tokens": ["Shandong University of Traditional Chinese Medicine",
+                        "Affiliated Hospital of Shandong University of Traditional Chinese Medicine",
+                        "Shandong Provincial Hospital of Traditional Chinese Medicine"],
+        "broad": ["Shandong University of Traditional Chinese Medicine"],
+    },
+    "湖南中医药大学": {
+        "unit_tokens": ["Hunan University of Chinese Medicine",
+                        "Hunan University of Traditional Chinese Medicine",
+                        "First Affiliated Hospital of Hunan University of Chinese Medicine",
+                        "First Hospital of Hunan University of Chinese Medicine"],
+        "broad": ["Hunan University of Chinese Medicine",
+                  "Hunan University of Traditional Chinese Medicine"],
+    },
+    "江西中医药大学": {
+        "unit_tokens": ["Jiangxi University of Traditional Chinese Medicine",
+                        "Jiangxi University of Chinese Medicine",
+                        "Affiliated Hospital of Jiangxi University of Traditional Chinese Medicine",
+                        "Jiangxi Provincial Hospital of Traditional Chinese Medicine"],
+        "broad": ["Jiangxi University of Traditional Chinese Medicine",
+                  "Jiangxi University of Chinese Medicine"],
+    },
+    "陕西中医药大学": {
+        "unit_tokens": ["Shaanxi University of Chinese Medicine",
+                        "Shaanxi University of Traditional Chinese Medicine",
+                        "Affiliated Hospital of Shaanxi University of Chinese Medicine",
+                        "Affiliated Hospital of Shaanxi University of Traditional Chinese Medicine"],
+        "broad": ["Shaanxi University of Chinese Medicine",
+                  "Shaanxi University of Traditional Chinese Medicine"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -300,6 +331,23 @@ HOSPITAL_TOKENS = {
                         "Affiliated Hongqi Hospital of Mudanjiang Medical University"],
     "黑龙江中医药大学附属第二医院": ["Second Affiliated Hospital of Heilongjiang University of Chinese Medicine"],
     "齐齐哈尔医学院附属第一医院": ["First Affiliated Hospital of Qiqihar Medical University"],
+    # b12：中医类四校附院
+    "山东中医药大学附属医院": [
+        "Affiliated Hospital of Shandong University of Traditional Chinese Medicine",
+        "Shandong Provincial Hospital of Traditional Chinese Medicine",
+        "Shandong University of Traditional Chinese Medicine Affiliated Hospital"],
+    "湖南中医药大学第一附属医院": [
+        "First Affiliated Hospital of Hunan University of Chinese Medicine",
+        "First Hospital of Hunan University of Chinese Medicine",
+        "Hunan University of Chinese Medicine First Affiliated Hospital"],
+    "江西中医药大学附属医院": [
+        "Affiliated Hospital of Jiangxi University of Traditional Chinese Medicine",
+        "Jiangxi Provincial Hospital of Traditional Chinese Medicine",
+        "Affiliated Hospital of Jiangxi University of Chinese Medicine"],
+    "陕西中医药大学附属医院": [
+        "Affiliated Hospital of Shaanxi University of Chinese Medicine",
+        "Shaanxi University of Chinese Medicine Affiliated Hospital",
+        "Affiliated Hospital of Shaanxi University of Traditional Chinese Medicine"],
 }
 
 
@@ -450,6 +498,44 @@ DEPT_TOKENS = {
     "心内1科门诊": ["Cardiology"],
     "心内2科门诊": ["Cardiology"],
     "呼吸内科门诊": ["Respiratory", "Pulmonary"],
+    # b12：中医类附院科室名（含「XX（西医名）」双写法，grade() 会先剥括号再查）
+    "心血管病科": ["Cardiology", "Cardiovascular"],
+    "心病科": ["Cardiology"],
+    "脑病科": ["Neurology"],
+    "脑病一科": ["Neurology"],
+    "脾胃病科": ["Gastroenterology", "Digestive"],
+    "脾胃肝胆病科": ["Gastroenterology", "Hepatology", "Digestive"],
+    "肺病科": ["Respiratory", "Pulmonary"],
+    "肾病科": ["Nephrology", "Renal"],
+    "肝病科": ["Hepatology", "Liver"],
+    "血液病科": ["Hematology"],
+    "风湿病科": ["Rheumatology"],
+    "老年病科": ["Geriatrics", "Geriatric"],
+    "针灸科": ["Acupuncture", "Acupuncture and Moxibustion"],
+    "推拿科": ["Tuina", "Massage", "Manipulation"],
+    "针灸推拿康复中心": ["Acupuncture", "Tuina", "Rehabilitation"],
+    "针灸康复中心": ["Acupuncture", "Rehabilitation"],
+    "康复二科": ["Rehabilitation"],
+    "治未病中心": ["Preventive", "Preventive Treatment"],
+    "肿瘤医学中心": ["Oncology", "Tumor"],
+    "骨伤医学中心": ["Orthopedics", "Orthopaedics", "Traumatology"],
+    "妇产医学中心": ["Obstetrics", "Gynecology"],
+    "儿童医学中心": ["Pediatrics", "Children"],
+    "生殖与遗传科": ["Reproductive", "Genetics"],
+    "周围血管病科": ["Vascular"],
+    "肛肠科": ["Anorectal", "Colorectal", "Proctology"],
+    "重症医学科": ["Intensive Care", "Critical Care"],
+    "疼痛科": ["Pain"],
+    "感染科": ["Infectious Diseases"],
+    "药学部": ["Pharmacy", "Pharmaceutical"],
+    "超声影像科": ["Ultrasound", "Imaging"],
+    "中医内科": ["Traditional Chinese Medicine", "Internal Medicine"],
+    "中医外科": ["Traditional Chinese Medicine", "Surgery"],
+    "中医妇科": ["Traditional Chinese Medicine", "Gynecology"],
+    "中医儿科": ["Traditional Chinese Medicine", "Pediatrics"],
+    "中医骨伤科": ["Traditional Chinese Medicine", "Orthopedics", "Traumatology"],
+    "中西医结合内科": ["Integrative Medicine", "Internal Medicine"],
+    "中西医结合妇产科": ["Integrative Medicine", "Obstetrics", "Gynecology"],
 }
 
 
@@ -557,6 +643,17 @@ def name_ok(a, sur, concat, space, ini):
     return fi == ini.upper()
 
 
+def dept_tokens(dept):
+    """科室英文关键词：先查全名，再剥掉「（西医名）」括号后查一次。"""
+    if not dept:
+        return []
+    toks = DEPT_TOKENS.get(dept)
+    if toks:
+        return toks
+    base = re.split(r"[（(]", dept)[0].strip()
+    return DEPT_TOKENS.get(base, [])
+
+
 def dept_of(text):
     hits = []
     low = text.lower()
@@ -586,7 +683,7 @@ def grade(p, a, kind, ambiguous_var, school):
     prim_dept = strip_org(prim, school)
     unit_hit_prim = any(t.lower() in prim.lower() for t in school["unit_tokens"])
     unit_hit_cand = any(t.lower() in " ".join(cand).lower() for t in school["unit_tokens"])
-    mine = DEPT_TOKENS.get(p.get("department") or "", [])
+    mine = dept_tokens(p.get("department") or "")
     dept_hit = any(t.lower() in " ".join(cand).lower() for t in mine)
     others = []
     mine_low = [t.lower() for t in mine]
@@ -620,7 +717,7 @@ def grade(p, a, kind, ambiguous_var, school):
 
 def pick_aff(affs, dept, unit_token):
     """优先返回含科室/院系词的那条 aff，方便复核直接看到科室对应关系。"""
-    mine = DEPT_TOKENS.get(dept or "", [])
+    mine = dept_tokens(dept or "")
     for x in affs:
         if any(k.lower() in x.lower() for k in mine):
             return x
