@@ -69,16 +69,35 @@ def load_meta():
     return out
 
 
-def query(pid):
-    url = API + "?" + urllib.parse.urlencode({
-        "query": f"EXT_ID:{pid}", "format": "json", "resultType": "core", "pageSize": 5})
-    with urllib.request.urlopen(url, timeout=30) as r:
-        data = json.loads(r.read().decode("utf-8"))
-    res = data.get("resultList", {}).get("result", [])
+def _ebi(query_str, tries=4):
+    """EBI 在批量回验时经常 503，必须退避重试，否则会把成功可查的篇目误记为 not_found。"""
+    last = None
+    for k in range(tries):
+        try:
+            url = API + "?" + urllib.parse.urlencode({
+                "query": query_str, "format": "json", "resultType": "core", "pageSize": 5})
+            with urllib.request.urlopen(url, timeout=40) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            return data.get("resultList", {}).get("result", [])
+        except Exception as e:
+            last = e
+            time.sleep(3 * (2 ** k))
+    raise last
+
+
+def query(pid, doi=""):
+    """先按 PMID 查；查不到再按 DOI 查（2025 年后不少篇目只入 DOI，EXT_ID 检索为空）。"""
+    res = _ebi(f"EXT_ID:{pid}")
     for it in res:
         if str(it.get("pmid") or it.get("id")) == str(pid):
             return it
-    return res[0] if res else None
+    if res:
+        return res[0]
+    if doi:
+        for it in _ebi(f'DOI:"{doi}"'):
+            if norm_doi(it.get("doi")) == doi:
+                return it
+    return None
 
 
 def main():
@@ -100,7 +119,7 @@ def main():
         m = meta.get(pid, {})
         mdoi, mt = norm_doi(m.get("doi")), m.get("title", "")
         try:
-            it = query(pid)
+            it = query(pid, mdoi)
         except Exception as e:
             results.append({"pid": pid, "status": "not_found", "error": str(e)[:120]})
             quarantine.append(pid)
@@ -130,6 +149,7 @@ def main():
             quarantine.append(pid)
         if i % 25 == 0:
             print(f"  已验 {i}/{len(pids)}")
+        time.sleep(0.5)
 
     out = os.path.join(ROOT, "reports", f"doi_reverify_{args.tag}.json")
     json.dump({"checked": len(results), "passed": sum(1 for r in results if r["status"] == "pass"),
