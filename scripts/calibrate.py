@@ -129,6 +129,23 @@ SCHOOL = {
                         "Fenyang College of Shanxi Medical University"],
         "broad": ["Shanxi Medical College", "Shanxi Medical University Fenyang College"],
     },
+    "长治医学院": {
+        "unit_tokens": ["Changzhi Medical College", "Changzhi Medical University",
+                        "Heping Hospital", "Heji Hospital"],
+        "broad": ["Changzhi Medical College", "Changzhi Medical University"],
+    },
+    "内蒙古医科大学": {
+        "unit_tokens": ["Inner Mongolia Medical University",
+                        "Affiliated Hospital of Inner Mongolia Medical University",
+                        "Inner Mongolia Medical College"],
+        "broad": ["Inner Mongolia Medical University", "Inner Mongolia Medical College"],
+    },
+    "晋中健康学院": {
+        "unit_tokens": ["Jinzhong Health College", "Jinzhong Health Vocational College",
+                        "Shanxi Medical University Jinci College"],
+        "broad": ["Jinzhong Health College", "Jinzhong Health Vocational College",
+                  "Shanxi Medical University Jinci College"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -209,6 +226,11 @@ HOSPITAL_TOKENS = {
     # b07
     "邢台医学院附属医院（邢台市中心医院）": ["Xingtai Central Hospital", "Xingtai People's Hospital",
                                   "Affiliated Hospital of Xingtai Medical College"],
+    # b08
+    "长治医学院附属和平医院": ["Heping Hospital", "Affiliated Hospital of Changzhi Medical College"],
+    "长治医学院附属和济医院": ["Heji Hospital", "Affiliated Hospital of Changzhi Medical College"],
+    "内蒙古医科大学附属医院": ["Affiliated Hospital of Inner Mongolia Medical University",
+                      "Inner Mongolia Medical University Affiliated Hospital"],
 }
 
 
