@@ -1,0 +1,143 @@
+{
+ "batch": "b10",
+ "date": "2026-12-20",
+ "scope": "辽宁四校：中国医科大学、大连医科大学、锦州医科大学、辽宁中医药大学。每校先探三套入口（直属附院专家页 / 研究生导师库 / 院系分页），能抓的先做，抓不到留卡点与 0 人证据。",
+ "entry_probe": {
+  "中国医科大学": {
+   "hosts": [
+    {"url": "https://www.cmu.edu.cn/", "status": 200, "note": "默认 TLS 报 UNSAFE_LEGACY_RENEGOTIATION_DISABLED，需 OP_LEGACY_SERVER_CONNECT 才能握手；页面本身可读"},
+    {"url": "https://cmu.teacher.360eol.com/", "status": 200, "note": "研究生院「导师风采」外链，页面壳可读"},
+    {"url": "https://www.cmu1h.com/", "status": 200, "note": "附属第一医院，Vue SPA，数据在 :8890 端口"}
+   ],
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属第一医院 www.cmu1h.com", "usable": true,
+     "how": "public/media/getDeptList 只返回空分组，按科室枚举不可行；改用 getDoctorListByName?doctorName=<姓>&size=100 按约 250 个单姓全量枚举，返回 name/title（无科室），保留高级职称去重 412 人"},
+    {"set": "直属附院专家页", "target": "盛京医院 www.sj-hospital.org / 口腔医院 www.cmudental.com", "usable": false,
+     "blocker": "两者均返回 403 + 110 字节壳页并 JS 跳转 /，属 WAF 人机校验，按约定不绕；第四临床学院 cmu4h.cn 未取到可解析专家页"},
+    {"set": "研究生导师库", "target": "cmu.teacher.360eol.com 导师库", "usable": false,
+     "blocker": "首页 200，但 POST /zgyk/getTeacherData、POST /zgyk/getCollegeAndDepartmentByCollegeId?pageSize=100 均返回 {\"msg\":\"服务异常\",\"code\":-1}；已带 schoolId=117、Referer、jsonp callback 重试仍失败，属后端接口异常"},
+    {"set": "院系分页", "target": "基础医学院 jcyx「专家名师」", "usable": true,
+     "how": "7 篇教研室正文（info/1017/1431、1433、1065、1437、1488、1435、1531），姓名写法两套：解剖学教研室为纯段落、病理学教研室为锚点，两种都收；免疫学一篇分页 1065_1.htm；剔除「副教授」「讲师」两条职称伪条目后 145 人"}
+   ],
+   "available_entry_sets": 2
+  },
+  "大连医科大学": {
+   "hosts": [
+    {"url": "https://www.dmu.edu.cn/", "status": 200},
+    {"url": "https://yjs.dmu.edu.cn/", "status": 200},
+    {"url": "https://dmugraduate.dmu.edu.cn/gmis5/dsfc/dsfc_hz", "status": 200}
+   ],
+   "entries": [
+    {"set": "直属附院专家页", "target": "附一 dmu1h.com / 附二 dy2y.com", "usable": false,
+     "blocker": "dmu1h.com、www.dmu1h.com 均无 DNS 记录（getent hosts 空）；www.dy2y.com 解析到 200.219.101.240，HTTP 200 但页面标题为「yth206游艇会官网线路检测,游艇会官网yth13」，域名已被非医院主体占用"},
+    {"set": "研究生导师库", "target": "dmugraduate「导师信息」dsfc_hz", "usable": false,
+     "blocker": "页面 200、含博导/硕导/行业导师等类别，但数据接口 /gmis5/dsfc/getdsinfo 以 POST（空条件、带 page/rows/tabletype）与 GET 三种方式请求均返回 200 且响应体 0 字节"},
+    {"set": "院系分页", "target": "基础医学院 jcyxy「导师简介」+ 护理学院 hlxy「研究生导师」", "usable": true,
+     "how": "基础医学院 dsjj.htm 下 25 个学科页（12 博导学科 + 14 硕导学科，去重），名单是纯文本令牌，需在「共 N 条」前切词，82 人；护理学院 info/1026/1125.htm 为「序号/姓名/招生类型」表格，81 人"}
+   ],
+   "available_entry_sets": 1
+  },
+  "锦州医科大学": {
+   "hosts": [
+    {"url": "https://www.jzmu.edu.cn/", "status": 200},
+    {"url": "https://yjsc.jzmu.edu.cn/", "status": 200, "note": "旧式 TLS，requests 直连报 SSL EOF，需 OP_LEGACY_SERVER_CONNECT"}
+   ],
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属第一医院 www.jzmu1h.com", "usable": false,
+     "blocker": "http/https 首页与 index.html 均返回 412（2.9 KB 挑战页），无专家名录入口"},
+    {"set": "研究生导师库", "target": "yjsc「导师队伍」", "usable": true,
+     "how": "博士研究生导师页 dsdw/bsyjsds.htm 为 6 列表格（一级学科/学科专业/代码/导师/单位/聘任单位），63 行；因首列 rowspan，姓名恒在倒数第 3 列，按行尾定位取 41 人。硕士研究生导师 dsdw → http://210.30.128.65/DSIS/teachers.html 读超时（校内 IP，代理不可达）"},
+    {"set": "院系分页", "target": "学校「师资队伍」", "usable": true,
+     "how": "szdw/gjjrcxm.htm、szdw/sjrcxm.htm 为国家级/省级人才项目与国务院特殊津贴名单。首次采集把页头导航词当姓名（校友、导航、校办企业等），改用正文容器 #vsb_content 后剩 29 人，与博导表去重合计 70 人"}
+   ],
+   "available_entry_sets": 2
+  },
+  "辽宁中医药大学": {
+   "hosts": [
+    {"url": "https://www.lnutcm.edu.cn/", "status": 200},
+    {"url": "https://yjs.lnutcm.edu.cn/", "status": 200},
+    {"url": "https://www.lnzy.com/", "status": 200, "note": "旧式 TLS，requests 报 SSL EOF，需 OP_LEGACY_SERVER_CONNECT"}
+   ],
+   "entries": [
+    {"set": "直属附院专家页", "target": "附属医院 www.lnzy.com「名医荟萃 → 出诊医生简介」", "usable": true,
+     "how": "8 个楼层页（sylczzj/jlczys/blczys/qlczys/llczys/wlczys/slczys/slczys1）为「科室/姓名/职称/简介」表格；首列与科室列 rowspan，姓名恒在倒数第 3 列，按行尾定位并向下继承科室名，460 行去重 452 人"},
+    {"set": "研究生导师库", "target": "yjs「培养工作 → 导师管理」", "usable": false,
+     "blocker": "栏目只有 2 条动态，2026 年遴选复审公示的附件 docx（博导 53、硕导 121 名申请人）下载地址 /system/_content/download.jsp 返回 3,829 字节「附件下载」验证码页；且该名单是当年新增遴选申请人，不是全量导师库"},
+    {"set": "院系分页", "target": "jgsz1/jxkyjg.htm 教学科研机构", "usable": false,
+     "blocker": "页面列出基础医学院、针灸推拿学院、药学院等 15 个学院，但全部链接为 href=\"#\" 占位，学校未公开学院子站入口"}
+   ],
+   "available_entry_sets": 1
+  }
+ },
+ "schools": {
+  "中国医科大学": {
+   "roster": 557,
+   "roster_sources": [
+    {"url": "https://www.cmu1h.com:8890/public/media/getDoctorListByName", "type": "hospital",
+     "content": "附属第一医院医生检索接口按姓氏枚举（约 250 个单姓），保留教授/副教授/主任医师/副主任医师/研究员类高级职称，按姓名去重 412 人；接口不返回科室，科室字段留空"},
+    {"url": "https://www.cmu.edu.cn/jcyx/info/1017/{1431,1433,1065,1437,1488,1435,1531}.htm", "type": "school",
+     "content": "基础医学院「专家名师」7 个教研室正文，姓名锚点 + 纯姓名段落两种写法合并去重 145 人（剔除 2 条职称伪条目），按教研室记部门"}
+   ],
+   "calibration": {"sample": 50, "confirmed": 41, "ambiguous": 6, "not_found": 3, "usable": 41},
+   "hospital_review": {"confirmed": 41, "ambiguous_manual": 6, "rejected_other_hospital": 0},
+   "papers": 409, "oa": 225, "representatives": {"people": 40, "papers": 118}, "fulltext": {"ok": 225, "gap": 0},
+   "gaps": [
+    {"item": "盛京医院、口腔医院、第四临床学院", "evidence": "sj-hospital.org 与 cmudental.com 均 403 + JS 跳转（WAF）；cmu4h.cn 未取到可解析专家页", "impact": "三家直属附院的临床教师未入册"},
+    {"item": "研究生导师库", "evidence": "cmu.teacher.360eol.com 数据接口一律返回 code=-1「服务异常」", "impact": "缺一层按导师身份的交叉校验入口"},
+    {"item": "附一职称以外人员", "evidence": "接口返回全量医师库（含住院医师/主治医师），按高级职称截断", "impact": "住院医师与主治医师未入册"}
+   ]
+  },
+  "大连医科大学": {
+   "roster": 163,
+   "roster_sources": [
+    {"url": "http://jcyxy.dmu.edu.cn/szdw/dsjj/{bssds,sssds}/*.htm", "type": "school",
+     "content": "基础医学院「导师简介」25 个学科页（博导 12 + 硕导 14，去重），姓名在「共 N 条」之前的纯文本串中切词，82 人（该页不含职称）"},
+    {"url": "http://hlxy.dmu.edu.cn/info/1026/1125.htm", "type": "school",
+     "content": "护理学院硕士研究生导师名单表格（序号/姓名/招生类型），81 人，含「专硕（兼）」等兼职导师"}
+   ],
+   "calibration": {"sample": 40, "confirmed": 34, "not_found": 6, "usable": 34},
+   "hospital_review": {"confirmed": 34, "rejected_other_hospital": 0},
+   "papers": 364, "oa": 176, "representatives": {"people": 34, "papers": 95}, "fulltext": {"ok": 176, "gap": 0},
+   "gaps": [
+    {"item": "两所直属附属医院", "evidence": "dmu1h.com 无 DNS 记录；www.dy2y.com 标题为「yth206游艇会官网线路检测」，域名已被占用", "impact": "临床教师完全未入册，名册只剩基础医学院与护理学院"},
+    {"item": "研究生导师库", "evidence": "dmugraduate.dmu.edu.cn/gmis5/dsfc/getdsinfo 三种请求方式均 200 且 0 字节", "impact": "失去覆盖全校导师的入口，只能逐学科页抓"}
+   ]
+  },
+  "锦州医科大学": {
+   "roster": 70,
+   "roster_sources": [
+    {"url": "https://yjsc.jzmu.edu.cn/dsdw/bsyjsds.htm", "type": "gradschool",
+     "content": "博士研究生导师表 63 行，按行尾定位取「导师 + 单位」，去重 41 人，单位字段即院系"},
+    {"url": "https://www.jzmu.edu.cn/szdw/gjjrcxm.htm、/szdw/sjrcxm.htm", "type": "school",
+     "content": "师资队伍「国家级/省级人才项目」，含国务院政府特殊津贴名单；限定正文容器 #vsb_content 后 29 人，与博导表去重合计 70 人"}
+   ],
+   "calibration": {"sample": 40, "confirmed": 36, "not_found": 4, "usable": 36},
+   "hospital_review": {"confirmed": 36, "rejected_other_hospital": 0},
+   "papers": 369, "oa": 186, "representatives": {"people": 36, "papers": 100}, "fulltext": {"ok": 186, "gap": 0},
+   "gaps": [
+    {"item": "附属第一医院", "evidence": "www.jzmu1h.com 首页 412（2.9 KB 挑战页）", "impact": "临床教师未入册；名册以博导 + 人才项目为主"},
+    {"item": "硕士生导师库", "evidence": "http://210.30.128.65/DSIS/teachers.html 读超时（校内 IP）", "impact": "硕导规模远大于博导，但拿不到"},
+    {"item": "各学院师资", "evidence": "学校「师资队伍」只有两页人才项目，无院系分页", "impact": "讲师及以下未入册"}
+   ]
+  },
+  "辽宁中医药大学": {
+   "roster": 452,
+   "roster_sources": [
+    {"url": "https://www.lnzy.com/myhc/zjczsj/*.htm", "type": "hospital",
+     "content": "附属医院「名医荟萃 → 出诊医生简介」8 个楼层页，科室/姓名/职称/简介四列，460 行去重 452 人；含主任医师 285、副主任医师 129、主治医师 34、医师 4"}
+   ],
+   "calibration": {"sample": 40, "confirmed": 22, "not_found": 18, "usable": 22},
+   "hospital_review": {"confirmed": 19, "rejected_other_hospital": 3, "not_found": 18},
+   "papers": 55, "oa": 29, "representatives": {"people": 18, "papers": 32}, "fulltext": {"ok": 29, "gap": 0},
+   "review_note": "校准 evidence 的 aff 字段按 200 字符截断。被判跨院的 5 例中，高孟尧、刘美完整单位串（第 2/第 3 个单位）含 Affiliated Hospital of Liaoning University of Traditional Chinese Medicine，属截断误判，已改判 confirmed；关洪全、李理、于蕊完整单位为校本部（Basic Medical Science College / College of Pharmacy / 教育部重点实验室），维持拦截。修正后 confirmed 19、rejected 3。",
+   "known_gap": "高孟尧 PMID 39296024 在元数据阶段被截断串挡掉，重采仍未命中其姓名变体，未补入，属召回缺口 1 篇（非全文缺口）。",
+   "gaps": [
+    {"item": "研究生导师库", "evidence": "遴选公示附件 docx 下载页为 3,829 字节验证码页；且只覆盖当年新增遴选申请人", "impact": "缺一层导师身份交叉校验"},
+    {"item": "院系分页", "evidence": "教学科研机构页 15 个学院链接全为 href=\"#\"", "impact": "基础医学院、药学院等校本部教师未入册"},
+    {"item": "校本部署名的附院医师", "evidence": "关洪全、李理、于蕊命中的论文主要单位是校本部而不是附院", "impact": "3 例按医院级口径拦截，不计入附院可用集"}
+   ]
+  }
+ },
+ "totals": {"roster": 1242, "papers": 1197, "oa": 616, "fulltext_ok": 616, "fulltext_gap": 0,
+            "usable_after_review": 130, "entry_sets_mean": 1.5}
+}

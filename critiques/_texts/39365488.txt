@@ -1,0 +1,538 @@
+PID: 39365488
+TITLE: Identification of KLHL17 as a prognostic marker for prostate cancer based on single-cell sequencing and in vitro/in vivo
+AUTHOR: 姜华茂
+UNIT: 锦州医科大学 / 第一临床医学院
+JOURNAL: Discover oncology
+DOI: 10.1007/s12672-024-01406-1
+SOURCE: xml
+
+pmc
+Discov Oncol
+Discov Oncol
+4139
+discon
+101775142
+Discover Oncology
+2730-6011
+Springer
+PMC11452370
+PMC11452370.1
+11452370
+11452370
+39365488
+10.1007/s12672-024-01406-1
+1406
+1
+Research
+Identification of KLHL17 as a prognostic marker for prostate cancer based on single-cell sequencing and in vitro/in vivo experiments
+Zhou
+Qingyu
+Guo
+Dan
+Shen
+Tong
+Jiang
+Huamao
+Jianghm@jzmu.edu.cn
+grid.452867.a
+0000 0004 5903 9161
+Department of urology,
+The First Affiliated Hospital of Jinzhou Medical University,
+Jinzhou, 121000 Liaoning China
+4
+10
+2024
+12
+2024
+15
+452192
+524
+30
+7
+2024
+30
+9
+2024
+04
+10
+2024
+05
+10
+2024
+28
+01
+2026
+© The Author(s) 2024
+2024
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Background
+Prostate cancer (PCa) is a leading cause of cancer-related mortality among men, characterized by significant heterogeneity that complicates diagnosis and treatment.
+Methods and results
+To enhance our understanding of PCa, we utilized single-cell RNA sequencing (scRNA-seq) data to identify distinct malignant epithelial cell subpopulations and their molecular characteristics. By integrating scRNA-seq data with bulk RNA-seq data, we constructed a prognostic risk score model. The influence of key genes identified in the risk score on PCa was validated through both in vitro and in vivo experiments. Our study revealed eight unique malignant epithelial cell clusters, each exhibiting distinct molecular characteristics and biological functions. KEGG and GO enrichment analyses highlighted their involvement in various pathways. The prognostic risk score model demonstrated strong predictive power for patient outcomes, particularly in predicting progression-free survival (PFS). Notably, KLHL17, identified as a high-risk gene, was found to significantly impact PCa cell proliferation, migration, invasion, and apoptosis upon knockdown. This finding was further validated in vivo using a subcutaneous xenograft tumor model, where reduced KLHL17 expression led to decreased tumor growth.
+Conclusion
+Our research provides a comprehensive analysis of PCa heterogeneity and highlights KLHL17 as a potential therapeutic target.
+Supplementary Information
+The online version contains supplementary material available at 10.1007/s12672-024-01406-1.
+Keywords
+Prostate cancer
+ScRNA-seq
+Tumor microenvironment
+KLHL17
+TCGA
+GEO
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© Springer Science+Business Media, LLC 2024
+Introduction
+Prostate cancer (PCa) poses a significant global health threat, ranking as the second most common cancer and the fifth leading cause of cancer-related mortality among men [
+1
+,
+2
+]. According to the American Cancer Society, an estimated 299,010 new cases of PCa and 35,250 associated deaths were anticipated in 2024, indicating a slight increase in incidence rates over the past decade [
+2
+]. The incidence of PCa varies significantly across regions, with the highest rates observed in developed countries, likely due to better screening practices and longer life expectancy [
+3
+]. Despite advancements in diagnostic techniques and therapeutic interventions, managing PCa remains challenging due to its heterogeneity and the complexity of its tumor microenvironment (TME) [
+4
+,
+5
+]. Current therapeutic strategies for PCa encompass surgical interventions, hormone therapy, radiation therapy, chemotherapy, and more recently, targeted therapy and immunotherapy [
+6
+]. However, these treatments are not universally effective, and many patients eventually develop resistance, leading to disease progression and metastasis [
+7
+]. This underscores the need for a deeper understanding of PCa biology to develop more personalized and effective therapeutic strategies. One of the critical aspects of PCa research is the study of tumor heterogeneity [
+8
+]. Tumor heterogeneity refers to the existence of distinct subpopulations of cancer cells within a single tumor, each with unique genetic, epigenetic, and phenotypic characteristics [
+9
+]. This heterogeneity contributes to differential responses to therapy and varying clinical outcomes, posing significant challenges for effective treatment [
+10
+,
+11
+]. Therefore, dissecting the cellular and molecular landscape of PCa at a high resolution is crucial for improving patient prognosis and developing targeted therapies.
+Recent advancements in single-cell RNA sequencing (scRNA-seq) technology have revolutionized cancer research by allowing the analysis of gene expression at the single-cell level [
+12
+]. Unlike bulk RNA sequencing, which averages the gene expression signals of a large number of cells, scRNA-seq provides insights into the cellular diversity within tumors [
+13
+]. This technology enables the identification of rare cell populations, characterization of the TME, and understanding of the cellular interactions that drive tumor progression [
+14
+]. In PCa, scRNA-seq has been instrumental in uncovering various cell types and states, including cancer stem cells, differentiated cancer cells, immune cells, and stromal cells. These findings have highlighted the complex interplay between cancer cells and their surrounding microenvironment, which can significantly influence tumor behavior and patient outcomes [
+15
+,
+16
+]. For instance, studies have shown that certain subpopulations of PCa cells exhibit stem-like properties, contributing to therapy resistance and disease recurrence [
+17
+]. Additionally, the TME, composed of immune cells, fibroblasts, and other stromal components, plays a critical role in supporting tumor growth and metastasis [
+18
+,
+19
+].
+In our study, we integrated scRNA-seq data with transcriptome data to construct a risk model influencing progression-free survival (PFS) in PCa. This analysis identified key genes, including KLHL17, which was found to have significant functional roles in PCa. Both in vitro and in vivo experiments further confirmed the critical importance of KLHL17 in the progression of PCa. Overall, our study highlights the utility of scRNA-seq in unraveling the complex cellular landscape of PCa. By integrating molecular data with clinical outcomes, we provide a comprehensive framework for understanding tumor heterogeneity and identifying potential therapeutic targets. The knowledge gained from these findings will help develop individualized and efficient treatment plans, with the ultimate goal of enhancing patient results in PCa.
+Materials and methods
+Data collection
+The workflow of this study is illustrated in Figure
+S1
+. Data from scRNA-seq for this research were acquired from the Gene Expression Omnibus (GEO,
+https://www.ncbi.nlm.nih.gov/geo
+) database, specifically the
+GSE137829
+dataset, containing six samples of PCa [
+20
+]. Bulk RNA-seq data were sourced from The Cancer Genome Atlas (TCGA) database’s TCGA-PRAD cohort (495 tumor samples and 52 adjacent normal samples, available at
+https://www.cancer.gov/tcga
+) and from three cohorts in the GEO database:
+GSE70769
+(92 tumor samples),
+GSE116918
+(248 tumor samples), and
+GSE54460
+(106 tumor samples). These datasets provided a comprehensive foundation for analyzing gene expression patterns and identifying key molecular features associated with PCa.
+ScRNA-seq data processing workflow
+The scRNA-seq data processing involved filtering the Seurat object to exclude cells expressing more than 6000 genes, fewer than 1000 genes, more than 5% red blood cell genes and over 10% mitochondrial genes. The “Harmony” method was applied to eliminate potential batch effects. To reduce the dimensionality of the scRNA-seq dataset, principal component analysis (PCA) was performed. The top 20 principal components (PCs) were used for downstream analyses. The FindClusters function was employed to identify major cell populations, with the resolution set to the default value (res = 0.8). These clusters were then visualized using t-SNE plots. Cells were annotated based on characteristic markers as follows: B cells (MS4A1, CD79A), T cells (CD3D, CD3E), plasma cells (IGLC2, IGLC3, IGHG1), myeloid cells (CD68, LYZ), mast cells (TPSAB1, KIT), pericytes/smooth muscle cells (ACTA2, RGS5), endothelial cells (VWF, PLAVP), fibroblasts (COL3A1, DCN), and epithelial cells (KRT19, KRT18, EPCAM) [
+21
+–
+23
+]. The “CellChat” method was then used to explore cell-cell communication among different cell types [
+24
+]. This detailed workflow ensured a robust analysis of the scRNA-seq data, allowing for the accurate identification and characterization of various cell types within the PCa samples.
+Identification of malignant epithelial cells
+Epithelial cells were re-clustered using the same algorithm. The “CopyKAT” R package was then utilized to analyze CNV features between epithelial cell clusters, allowing for the distinction between normal cells and tumor cells in each sample [
+25
+]. We employed the “FindAllMarkers” function to identify marker genes for each malignant epithelial cluster with the parameters set to minpct = 0.35, log
+2
+fold change (FC) = 0.5, and adjusted p-value < 0.05. To explore the biological functions of different malignant epithelial cell clusters, we performed enrichment analyses for Gene Ontology (GO) terms and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathways using the “clusterProfiler” package [
+26
+]. This approach allowed for a detailed characterization of the malignant epithelial cells, identifying specific marker genes and their associated biological pathways.
+Identification of hub genes in malignant epithelial cells
+To identify hub genes in malignant epithelial cells, we first analyzed the transcriptome data from the TCGA-PRAD cohort using the “limma” package. Differentially expressed genes (DEGs) between tumor and normal tissues were identified with a filtering criterion of FDR < 0.05 and |FC | > 1.5. We then assessed the scores of different types of malignant epithelial cells in various samples using the “single-sample Gene Set Enrichment Analysis (ssGSEA)” algorithm [
+27
+]. The correlation between DEGs and malignant epithelial cells was evaluated, identifying key genes associated with malignant epithelial cells based on a p-value < 0.05 and correlation coefficient > 0.4. Subsequently, we employed univariate Cox regression analysis to further discover genes associated with prognosis. To reduce the number of genes, we performed least absolute shrinkage and selection operator (Lasso) regression analysis. A risk signature was constructed using the following formula:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\:Risk\:Score=\sum\beta\:i\times\:Expi$$\end{document}
+R
+i
+s
+k
+S
+c
+o
+r
+e
+=
+∑
+β
+i
+×
+E
+x
+p
+i
+where β
+i
+represents the coefficient of gene
+i
+in the multivariate Cox model, and
+Exp
+represents the expression of gene
+i
+. Following normalization to zero mean, the patients were categorized into high-risk and low-risk groups. The risk signature’s predictive accuracy was assessed through receiver operating characteristic (ROC) curve analysis utilizing the ‘timeROC’ package. Validation cohort (
+GSE70769
+,
+GSE116918
+,
+GSE54460
+) underwent similar analyses.
+This comprehensive approach allowed us to identify core malignant epithelial cell genes and develop a robust risk signature for predicting PCa prognosis.
+Tumor immune microenvironment analysis
+To explore the TME, we utilized the “ESTIMATE (Estimation of STromal and Immune cells in MAlignant Tumor tissues using Expression data)” algorithm to calculate immune and stromal scores for the TCGA cohort [
+28
+]. Furthermore, we utilized the “MCP-counter (Microenvironment Cell Populations-counter)” algorithm, which is specifically created to measure the relative ratios of different types of immune cells [
+29
+]. These methods allowed us to evaluate immune cell infiltration levels and understand the immune landscape within the TME.
+Cell culture
+This study utilized different cell lines, such as RWPE-1 (a normal human prostate epithelial cell line) and various PCa cell lines like PC-3, 22RV1, DU145 and LNCaP. RWPE-1 and PC-3 cells were cultured in Ham’s F-12 K medium, DU145 cells in MEM, and 22RV1 and LNCaP cells in RPMI-1640 medium. Each medium was enriched with 10% FBS and 1% penicillin-streptomycin, and the cells were then cultured at 37 °C in a humidified environment with 5% CO
+2
+.The American Type Culture Collection sold these cell lines. For gene knockdown studies, shRNA sequences targeting KLHL17 were designed as follows: shKLHL17-1 (GCCACAGCGTGGCCCACAACTCC) and shKLHL17-2 (GCCTTCAGAGGAGGAGGTCTACC). These shRNAs were cloned into lentiviral vectors for transduction into PC-3 cells.
+Quantitative PCR (qpcr)
+Total RNA was isolated from the cells utilizing TRIzol reagent. cDNA synthesis was performed using a reverse transcription kit. The qPCR was executed on a Bio-Rad chemiluminescent imager with SYBR Green PCR Master Mix. KLHL17 expression levels were normalized to GAPDH, and relative expression levels were calculated using the 2^-ΔΔCt method. The primers used for GAPDH were as follows: forward primer 5′-ATCATCAGCAATGCCTCC-3′, and reverse primer 5’-CATCACGCCACAGTTTCC-3’. For KLHL17, the primers were: forward primer 5′-TCCACGCCATGTTCACAAA-3′, and reverse primer 5′-CCTCGCCCACCACAATCT-3′.
+Western blot
+Cells were disrupted using RIPA buffer containing protease inhibitors. Protein content was quantified via the BCA assay. Identical protein quantities were subjected to SDS-PAGE and subsequently transferred onto PVDF membranes. Membranes were blocked with 5% non-fat milk for 1 h, followed by overnight incubation with primary antibodies against KLHL17 and GAPDH. Post-washing, membranes were exposed to HRP-conjugated secondary antibodies. The protein bands were detected through enhanced chemiluminescence.
+Edu incorporation assay
+Cell proliferation was evaluated using the EdU incorporation assay. Cells were incubated with EdU for 2 h, fixed with 4% paraformaldehyde, and permeabilized with 0.5% Triton X-100. Incorporated EdU was detected using the Click-iT EdU Imaging Kit according to the manufacturer’s instructions. Nuclei were counterstained with Hoechst 33,342, and images were captured using a fluorescence microscope.
+CCK-8 assay
+Cell viability was measured using the Cell Counting Kit-8 (CCK-8). Cells were seeded at a density of 2000 cells per well in 96-well plates and incubated with CCK-8 solution for 2 h at 37 °C. The absorbance at 450 nm was measured using a microplate reader.
+Wound healing assay
+Cell migration was assessed using the wound healing assay. Cells were seeded in 6-well plates and grown to 90% confluence. A linear wound was created using a 200 µL pipette tip, followed by washing the cells to eliminate any debris. The wound was photographed under a microscope at both 0 and 24 h, and the rate of migration was determined.
+Transwell invasion assay
+Invasion of cells was assessed by utilizing Transwell chambers equipped with membranes coated with Matrigel. Cells were placed in the top compartments with serum-free medium, whereas the bottom compartments were filled with medium containing 10% FBS. Cells that penetrated the underside of the membrane were immobilized, dyed with crystal violet, and enumerated using a microscope after a day.
+Flow cytometry for apoptosis
+Apoptosis levels were determined using Annexin V-FITC/PI staining. Cells were collected, rinsed with PBS, and placed in binding buffer. Subsequently, the cells were incubated with Annexin V-FITC and PI for 15 min under low light conditions. Apoptotic cells were then analyzed by flow cytometry.
+Subcutaneous tumor xenograft model
+To investigate the in vivo effects of KLHL17 knockdown, we used a subcutaneous tumor xenograft model in 4–6-week-old nude mice. PC-3 cells with stable knockdown of KLHL17 (shKLHL17-1 and shKLHL17-2) and control cells (shCtrl) were injected into the flanks of the mice subcutaneously. Tumor growth was monitored and measured every five days using calipers, and tumor volumes were calculated using the formula: volume = (length × width^2)/2. After 1 month, the mice were sacrificed, and tumors were excised, photographed, and measured.
+Hematoxylin and eosin (HE) staining
+Excised tumor tissues were fixed in 10% formalin, embedded in paraffin, and sectioned at 4 μm thickness. Sections were stained with HE to evaluate histopathological changes. The stained sections were examined under a light microscope, and images were captured for analysis.
+Immunohistochemical (IHC) staining
+For IHC analysis, paraffin-embedded tumor sections were deparaffinized, rehydrated, and subjected to antigen retrieval by boiling in citrate buffer (pH 6.0). Endogenous peroxidase activity was blocked by incubating sections in 3% hydrogen peroxide. The sections were then blocked with 5% bovine serum albumin and incubated overnight at 4 °C with primary antibodies against KLHL17 and Ki67. After washing, the sections were incubated with HRP-conjugated secondary antibodies, followed by color development using diaminobenzidine substrate. The sections were counterstained with hematoxylin, mounted, and examined under a light microscope. Images were captured for analysis.
+Antibodies
+The study utilized antibodies from trusted vendors, each at carefully optimized dilutions for the respective experimental techniques. The KLHL17 antibody, sourced from Abcam, was used at a 1:1000 dilution for Western blot analysis and a 1:100 dilution for IHC staining. The GAPDH antibody, obtained from Cell Signaling Technology, was used at a 1:2000 dilution for Western blotting. For IHC staining, the Ki67 antibody from Abcam was used at a 1:200 dilution. HRP-conjugated secondary antibodies from Cell Signaling Technology were employed at dilutions of 1:3000 for Western blotting and 1:500 for IHC staining.
+Statistical analysis
+R software (version 4.2.2) was utilized for all bioinformatics analyses. Correlation matrices were analyzed using Spearman correlation. The Wilcoxon test was utilized to compare the two groups. Survival rates were compared using Kaplan-Meier curves and log-rank tests. Student’s t-test was utilized for the experimental comparisons of independent samples from two distinct groups. For comparisons involving more than two groups, one-way ANOVA was utilized. ImageJ software was utilized for quantifying protein blots. Experimental data is displayed as the average plus or minus the standard deviation (S.D.) based on a minimum of three separate trials. A
+p
+-value below 0.05 was deemed to have statistical significance.
+Results
+Functional heterogeneity in PCa cells
+After performing quality control on the scRNA-seq data, we clustered the cells to identify various subpopulations (Fig.
+1
+A and Fig.
+S2
+A, B). The expression of key marker genes across these clusters confirms the identities of cell types such as T cells, B cells, plasma cells, myeloid cells, fibroblasts, pericytes/smooth muscle cells, endothelial cells, mast cells, and epithelial cells (Fig.
+1
+B). The t-SNE plot reveals distinct clusters representing different cell types (Fig.
+1
+C). We then categorized the epithelial cells by cell type (Fig.
+S2
+C). Focusing on the epithelial cells, we used the “copycat” method to classify them into malignant and non-malignant groups (Fig.
+1
+D). Cell communication also reveals distinct differences in how malignant and non-malignant cells interact with other cell types (Fig.
+S2
+D). We then re-clustered the malignant epithelial cells, resulting in eight distinct clusters (Fig.
+1
+E). Each cluster is color-coded and numbered (C0 to C7), indicating their unique identities within the malignant population (Fig.
+1
+E). Following this re-clustering, we identified the top 5 marker genes for each cluster, providing additional insights into their molecular characteristics (Fig.
+1
+F and Supplementary Table 1). To understand the functional roles of these clusters, we conducted KEGG and GO enrichment analyses. The enrichment results highlight the diverse biological functions associated with each cluster (Fig.
+1
+G, H). Cluster 0 is significantly involved in ATP-dependent protein folding chaperone and proton transmembrane transporter activity, indicating its roles in protein folding and transport processes. Cluster 1 is primarily enriched in structural constituent of ribosome, rRNA binding, and ribosome pathways, suggesting a critical role in protein synthesis. Cluster 2 is associated with electron transfer activity, highlighting its involvement in cellular respiration and metabolic activity. Cluster 3 shows strong enrichment in ubiquitin protein ligase binding and DNA-binding transcription factor binding, which are crucial for protein degradation and gene regulation. Cluster 4 is involved in DNA N-glycosylase activity, indicating a role in DNA repair mechanisms. Cluster 5 displays enrichment in cell cycle regulation, motor proteins, and gap junction pathways, highlighting its potential role in cell proliferation and intercellular communication. Cluster 6 is associated with DNA binding, bending, serine/threonine kinase activator activity, cyclin-dependent protein, oocyte meiosis, and progesterone-mediated oocyte maturation, suggesting its involvement in cell division and hormone response. Cluster 7 is significantly enriched in extracellular matrix structural constituent and cytokine activity, implicating it in extracellular matrix organization and immune response. These analyses reveal significant differences in pathways and molecular functions among the clusters.
+Fig. 1
+Single-cell RNA Sequencing Analysis of PCa Cells.
+A
+The t-SNE plot shows the clustering of cells into distinct groups based on gene expression profiles.
+B
+Marker gene expression levels across different cell types, represented by dot size and color intensity.
+C
+Classification of cells by type, including various immune and stromal cells.
+D
+Classification of epithelial cells into malignant (red) and non-malignant (blue) groups using the copykat method.
+E
+Re-clustering of malignant epithelial cells into eight subgroups.
+F
+Top five marker genes for each malignant epithelial cell subgroup. GO
+G
+and KEGG
+H
+enrichment analyses reveal important biological functions and significant pathways for each subgroup
+Clinical significance of tumor subgroups
+We applied the ssGSEA algorithm to score the eight subgroups and performed differential analysis using the TCGA-PRAD dataset. The analysis revealed significant differences between tumor (T) and normal (N) samples for several subgroups (Fig.
+2
+A). Specifically, subgroups C_0, C_3, C_4, C_5, and C_6 showed higher expression in tumor samples compared to normal samples (
+p
+< 0.01). Furthermore, we found that several subgroups were significantly associated with patients’ PFS (Fig.
+2
+B). Subgroups C_3, C_4, and C_7 were particularly notable, as higher expression levels were correlated with poorer PFS (
+p
+< 0.05), indicating their potential impact on disease progression and prognosis. Given these findings, we focused on subgroups C_3 and C_4 for further analysis. These subgroups are both highly expressed in tumors and significantly correlated with worse patient outcomes, making them prime candidates for future investigations.
+Fig. 2
+Differential Expression and Prognostic Significance of PCa Subgroups.
+A
+Violin plots displaying the expression levels of eight subgroups (C_0 to C_7) in normal (N) and tumor (T) samples from the TCGA-PRAD dataset. The subgroups C_0, C_3, C_4, C_5, and C_6 show significantly higher expression in tumor samples compared to normal samples. Statistical significance is indicated as follows: ns (not significant),
+**p
+< 0.01,
+***p
+< 0.001,
+****p
+< 0.0001.
+B
+Kaplan-Meier survival curves depicting progression-free survival (PFS) for patients with high and low expression of each subgroup (C_0 to C_7). Subgroups C_3, C_4, and C_7 show a significant association with poorer PFS (
+p
+< 0.05), indicating their potential impact on disease progression and prognosis
+Key genes and risk score model in PCa prognosis
+We conducted differential analysis on the TCGA-PRAD dataset, identifying 1204 genes downregulated in tumor samples and 727 genes upregulated in tumor samples, using criteria of FC > 1.5 and FDR < 0.05 (Fig.
+3
+A and Supplementary Table 2). Next, we correlated these genes with ssGSEA scores for subgroups C3 and C4, filtering for genes with correlation coefficients > 0.4 or < -0.4. This analysis yielded 16 genes associated with C3 and 262 genes associated with C4 (Supplementary Table 3). The KEGG enrichment analysis of these genes revealed significant pathways involved in PCa, including the VEGF signaling pathway and focal adhesion (Fig.
+3
+B). This indicates the diverse biological processes and pathways potentially influenced by the identified genes in PCa. Through univariate Cox analysis, we screened 25 prognostic genes, including 24 risk genes and 1 protective gene (Fig.
+S3
+and Supplementary Table 4). Subsequently, we performed Lasso-Cox regression analysis to identify key variables, resulting in a risk score model composed of five genes, with their respective coefficients displayed (Fig.
+3
+C-D and Supplementary Table 5). The risk score significantly impacted the PFS of patients in the TCGA-PRAD,
+GSE70769
+, and
+GSE116918
+cohorts (Fig.
+3
+E, G and
+3
+I). The ROC curves for the risk score model demonstrated its predictive power, with AUC values of 0.65, 0.63, and 0.68 for the TCGA-PRAD,
+GSE70769
+, and
+GSE116918
+cohorts, respectively (Fig.
+3
+F, H and J). Additionally, in the
+GSE54460
+cohort, there was a trend towards prognostic differences, although statistical significance was not reached (Fig.
+S4
+A, B). Univariate and multivariate Cox regression analyses confirmed that the risk score independently influenced the prognosis of PCa patients (Fig.
+3
+K, L). These findings highlight the importance of the identified genes and risk score model in understanding and potentially predicting PCa progression and patient outcomes.
+Fig. 3
+Identification and Prognostic Significance of Key Genes in PCa.
+A
+Volcano plot showing differentially expressed genes between tumor and normal samples in the TCGA-PRAD dataset. Genes with a FC > 1.5 and FDR < 0.05 are highlighted.
+B
+KEGG enrichment analysis of differentially expressed genes related to PCa, showing significant pathways, including VEGF signaling and focal adhesion.
+C
+LASSO regression analysis identifying key prognostic genes, with the corresponding coefficient paths and the selected lambda value that minimizes the cross-validation error.
+D
+Cox proportional hazards model coefficients for the selected key genes, indicating their impact on patient prognosis.
+E
+Kaplan-Meier survival curves for the TCGA-PRAD cohort, stratified by high and low-risk scores derived from the selected key genes (
+p
+= 0.00022).
+F
+ROC curve for the risk score model in the TCGA-PRAD cohort, demonstrating the model’s predictive accuracy with an AUC of 0.65 at 3 years.
+G
+Kaplan-Meier survival curves for the
+GSE70769
+validation cohort, confirming the prognostic value of the risk score model (
+p
+= 0.019).
+H
+ROC curve for the risk score model in the
+GSE70769
+cohort, demonstrating the model’s predictive accuracy with an AUC of 0.63 at 3 years.
+I
+Kaplan-Meier survival curves for the
+GSE116918
+validation cohort, further supporting the prognostic value of the risk score model (
+p
+= 0.022).
+J
+ROC curve for the risk score model in the
+GSE116918
+cohort, demonstrating the model’s predictive accuracy with an AUC of 0.68 at 3 years. Univariate (
+K
+) and multivariate (
+L
+) cox regression analyses of the risk score and clinical factors in the TCGA-PRAD cohort, showing the risk score as a significant predictor of prognosis
+GSVA and immune microenvironment analysis of risk model genes
+We conducted GSVA analysis on the five genes identified in our risk model. The heatmap shows the association of these genes with various pathways (Fig.
+4
+A). Notably, these genes are involved in pathways such as ribosome, oxidative phosphorylation, and various cancer-related pathways, indicating their potential roles in tumor biology and metabolism. The correlation between these genes and the immune microenvironment is illustrated in Fig.
+4
+B. The results show significant associations between the genes and immune scores, stromal scores, and the ESTIMATE score. This suggests that these genes might influence the composition and state of the TME. Additionally, the correlation between the five genes and different immune cell types is presented (Fig.
+4
+C). Genes like KLHL17, APOE and ITM2B show strong correlations with various immune cells, indicating their potential roles in modulating immune responses within the TME. These findings highlight the importance of the five genes not only in cancer progression but also in shaping the immune microenvironment.
+Fig. 4
+GSVA and Immune Microenvironment Analysis of Key Genes in PCa.
+A
+Heatmap showing the results of Gene Set Variation Analysis (GSVA) for the five key genes identified in the risk model, displaying their association with various biological pathways.
+B
+Correlation heatmap displaying the relationship between the five key genes and immune microenvironment scores, including StromalScore, ImmuneScore, and ESTIMATE Score. Significant correlations are indicated with asterisks (
+*p
+< 0.05,
+**p
+< 0.01,
+***p
+< 0.001).
+C
+Correlation matrix showing the relationship between the five key genes and different immune cell types
+Functional analysis of KLHL17 in PCa cells
+Given that KLHL17 had the highest risk coefficient in our risk model, we selected it for further experimental investigation. First, we assessed the expression of KLHL17 across different cell lines and found it variably expressed (Fig.
+5
+A). We discovered that KLHL17 had the highest expression level in PC-3 cells, so we selected PC-3 as the cell line for subsequent experiments. Using lentiviral vectors, we knocked down KLHL17 expression and validated the knockdown efficiency using qPCR and Western blotting (Fig.
+5
+B-C). Next, we conducted a series of functional assays to determine the role of KLHL17 in PCa cell behavior. The EdU incorporation assay showed reduced proliferation in KLHL17 knockdown cells (Fig.
+5
+D). Similarly, the CCK8 assay indicated a significant decrease in cell viability upon KLHL17 knockdown (Fig.
+5
+E). We also performed wound healing and Transwell invasion assays to assess cell migration and invasion capabilities. The wound healing assay demonstrated impaired migration in KLHL17 knockdown cells (Fig.
+5
+F), while the Transwell invasion assay showed decreased invasive potential (Fig.
+5
+G). Finally, we used flow cytometry to analyze apoptosis levels. The results revealed increased apoptosis in KLHL17 knockdown cells (Fig.
+5
+H). These findings suggest that KLHL17 plays a critical role in promoting cell proliferation, migration, and invasion while inhibiting apoptosis in PCa cells.
+Fig. 5
+Functional Analysis of KLHL17 Knockdown in PCa Cells.
+A
+Quantitative PCR analysis showing the relative mRNA expression levels of KLHL17 in different prostate cell lines, including RWPE-1, DU145, 22RV1, LNCaP, and PC-3. KLHL17 expression is highest in PC-3 cells.
+B
+qPCR results confirming the knockdown efficiency of KLHL17 in PC-3 cells using two different shRNAs (shKLHL17-1 and shKLHL17-2).
+C
+Western blot analysis validating the knockdown of KLHL17 protein levels in PC-3 cells. GAPDH serves as the loading control. EdU (
+D
+) and CCK-8 (
+E
+) assays showing reduced proliferation in KLHL17 knockdown cells compared to control cells.
+F
+Wound healing assay demonstrating impaired migration in KLHL17 knockdown cells compared to control cells.
+G
+Transwell invasion assay showing decreased invasive potential in KLHL17 knockdown cells.
+H
+Flow cytometry analysis of apoptosis levels, revealing increased apoptosis in KLHL17 knockdown cells compared to control cells
+In vivo analysis of KLHL17 knockdown in PCa
+To further investigate the role of KLHL17, we conducted an in vivo study using a subcutaneous tumor model in nude mice with PC-3 cells. We implanted PC-3 cells with and without KLHL17 knockdown into the mice. The results showed a significant reduction in tumor size in the KLHL17 knockdown groups compared to the control group (Fig.
+6
+A, B). Tumor volume measurements over time indicated that KLHL17 knockdown significantly inhibited tumor growth. Western blot analysis confirmed the knockdown of KLHL17 in the tumor tissues (Fig.
+6
+C). Immunohistochemical staining for HE, Ki67, and KLHL17 further validated these findings. The HE staining showed a less aggressive tumor phenotype in the knockdown groups, while Ki67 staining indicated reduced proliferation. KLHL17 staining confirmed the successful knockdown in the tumor tissues (Fig.
+6
+D). These in vivo results reinforce the critical role of KLHL17 in promoting tumor growth and proliferation in PCa.
+Fig. 6
+In Vivo Analysis of KLHL17 Knockdown in PCa.
+A
+Photograph showing the tumors excised from nude mice injected subcutaneously with PC-3 cells. The tumors from the control group are larger compared to those from the KLHL17 knockdown groups (shKLHL17-1 and shKLHL17-2).
+B
+Tumor growth curves over time, indicating a significant reduction in tumor volume in the KLHL17 knockdown groups compared to the control group.
+C
+Western blot analysis confirming the knockdown of KLHL17 in tumor tissues from the different groups. GAPDH is used as a loading control.
+D
+Hematoxylin and eosin (HE) staining, Ki67 IHC, and KLHL17 IHC of tumor sections
+Discussion
+PCa is a significant global health issue and the second most common cancer among men worldwide [
+2
+]. The high incidence and mortality rates highlight the critical need for effective diagnostic and therapeutic strategies. Currently, the standard treatments for PCa include surgery, radiation therapy, hormone therapy, chemotherapy, and more recently, targeted therapies and immunotherapies [
+6
+]. Despite these advances, the clinical management of PCa remains challenging due to the tumor’s heterogeneous nature. PCa exhibits significant variability in its molecular characteristics, clinical behavior, and response to therapy, making personalized treatment approaches essential.
+Our comprehensive study elucidates the functional heterogeneity of PCa cells and highlights the clinical significance of specific tumor subgroups. Using scRNA-seq data, we identified distinct subpopulations within the TME and characterized them through clustering and marker gene expression analysis. The application of the copykat method enabled us to distinguish between malignant and non-malignant epithelial cells, revealing eight unique clusters within the malignant population. Each cluster exhibited distinct molecular characteristics and biological functions, as evidenced by KEGG and GO enrichment analyses, suggesting that different malignant epithelial cell subgroups play diverse roles in tumor progression, immune response regulation, and cellular metabolism.
+The clinical relevance of these subgroups was further underscored by the differential expression analysis using the TCGA-PRAD dataset. Subgroups C_0, C_3, C_4, C_5, and C_6 showed higher expression in tumor samples, with subgroups C_3 and C_4 significantly correlating with poorer PFS in patients. This indicates that these subgroups could serve as potential biomarkers for PCa prognosis. To deepen our understanding, we identified key genes associated with subgroups C3 and C4 through differential expression and correlation analysis. The subsequent KEGG enrichment analysis revealed significant pathways, including the VEGF signaling pathway and focal adhesion, emphasizing the diverse biological processes these genes influence. We constructed a risk score model using LASSO regression analysis, which demonstrated strong predictive power for patient outcomes in both the TCGA-PRAD and
+GSE70769
+cohorts. This model’s ability to independently predict prognosis underscores its potential utility in clinical settings.
+The GSVA and immune microenvironment analysis of the risk model genes highlighted their involvement in critical pathways and their interaction with various immune cell types. For example, APOE has been shown to influence macrophage polarization and immune response regulation, suggesting its role in modulating the TME and potentially affecting tumor-associated macrophage (TAM) activity​ [
+30
+,
+31
+]. ITM2B is associated with immune cell infiltration and could be involved in the regulation of immune cell communication within the TME​ [
+32
+,
+33
+]. These findings align with existing literature that emphasizes the importance of immune cell interactions in cancer progression and the potential for these interactions to serve as therapeutic targets.
+In a recent study on the microenvironment of PCa mRNA vaccines, KLHL17 was identified as a potential antigen, though its precise mechanism of action remains unclear [
+34
+]. Our research builds upon this finding by highlighting KLHL17 as a significant therapeutic target for PCa. We demonstrated that KLHL17 is highly expressed in PCa tissues and is associated with poor prognosis, indicating its potential role in cancer progression. Functional assays revealed that KLHL17 promotes tumor cell proliferation, migration, and invasion while inhibiting apoptosis. These findings suggest that KLHL17 contributes to the aggressive behavior of PCa cells, making it a viable target for therapeutic intervention. Moreover, the in vivo experiments confirmed that knockdown of KLHL17 significantly reduces tumor growth, further supporting its role in PCa progression. By integrating these results with previous studies, we provide a more comprehensive understanding of KLHL17’s function in PCa, thereby reinforcing its potential as a therapeutic target. Although the specific regulatory mechanisms of KLHL17 in PCa remain unclear, KLHL17, as part of the ubiquitin ligase complex, may influence PCa progression by promoting the degradation of key tumor suppressor proteins via the ubiquitin-proteasome pathway [
+35
+–
+37
+]. Additionally, KLHL17 may regulate signaling pathways closely associated with prostate cancer progression, such as PI3K/AKT, MAPK, and Wnt. The abnormal activation of these pathways is often linked to tumor cell proliferation, drug resistance, and metastasis [
+38
+–
+40
+]. For instance, KLHL17 has been shown to promote the proliferation and migration of non-small cell lung cancer through the Ras/MAPK signaling pathway [
+41
+]. Our study not only elucidates the biological significance of KLHL17 in PCa but also lays the groundwork for future research aimed at developing targeted therapies. By targeting KLHL17, it may be possible to improve treatment outcomes for patients with PCa, addressing the current challenges posed by the tumor’s heterogeneity and resistance to existing therapies.
+Despite our study’s contributions to understanding PCa’s tumor heterogeneity and identifying potential therapeutic targets, several limitations need acknowledgment. Firstly, the relatively small sample size in our scRNA-seq analysis may limit the generalizability of our findings. Larger studies are required to validate these results across a broader patient population. Secondly, our study focused primarily on transcriptomic data, omitting other levels of molecular regulation such as epigenetics and proteomics. Integrating multi-omics approaches in future research will offer a more comprehensive understanding of the molecular mechanisms involved in PCa. Thirdly, although we identified KLHL17 as a potential therapeutic target and demonstrated its role through in vitro and in vivo experiments, the specific molecular mechanisms by which KLHL17 influences PCa progression remain unclear. Further studies are needed to elucidate these pathways and develop targeted therapeutic strategies.
+In summary, our study provides a detailed characterization of PCa cell heterogeneity and identifies key malignant epithelial cell subgroups and genes that contribute to tumor progression and prognosis. The risk score model and functional analyses of KLHL17 offer valuable insights into potential therapeutic targets and prognostic biomarkers for PCa, paving the way for more personalized and effective treatment strategies.
+Supplementary Information
+Supplementary material 1
+Supplementary material 2
+Supplementary material 3
+Supplementary material 4
+Supplementary material 5
+Supplementary material 6
+Supplementary material 7

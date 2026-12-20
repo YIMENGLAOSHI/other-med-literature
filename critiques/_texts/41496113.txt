@@ -1,0 +1,785 @@
+PID: 41496113
+TITLE: Exploring the mechanism of action of Kaixin San in treating dementia based on network pharmacology and molecular docking
+AUTHOR: 张泽
+UNIT: 辽宁中医药大学附属医院 / 干诊科/老年病科门诊
+JOURNAL: Medicine
+DOI: 10.1097/md.0000000000046583
+SOURCE: xml
+
+pmc
+Medicine (Baltimore)
+Medicine (Baltimore)
+2786
+medicine
+2985248R
+MD
+Medicine
+0025-7974
+1536-5964
+Wolters Kluwer Health
+PMC12778220
+PMC12778220.1
+12778220
+12778220
+41496113
+10.1097/MD.0000000000046583
+MD-D-25-01743
+1
+3
+4600
+Research Article
+Clinical Trial/Experimental Study
+Exploring the mechanism of action of Kaixin San in treating dementia based on network pharmacology and molecular docking
+https://orcid.org/0009-0008-7625-0328
+Liu
+Shuyuan
+MM
+a
+Zhang
+Ze
+MD
+b
+*
+a
+The First Clinical College, Liaoning University of Traditional Chinese Medicine, Shenyang, Liaoning, China
+b
+Department of Geriatrics, The Affiliated Hospital of Liaoning University of Traditional Chinese Medicine, Shenyang, Liaoning, China.
+*
+Correspondence: Ze Zhang, Department of Geriatrics, The Affiliated Hospital of Liaoning University of Traditional Chinese Medicine, Shenyang, Liaoning 110032, China (e-mail:
+13066796232@163.com
+).
+02
+1
+2026
+02
+1
+2026
+105
+1
+504456
+e46583
+01
+3
+2025
+10
+7
+2025
+27
+10
+2025
+02
+01
+2026
+08
+01
+2026
+08
+01
+2026
+Copyright © 2026 the Author(s). Published by Wolters Kluwer Health, Inc.
+2026
+https://creativecommons.org/licenses/by-nc/4.0/
+This is an open-access article distributed under the terms of the
+Creative Commons Attribution-Non Commercial License 4.0 (CCBY-NC)
+, where it is permissible to download, share, remix, transform, and buildup the work provided it is properly cited. The work cannot be used commercially without permission from the journal.
+Background:
+Dementia is a prevalent neurodegenerative disorder characterized by cognitive decline, imposing heavy socioeconomic burdens globally. Kaixin San, a classic traditional Chinese medicine formula, has been clinically used for cognitive impairment, but its underlying therapeutic mechanism against dementia remains poorly understood. Therefore, this study aimed to elucidate the therapeutic mechanism of Kaixin San against dementia using integrated network pharmacology and molecular docking approaches.
+Methods:
+Active constituents of Kaixin San were retrieved from TCMSP and HERB databases, with target prediction conducted via PubChem, SwissTargetPrediction, and UniProt. Dementia-associated targets were acquired from GeneCards, OMIM, TTD, and PharmGKB. The intersection of the active ingredient targets of action and dementia target of Kaixin San were taken by Veen diagram, and they were imported into the STRING database and analyzed to construct the PPI network. Core targets were subsequently screened via 3 different Cytoscape plugins CytoNCA, CytoHubba, and MCODE. Functional enrichment analyses (GO and KEGG) were executed on the DAVID platform. Cytoscape facilitated the construction of both “drug-component-target-disease” and “formula-target-pathway-disease” networks. Molecular docking simulations employed AutoDock Vina, with visualizations rendered in ChimeraX.
+Results:
+We identified 87 bioactive components and 743 putative targets of Kaixin San, with 403 overlapping targets selected as potential therapeutic targets (common targets) for dementia. Four pivotal constituents emerged: Kaempferol, 1,2,3,6,7-pentamethoxyxanthone, 1-hydroxy-3,7-dimethoxyxanthone, and 1-Peroxyferolide.Using different plugin methods, the PPI network revealed 7, 10, and 15 core targets respectively, with AKT1, STAT3, and ESR1 exhibiting the highest centrality. GO functional enrichment yielded 71 cellular component terms, 18 molecular function terms, and 30 biological process terms. KEGG pathway enrichment analysis indicated 76 signaling pathways, notably featuring the ErbB cascade. Molecular docking demonstrated binding affinities mostly ≤ −5.0 kcal/mol, confirming stable ligand-target interactions, particularly between 1-Peroxyferolide and ESR1.
+Conclusion:
+Kaixin San likely mitigates dementia through flavonoid/xanthone-mediated modulation of core targets (AKT1, STAT3, ESR1) and critical pathways (ErbB, PI3K-AKT), thereby alleviating behavioral deficits, conferring neuroprotection, and attenuating amyloid-β (Aβ) deposition.
+data mining
+dementia
+Kaixin San
+molecular docking
+network pharmacology
+therapeutic mechanism
+Key Discipline Construction Project of High level Traditional Chinese Medicine of the State Administration of Traditional Chinese Medicine
+zyyzdxk-2023039
+ze zhang
+Shenyang Science and Technology Plan Project
+22-321-34-07
+Not Applicable
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+no
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC
+OPEN-ACCESS
+TRUE
+1. Introduction
+Dementia, a progressive neurodegenerative disorder, manifests through deteriorating cognitive functions including reasoning, memory, and judgment. Behavioral abnormalities and emotional instability frequently accompany these symptoms, substantially impairing patients’ daily functioning and imposing considerable caregiver burden. Epidemiological evidence identifies age, genetic predisposition, chronic comorbidities, lifestyle factors, and psychological stressors as key dementia risk determinants.
+[
+1
+]
+China’s dementia prevalence rises annually, representing approximately 25.5% of global cases and 23.6% of worldwide disease burden,
+[
+2
+]
+positioning it as a critical public health priority. The use of single-target western drugs in dementia clinics is not effective enough to meet the demand for treatment, coupled with high costs and adverse effects. Notable safety concerns include drug interactions between acetylcholinesterase inhibitors and antimuscarinic agents.
+[
+3
+]
+Integrative traditional Chinese and Western medical strategies present enhanced therapeutic potential. Kaixin San – a classical formulation from the Beiji Qianjin Yaofang (Essential Prescriptions for Emergencies) in the Tang Dynasty – contains Ginseng, Poria, Polygalae, and Acori Tatarinowii. It exhibits documented efficacy in tranquilizing the mind, tonifying qi, and eliminating pathogenic dampness. Contemporary research confirms Kaixin San’s therapeutic benefits against dementia,
+[
+4
+]
+achieved through mitochondrial protection, synaptic enhancement, oxidative stress mitigation, cholinergic regulation, and neuroprotection,
+[
+5
+]
+collectively improving cognitive domains including learning and memory. However, there is currently a gap in network pharmacology research on Kaixin San with the subject of “dementia,” and the mechanism of action has not yet been fully clarified. We therefore employed integrated network pharmacology and molecular docking approaches to elucidate Kaixin San’s anti-dementia mechanisms, aiming to alleviate social burden and offer basic data for clinical experimental studies.
+2. Materials and methods
+2.1. Identification of active constituents and target prediction
+Active constituents of Ginseng, Poria, and Acori Tatarinowii in Kaixin San were retrieved from the TCMSP database (
+https://tcmsp-e.com/index.php
+). The active constituents of Polygala were retrieved from the Herb database (
+http://herb.ac.cn/Search/
+) due to their absence in the TCMSP. Active components were screened using oral bioavailability ≥ 30% and drug-likeness ≥ 0.18.
+[
+6
+]
+The STRING database (
+https://string-db.org/
+) was used to convert to gene names, setting the species to Homo sapiens. The Uniprot database (
+https://www.uniprot.org/
+) was used for gene annotation of target proteins. Chemical structures were acquired from the PubChem database (
+https://pubchem.ncbi.nlm.nih.gov/
+), including canonical SMILES notations and 3D conformers. Structure-based target prediction was subsequently performed using Swiss Target Prediction platform (
+http://www.swisstargetprediction.ch/
+), and the corresponding target gene names were obtained.
+2.2. Disease target retrieval and common target acquisition
+Dementia-associated targets were identified by querying GeneCards (
+http://www.genecards.org/
+), the Online Mendelian Inheritance in Man (OMIM) database (
+http://www.omim.org/
+), the TTD database (
+https://db.idrblab.net/ttd/
+), and the PharmGKB database (
+https://www.pharmgkb.org/
+). Initial retrieval yielded 4650 targets, which were deduplicated to yield 4604 non-redundant targets. Intersection analysis using the Venny platform (https://bioinfogp.cnb.csic.es/tools/venny/) identified 403 common targets between Kaixin San and dementia.
+2.3. Construction of drug-constituent-target-disease network
+Kaixin San’s active constituents, targets, and diseases associations were imported into Cytoscape. After network analysis, the degree values were adjusted to optimize the network diagram. This generated the definitive “Drug-Constituent-Target-Disease” interaction network.
+2.4. PPI network construction and core target selection
+Common targets were analyzed using the STRING platform (confidence cutoff: 0.95), constructing a protein-protein interaction (PPI) network with isolated nodes excluded. Resultant protein interaction data were imported into Cytoscape. Core genes were algorithmically identified using 3 different plugin methods – CytoNCA, CytoHubba, and MCODE plugins. Centrality metrics (Betweenness, Closeness, Degree, Eigenvector, LAC, Network) yielded 7 core targets for Kaixin San’s anti-dementia activity. Maximal Clique Centrality (MCC) screening identified 10 core targets, while topological clustering revealed 15 functional target clusters using the Cluster method.
+2.5. GO and KEGG enrichment analysis
+Common targets were analyzed using the DAVID platform (
+https://david.ncifcrf.gov/
+). Gene ontology (GO) and KEGG enrichment analyses employed these thresholds:
+P
+< .01 for biological processes, molecular functions, and KEGG pathways;
+P
+< .05 for cellular components; minimum gene count = 3; enrichment factor > 1.5. Results were visualized through R Studio 4.4.
+2.6. Molecular docking
+Key constituents were docked against target proteins, with binding energies determining interaction affinity. The 2D structures of ligands were obtained from PubChem and optimized using Chem3D software. Protein macromolecule structures in PDB format were downloaded from the PDB database. Molecular Docking simulations employed AutoDock Vina 1.1.2, with results visualized in ChimeraX.
+3. Results
+3.1. Active constituents and target selection of Kaixin San
+Using the TCMSP database, active constituents with oral bioavailability ≥ 30% and drug-likeness ≥ 0.18 were selected. This resulted in 6 active constituents and 27 predicted targets for Poria, 17 active constituents and 253 predicted targets for Ginseng, and 4 active constituents and 100 predicted targets for Acori Tatarinowii. Additionally, using the Herb database, 60 active components and 2341 predicted targets were identified for Polygala. A total of 2721 predicted targets for Kaixin San were yielded, and after removing duplicates, 743 targets were retained. The 10 highest-degree molecules through network topology analysis are listed (Table
+1
+).
+Table 1
+Top 10 compounds by degree centrality.
+MOLID
+Ingredient name
+OB (%)
+DL
+MW (Da)
+Target points
+MOL000422
+kaempferol
+41.88224954
+0.24066
+286.25
+61
+MOL000296
+hederagenin
+36.91390583
+0.75072
+414.79
+21
+MOL000273
+(2R)-2-[(3S,5R,10S,13R,14R,16R,17R)-3,16-dihydroxy-4,4,10,13,14-pentamethyl-2,3,5,6,12,15,16,17-octahydro-1H-cyclopenta[a]phenanthren-17-yl]-6-methylhept-5-enoic acid
+30.93214234
+0.81281
+470.76
+2
+MOL000275
+trametenolic acid
+38.71150002
+0.80199
+456.78
+1
+MOL000279
+Cerevisterol
+37.96382825
+0.77061
+430.74
+1
+MOL000282
+ergosta-7,22E-dien-3beta-ol
+43.50708637
+0.71939
+398.74
+1
+MOL000283
+Ergosterol peroxide
+40.36268048
+0.81255
+430.74
+1
+MOL002879
+Diop
+43.59332547
+0.39247
+390.62
+3
+MOL000358
+beta-sitosterol
+36.91390583
+0.75123
+414.79
+37
+MOL000449
+Stigmasterol
+43.82985158
+0.75665
+412.77
+31
+3.2. Disease target selection
+We identified dementia-associated targets across 4 databases using the MeSH term “dementia”: GeneCards (4581), TTD (28), PharmGKB (17), and OMIM (24). Initial consolidation yielded 4650 targets, with deduplication retaining 4604 non-redundant targets (Fig.
+1
+).
+Figure 1.
+Dementia-associated target identification.
+3.3. Shared target identification
+Intersection analysis via Venny computationally identified 403 shared targets between Kaixin San and dementia (Fig.
+2
+).
+Figure 2.
+Kaixin San-dementia shared targets.
+3.4. Construction of the drug-constituent-target-disease network
+The active constituents of Kaixin San, shared targets, and the disease were imported into Cytoscape 3.9.1. Based on degree value analysis and ranking, a visual network was generated (Fig.
+3
+). Network visualization employed this schema: light purple and orange represent the targets, cyan represents the 4 herbs. Gray represents the disease, and cyan, champagne yellow, red, and dark purple represent respectively the constituents of Ginseng, Acorus Tatarinowii, Polygala, and Poria. Light green (K1) denotes constituents shared between Panax Ginseng and Acorus Tatarinowii. Node size corresponds to degree centrality. Top-ranked constituents by degree centrality (in Table
+2
+): kaempferol, 1,2,3,6,7-pentamethoxyxanthone, 1-hydroxy-3,7-dimethoxyxanthone, and 1-Peroxyferolide. These topologically central constituents represent Kaixin San’s putative anti-dementia agents.
+Table 2
+Top 4 bioactive constituents by degree ranking.
+Chemical compound
+Degree
+Traditional Chinese medicine
+Kaempferol
+124
+Ginseng, Acorus tatarinowii
+1-Peroxyferolide
+101
+polygala tenuifolia
+1-hydroxy-3,7-dimethoxyxanthone
+101
+polygala tenuifolia
+1,2,3,6,7-pentamethoxyxanthone
+101
+polygala tenuifolia
+Figure 3.
+Herb-component-target-disease network.
+3.5. PPI network construction and core target analysis
+The 403 shared targets between Kaixin San and dementia were analyzed in the STRING database to construct a PPI network (Fig.
+4
+E). The resulting network file from STRING was imported into Cytoscape 3.9.1, where non-interacting targets were excluded. CytoNCA facilitated PPI network visualization. Sequential median filtering progressively refined the network: first to 84 nodes/508 edges (Fig.
+4
+A), then to 27 nodes/156 edges (Fig.
+4
+B), and finally to 7 nodes/17 edges (Fig.
+4
+C). The color scale ranges from orange to blue, and the node size varies from small to large, indicating that nodes with larger degrees are more important in the network. Furthermore, based on the results from CytoHubba analysis, the PPI network was visualized after MCC screening, revealing 10 core targets (Fig.
+4
+D). According to the MCODE analysis results, after Cluster analysis of the PPI network, 15 core target interaction clusters were identified (Fig.
+4
+F–T). Core targets were derived from the intersection of the 3 filtering results. However, due to the fact that only SRC and EGFR were common targets across all 3 filtering results, and most of the intersecting proteins (even those within the same family) were common to 2 filtering results, the results from CytoNCA analysis were prioritized, taking into account factors such as Degree values (represented by node color and size). As a result, this yielded 4 definitive core targets: AKT1, STAT3, ESR1, and SRC.
+Figure 4.
+Protein-protein interaction network analysis. A. CytoNCA primary filtering. B. CytoNCA secondary filtering. C. CytoNCA tertiary filtering. D. CytoHubba analysis. E. PPI network construction. F–T. MCODE-derived target clusters. PPI = protein-protein interaction.
+3.6. GO and KEGG enrichment analysis
+Shared targets of Kaixin San and dementia underwent functional enrichment analysis via the DAVID website. This revealed 71 biological processes (BP), 18 cellular components (CC), and 30 molecular functions (MF). The records were sorted by the −log10 corrected
+P
+values in descending order, and the top 10 records from BP, CC, and MF were selected (Table
+3
+). Integrated GO visualizations (Fig.
+5
+A and B, GO three-in-one bar chart, pie chart) were generated using the Venny platform. The results indicated that the biological processes most involved in the treatment of dementia by Kaixin San include signal transduction, peptidyl-tyrosine phosphorylation, positive regulation of miRNA transcription, and epidermal growth factor receptor signaling pathways. The cellular components were mainly related to the cytoplasm, autosomes, and cell nucleus. The molecular functions were primarily related to protein kinase binding, kinase activity, and protein tyrosine kinase activity. These multi-level findings of the cellular, molecular, and biological process levels collectively demonstrate Kaixin San’s polypharmacological mechanism against dementia.
+Table 3
+GO enrichment analysis of BP, CC, and MF.
+Category
+GO Serial Number
+Route name
+P
+value (−Log10)
+Number of genes
+BP
+GO:0007165
+signal transduction
+5.257369808
+1240
+phosphorylation
+4.825574722
+633
+GO:0045893
+positive regulation of DNA-templated transcription
+4.621260633
+713
+GO:0071276
+cellular response to cadmium ion
+4.340707654
+35
+GO:0010629
+negative regulation of gene expression
+4.129960308
+310
+GO:0071364
+cellular response to epidermal growth factor stimulus
+4.120176853
+45
+GO:0018108
+peptidyl-tyrosine phosphorylation
+4.02796972
+50
+GO:0034614
+cellular response to reactive oxygen species
+3.977032862
+53
+GO:0007173
+epidermal growth factor receptor signaling pathway
+3.913484238
+57
+GO:1902895
+positive regulation of miRNA transcription
+3.868720156
+60
+CC
+GO:0032587
+ruffle membrane
+3.45626958
+102
+GO:0005654
+nucleoplasm
+2.871617823
+4030
+GO:0043235
+receptor complex
+2.77360351
+225
+GO:0005667
+transcription regulator complex
+2.697102825
+246
+GO:0005886
+plasma membrane
+2.193518332
+5592
+GO:0005737
+cytoplasm
+2.13511138
+5754
+GO:0005634
+nucleus
+1.991297981
+6175
+GO:0032991
+protein-containing complex
+1.832239655
+684
+GO:0048471
+perinuclear region of cytoplasm
+1.743849112
+761
+GO:0000791
+euchromatin
+1.738819207
+64
+MF
+GO:0019899
+enzyme binding
+5.704565439
+372
+GO:0042802
+identical protein binding
+4.487122362
+1737
+GO:0004714
+transmembrane receptor protein tyrosine kinase activity
+4.22655367
+39
+GO:0051117
+ATPase binding
+3.546467392
+85
+GO:0019901
+protein kinase binding
+3.481811332
+502
+GO:0004713
+protein tyrosine kinase activity
+3.371437379
+104
+GO:0030235
+nitric-oxide synthase regulator activity
+2.808751054
+5
+GO:0016301
+kinase activity
+2.781827387
+206
+GO:0005516
+calmodulin binding
+2.745138691
+215
+GO:0004672
+protein kinase activity
+2.528341823
+277
+GO = gene ontology.
+Figure 5.
+A. GO three in one bar chart (BP, CC, MF). B. GO three in one pie chart (BP, CC, MF). GO = gene ontology.
+Similarly, KEGG pathway enrichment analysis via the DAVID platform identified 76 signaling pathways. These were sorted by −log10 corrected
+P
+values in descending order, and the top 10 records were presented (Table
+4
+). Initial top pathways included endocrine resistance, cancer proteoglycans, chemical carcinogenesis-receptor activation, ErbB signaling pathway, estrogen signaling pathway, and focal adhesion, etc. However, after initial screening using the pathway names of the top 10 KEGG pathways and further literature searches, it was found that most of these pathways were not closely related to “dementia” or had not been researched yet. Therefore, the
+P
+value threshold was lowered, and the pathway names were further filtered or examined through literature searches. This identified 10 dementia-associated pathways (Table
+5
+), notably tyrosine kinase inhibitor resistance, ErbB signaling pathway, estrogen signaling pathway, HIF-1 signaling pathway, and PI3K-AKT signaling pathway. Moreover, the genes involved in these pathways were all core targets selected in section 2.5. The “ten pathways after re-filtering” were visualized and analyzed alongside the “seven targets selected in section 2.5 based on CytoNCA” to generate the KEGG Sankey Bubble Charts (Fig.
+6
+A and B).
+Table 4
+KEGG pathway enrichment.
+sort
+Signal pathway name
+P
+value (−Log10)
+Number of genes
+1
+Endocrine resistance
+9.023858625
+99
+2
+Proteoglycans in cancer
+7.435144282
+204
+3
+Chemical carcinogenesis - receptor activation
+7.320457217
+215
+4
+EGFR tyrosine kinase inhibitor resistance
+7.036117368
+80
+5
+ErbB signaling pathway
+6.908620142
+86
+6
+Estrogen signaling pathway
+6.066949304
+139
+7
+Breast cancer
+5.957519227
+148
+8
+Focal adhesion
+5.408136428
+203
+9
+Pathways in cancer
+5.350339657
+533
+10
+Prolactin signaling pathway
+5.010512644
+71
+KEGG = Kyoto Encyclopedia of Genes and Genomes.
+Table 5
+Refined KEGG pathway screening.
+Sort
+Signal pathway name
+P
+value (−Log10)
+Genes
+1
+EGFR tyrosine kinase inhibitor resistance
+7.036117368
+SRC, ERBB2, STAT3, AKT1, EGFR
+2
+ErbB signaling pathway
+6.908620142
+JUN, SRC, ERBB2, AKT1, EGFR
+3
+Estrogen signaling pathway
+6.066949304
+JUN, SRC, AKT1, ESR1, EGFR
+4
+PD-L1 expression and PD-1 checkpoint pathway in cancer
+4.699716106
+JUN, STAT3, AKT1, EGFR
+5
+HIF-1 signaling pathway
+4.4497134
+ERBB2, STAT3, AKT1, EGFR
+6
+Lipid and atherosclerosis
+3.564614326
+JUN, SRC, STAT3, AKT1
+7
+MAPK signaling pathway
+3.144377673
+JUN, ERBB2, AKT1, EGFR
+8
+AGE-RAGE signaling pathway in diabetic complications
+2.725447459
+JUN, STAT3, AKT1
+9
+FoxO signaling pathway
+2.496008182
+STAT3, AKT1, EGFR
+10
+PI3K-Akt signaling pathway
+0.038355101
+ERBB2, AKT1, EGFR
+KEGG = Kyoto Encyclopedia of Genes and Genomes.
+Figure 6.
+A. KEGG bubble chart. B. KEGG sankey chart. KEGG = Kyoto Encyclopedia of Genes and Genomes.
+3.7. Kaixin San-target-pathway-disease network construction
+The KEGG pathway enrichment results, including the re-filtered pathways and target information, were imported into Cytoscape 3.9.1 to construct the network diagram (Fig.
+7
+A). Top-ranked pathways by degree centrality: EGFR tyrosine kinase inhibitor resistance, ErbB signaling pathway, estrogen signaling pathway, MAPK signaling pathway, and lipid metabolism-atherosclerosis. The top 3 targets based on degree values were AKT1, EGFR, and STAT3, all of which were selected as core targets in section 2.5 through CytoNCA analysis. These signaling pathways and targets indicate central mechanisms underlying Kaixin San’s anti-dementia efficacy. Finally, a representative render of the ErbB signaling pathway was constructed (Fig.
+7
+B).
+Figure 7.
+A. Formula-target-pathway-disease network. B. ErbB signaling pathway (KEGG hsa04012). KEGG = Kyoto Encyclopedia of Genes and Genomes.
+3.8. Molecular docking
+Molecular docking simulations assessed interactions between Section 2.4’s 4 key constituents and Section 2.5’s 4 core targets. The results show that 3 of the active constituents can bind to the 3 target proteins to a certain extent. Some of the visualized results are shown (Fig.
+8
+). The binding stability is determined by the magnitude of the intermolecular matching energy. The lower the matching energy, the more stable the molecular binding conformation. Among them, 1-Peroxyferolide exhibits the best binding energy with ESR1, demonstrating the strongest binding affinity. Finally, a matrix heatmap of the targets and active constituents is presented (Fig.
+9
+).
+Figure 8.
+Molecular docking visualizations. A. Docking between AKT1 and kaempferolide molecules. B. Docking between ESR1 and 1-Peroxyferolide molecule molecules. C. Docking between STAT3 and 1-hydroxy-3,7-dimethoxyxanthone molecules. D. Docking between ESR1 and 1-hydroxy-3,7-dimethoxyxanthone molecules.
+Figure 9.
+Binding affinity heatmap matrix.
+4. Discussion
+In this study, network pharmacology identified 4 key constituents and 4 core targets underlying Kai Xin San’s anti-dementia mechanism. Then, the intersection targets of KaiXin San and dementia were found to be significantly enriched in GO and KEGG pathways, with high relevance pathways being further identified. Finally, molecular docking verification showed that the active constituents in KaiXin San, including Kaempferol, 1,2,3,6,7-pentamethoxyxanthone, 1-hydroxy-3,7-dimethoxyxanthone, and 1-peroxyferolide, could effectively bind to dementia-related targets AKT1, ESR1, and STAT3, with the best binding effect observed between ESR1 and 1-peroxyferolide.
+Dementia refers to a group of symptoms that affect memory, thinking, and social skills, including Alzheimer’s disease and vascular dementia, among other similar cognitive disorders. Alzheimer’s disease, the most prevalent dementia subtype, manifests initially with episodic memory deterioration, particularly recent memory. Other types of dementia may present with different symptoms. In the pathogenesis of dementia, factors such as phlegm-heat, fire-heat, and blood stasis in Traditional Chinese Medicine (TCM) are key contributors to the progression of the disease from forgetfulness to dementia. Initial therapeutic strategies emphasize deficiency tonification, while progressive stages require integrated phlegm resolution, heat clearance, and blood stasis elimination.
+[
+7
+]
+Dementia is a disease of the Qing orifices, due to the disorder of the spleen and stomach, phlegm and turbidity upwardly shielding the Qing orifices, and the Qing yang does not rise; and also due to the lack of innate deficiencies, qi and blood deficiencies, resulting in a loss of moistening and nourishment of the Qing orifices. Among the various symptoms of dementia, the obstruction of the Qing orifices by phlegm is particularly common, with the pathogenesis mainly related to the loss of the spleen’s healthy movement. Kaixin San addresses dementia through psychotropic stabilization, qi fortification, and dampness-phlegm resolution, targeting deficiency, stasis, and phlegm pathomechanisms.
+[
+8
+]
+In the formula, Acori Tatarinowii is the monarch drug, which helps to open the mind and enhance intelligence, thus preventing forgetfulness. Poria is the minister drug which calms the spirit and nourishes the mind. Ginseng and Polygala are the adjuvants. Ginseng works to replenish qi, nourish the 5 organs, and calm the spirit. Polygala is bitter and warm, tonifying deficiencies, benefiting the 9 orifices, and benefiting the intellect. Li Shizhen in the “Compendium of Materia Medica” described it as “specializing in strengthening the will, enhancing essence, and treating forgetfulness.” TCM pathogenesis frequently implicates heart-kidney dysregulation in dementia-related mnestic deterioration. The Polygala-Acorus Tatarinowii combination facilitates heart-kidney interaction, calming the mind and strengthening the will.
+Pharmacological evidence confirms Kaixin San’s 4 herbs can ameliorate dementia through behavioral improvement(e.g.:learning and memory impairments), neuroprotection, and reducing amyloid-beta (Aβ) deposition.
+[
+9
+]
+The main active constituent of Poria-Poria cocos polysaccharides demonstrate anti-dementia potential via anti-apoptotic effects, cholinergic regulation, and oxidative stress inhibition.
+[
+10
+]
+Dehydropachymic acid (Poria-derived triterpenoid compound) reduces Aβ1-42 burden through lysosomal acidification and autophagy restoration.
+[
+11
+]
+Aβ peptides provoke axonal degeneration, neural circuit disruption, and memory deficits.
+[
+12
+]
+Aβ1-40 and Aβ1-42 are 2 different-length β-amyloid peptide segments. When they deposited in the brain, can form amyloid plaques. The accumulation of these plaques is believed to lead to neuroinflammation, neuronal damage, or dysfunction, ultimately resulting in cognitive decline. Plasma levels and ratios of Aβ1-40 to Aβ1-42 suggest an association with the the conversion of mild cognitive impairment to dementia.
+[
+13
+]
+Among the highly correlated blood components, ginsenosides from Ginseng were the most abundant, suggesting that ginsenosides play a direct role in the body. It was hypothesized that Ginsenoside Rb1 ameliorates learning/memory deficits in AD animal models and confers brain cortical neuroprotection.
+[
+14
+]
+Metabolomics-based studies have revealed that ginsenosides Rg2, Rg5, Rg6, F5, Rb1, and Rf modulate pathways associated with neuroinflammation, neuronal damage, energy imbalance, oxidative stress, and abnormal lipid metabolism, leading to therapeutic effects in AD.
+[
+15
+]
+Ginsenoside Rg1 enhances Aβ clearance, reduces neuronal apoptosis,
+[
+16
+]
+upregulates synaptophysin, and restores the expression of fibroblast growth factor 2 and neurotrophins in the hippocampus and prefrontal cortex.
+[
+17
+]
+It also modulates EGFR, SRC, Relaxin, and FoxO signaling pathways to regulate protein metabolism and phosphorylation pathways to improve symptoms.
+[
+18
+]
+Among these, EGFR (ErbB family receptor ErbB1) is a common target in the PI3K-Akt and ErbB signaling pathways. Ginsenoside Rg2 prevents Aβ-induced apoptosis via PI3K/Akt activation in neuronal models.
+[
+19
+]
+Ginsenoside Rh1 can reduce Aβ-induced oxidative stress and cell death through the PI3K/Akt signaling pathway.
+[
+20
+]
+Ginsenoside Rh2 lowers cerebral Aβ40 and Aβ42 levels in brain tissues, improving murine learning and memory.
+[
+21
+]
+Moreover, data mining identifies Ginseng-Poria as a core herb pair for treating senile dementia.
+[
+22
+]
+Polygalae contains various active ingredients, including saponins, oligosaccharide esters, and xanthone compounds. Among these, the saponin components can reduce Aβ accumulation and exhibit antioxidant, neurotransmitter-regulating, synaptic function-improving, anti-inflammatory, anti-neuronal apoptosis, and autophagy-regulating properties.
+[
+23
+]
+Additional therapeutic effects on dementia include hippocampal CA3 neuroprotection and cholinergic homeostasis maintenance.
+[
+24
+]
+Acorus tatarinowii, when its plant leaves are simply crushed, can improve the pathology of Aβ and α-synuclein, restoring cognitive ability in dementia mouse models, indicating its potential as a dietary prevention of dementia.
+[
+25
+]
+Its dried rhizomes can improve cognitive impairment and downregulate protein expression in the hippocampus of mice injected with Aβ1-42.
+[
+26
+]
+Four top-ranked constituents and targets were identified through degree centrality analysis. Akt1 (protein kinase B1) is a key regulatory factor in neurodevelopment that controls neuronal survival. Studies have shown that the Akt1/mTOR signaling pathway is downregulated in the hippocampus of AD mice. Activating Akt1 can improve memory and restore activity-dependent synaptic protein synthesis in AD mouse models.
+[
+27
+]
+Cathepsin B enhances Aβ clearance via microglial PI3K-Akt activation.
+[
+28
+]
+MGST3 regulates amyloid production by controlling the expression of BACE1, a protein downstream of the Akt pathway.
+[
+29
+]
+GM1 ganglioside protects against amyloid-mediated inflammation in microglia (responsible for amyloid clearance) by inhibiting inflammatory vesicle initiation and restoring autophagy via the Akt/mTOR signaling pathway.
+[
+30
+]
+Collectively, these studies establish the close relationship between Akt1 and Aβ. Akt1 is also a common target in both PI3K-Akt and ErbB signaling pathways. When ErbB family receptors bind with ligands, they dimerize and phosphorylate, activating the downstream Akt signaling molecules.
+[
+31
+]
+ESR1 (estrogen receptor 1) networks can regulate neuronal death, reduce Aβ processing, and participate in the decline of hearing and cognitive abilities associated with AD.
+[
+32
+]
+In a study investigating the risk of dementia in community-dwelling older adults, it was concluded that ESR1 interacts with other genes in a way that is associated with susceptibility to the development of dementia.
+[
+33
+]
+The PI3K/Akt pathway can mediate ESR1 to increase the expression of growth factors.
+[
+34
+]
+STAT3 (signal transducer and activator of transcription 3) promotes neural stem cell differentiation and glial neurotrophin production while suppressing Aβ propagation.
+[
+35
+]
+IL-10R/STAT3 inhibition potentiates microglial phagocytosis of Aβ oligomers.
+[
+36
+]
+Furthermore, modified Er Chen Tang (a traditional Chinese herbal formula) relieves cognitive impairment in vascular dementia rats by inhibiting the JAK2/STAT3 signaling pathway.
+[
+37
+]
+Magnolia phenol can improve chronic brain ischemia-induced neuronal injury (one of the mechanisms of dementia) by inhibiting STAT3 and glial cell A1 polarization.
+[
+38
+]
+Electroacupuncture reduces the expression of STAT3 and IL-17, inhibiting inflammation (a key factor in learning and memory impairment in vascular dementia) and improving spatial learning and memory in vascular dementia rats.
+[
+39
+]
+Cumulatively, these findings establish STAT3 as a dementia nexus. Model studies also show that STAT3 is a core element in the crosstalk between PI3K/AKT and ErbB receptor signaling pathways.
+[
+40
+]
+Additionally, Akt potentiates STAT3 transcriptional activity via phosphorylation and activates upstream JAK kinases. SRC kinase regulates the transport of Aβ precursor protein by phosphorylating multiple tyrosine residues on the N-terminus.
+[
+41
+]
+Moreover, the SRC inhibition Y-11 improves learning and memory in APP/PS1 mice, reduces Aβ and p-Tau pathology, suppresses neuroinflammation, and activates the Wnt/β-catenin signaling pathway to exert neuroprotective effects.
+[
+42
+]
+SRC also amplifies ErbB-to-PI3K/Akt signaling through receptor interaction. Kaempferol, a natural flavonoid found in Ginseng and Acorus calamus, exhibits antioxidant/anti-inflammatory bioactivity. It attenuates IL-1β-driven inflammation via Akt signaling modulation.
+[
+43
+]
+Kaempferol prevents memory impairment and hippocampal apoptosis via antioxidant effects and Akt/mTOR inhibition.
+[
+44
+]
+It additionally inhibits PI3K/Akt/mTOR-mediated apoptosis/autophagy,
+[
+45
+]
+corroborating the Akt1-kaempferol interaction observed in molecular docking studies. 1,2,3,6,7-Pentamethoxyxanthone, a xanthone compound, exhibits antibacterial, antioxidant, and anti-malarial properties, in addition to showing anti-ulcer, antidepressant, and liver-protective effects.
+[
+46
+]
+GO/KEGG analysis prioritized the ErbB signaling pathway (core targets: JUN, SRC, ERBB2, AKT1, EGFR). Literature review additionally identified the PI3K-Akt pathway (core targets: ERBB2, AKT1, EGFR), with AKT1/EGFR common to both pathways, with Akt1 and EGFR present in both pathways. ErbB signaling mediates dementia treatment through neuroprotection, enhanced neuronal survival, synaptic plasticity, anti-inflammatory responses, Aβ clearance, and neuroregeneration. PI3K-Akt activation by insulin/growth factors integrates Aβ pathology, tau tangles, and cerebral atrophy, establishing its therapeutic relevance.
+[
+47
+]
+The PI3K-Akt pathway is involved in Aβ-induced neuronal damage, with Aβ treatment increasing cell apoptosis rates, levels of apoptosis proteins, and inflammatory cytokines (IL-6, IL-1β, TNF-α), while decreasing the levels of p-PI3K and p-Akt proteins.
+[
+48
+]
+The PI3K/Akt pathway regulates Aβ production by modulating the β-amyloid precursor protein, BACE-1, ADAM, and γ-secretase.
+[
+49
+]
+Additionally, studies have shown that these 2 pathways are closely related to Aβ, with neuroregulin 1 (NRG1)/ErbB4/Akt signaling diminishing the cell toxicity induced by the APP-CT31 fragment of the Aβ precursor protein, and the protective effect of NRG1 being suppressed by ErbB4 receptors and Akt. These results indicate that ErbB4/Akt signaling plays an important role in the neuroprotection mediated by NRG1, suggesting that the endogenous NRG1/ErbB4 signaling pathway is a valuable therapeutic target.
+[
+50
+]
+5. Conclusion
+Integrated network pharmacology and molecular docking reveal Kaixin San’s polypharmacological mechanism against dementia, exemplifying traditional Chinese medicine’s multi-target therapeutic paradigm. Key constituents (kaempferol, 1,2,3,6,7-pentamethoxyxanthone, 1-hydroxy-3,7-dimethoxyxanthone, 1-peroxyferolide) engage core targets (AKT1, ESR1, STAT3) to modulate ErbB and PI3K-AKT pathways, thereby ameliorating behavioral deficits, conferring neuroprotection, and attenuating Aβ deposition. These findings provide updated mechanistic insights for Kaixin San application in dementia treatment. Current evidence gaps regarding specific flavonoid structural analogs warrant further mechanistic validation.
+Author contributions
+Writing – original draft:
+Shuyuan Liu.
+Writing – review & editing:
+Ze Zhang.

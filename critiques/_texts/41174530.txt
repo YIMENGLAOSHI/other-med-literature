@@ -1,0 +1,796 @@
+PID: 41174530
+TITLE: Application of interpretable machine learning to predict activities of daily living disability in sarcopenia: insights f
+AUTHOR: 张泽
+UNIT: 辽宁中医药大学附属医院 / 干诊科/老年病科门诊
+JOURNAL: BMC geriatrics
+DOI: 10.1186/s12877-025-06542-z
+SOURCE: xml
+
+pmc
+BMC Geriatr
+BMC Geriatr
+33
+bmcgeri
+100968548
+BMC Geriatrics
+1471-2318
+BMC
+PMC12577374
+PMC12577374.1
+12577374
+12577374
+41174530
+10.1186/s12877-025-06542-z
+6542
+1
+Research
+Application of interpretable machine learning to predict activities of daily living disability in sarcopenia: insights from the CHARLS dataset
+Song
+Zixian
+1
+Pan
+Tingting
+2
+Yang
+Ying
+3
+Zhang
+Ze
+13066796232@163.com
+3
+1
+https://ror.org/030e3n504
+grid.411464.2
+0000 0001 0009 6522
+Department of Traditional Chinese Internal Medicine, First Clinical College,
+Liaoning University of Traditional Chinese Medicine,
+Shenyang, Liaoning 110847 China
+2
+https://ror.org/04983z422
+grid.410638.8
+0000 0000 8910 6733
+Department of Traditional Chinese Medicine,
+The Second Affilicated Hospital of Shandong First Medical University,
+No.366 Taishan Street, Taian 271000 Shandong, China
+3
+https://ror.org/03vt3fq09
+grid.477514.4
+Department of Geriatrics,
+Affiliated Hospital of Liaoning University of Traditional Chinese Medicine,
+No. 33 Beiling Street, Huanggu District, Shenyang, Liaoning 110032 China
+31
+10
+2025
+2025
+25
+478199
+827
+8
+7
+2025
+25
+9
+2025
+31
+10
+2025
+01
+11
+2025
+02
+11
+2025
+© The Author(s) 2025
+2025
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Purpose
+The decline in activities of daily living (ADL) among older persons is a significant public health concern. Sarcopenia is a major risk factor for ADL disability. This study aimed to develop and validate an interpretable machine learning (IML)-based model to predict ADL disability in sarcopenia patients using the China Health and Retirement Longitudinal Study (CHARLS) dataset.
+Methods
+Participants diagnosed with sarcopenia between 2015 and 2018 were included and divided into training and test cohorts (8:2 ratio). Data were pre-processed using the edited nearest neighbor method (ENN). The Boruta algorithm, XGBoost model, and SHAP method were employed for feature selection, prediction, and interpretation. Model performance was assessed using AUC, accuracy, sensitivity, specificity, and F1 score.
+Results
+ADL disability occurred in 258 (22.5%) of 1146 sarcopenia patients. Key predictors identified by SHAP analysis included depression severity, walking speed, grip strength, and age. The XGBoost model achieved an AUC of 0.803 and 0.738 in the training and test sets, respectively, with good interpretability.
+Discussion
+The model demonstrated strong predictive performance and identified critical factors influencing ADL disability, underscoring the potential of IML in geriatric risk stratification.
+Conclusion
+The IML-based model provides a scientific basis for developing health management strategies aimed at reducing ADL disability in older adults with sarcopenia, thereby improving quality of life and easing societal and familial care burdens.
+Keywords
+Sarcopenia
+Activities of Daily Living (ADL) disability
+Interpretable Machine Learning (IML)
+China Health and Retirement Longitudinal Study (CHARLS)
+SHAP analysis
+XGBoost model
+State administration of traditional chinese medicine Geriatrics High-level Subject Fund
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+no
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© BioMed Central Ltd., part of Springer Nature 2025
+Introduction
+Sarcopenia is an age-related clinical syndrome characterized by progressive and extensive generalized skeletal muscle mass loss and decreased muscle strength and function [
+1
+]. The overall prevalence of sarcopenia in men and women over the age of 60 is estimated to be approximately 10% [
+2
+]. Sarcopenia is not only strongly associated with adverse health outcomes such as falls, fractures, and increased mortality, but is also considered a major risk factor for disability in older adults [
+3
+,
+4
+].
+The decline in functional capacity, especially in activities of daily living (ADL), has significant adverse effects on older patients with sarcopenia. ADL disability refers to difficulties in performing basic daily activities, such as dressing, bathing, and eating, which often result in a decline in self-care abilities and an increased dependence on care among elderly individuals [
+5
+]. The complexity and diversity in the ADL of older people highlight the need for targeted interventions to support their independence [
+6
+]. Numerous studies reported an association between ADL disability and sarcopenia [
+7
+–
+12
+], and some indicators of weakness and sarcopenia, such as weight, gait speed, and grip strength, were predictors for future ADL disability [
+13
+]. Nonetheless, despite the fact that these single dimensional biomarkers demonstrate certain predictive power, they are not sufficient to sheerly capture the multifactorial nature of ADL disability occurrence and development. The progression of ADL disability is a complex pathophysiological process involving multidimensional interactions of physiological, psychological and social factors [
+14
+]. For this reason, the key challenge in clinical practice is how to effectively integrate heterogeneous baseline data of patients, including demographic characteristics, comorbidity burden, functional status and social support systems, to construct accurate individualized long-term risk stratification models. The urgent need for comprehensive and individualized evaluation highlights the necessity of exploring advanced analysis methods that can handle high-dimensional complex datasets.
+In an effort to address the above limitations, machine learning (ML) provides new solutions for such prediction problems. This study used the Extreme Gradient Boosting (XGBoost) algorithm [
+15
+] whose high efficiency and precision advantages in processing high-dimensional and complex data make it a highly satisfactory choice for building accurate prediction models [
+16
+,
+17
+].Simultaneously, this study introduces the SHapley Additive Interpretation (SHAP) method [
+18
+] to address the common “black box” problem in ML models and enhance their clinical credibility. As an advanced interpretable machine learning (IML) technique, SHAP can quantify the contribution of each predictor variable to the prediction results of a single sample, thereby making the decision logic of the model transparent to clinical workers.
+On this basis, this study aims to develop and validate an interpretable machine learning model using data from the China Health and Retirement Longitudinal Study (CHARLS) to predict the long-term ADL disability risk in elderly patients with sarcopenia. Given that accurately and prospectively identifying high-risk populations remains a clinical challenge in the field of geriatric medicine, the development of such predictive tools has important practical value. A precise predictive model can open a critical ‘window period’ for clinical intervention, which is advantageous for us to focus limited medical resources on individuals at the highest risk, and implementing personalized measures including nutritional intervention, rehabilitation therapy, and psychological support to delay or prevent the process of disability. The ultimate goal of this study is to provide scientific basis for individualized risk stratification and precise prevention of sarcopenia patients, thereby ameliorating the quality of life of the elderly population and reducing the social and family care burden arising from it.
+Materials and methods
+Data and participants
+Data in this study originated from the CHARLS dataset. CHARLS is a nationwide representative longitudinal survey that collects data on the health, socioeconomic status, and family structure of individuals aged 45 and over in China. This dataset includes a large number of health-related variables, such as physical well-being, cognitive functioning, mental health, and ADL capacity [
+19
+]. The CHARLS dataset, which contains rich and diverse data, provides a unique opportunity to study the impact of health status and socioeconomic factors on ADL disability in older adults.
+We included 13,633 elderly participants aged over 60 from the 2015–2018 research wave, of which 1146 were eligible for model development and validation. In the 2015 survey, none of these participants were disabled and were diagnosed with sarcopenia. Inclusion criteria: (1) Participants aged 60 years or older; (2) Participants who met the 2019 diagnostic criteria for sarcopenia developed by the Asian Working Group for Sarcopenia (AWGS) [
+1
+]; (3) Participants who had complete responses for ADL (a measure of disability) in the 2015–2018 survey; (4) Participants who reported no ADL impairment in the 2015 survey and had no baseline disability. Exclusion criteria: (1) Participants who reported problems related to ADL disability, including physical disability or brain damage/intellectual disability; (2) Participants diagnosed with serious conditions such as cancer and dementia; (3) Participants diagnosed with emotional, neurological, or psychiatric disorders by a physician; (4) Participants lacking sarcopenia-related measures including grip strength, walking speed, 5 times sit to stand test (5TSTS), height, and weight. The selection process is depicted in Fig.
+1
+.
+Fig. 1
+Flowchart of study process
+Study variables
+Evaluation of sarcopenia
+Sarcopenia was assessed according to the AWGS 2019 criteria [
+1
+], which encompassed muscle strength, physical performance, and appendicular skeletal muscle mass (ASM). The cutoffs for low grip strength were 28 kg for males and 18 kg for females. The decline in physical performance was defined as a duration of >12 s in the 5TSTS or a speed of < 1 m/second in the 6 min walk test (6WMT). Grip strength (kilograms) of the dominant and non-dominant hands was measured using the YuejianTM WL-1000 dynamometer. The participant was asked to hold the handle as hard as possible for 3 s. Two measurements were taken for each hand, with at least 15 s between each measurement. The maximum grip strength of the dominant hand was used in this study. The ASM measurements were derived using a validated anthropometric equation developed specifically for the Chinese population [
+20
+]. Several studies have shown that the ASM calculated by this formula is highly consistent with dual energy X-ray absorptiometry (DXA) [
+20
+,
+21
+]. Height and weight were recorded in centimeters and kilograms, and male and female were represented by the numbers 1 and 2, respectively. According to a previous study [
+22
+,
+23
+], the cutoff for low muscle mass is determined based on sex-specific height-adjusted muscle mass of the lowest 20% of the study population (ASM/height
+2
+): <4.89 kg/m
+2
+for females and < 6.79 kg/m
+2
+for males. The ASM equation used in this study is [
+24
+]:
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\begin{aligned}\mathrm{ASM}=&0.193\ast\mathrm{weight}(\mathrm{kg})+0.107\ast\mathrm{height}(\mathrm{cm})\\&-4.157\ast\mathrm{sex}-0.037\ast\mathrm{age}(\mathrm{years})-2.631\end{aligned}$$\end{document}
+Sarcopenia is characterized by decreased muscle strength, physical dysfunction, or decreased ASM. Sarcopenia is usually diagnosed by the detection of declined muscle strength alone or accompanied by a decrease in ASM. Individuals with concurrent low muscle strength, impaired physical function, and low ASM are classified as having severe sarcopenia [
+24
+].
+Evaluation of disability
+ADL disability was evaluated using the Katz Index of Independence in Activities of Daily Living [
+25
+]. The Katz ADL index measures the respondent’s capability of carrying out daily tasks such as dressing, bathing, feeding, transferring, toileting, and continence. Each item is scored 1 or 0 based on the level of independence, with a total score of 6. A higher score indicates greater independence.Each ADL item is scored 0 if the task is performed without problem, or 1 if the task is performed with difficulty or cannot be performed at all. The scores of the six items are summed and defined as: (1) no disability (ADL score = 0) and (2) disability (ADL score ≥ 1).
+Prediction variables
+Disability-related predictors were initially screened based on their clinical significance and relevance, and then selected according to previous studies [
+26
+,
+27
+]. A total of 46 potential demographic factors were selected, including demographic characteristics (age, sex, place of residence, solitary living, marital status, and educational level), lifestyle and healthy behaviors (smoking, alcohol consumption, sleep duration, exercise duration, social activity, and cooking fuel), laboratory findings (white blood cells, hemoglobin, platelets, triglycerides, creatinine, blood urea nitrogen, high-density lipoprotein cholesterol, low-density lipoprotein cholesterol, total cholesterol, glucose, uric acid, cystatin C, C-reactive protein, and glycated hemoglobin), physical findings (grip strength, standing balance, walking speed, 5TSTS, and body mass index), history of diseases (heart disease, hypertension, arthritis, diabetes, liver disease, or kidney disease), history of falls, and memory and depressive symptoms measured by the 10-item Centre for Epidemiological Studies Depression Scale (CES-D).
+Statistical analysis
+Data pre-processing
+The data were first divided into the training set (80%) and test set (20%). Since some variables in the dataset had missing values, those with more than 40% missing data were removed. The remaining variables had a low proportion of missing values (< 10%). Missing values were imputed by KNN imputation using the VIM package separately for the training and test sets. The normal reference ranges of blood biochemical parameters in the Chinese population were determined and classified based on relevant studies and guidelines [
+28
+–
+30
+].
+Given that participants with ADL disability only accounted for 22.5% of all participants, class imbalance and noise in the data may lead to reduced classifier performance [
+31
+,
+32
+]. The XGBoost algorithm has a built-in function for handling data imbalance, which balances the weight of positive and negative samples by adjusting the scale_pos_weight parameter [
+16
+]. To minimize possible noise in the data, the Edited Nearest Neighbors (ENN) method was employed after selecting significant features [
+33
+]. Count data are presented in numbers and percentages and analyzed by the chi-square test. Continuous data without normal distribution are expressed as median and interquartile range, and analyzed using the Mann-Whitney U test. The training set was used for model development and parameter optimization, while model generalizability on unknown data was evaluated using the test set.
+Model construction and evaluation
+Data analyses were completed on R 4.3.0, and a
+P
+< 0.05 was considered statistically significant. Before modeling, the training set and test set were normalized separately. Significant features were selected from the initial 46 variables using the Boruta method. The importance of each feature was then evaluated using a stochastic forest model after random feature scrambling, and features that significantly contributed to model performance were retained [
+15
+]. An XGBoost model was constructed. Hyperparameter tuning was performed in the training set by Bayesian optimization [
+34
+] using the 10-fold cross-validation strategy. Model performance in the training set was evaluated using the 10-fold cross-validation method. The threshold for classifying disability was determined using the Youden index and a confusion matrix was subsequently constructed. The optimized model was validated in the test set to assess the generalizability of the model on unknown data. Model performance in both the training and test sets was evaluated by area under the receiver operating characteristic curve (ROC), accuracy, sensitivity, specificity, and F1 score, and the clinical utility of the model was assessed by the decision curve analysis (DCA) curve of the test set.
+Model interpretation
+The SHapley Additive eXplanation (SHAP) method was used to explain the black-box model. SHAP values were used to calculate the impact of each feature on the prediction results based on game theory, with each feature representing a participant. SHAP fairly attributed the predictive performance to each feature, thereby explaining the contribution of each feature to a single observation. The importance of each feature was determined by calculating its average absolute SHAP value. To better visualize the overall pattern and the extent to which the features affect the dataset, the SHAP values of each feature were plotted for each sample. In addition, the nonlinear effects of features were assessed using SHAP dependence plots. Two examples of SHAP predictions were provided for demonstration.
+Results
+Data processing
+The study included 1,146 older adults with sarcopenia. After 3 years of follow-up, 258 of these individuals developed disability, resulting in a disability rate of 22.51%. The subjects were divided into the training (918 participants, 207 with disability) and test sets (228 participants, 51 with disability) at an 8:2 ratio. After eliminating noise and redundant samples from the training set using the ENN method (nearest neighbors K = 3), the total number of participants in the training set was 516. Baseline characteristics were not significantly different between the two sets (
+P
+> 0.05) except for liver disease (
+P
+= 0.043), indicating the absence of bias caused by uneven distribution of variables between the two sets (Table
+1
+).
+Table 1
+Baseline characteristics
+Variable
+Training set
+Testing set
+P
+-value
+Age
+69.0 (65.0, 75.0)
+70.0 (65.0, 76.0)
+0.324
+Sex
+0.814
+Female
+630(68.63)
+153 (67.11)
+Male
+288(31.37)
+75 (32.89)
+Residence
+0.118
+Urban
+251.0 (27.34)
+69 (30.26)
+Rural
+667.0 (72.66)
+159 (69.74)
+Building type
+0.353
+Multi-story Building
+416.0 (45.32)
+108 (47.37)
+One-story Building
+502.0 (54.68)
+120 (52.63)
+Living alone
+0.437
+No
+831.0 (90.52)
+202 (88.6)
+Yes
+87.0 (9.48)
+26 (11.4)
+Education level
+0.331
+Illiteracy
+426.0 (46.41)
+104 (45.61)
+Below elementary school
+191.0 (20.81)
+50 (21.93)
+Elementary school
+204.0 (22.22)
+41 (17.98)
+Middle School
+71.0 (7.73)
+26 (11.4)
+High school and above
+26.0 (2.83)
+7 (3.07)
+Marital status
+0.488
+Widowed/never married/divorced
+272.0 (29.63)
+59 (25.88)
+Married
+646.0 (70.37)
+169 (74.12)
+Social activities
+0.999
+No
+547.0 (59.59)
+131 (57.46)
+Yes
+371.0 (40.41)
+97 (42.54)
+Smoking
+0.935
+0
+700.0 (76.25)
+173 (75.88)
+Less than 10 sticks
+117.0 (12.75)
+28 (12.28)
+11 to 20 sticks
+81.0 (8.82)
+21 (9.21)
+More than 20 sticks
+20.0 (2.18)
+6 (2.63)
+Drinking
+0.129
+None
+672.0 (73.2)
+164 (71.93)
+Less than 6 times a week
+125.0 (13.62)
+37 (16.23)
+More than once a day
+121.0 (13.18)
+27 (11.84)
+Sleep duration
+0.737
+Less than 4 h
+95.0 (10.35)
+39 (17.11)
+4 to 7 h
+383.0 (41.72)
+87 (38.16)
+7 to 9 h
+382.0 (41.61)
+87 (38.16)
+More than 9 h
+58.0 (6.32)
+15 (6.58)
+Fuel
+0.844
+Clean fuel
+443.0 (48.26)
+109 (47.81)
+Solid fuel
+475.0 (51.74)
+119 (52.19)
+Accessible channel
+0.601
+No
+782.0 (85.19)
+191 (83.77)
+Yes
+136.0 (14.81)
+37 (16.23)
+Antihyp drugs
+0.512
+No
+726.0 (79.08)
+178 (78.07)
+Yes
+192.0 (20.92)
+50 (21.93)
+History of falls
+0.277
+No
+744.0 (81.05)
+185 (81.14)
+Yes
+174.0 (18.95)
+43 (18.86)
+Heart disease
+0.201
+No
+782.0 (85.19)
+194 (85.09)
+Yes
+136.0 (14.81)
+34 (14.91)
+Kidney disease
+0.291
+No
+855.0 (93.14)
+213 (93.42)
+Yes
+63.0 (6.86)
+15 (6.58)
+Liver disease
+0.043
+No
+875.0 (95.32)
+214 (93.86)
+Yes
+43.0 (4.68)
+14 (6.14)
+Arthritis
+0.493
+No
+515.0 (56.1)
+113 (49.56)
+Yes
+403.0 (43.9)
+115 (50.44)
+Dyslipidemia
+0.716
+No
+817.0 (89.0)
+200 (87.72)
+Yes
+101.0 (11.0)
+28 (12.28)
+Stroke
+0.998
+No
+899.0 (97.93)
+221 (96.93)
+Yes
+19.0 (2.07)
+7 (3.07)
+Diabetes
+0.999
+No
+860.0 (93.68)
+215 (94.30)
+Yes
+58.0 (6.32)
+13 (5.70)
+Memory issues
+0.999
+No
+894.0 (97.39)
+222 (97.37)
+Yes
+24.0 (2.61)
+6 (2.63)
+Hear
+0.422
+No
+762.0 (83.01)
+190 (83.33)
+Yes
+156.0 (16.99)
+38 (16.67)
+Vision
+0.333
+No
+610.0 (66.45)
+161 (70.61)
+Yes
+308.0 (33.55)
+67 (29.39)
+Hip fracture
+0.999
+No
+899.0 (97.93)
+223 (97.81)
+Yes
+19.0 (2.07)
+5 (2.19)
+Depression
+7.0 (3.0, 12.0)
+6.0 (3.0, 10.0)
+0.189
+WBC(1000)
+0.747
+Below normal
+119.0 (12.96)
+32 (14.04)
+Normal
+781.0 (85.08)
+192 (84.21)
+Above normal
+18.0 (1.96)
+4 (1.75)
+Hemoglobin(g/dL)
+0.854
+Below normal
+98.0 (10.68%)
+32 (14.04)
+Normal
+778.0 (84.75%)
+186 (81.58)
+Above normal
+42.0 (4.58%)
+10 (4.39)
+Platelets(10
+9
+/L)
+0.717
+Below normal
+68.0 (7.41%)
+19 (8.33)
+Normal
+793.0 (86.38%)
+194 (85.09)
+Above normal
+57.0 (6.21%)
+15 (6.58)
+Triglycerides(mg/dL)
+0.999
+Normal
+740.0 (80.61)
+182 (79.82)
+Abnormal
+178.0 (19.39)
+46 (20.18)
+Creatine(mg/dL)
+0.137
+Below normal
+52.0 (5.66)
+16 (7.02)
+Normal
+812.0 (88.45)
+198 (86.84)
+Above normal
+54.0 (5.88)
+14 (6.14)
+BUN(mg/dL)
+0.725
+Below normal
+15.0 (1.63)
+3 (1.32)
+Normal
+815.0 (88.78)
+201 (88.16)
+Above normal
+88.0 (9.59)
+24 (10.53)
+Cholesterol(mg/dL)
+0.532
+Normal
+615.0 (66.99)
+158 (69.30)
+Abnormal
+303.0 (33.01)
+70 (30.70)
+Uric acid(mg/dL)
+0.615
+Below normal
+42.0 (4.58)
+14 (6.14)
+Normal
+805.0 (87.69)
+202 (88.60)
+Above normal
+71.0 (7.73)
+12 (5.26)
+Cystatin C(mg/L)
+0.844
+Normal
+743.0 (80.94)
+179 (78.51)
+Abnormal
+175.0 (19.06)
+49 (21.49)
+HDL(mg/dL)
+0.149
+Normal
+689.0 (75.05)
+161 (70.61)
+Abnormal
+229.0 (24.95)
+67 (29.39)
+LDL(mg/dL)
+0.999
+Normal
+780.0 (84.97)
+196 (85.96)
+Abnormal
+138.0 (15.03)
+32 (14.04)
+CRP(mg/L)
+0.999
+Normal
+871.0 (94.88)
+214 (93.86)
+Abnormal
+47.0 (5.12)
+14 (6.14)
+HbA1c(%)
+0.749
+Normal
+837.0 (91.18)
+203 (89.04)
+Abnormal
+81.0 (8.82)
+25 (10.96)
+Speed(s)
+3.53 (3.0, 4.24)
+3.38 (2.94, 4.02)
+0.05
+Gripsum(kg)
+23.0 (19.0, 28.08)
+22.5 (19.0, 27.5)
+0.879
+Chr5sec(s)
+9.72 (8.05, 11.91)
+9.86 (8.4, 12.09)
+0.24
+ASM_per_Ht² (kg/m²)
+5.46 (5.02, 6.42)
+5.47 (4.98, 6.35)
+0.712
+BMI(kg/m²)
+20.0 (18.74, 21.88)
+19.72 (18.3, 21.85)
+0.119
+Balance
+0.697
+No
+204.0 (22.22)
+52 (22.81)
+Yes
+714.0 (77.78)
+176 (77.19)
+WBC
+White blood cell,
+BUN
+Blood urea nitrogen,
+HDL
+High-density lipoprotein,
+LDL
+Low-density lipoprotein,
+CRP
+C-reactive protein,
+HbA1c
+Glycated hemoglobin,
+Speed
+The average time (in seconds) taken by the respondent to walk 4 m in two trials,
+Gripsum
+The maximum measurement of the dominant hand,
+Chr5sec
+The number of seconds it took the respondent to complete 5 chair stands in a row,
+ASM_per_Ht
+² Appendicular skeletal muscle mass divided by height squared,
+Balance
+Whether the respondent maintained balance during the full-tandem standing test. Normal values for various blood biochemical parameters: Cystatin C < 1.03 mg/L; CRP < 10 mg/L; HbA1c < 6.5%; Cholesterol < 200 mg/dL; LDL < 130 mg/dL; Triglycerides < 150 mg/dL; HDL: males > 40 mg/dL, females > 50 mg/dL; WBC: 4–10 × 10^9/L; Hemoglobin: males 12–16 g/dL, females 11–15 g/dL; Platelets: 100–300 × 10^9/L; Creatinine: males 0.7–1.2 mg/dL, females 0.5–1.1 mg/dL; BUN: 8–23 mg/dL; Uric Acid: males 3.5–7.2 mg/dL, females 2.6–6.0.6.0 mg/dL
+Feature selection
+Figure
+2
+shows the results of feature screening using the Boruta algorithm, where the x-axis is the feature name and the y-axis is the feature importance score. Insignificant, shadow, and significant features are represented by red, blue, and green squares, respectively, to identify features that contribute significantly to model predictions. Finally, an ML model was developed using grip strength, hearing impairment, BMI, skeletal muscle index (ASM/HT
+2
+), age, walking speed, depression, sex, arthritis, creatinine, triglycerides, and visual impairment as predictors.
+Fig. 2
+Feature screening by Boruta
+Model evaluation and validation
+Model performance in the training set and test set is shown in Table
+2
+. Data in the training set represented the average result of 10-fold cross-validation, and the final threshold was 0.1. The results showed that the mean AUC of the model was 0.803 for the training set, indicating good discriminatory power. In addition, the model had an accuracy of 72%, sensitivity of 72%, specificity of 72%, and F1-score of 0.66 in the training set. The model demonstrated an AUC of 0.738 in the test set, which was slightly lower than that in the training set but still exhibited strong discriminatory power. The model had an accuracy of 64%, sensitivity of 84%, specificity of 58%, and F1-score of 0.51 in the test set. The ROC curves of the training set and the test set are shown in Fig.
+3
+. Collectively, these results demonstrated that the model performed less effectively in the test set compared to the training set but still exhibited considerable predictive power, as evidenced by its high sensitivity for identifying ADL disability cases.
+Table 2
+Model performance evaluation
+AUC
+Accuracy
+Sensitivity
+Specificity
+F1-score
+Training Set
+0.803
+0.72
+0.72
+0.72
+0.66
+Testing Set
+0.738
+0.64
+0.84
+0.58
+0.51
+Fig. 3
+ROC curves of training and test sets
+DCA of the XGBoost model showed a high normalized net benefit at a low risk threshold (< 0.4) in the test set, indicating that the model had a certain clinical application value within this range (Fig.
+4
+). However, the normalized net benefit of the XGBoost model decreased significantly at a high risk threshold (> 0.4) and approached the “None” strategy, demonstrating that the model had insufficient predictive power at higher risk thresholds.
+Fig. 4
+DCA curve of test set
+Model interpredtation
+SHAP was used to visually explain the XGBoost model and demonstrated the effect of each variable on the 3-year disability rate. Figure
+5
+a depicts the SHAP values for 12 risk factors, and Fig.
+5
+b shows the feature importance. The SHAP beeswarm plots and feature importance plots showed that the severity of depression, walking speed, grip strength, and age were the most influential features for model prediction. Specifically, high depression scores, slower walking speed, and older age were associated with positive SHAP values, suggesting that they contributed to a higher risk of ADL disability. In contrast, higher grip strength was associated with negative SHAP values, suggesting a protective effect in ADL disability. Furthermore, the presence of audiovisual impairment and higher BMI were also associated with a higher risk of ADL disability. Figure
+5
+c presents the SHAP prediction for an individual sample. The interactions between the first 7 features and the contribution of each feature to the target variable were visualized through a SHAP interaction plot to gain a deeper understanding of the complex interactions among features and how they together influence the model prediction (Fig.
+5
+d). The SHAP dependence plot (Fig.
+5
+e) also shows the impact of individual features on the XGBoost prediction model output. Taken together, these data showed that the model can effectively identify and quantify the influence of each feature on the prediction result, confirming the efficiency of SHAP in model interpretation.
+Fig. 5
+a
+: SHAP beeswarm plot;
+b
+: Feature importance plot;
+c
+: Force plot and waterfall plot of a single sample;
+d
+: SHAP interaction plot;
+e
+: SHAP dependence plot. Note: Each point in the figure represents the SHAP value of a feature in an actual example. The position on the x-axis represents the SHAP value (e.g., the effect on model prediction), and the y-axis represents the feature name. The color of the points transitions from purple to yellow, representing feature values from low to high
+Discussion
+This study successfully developed and validated a model grounded in interpretable machine learning (XGBoost) using the large national longitudinal dataset (CHARLS) in China, aiming to prospectively predict the risk of daily living (ADL) disorders in elderly patients with sarcopenia within three years. Our research confirms that the model displays favorable predictive performance and clinical interpretability, especially illustrating enormous potential in identifying high-risk individuals. Through SHAP analysis, we revealed that depression, walking speed, grip strength and age are the four most critical factors in predicting ADL disability, providing new scientific basis and targets for developing precise and personalized prevention strategies.
+The core contribution of this study consists in the construction of a robust predictive model and the transparent explanation of its “black box” decision-making process. The model obtained AUC values of 0.803 and 0.738 on the training and testing sets, respectively, indicatingillustrating its superior discriminative ability and ability to effectively identify sarcopenia patients who may develop ADL disorders in the future. It is noteworthy that the model exhibited a sensitivity of up to 84% and specificity of 58% on the test set. This combination of performance characteristics offers crucial practical significance in clinical screening applications. High sensitivity ensures that the model can identify the vast majority of patients who are about to develop ADL disorders to the maximum extent possible, thereby significantly reducing the missed diagnosis rate. From the standpoint of public health and clinical decision-making, the consequences of false negatives in preventing serious adverse outcomes such as disability (such as irreversible loss of function, increased burden of family and social care) are far more severe than those spawned from false positives (such as additional follow-up or brief anxiety) [
+35
+]. As a consequence, a model that prioritizes high detection rates may have higher clinical application value, as it creates the most critical window of opportunity for implementing early and prospective intervention measures.
+Aside from that, the most striking finding of this study is the prominent role of depression. Although previous studies have recognized the association between depression and functional decline [
+36
+], it is generally considered one of the many risk factors. The SHAP analysis of this study revealed that the severity of depression (CES-D score) is the factor that contributes the most to model prediction among all features, and its ability to surpass traditional physiological indicators as the core risk driver may be ascribable to its systematic breakdown of functional reserves in the elderly through multiple and intertwined pathways: at the behavioral level, core symptoms of depression such as decreased motivation and lack of pleasure directly give rise to a sharp decline in physical activity and rehabilitation compliance, thereby accelerating muscle “disuse” decline [
+37
+–
+39
+]; At the physiological level, depression is bound up with chronic low-grade inflammation. Elevated pro-inflammatory cytokines (such as IL-6 and TNF - α) in the body promote muscle protein breakdown [
+40
+–
+42
+]. Meanwhile, depression often accompanies dysfunction of the hypothalamic pituitary adrenal (HPA) axis, leading to long-term elevation of cortisol levels. Cortisol, as a catabolic hormone, exacerbates muscle depletion [
+43
+]. On top of that, depression can exacerbate “age-related anorexia”, leading to severe deficiencies in the intake of key nutrients such as protein necessary for maintaining muscle mass [
+44
+]. These behavioral, physiological and nutritional issues interact with the physical symptoms of sarcopenia (such as fatigue and weakness) to form a self reinforcing vicious cycle: the decline in physical function exacerbates depressive emotions, and deepening depression in turn further destroys muscle health through multiple pathways, ultimately giving rise to a sharp increase in the risk of activities of daily living (ADL) disability.
+The research findings are consistent with existing literature on multiple levels and provide new insights. Firstly, with regard to core predictive factors and overall model performance, this study once again confirms that the core components of sarcopenia - muscle strength (grip strength) and physical performance (walking speed) - are strong predictive factors for ADL disability [
+45
+].Numerous studies, such as Zhang et al.‘s [
+46
+] confirmation of the importance of lower limb function, Duchhowny et al.‘s [
+47
+] application of grip strength threshold, and Kojima’s [
+48
+] meta-analysis on frailty status, have collectively confirmed this association from different perspectives. Our research not only validates this conclusion again through machine learning models, but also accurately quantifies their relative importance in complex models through SHAP values. With respect to predictive performance, our research model achieved favorable discriminative ability on the test set (AUC = 0.738), which is comparable or even more superior than the traditional logistic regression model (C-statistics = 0.72) of Jonkman et al. [
+49
+], the best physical performance model (C-index = 0.732) of Zhang et al. [
+46
+], and the complex prognostic tool (iAUC = 0.703) for ADL disability developed by Lee et al. [
+50
+] Secondly, with regard to methodology, this study achieved an explanatory leap from “static groups” to “dynamic individuals”. In comparison with the practical but static column chart model constructed by Qi et al. [
+51
+], the XGBoost combined with SHAP method used in this study can provide dynamic and personalized risk attribution analysis for each patient (as shown in Fig.
+5
+c), explaining why the patient is classified as high-risk, which cannot be achieved by traditional column charts. In contrast to the practical but static column chart model constructed by Qi et al. [
+51
+], the XGBoost combined with SHAP method used in this study can provide dynamic and personalized risk attribution analysis for each patient (as shown in Fig.
+5
+c), explaining why the patient is classified as high-risk, which cannot be achieved by traditional column charts. On top of that, this study revealed the nonlinear mode of action of risk factors through the SHAP dependency plot (Fig.
+5
+e). As revealed by the SHAP analysis results, the impact of age on the risk of activities of daily living (ADL) disability is not a simple linear relationship, but rather a significant “turning point” appears around the age of 75. Specifically, before the age of 75, the trend of risk increases relatively smoothly with age; Nonetheless, once this age threshold is crossed, the risk enters a rapidly accelerating stage, and the driving force of age on disability significantly increases. This is in stark contrast to the linear assumptions typically implicit in traditional models such as logistic regression and Cox regression, providing a more accurate basis for identifying risk “inflection points” in clinical practice. More importantly, at the level of risk perception, this study reveals the hierarchical structure of risk factors. Previous studies have mostly focused on physiological indicators, but through data-driven screening of variables from multiple fields, we have found that psychological factors are even more important than all traditional physical function indicators, becoming the primary driving factor for predicting ADL disability. This discovery provides a new perspective for us to understand and intervene in ADL disability, suggesting that mental health may play a central role in maintaining functional independence in older adults. In summary, this study is not only a validation of existing knowledge, but also a methodological and cognitive advancement. We provide a more comprehensive, dynamic, and highly individualized risk assessment framework, highlighting the enormous potential of integrating mental health and utilizing advanced machine learning methods to uncover complex data patterns in geriatric research.
+Limitations and future research directions
+There are several limitations in this study. First, the CHARLS dataset may lack some critical health or environmental factors. Secondly, despite the inclusion of 1,146 participants, the sample size remained limited, particularly after applying the ENN method, which further reduced the data size and could potentially impact the model’s performance and generalizability. Third, the study results were based solely on the CHARLS dataset and were not validated with independent datasets, which limited the applicability of the model to different populations. Last, the model showed decreased generalizability on new data, suggesting a possibility of overfitting, weaker performance in distinguishing normal sample s, and a tendency to generate false positive results. Therefore, further optimization of the model is required.
+Future research can be improved in several ways. First, the sample size should be expanded by including more participants to improve the generalizability and predictive performance of the model. Second, more data sources, such as health data from other countries or regions, should be integrated to validate the applicability and stability of the model. For feature selection, other methods such as LASSO regression or recursive feature elimination may be explored to further improve the accuracy of feature selection. Third, developing prediction models that are dynamically updated over time to reflect the latest health data and research progress is a key direction of future research. Using wearable devices and mobile health technology to collect real-time health data from older individuals will help improve the prediction accuracy of the model. Last, it is important to compare the XGBoost model with other advanced ML models, such as deep learning models, to identify the most effective prediction method and to enhance overall model performance.
+In summary, although this study has limitations, the results offer valuable insights into the health management of older individuals and highlight potential avenues for future research. Continuous improvement and refinement of prediction models will help extend their application to a broader population and support the development of personalized prevention and intervention strategies.
+Conclusion
+This study has constructed an IML-based model for predicting the risk of ADL disability in sarcopenia patients, and explained the impact of each feature on the prediction result using the SHAP method. The results demonstrate that the severity of depression, walking speed, grip strength, and age are key features for predicting ADL disability. Through model interpretation, the mechanisms by which these features affect ADL disability could be better understood, thus providing a scientific basis for the development of personalized prevention and intervention measures. Although this study has some limitations, the results offer valuable insights into the health management of older individuals and open new avenues for future exploration.

@@ -1,0 +1,803 @@
+PID: 40636134
+TITLE: Advances in artificial intelligence techniques drive the application of radiomics in the clinical research of hepatocell
+AUTHOR: 曹红一
+UNIT: 基础医学院 / 病理学教研室
+JOURNAL: iLIVER
+DOI: 10.1016/j.iliver.2022.02.005
+SOURCE: xml
+
+pmc
+ILIVER
+ILIVER
+4765
+iliver
+9919050036906676
+ILIVER
+2772-9478
+Elsevier
+PMC12212591
+PMC12212591.1
+12212591
+12212591
+40636134
+10.1016/j.iliver.2022.02.005
+S2772-9478(22)00007-X
+1
+Review
+Advances in artificial intelligence techniques drive the application of radiomics in the clinical research of hepatocellular carcinoma
+Wei
+Jingwei
+a
+b
+1
+Niu
+Meng
+c
+1
+Yabo
+Ouyang
+d
+1
+Zhou
+Yu
+a
+b
+e
+1
+Ma
+Xiaoke
+f
+1
+Yang
+Xue
+g
+Jiang
+Hanyu
+h
+Hui
+Hui
+a
+b
+Cao
+Hongyi
+caohongyi905@163.com
+i
+∗
+Duan
+Binwei
+bw_duan317@ccmu.edu.cn
+j
+∗
+Li
+Hongjun
+lihongjun00113@ccmu.edu.cn
+g
+k
+∗
+Ding
+Dawei
+dingdawei@ustb.edu.cn
+l
+∗
+Tian
+Jie
+jie.tian@ia.ac.cn
+tian@ieee.org
+a
+b
+m
+n
+∗
+a
+Key Laboratory of Molecular Imaging, Institute of Automation, Chinese Academy of Sciences, Beijing 100190, China
+b
+Beijing Key Laboratory of Molecular Imaging, Beijing 100190, China
+c
+Department of Interventional Radiology, The First Affiliated Hospital of China Medical University, Shenyang, Liaoning, 110000, China
+d
+Beijing YouAn Hospital, Capital Medical University, Beijing Institute of Hepatology, Beijing, 100069, China
+e
+School of Life Science and Technology, Xidian University, Xi'an, China
+f
+School of Computer Science and Technology, Xidian University, Xi'an, Shaanxi, China
+g
+Department of Radiology, Beijing Youan Hospital, Capital Medical Universtiy, Beijing, 100069, China
+h
+Department of Radiology, West China Hospital, Sichuan University, Chengdu, Sichuan 610041, China
+i
+Department of Pathology, College of Basic Medical Science, China Medical University, Shenyang, Liaoning, 110000, China
+j
+The Department of General Surgery Center, Beijing YouAn Hospital, Capital Medical University, China
+k
+School of Bioengineering, Beihang University, Beijing, 100191, China
+l
+School of Automation and Electrical Engineering, University of Science and Technology Beijing, Beijing 100083, China
+m
+Beijing Advanced Innovation Center for Big Data-Based Precision Medicine School of Medicine, Beihang University, Beijing, 100191, China
+n
+Engineering Research Center of Molecular and Neuro Imaging of Ministry of Education, School of Life Science and Technology, Xidian University, Xi'an, Shaanxi, 710126, China
+∗
+Corresponding author.
+caohongyi905@163.com
+bw_duan317@ccmu.edu.cn
+lihongjun00113@ccmu.edu.cn
+dingdawei@ustb.edu.cn
+jie.tian@ia.ac.cn
+tian@ieee.org
+1
+These authors contributed equally to this work.
+3
+2022
+10
+3
+2022
+1
+1
+491962
+49
+54
+29
+12
+2021
+15
+2
+2022
+15
+2
+2022
+10
+03
+2022
+09
+07
+2025
+10
+07
+2025
+© 2022 Published by Elsevier Ltd on behalf of Tsinghua University Press.
+2022
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).
+Hepatocellular carcinoma (HCC) remains the most common malignancy to threaten public health globally. With advances in artificial intelligence techniques, radiomics for HCC management provides a novel perspective to solve unmet needs in clinical settings, and reveals pixel-level radiological information for medical imaging big data, correlating the radiological phenotype with targeted clinical issues. Conventional radiomics pipelines depend on handcrafted engineering features, and further deep learning-based radiomics pipelines are supplemented with deep features calculated via self-learning strategies. During the past decade, radiomics has been widely applied in accurate diagnoses and pathological or biological behavior evaluation, as well as in prognosis prediction. In this review, we systematically introduce the main pipelines of artificial intelligence-based radiomics and their efficacy in the clinical studies of HCC.
+Keywords
+Artificial intelligence
+Diagnosis
+Hepatocellular carcinoma
+Prognosis
+Radiomics
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+1
+Introduction
+Hepatocellular carcinoma (HCC) is one of the most common malignant cancer types globally, with an estimated increased incidence of more than one million cases by 2025, which critically threatens public health [
+1
+,
+2
+]. Novel therapies such as targeted therapy, immune therapy, and combined system therapy have demonstrated positive impacts on advanced HCC treatment [
+[3]
+,
+[4]
+,
+[5]
+,
+[6]
+]. Beyond improving therapies, the advances in artificial intelligence techniques have provided new insights into our understanding of this disease, pushing forward the next step in the management of HCC.
+The accumulation of medical imaging big data as well as improvements in resolution provide multi-dimensional perspectives and more subtle, precise, and intelligent approaches to tackle problems regarding either diagnosis or treatment evaluation of HCC [
+7
+]. Knowledge of enormous data could compete with the empirical repository generated by expert oncologists through machine-learning methods. Pixel-level observation and analysis of lesions may also reveal information to assist in early detection or indicate postoperative pathological outcomes, so as to support better evaluation of HCC and guide precise treatment strategy decisions [
+[8]
+,
+[9]
+,
+[10]
+].
+Radiomics is an effective and universal processing pipeline for the analysis of non-invasive big imaging data to overcome the unmet clinical needs in HCC. Early in 2008, Segal et al. demonstrated that a group of 28 radiological traits could reconstruct 78% of the global gene expression profiles, identifying cell proliferation, liver synthetic function, and patient prognosis [
+11
+]. This groundbreaking research proved that valuable information could be retrieved from encrypted imaging and correlated with clinical targets regarding liver disease. Of note, a series of high-quality studies utilized radiomics as a potent tool for solving problems in HCC clinical paradigms, justifying its validity in issues such as preoperative pathological biomarkers, typical protein markers, and refinement of patient selection.
+In this review, we introduce a state-of-the-art technical pipeline for radiomics and its clinical application in diagnosis, treatment evaluation, and prognosis prediction in HCC. Challenges and opportunities are also discussed regarding future studies.
+2
+Technical pipeline of radiomics
+There are two main structures for radiomics analysis. Conventional radiomics research adopts a handcrafted feature-based radiomics pipeline, whilst increasing numbers of recent studies with augmented data choose to apply a deep learning (DL)-based radiomics pipeline to better depict the radiological phenotypes of HCC regarding various clinical targets. Although the middle processing steps differ, both structures share the same goal: to decipher pivotal information from radiological images and conduct predictive or prognostic output outcomes toward clinical issues of interest.
+Conventional radiomics structures depend on handcrafted radiomic feature engineering. This consists of four main steps: region of interest (ROI) segmentation, feature extraction, feature selection, and statistical analysis/modeling. To the best of our knowledge, manual segmentation is the mainstay for ROI delineation. Manual segmentation should be rigorously performed in a blinded fashion by more than two radiologists, and the most commonly used delineation software is ITK-SNAP (
+http://www.radiantviewer.com
+). Final ROI is determined as the overlapping area of the segmentation results from two radiologists, and each ROI is reviewed by a senior radiologist [
+12
+]. Although some studies conducted automatic/semiautomatic segmentation, they mainly focused on segmentation of whole liver but not HCC lesions. Feature design and extraction is applied after ROI segmentation. Traditional radiomic features contain three types of typical features: shape and size, first order statistics, and textural features. Details of the radiomic features are provided in
+Supplementary Appendix 1
+[
+[13]
+,
+[14]
+,
+[15]
+,
+[16]
+]. Besides these widely extracted radiomic features, Wei et al. proposed a HCC-specific semantic feature library that contained four empirical features proposed by experienced radiologists that reflect the morphological and radiological characteristics of HCC lesions: tumor border clearness, tumor circularity, number of nodules on the border, and differences between the center and the cavity [
+17
+]. These semantic features were proven to be effective in predicting the subsequent development of vascular invasion in patients with HCC who accepted surgery. These handcrafted features are extracted not only on original computed tomography (CT) multi-phase or magnetic resonance imaging (MRI) multi-sequence original images but also on filtered images that are acquired by decomposing the original input imaging into multi-level frequency imaging using three-dimensional wavelet transformation. Consequently, thousands of radiomic features may be extracted using the abovementioned process, and the feature quality analysis becomes critically important for the next-step modeling. Feature robustness is the first to be evaluated considering the inconsistency of the feature caused by subjective manual segmentation. Ten to twenty percent of enrolled cases are chosen to accept multiple segmentations and undergo intra- and inter-class correlation coefficients [
+18
+]. Qualified features with a coefficient of more than 0.8 should be put forward for univariate analysis to match up with clinical targets. Univariate analysis comprises the Mann–Whitney U test and chi-square test, and further, the feature selection is usually performed via algorithms. There are 16 commonly used feature-selection algorithms, which could be invocated via the scikit-learn package through Python. A detailed description of the 16 algorithms is summarized in
+Table 1
+[
+7
+,
+[12]
+,
+[13]
+,
+[14]
+,
+[15]
+,
+[16]
+,
+[19]
+,
+[20]
+,
+[21]
+,
+[22]
+,
+[23]
+,
+[24]
+,
+[25]
+,
+[26]
+,
+[27]
+,
+[28]
+,
+[29]
+,
+[30]
+,
+[31]
+,
+[32]
+,
+[33]
+,
+[34]
+,
+[35]
+,
+[36]
+,
+[37]
+]. Clinical target-derived radiomic features are selected through the final three basic steps and entered into the modeling process. The most commonly used classifiers to predict clinical outcome are logistic regression, support vector machine, and random forest. The performance of different classifiers depends on the sample size, the specific clinical task, and the statistical distribution of the data. A multi-modeling strategy is recommended for higher quality radiomics studies.
+Table 1
+Introduction of 16 most commonly used feature selection algorithms.
+Table 1
+Algorithm
+Description
+Recursive feature elimination (RFE)
+RFE aims to rank the feature set and recursively remove the ones contributing least to the classification. The estimator is primarily trained by the initial feature set and weights are assigned. Features with the smallest weight would be pruned from the current feature set. This procedure will be repeated until desired feature number was achieved.
+Minimum redundancy maximum relevance (MRMR)
+MRMR selects top ranking features based on relevancy-redundancy tradeoff. Features that are mutually far away from each other, meanwhile, highly correlated with the classification labels were remained. Let I (X
+k
+, Y) be the mutual information between the feature X
+k
+and the classification labels, and S be the set of features. The scoring criterion is defined as：
+J
+mrmr
+(X
+k
+) = I (X
+k
+; Y) –
+1
+|
+S
+|
+∑
+X
+j
+ε
+S
+I
+(
+X
+k
+;
+X
+j
+)
+Interaction capping (ICAP)
+ICAP selects features with strong pairwise conditional dependence with the already selected feature set S and maximum mutual relevancy with the classification labels. The scoring criterion is defined as:
+J
+icap
+(X
+k
+) = I (X
+k
+; Y) –
+∑
+X
+j
+ε
+S
+max
+[
+0
+,
+{
+I
+(
+X
+k
+;
+X
+j
+)
+−
+I
+(
+X
+k
+;
+X
+j
+|
+Y
+)
+}
+]
+Mutual information maximization (MIM)
+MIM measures the relevance of the feature and the classification labels based on information theory. The scoring criterion is defined as:
+J
+mim
+(X
+k
+) = I (X
+k
+; Y)
+Conditional mutual information maximization (CMIM)
+CMIM selects features with maximum mutual information with the classification labels conditioned on the feature set S is already existed. The scoring criterion is defined as:
+J
+cmim
+(X
+k
+) =
+​min
+X
+j
+ε
+S
+[I (X
+k
+; Y|X
+j
+)]
+Conditional infomax feature extraction (CIFE)
+CIFE aims to select correlated features with strong class conditional dependence. The scoring criterion is defined as:
+J
+cife
+(X
+k
+) = I (X
+k
+; Y) – [
+I
+(
+X
+k
+;
+X
+j
+)
+−
+I
+(
+X
+k
+;
+X
+j
+|
+Y
+)
+]
+Joint mutual information (JMI)
+Similar to MIM, JMI introduces a joint random variable X
+k
+X
+j
+. The scoring criterion is defined as:
+J
+jmi
+(
+X
+k
+)
+=
+∑
+X
+j
+ε
+S
+I
+(
+X
+k
+X
+j
+;
+Y
+)
+Double input symmetric relevance (DISR)
+DISR accepts the modification of joint mutual information criterion. A joint entropy term was introduced to build the joint mutual information. The scoring criterion is defined as:
+J
+disr
+(
+X
+k
+)
+=
+∑
+X
+j
+ε
+S
+I
+(
+X
+k
+X
+j
+;
+Y
+)
+H
+(
+X
+k
+X
+j
+Y
+)
+Mutual information feature selection (MIFS)
+MIFS is similar to MRMR, it aims to select feature with relevance to the classification labels and least feature redundancy. Let
+β
+be the configurable parameter, which should be set experimentally. The scoring criterion is defined as:
+J
+mifs
+(
+X
+k
+)
+=
+I
+(
+X
+k
+;
+Y
+)
+−
+β
+∑
+X
+j
+ε
+S
+I
+(
+X
+k
+;
+X
+j
+)
+Trace ratio
+Trace ratio criterion is proposed based on linear discriminant analysis (LDA) which aims to find the optimal low-dimensional manner to maximize the between-class scatter matrix and minimize the within-class scatter matrix. LDA only works with binary-class classification. When it comes to multi-class classification problem, trace ratio criterion exists. It reflects the Euclidean distances between data of inter- and intra-classes. The optimal projection obtained by trace ratio LDA is orthogonal, which may reserve similarity.
+Fisher score (FSCR)
+FSCR selects that have minimized distance within the same class and maximized distance between the classes. Let
+μ
+k
+be the overall mean of feature X
+k
+, m be the number of cases in the m
+th
+class,
+μ
+k,m
+and
+σ
+k,m
+be the mean and variable of feature X
+k
+in m
+th
+class. The scoring criterion is defined as follows:
+J
+fisher
+(
+X
+k
+)
+=
+∑
+m
+=
+1
+2
+n
+m
+(
+μ
+k
+,
+m
+−
+μ
+k
+)
+2
+∑
+m
+=
+1
+2
+n
+m
+σ
+k
+,
+m
+2
+Spectral feature selection (SPEC)
+Spectral feature selection is based on graph theory. It employs the spectrum of the graph to measure feature relevance. If a feature assigns values to the instance consistently with the graph structure, which means it can separate the data better, thus it will be remained in the selected feature set.
+Correlation-based feature selection (CFS)
+CFS selects features based on correlation heuristic to calculate the worth of features. Let k be the feature number in feature set S, R (X, Y) =
+∑
+X
+j
+ε
+S
+1
+k
+∑
+(
+X
+j
+,
+​Y
+)
+be the mean correlation between features in feature set S and the classification labels, and R (X, X) be the mean correlation between features in feature set S. The merit of the feature is defined as:
+Merit
+S
+=
+kR
+(
+X
+,
+Y
+)
+k
++
+k
+(
+k
+−
+1
+)
+R
+(
+X
+,
+X
+)
+Gini index
+Let p (m|X
+k
+) be the conditional probability of m
+th
+class when feature X
+k
+is given. The scoring criterion is defined as:
+J
+gini
+(
+X
+k
+)
+=
+1
+−
+(
+∑
+m
+=
+1
+2
+[
+p
+(
+m
+|
+X
+k
+)
+]
+2
+)
+Features are selected with larger gini index values with correspondence to lower feature relevance.
+Robust feature selection (RFS)
+RFS was designed to employ joint l
+2,1
+-norm minimization on both loss function and regularization. l
+2,1
+-norm based loss function is adopted to remove outliers, and l
+2,1
+-norm regularization is performed to select features with joint sparsity.
+Multi-cluster feature selection (MCFS)
+MCFS is used for unsupervised feature selection based on the abovementioned SPEC and L1-regularized models for subset selection. It aims to select features to preserve multi-cluster structure of the data.
+The DL-based radiomics pipeline is more frequently utilized in relevant research, especially when data with a satisfactory sample size is acquired [
+[38]
+,
+[39]
+,
+[40]
+,
+[41]
+]. Compared with the conventional radiomics pipeline, DL does not require precise ROI segmentation, and feature extraction and statistical modality are automatically accomplished by deep calculations via neural network architecture. With the simple input of squared or unlabeled input images, the convolution and pooling process are conducted with similar functions to feature extraction and selection ​but with stronger self-learning ability, and generate supplementary, improved, and distinguishable features that are more correlated to the clinical target. However, DL-based radiomics underlies the critical need for a large sample size for updating parameters and hyper parameters. There are hundreds or thousands of connected weights among neural nodes that promise the strong calculation power of DL architecture, and these need to be trained. With a sample size of more than 500 cases, DL may have superior prediction accuracy to handcrafted feature engineering pipelines [
+42
+]. The most commonly used neural network structures include ResNet, DenseNet, EffNet, and Xception. A larger enrolled sample would have benefit of prediction robustness and accuracy with a deeper neural network layer design and construction. Because of the nature of medical imaging, it is difficult to establish a database with thousands of imaging slices. Thus, handcrafted feature-based radiomics remains the mainstay of the adopted pipelines but deep-learning pipelines are worth advocating; their indispensable deep and high-dimension features that are hard to design simply based on texture analysis may provide supplementary information to solve clinical issues.
+Thus, the handcrafted medical imaging feature-based radiomics pipelines is more commonly used and recommended in studies with a sample size of fewer than 500 cases. However, the DL pipeline performs with superior accuracy for an enlarged sample size and is becoming an increasingly important technique in radiomics research, especially when considering the trend of multi-center large cohort study design.
+3
+Radiomics in diagnosis
+Radiomics is applied in diagnosis for four aspects: malignancy differentiation, microvascular invasion (MVI), important protein biomarkers, and grading predictions. Although HCC can be radiologically confirmed without pathological examination, some mimicking non-HCC malignancies are hard to differentiate. Radiomics is proven to be progressive for focal liver lesion diagnosis. Jiang et al. compared the 2018 version EASL, LI-RADS criteria and radiomics using MRI for HCC diagnosis among hepatitis B virus-predominant high-risk patients, and found that radiomics is comparable to v2018 EASL and LI-RADS regarding overall accuracy [
+43
+]. Zhong et al. reported similar results in cirrhotic liver that MRI-based radiomics could provide supplementary information to LI-RADS v2018 for differentiating small HCCs from benign nodules [
+44
+]. Beyond MRI, radiomics analysis on CT also enhances clinician decision-making for HCC diagnosis. Mokrane et al. extracted 12 sets of 1160 quantitative features on CT images and used machine-learning techniques to classify liver nodules as HCC versus non-HCC. The results illustrated that the radiomics signature had a good ability to diagnose HCC in cirrhotic patients with indeterminate liver nodules [
+45
+]. Nie et al. also demonstrated that CT-based radiomics have the potential to differentiate hepatocellular adenoma from HCC in non-cirrhotic liver. Combined hepatocellular cholangiocarcinoma (cHCC-CC) ​presented a similar radiological phenotype to HCC and CC, and radiomic features derived from MRI and CT demonstrated a promising predictive performance for differentiation of cHCC-CC with an area under the curve (AUC) of 0.81 to inform optimal treatment planning [
+46
+]. Ultrasound imaging could also preoperatively predict cHCC-CC and CC via radiomics analysis, as confirmed by the results from Peng et al [
+47
+].
+MVI prediction is one of the most concerning issues in HCC management. Clinical factors and radiological qualitative imaging traits have been proposed to preoperatively evaluate MVI since 2010. Radiomics analysis improves the prediction accuracy for MVI using either CT or MRI images. Ma et al. first performed CT-based radiomics for MVI prediction on three CT phases. The results showed that radiomics signatures derived from the portal vein phase and four clinical factors generated a good nomogram that could predict MVI with a C-index of 0.820 and a net benefit of 0.357 [
+42
+]. This study laid the foundation for the role of radiomics in the prediction of MVI using non-invasive quantitative imaging. Subsequently, Xu et al. increased the study sample size and confirmed that CT-based radiomics demonstrated good performance for predicting MVI with prognostic implications [
+48
+]. Gadoxetic acid-enhanced MRI also presented with superior accuracy for MVI preoperative prediction, and hepatobiliary phase exhibited the best ability for MVI prediction with an AUC of 0.861 in the validation cohort [
+49
+]. Chong et al. provided similar results in solitary HCC with a tumor diameter of less than 5 cm [
+50
+]. Regarding ultrasound imaging, although radiomics was developed as a potential predictor of MVI, its predictive accuracy was lower than that of CT and MRI with an AUC of 0.731 [
+51
+]. The abovementioned studies focused on preoperative prediction on whether MVI exists, while Wei et al. utilized the DL pipeline and visualization method to predict MVI and meanwhile achieved preoperative prediction of high-risk areas of MVI invasion.
+Other than MVI, the expression of specific proteins is highly correlated with proliferation activity, cellular growth, and differentiation, including glypican 3 (GPC-3), Ki-67, and CK-19. Gu et al. investigated the performance of an MRI-based radiomics signature in identifying GPC-3-positive HCC and proved that a radiomics signature that contained 10 features achieved satisfactory efficacy with an AUC of 0.871 in the validation cohort for GPC-3-positive HCC prediction [
+52
+]. Fan et al. utilized arterial phase-based radiomics on gadoxetic acid-enhanced MRI to predict Ki-67, which demonstrated better performance than hepatobiliary phase and T2-weighted imaging. The combination of a radiomics signature derived from the arterial phase and AFP yielded an AUC of 0.813 in the validation cohort [
+53
+]. Meanwhile, Wang et al. developed a fusion radiomics-based model derived from gadoxetic acid-enhanced MRI to predict CK19, which can be used as reliable biomarker to assess CK19 status [
+54
+].
+Tumor grade is highly correlated with intrahepatic recurrence and metastasis. Treatments should be adjusted according to the grading of HCC during surgery; however, it can only be acquired via postoperative pathological examination. Mao et al. explored the efficacy of contrast-enhanced CT to predict the pathological grade of HCC by machine learning and found that a radiomics signature combined with clinical factors could remarkably increase the accuracy of grading prediction with an AUC of 0.8014 [
+55
+]. Moreover, Wu et al. utilized non-contrast-enhanced MRI to conduct a radiomics analysis that resulted in a similar predictive performance with an AUC of 0.800 in a test cohort [
+56
+].
+To summarize, radiomics is a useful tool for HCC histopathological diagnosis, as well as for the evaluation of malignancy and heterogeneity. As a non-invasive approach, radiomics can present a whole view of the lesion as well as the liver parenchyma, thus providing additional information to improve the diagnostic accuracy. The role of radiomics in HCC diagnosis would be more conspicuous with a larger sample size in a multi-center and prospective study that could be transferred into clinical use.
+4
+Radiomics in treatment evaluation and prognosis prediction
+In terms of treatment, hepatic resection and transplantation remained the main curative treatment approaches in HCC management. Interventional treatments including ablation, transarterial chemoembolization (TACE), and transarterial radioembolization also showed efficacy for intermediate HCC. Furthermore, six systemic therapies have been approved based on phase III trials for advanced HCC. Radiomics plays an important role in the treatment evaluation and prognosis prediction. Several radiomics studies fell within the scope of treatment evaluation for hepatic resection. Two outcomes were of major concern, which were postoperative recurrence and liver failure. In two studies, radiomics signatures were exploited to predict early recurrence, which meant the recurrence occurred within 2 years of hepatectomy using either CT or MRI [
+[57]
+,
+[58]
+,
+[59]
+]. Kim et al. evaluated gadoxetic acid-enhanced MRI for the prediction of early and late recurrence in HCC with a diameter of 2–5 cm. The results concluded that a radiomic model with a 3-mm border extension showed a comparable performance to that of a postoperative clinicopathological model, suggesting the importance of the inclusion of the peritumoral region in radiomics analyses. Three other studies focused on the prediction of liver failure after resection, and both MRI- and CT-based radiomics signatures showed potential power for liver failure prediction, while MRI generated a higher AUC than CT [
+[60]
+,
+[61]
+,
+[62]
+]. Another main curative therapy is liver transplantation but fewer radiomics studies focused on the prediction of recurrence after liver transplantation. Ivanics et al. evaluated and confirmed the validity of a pre-TACE CT-based radiomics model to predict progression and recurrence in liver transplantation. Another CT-based radiomics analysis also showed the potential of radiomics for the prediction of recurrence in HCC after liver transplantation [
+63
+,
+64
+].
+Regarding interventional treatment, radiomics studies performed with satisfactory capacity to predict response and recurrence-free survival ​[
+[65]
+,
+[66]
+,
+[67]
+]. Kong et al. developed a pre-TACE MRI-based radiomics model for predicting tumor response in intermediate-advanced HCC, and their results confirmed that the combination of radiomics and clinical indicators could well predict tumor response and be further applied for the auxiliary diagnosis of clinical prognosis. Song et al. estimated radiomics for recurrence-free survival prediction and achieved risk stratification according to the combined radiomics model scores. Sun et al. subsequently obtained confirmed results on patients with stage B Barcelona Clinic Liver Cancer (BCLC). A larger sample size cohort was then built to develop a tumoral and peritumoral radiomic signature to predict objective response to first TACE, and this study further demonstrated the efficacy of radiomics for the prediction of the first TACE response in patients with intermediate-stage HCC [
+68
+]. Lv et al. constructed and validated a contrast-enhanced T1-weighted imaging-based radiomics nomogram to predict the occurrence of aggressive intrasegmental recurrence of HCC treated with radiofrequency ablation [
+69
+].
+Immunotherapy has brought major advancements to the management of patients with advanced HCC. A series of radiomics studies were conducted to correlate radiomic features with infiltration of immunohistochemical cell types and immunotherapy targets PD-L1 at the protein level [
+[70]
+,
+[71]
+,
+[72]
+,
+[73]
+]. One study validated a CT-based radiomics signature for the prediction of disease progression in patients with HCC who accepted anti-PD-1 treatment [
+74
+]. Only five studies explored the efficacy of radiomics regarding the treatment evaluation of immunotherapy.
+Advanced treatments have emerged in recent years to prolong patient survival in HCC management; however, this has resulted in the critical importance of screening patients who would respond to the relevant therapy to reduce adverse events and economic cost. Radiomics plays a vital role under such circumstances, having the advantage of the pre-operative acquisition nature of medical imaging, which would provide a timely and comprehensive assessment of the lesion and assist in optimizing the treatment strategy in a precision medicine-oriented way.
+5
+Challenges and future opportunities
+Radiomics-based research has partially shifted the management of HCC to a more precise and personalized process. Pathological examinations that used to only provide postoperative information for subsequent treatment now hold promise in guiding the preoperative evaluation of the tumor biology and assisting in treatment decisions in advance. Refinements of novel treatments such as targeted therapy and immunotherapy based on radiomics at least provide a novel perspective to address the current issues. However, we found that most of the studies were still based on small cohorts, which hinders the application and efficacy of radiomics to accomplish more complicated tasks. A large sample size, multi-center, prospective validation cohort needs to be established to fulfill the demand for comprehensive and efficient radiomics modeling, either in a conventional radiomics pipeline or a DL-based pipeline. Moreover, multiomics data including genomic and proteomic data, as well as immune data, should be acquired to determine the molecular mechanism of radiomics. Molecular and biophysiological explanations for machine-learning strategies are yet to be investigated. Overall, we envision that artificial intelligence techniques will be more widely applied in the clinical settings of HCC management, and institutions should explore high quality and state-of-the-art next-generation approaches.
+Funding sources
+This study has received funding by the
+10.13039/501100012166
+National Key Research and Development Program of China
+under Grant
+2017YFA0700401
+and
+2021YFC2500402
+,
+Ministry of Science and Technology of China
+under Grant No.
+2017YFA0205200
+,
+10.13039/501100001809
+National Natural Science Foundation of China
+under Grant No.
+82001917
+,
+81930053
+,
+82090052
+,
+82090051
+,
+82093219055
+,
+81227901
+,
+92159202
+and
+81527805
+,
+10.13039/501100004826
+Beijing Natural Science Foundation
+under Grant No.
+L192061
+, the Project of High-Level Talents Team Introduction in Zhuhai City.
+Declaration of competing interest
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.

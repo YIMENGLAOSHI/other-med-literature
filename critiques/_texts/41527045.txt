@@ -1,0 +1,1225 @@
+PID: 41527045
+TITLE: Construction and validation of a predictive model for reversible cognitive frailty in elderly people in nursing homes.
+AUTHOR: 卢建文
+UNIT: 护理学院 / 
+JOURNAL: BMC geriatrics
+DOI: 10.1186/s12877-025-06930-5
+SOURCE: xml
+
+pmc
+BMC Geriatr
+BMC Geriatr
+33
+bmcgeri
+100968548
+BMC Geriatrics
+1471-2318
+BMC
+PMC12983629
+PMC12983629.1
+12983629
+12983629
+41527045
+10.1186/s12877-025-06930-5
+6930
+1
+Research
+Construction and validation of a predictive model for reversible cognitive frailty in elderly people in nursing homes
+Zhao
+Yi
+Guo
+Ruiyang
+Sai
+Jiajun
+Wang
+Yaqi
+Meng
+Xinyi
+Lu
+Jianwen
+lujianwen0828@163.com
+Zhao
+Bolun
+babylover021@126.com
+https://ror.org/04c8eg608
+grid.411971.b
+0000 0000 9558 1426
+School of Nursing,
+Dalian Medical University,
+Liaoning, 116044 China
+12
+1
+2026
+2026
+26
+503743
+340
+12
+8
+2025
+18
+12
+2025
+12
+01
+2026
+14
+03
+2026
+14
+03
+2026
+© The Author(s) 2026
+2026
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+Aim
+To investigate the factors affecting reversible cognitive frailty in older adults in nursing homes, to construct a risk prediction model, and to validate its prediction performance.
+Method
+Older adults from five nursing homes in Liaoning Province, China, were selected as the study subjects from April to October 2024, and the data were randomly divided into a training set and a validation set according to 8:2. Logistic regression analysis was used to analyze the factors affecting reversible cognitive frailty in older adults in nursing homes, and a column-line graph model was constructed using R software (4.4.1).
+Result
+A total of 311 cases of older adults were included, of which 86 cases (27.7%) had reversible cognitive frailty. The AUCs of the training and validation sets were 0.852 and 0.805, respectively. The Hosmer-Lemeshow goodness-of-fit test values were
+P
+= 0.513 and 0.796 (both > 0.05).
+Conclusion
+The risk prediction model constructed in this study has good predictive performance, which is beneficial for institutional workers in providing early warning of the risk of reversible cognitive frailty for older adults and intervention.
+Supplementary Information
+The online version contains supplementary material available at 10.1186/s12877-025-06930-5.
+Key points
+1. A literature search has shown that there is no research on the construction of an RCF prediction model for older adults in nursing homes.
+2. RCF is a significant predictor of all-cause mortality and the occurrence of dementia in older adults.
+3. Older adults in nursing homes, as a special group, are different from older adults in the community in terms of their living environment, social support, psychological status, and activity participation.
+Supplementary Information
+The online version contains supplementary material available at 10.1186/s12877-025-06930-5.
+Keywords
+Reversible cognitive frailty
+Nursing home
+Predictive model
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© BioMed Central Ltd., part of Springer Nature 2026
+Introduction
+Accompanied by the accelerating process of global population aging and advanced aging, the elderly population with dementia continues to grow, and it is expected that the number of dementia patients worldwide will reach 83.2 million cases by 2030 and 152.8 million cases by 2050, making it the fourth most important disease threatening the health of the older adults [
+1
+]. Cognitive frailty is a heterogeneous clinical syndrome associated with older adults, a state of functional decline in the pre-physical frailty stage of dementia in old age, which is characterized by the coexistence of somatic frailty and cognitive deficits after Alzheimer’s disease or other types of dementia are excluded [
+2
+] and is closely associated with negative health events such as falls, fractures, hospitalization, and even death in older adults [
+3
+–
+5
+]. According to statistics, the global prevalence of cognitive frailty in older adults is about 16% [
+6
+]. Its prevalence is increasing with age, but because of its reversibility, it can be reversed through intervention. Still, population-based studies have found that some older adults in the stage of cognitive frailty have cognitive impairments that are no longer fully reversible. The effect of intervention may not be obvious [
+7
+]. Based on this background, in 2015, Ruan et al. [
+8
+] refined cognitive frailty into two subtypes: Reversible Cognitive Frailty (RCF) and Potentially Reversible Cognitive Frailty (PRCF).
+RCF is defined as self-reported subjective cognitive decline (SCD) in individuals with physical frailty/pre-physical frailty in the absence of cognitive impairment and unrelated to an acute event (e.g., sudden onset/diagnosis of a major illness, etc.); PRCF is defined as an individual’s coexistence of physical frailty and mild cognitive impairment [
+8
+]. The difference between the two is the degree of cognitive impairment. Compared with PRCF, RCF has relatively intact cognitive function and more easily compensated cognitive reserve, which improves more significantly with the intervention [
+9
+,
+10
+]. Its prevalence mainly ranges from 14% to 28.7% [
+11
+,
+12
+]; its influencing factors mainly include advanced age, lack of exercise, coexistence of multiple diseases, poor sleep quality, and depression [
+13
+–
+15
+]. According to related studies, RCF causes brain tissue damage, slow gait, and decreased muscle strength in older adults, which greatly increases the risk of hospitalization and decreased ability to perform activities of daily living and is a significant predictor of all-cause mortality and the occurrence of dementia in older adults [
+7
+,
+16
+]. However, RCF is characterized by the ability to effectively delay the decline of somatic and cognitive function in older adults through early intervention [
+12
+,
+14
+], making the early identification and prediction of RCF particularly important.
+As a special group, older adults residing in nursing homes differ from community-dwelling older adults in terms of living environment, social support, psychological well-being, and participation in activities. They generally have health problems such as advanced age, disability, dementia, and coexistence of multiple diseases. They are more likely to face a higher risk of cognitive frailty (17.5%) due to their unique living environment and lifestyle [
+17
+–
+19
+]. RCF, as the cognitive pre-physical frailty stage, is a desirable target for preventing and delaying cognitive frailty in older adults [
+14
+,
+20
+], therefore, early identification of RCF is important for the prevention of cognitive frailty in older adults. Risk prediction modeling, as a statistical assessment method to predict the probability of having a certain disease or outcome, has a positive contribution to the early identification and intervention of the disease [
+21
+]. While there are few studies related to the risk prediction model of RCF, there is only one article about Liu et al. [
+22
+], who developed a risk prediction model of RCF in the elderly community. Still, there are notable differences in physical health status, lifestyle behaviors, and psychosocial well-being between older adults in nursing homes and those in the community [
+23
+], and whether the constructed RCF prediction model for the community-dwelling older adults can be applied to nursing home residents requires further validation. A literature search has shown that there is no research on the construction of an RCF prediction model for older adults in nursing homes. In contrast, nursing homes, as an important care pathway in China’s elderly care system, are an important place to identify and prevent RCF [
+24
+]. Therefore, this study aimed to explore the factors associated with RCF in older adults in nursing homes and to construct a column-line graph prediction model for internal and external validation to provide a basis for carrying out early prevention and health management of RCF.
+Methods
+Study population and design
+The analysis and reporting of the prospective cohort study conformed to the TRIPOD guideline [
+25
+].Considering the accuracy and practicality of the risk prediction model, as there are fewer studies on the relationship between RCF and the living environment, this paper classifies the influencing factors of RCF into five factors, including individual, disease, physiological, psychological, and social aspects, based on a review of the existing literature and the theoretical model of frailty [
+26
+] These factors were not predefined by a single standardized scale but rather reflect a composite theoretical model that integrates items from multiple validated instruments, aiming to comprehensively capture the multidimensional domains contributing to reversible cognitive frailty in older adults.
+In this study, we used the convenience sampling method to select 311 cases of older adults who met the Inclusion criteria in five nursing homes in Dalian City, Liaoning Province, from April 2024 to October 2024 as the study subjects. The inclusion criteria were as follows: ① aged 60 and above; ②Ability to read and comprehend elementary-level Chinese characters.③Those who can cooperate with the work and voluntarily participate in this study. The exclusion criteria included older adults with severe cognitive impairment and various types of dementia, as well as those with severe psychiatric disorders and severe physical illnesses (e.g., cardiac, hepatic, and renal dysfunction). In addition, older adults with vision and hearing and those requiring other types of medications (e.g., antidepressants and antiepileptic drugs) were excluded from this study. Based on the literature review, 34 risk factors were included in this study. According to the Kendall sample rough estimation method, the sample size should be 5 to 10 times the number of independent variables; considering that there is a 20% attrition rate in the sample size, the minimum sample size required for the modeling set was 204 cases, and 311 cases were finally included.The specific sample inclusion process is illustrated in the Sample Size Inclusion Flowchart below.The study was approved by the Biomedical Ethics Committee of XXX university (No. 2024-001), and all subjects signed an informed consent form.And this study is a non-interventional, observational investigation involving the administration of validated scales and questionnaires. As no clinical intervention was performed, and the study design does not meet the criteria of a clinical trial, trial registration was not required per ICMJE guidelines.
+RCF assessment
+RCF was assessed using the definition proposed by Ruan et al. [
+8
+], i.e., the coexistence of pre-frailty/frailty and SCD in older adults. This study referenced the diagnostic criteria for RCF in Ruan et al.‘s study, and individuals with a FRAIL scale score of 1–5 and an RCS score of 8–10 with SCD were assessed as having RCF.
+Frailty assessment
+The FRAIL scale was proposed by experts of the International Working Group on Nutrition, Health, and Ageing in 2008 [
+27
+] and is mainly applicable to community-dwelling older adults. It consists of five items: weight loss, fatigue, reduced endurance (difficulty in climbing a flight of stairs without resting in the middle of the flight without the help of an object or other person), reduced freedom of movement (difficulty in walking 500 m without the help of an object or other person), and more than five diseases, with each item, using a ‘yes’ or ‘no’ response. ‘Cronbach’s alpha coefficient was 0.91, with good reliability and validity [
+28
+].
+Cognitive function assessment
+The Rapid Cognitive Screen(RCS) was originally designed for use by Malmstrom et al. [
+29
+] in 2015 and consists of 3 areas: delayed recall, drawing clocks, and the ability to remember stories. The total score is 10, with a total of 5 points for delayed recall, including 1 point for each word; 4 points for the clock test, including 2 points for number markers and 2 points for hands; and 1 point for the ability to remember stories. 6 to 7 is MCI, and 8 to 10 is normal cognitive function, with higher scores representing better cognitive function. Cronbach’s alpha is 0.713 [
+30
+].
+Screening was performed according to the criteria proposed by the SCD Initiative Working Group [
+31
+], i.e., SCD was defined as a condition in which the presence of mild cognitive impairment, dementia, psychiatric disorders, neurological disorders, medication side effects, or substance abuse was excluded and not related to an acute event (e.g., sudden diagnosis of a major illness, etc.), and screened by a single entry, i.e., ‘Recently, have you felt that your memory loss?’ Or ‘Can you remember the names of your family members and the roads around where you live?’ or ‘Or can you handle financial matters independently?’ SCD is considered to be present if the answer is ‘yes,’ it is not related to an acute event, and it does not meet the diagnostic criteria for mild cognitive impairment.
+General situation questionnaire
+Socio-demographic factors include gender, age, education, marital status, spouse status, average monthly income, children’s status, number of visits from relatives, current smoking and alcohol use, physical activity (number of times per week), intellectual activity (reading books and newspapers, writing, calligraphy, photography, painting, playing musical instruments, handicrafts, playing cards, chess, etc. in the past month), and self-assessed sleep quality, sleep duration (days), daytime mental status, chronic pain (persistent or recurrent pain in the past 3 months), number of chronic diseases, and number of medications to be taken under doctor’s supervision.
+Variables and measures
+A streamlined version of the Centre for Easement Depression Scale (CES-D-R)
+This scale was obtained by Andresen et al. [
+32
+] using Rasch analysis to get a 10-item scale (CES-D-R) divided into four dimensions: negative mood (2 entries), positive mood (2 entries), somatic symptoms (3 entries), and interpersonal relationships (3 entries). The total score ranges from 0 to 30, with a higher total score indicating a greater degree of depressed mood in older adults. The Cronbach’s alpha coefficient was 0.798. Previous studies have shown that a score of 10 is reasonably sensitive and specific as a threshold for the CES-D-R in Chinese older adults [
+33
+]. Therefore, participants with a CES-D-R score of more than 10 were defined as having a depressed mood in this study.
+A brief version of the self-perceived aging scale (B-APQ)
+The B-APQ was originally developed by Sexton et al. [
+34
+] in Ireland using Leventhal’s theory. Later, due to the excessive number of entries, Sexton scholars reduced the scale’s entries to form the B-APQ scale, which consisted of 17 entries, including five dimensions: negative outcomes and control, positive outcomes, chronic time, positive control, and affective representations. The total score ranged from 17 to 85, with higher scores indicating a more negative self-perception of aging. Cronbach’s alpha coefficient was 0.914, which is good reliability.
+Barthel Index rating scale (BI)
+Mahoney formally published the index and Barthel et al. [
+35
+] in 1965. It consists of 10 items, including toileting, eating, dressing, grooming, walking, bathing, bowel control, urinary control, walking up and down stairs, and turning the bed and chair. The total score was 100 points, ranging from 0 (total dependence) to 10 (total independence), with higher scores indicating better ability to perform activities of daily living [
+36
+]. The Cronbach’s alpha coefficient was 0.916.
+Data collection and ethical considerations
+A research team consisting of one expert in geriatric nursing, three experts in nursing homes, one statistics instructor, and five master’s degree students in nursing was established. Prior to the formal start of the survey, five nursing master’s students were recruited to form the survey team, and the geriatric nursing expert and the research leader in professional knowledge, including the use of relevant concepts and scales, uniformly trained them. Prior to the start of the study, the research subjects were selected in strict accordance with the inclusion criteria, and the purpose, significance, and precautions to be taken during the assessment were explained to the eligible older adults. The questionnaires were collected on the spot and checked one by one for completeness and accuracy. The collected information was organized and coded, and the data were entered into Excel sheets separately. The accuracy and authenticity of the data were ensured by cross-checking after data entry.All assessments were completed within a single day using a standardized protocol with built-in rest periods to minimize fatigue. A double-blinding procedure was implemented where assessors were blinded to participant group assignment and study hypotheses, while data analysts remained blinded until primary analyses were completed. Assessment order was randomized across participants to control for order effects and they were given enough time to decide whether to participate and were informed of their right to withdraw from the study at any time.
+Ethical approval was obtained for this study, and data collection procedures followed the principles set out in the Declaration of Helsinki to ensure confidentiality and anonymity.
+Statistical analysis
+The 34 independent variables in this study were analyzed using SPSS 25.0 software for one-way analysis. Those that were statistically significant (
+P
+< 0.05) were analyzed using Backward LR (Backward Stepwise Regression based on Biased Maximum Likelihood Estimation) for multifactorial logistic regression analysis to specify the variables that were eventually included in the model and to construct the model. Risk prediction model construction and validation were performed using R Studio 4.4.1 software.we developed a predictive nomogram for reversible cognitive frailty (RCF) using R software and the rms package, This nomogram comprises three integral components: (1) the names of the predictive model variables, (2) the corresponding score allocations on the nomogram, and (3) the predicted probability of RCF risk. For each elderly individual, by aligning the actual value of each variable vertically upward to the “Points” axis, the specific score attributable to that variable can be obtained. The scores for all six variables are then summed to calculate the total score. Subsequently, by projecting this total score vertically onto the “Total Points” axis and subsequently downward to the “Predicted Value” axis, the estimated probability of RCF occurrence for that individual can be determined.Internal validation was carried out using the 1000 Bootstrap self-sampling method, and an external validation group carried out external validation of the model to evaluate its extrapolation. According to the principle that the sample size of external validation of risk prediction models should be 1/4 ~ 1/2 of the sample size of the modeling group [
+37
+], the participants in this study were divided into two groups in the ratio of 8:2 according to different periods, 249 cases in the modeling group and 62 cases in the validation group. The model’s fit was evaluated using the Hosmer-Lemeshow goodness-of-fit test(HL) with
+P
+> 0.05, indicating that the model predictions agree with the actual results.The predictive performance of the model was evaluated using the receiver operating characteristic (ROC) curve. The Youden index (J = sensitivity + specificity − 1)was calculated to identify the threshold that maximized the sum of sensitivity and specificity, thereby balancing diagnostic accuracy. The AUC (> 0.75 indicating that the predictive model has good discriminatory ability) was used to evaluate the discriminatory ability of the model. The calibration curve was used to assess the calibration of the model, and the proximity of the calibration curve to the ideal curve with a slope of 1 indicated that the model was well-fitted. The model’s predictive ability and practical application efficacy were evaluated by correctness, sensitivity, and specificity. All the test results were two-tailed, and the significance level of the statistical test was p-value less than 0.05.
+Results
+Characteristics of the participants
+Three hundred twenty-seven older adults from five nursing homes who met the criteria were recruited, and 311 valid questionnaires were obtained, with a valid return rate of 95.1%. The general socio-demographic characteristics of the participants are shown in Table
+1
+. No statistically significant differences were found between the two groups at baseline.
+Table 1
+Comparison of baseline period characteristics between modeling and validation groups (
+n
+= 311)
+Characteristics
+Overall
+(
+n
+= 311)
+Modeling group
+(
+n
+= 249)
+Validation group
+(
+n
+= 62)
+Statistic
+P
+-
+value
+Gender
+[n(%)]
+Male
+130(41.8)
+106(42.6)
+24(38.7)
+0.304
+b
+0.581
+Female
+181(58.2)
+143(57.4)
+38(61.3)
+Age (years old)
+[n(%)]
+60–69
+78(25.1)
+61(24.5)
+17(27.4)
+4.031
+b
+0.133
+70–79
+104(33.4)
+78(31.3)
+26(41.9)
+≥ 80
+129(41.5)
+110(44.2)
+19(30.7)
+Marital Status
+[n(%)]
+Married
+298(95.8)
+239(96.0)
+59(95.2)
+1.210
+c
+0.779
+Single
+4(1.3)
+3(1.2)
+1(1.6)
+Divorced
+1(0.3)
+1(0.4)
+0(0.0)
+Remarry
+8(2.6)
+6(2.4)
+2(3.2)
+Spouse’s Situation
+[n(%)]
+alive
+84(27.0)
+64(25.7)
+20(32.3)
+1.082
+b
+0.298
+Widow
+227(73.0)
+185(74.3)
+42(67.7)
+Educational Level
+[n(%)]
+Primary school or less
+83(26.7)
+72(28.9)
+11(17.7)
+4.268
+b
+0.234
+Secondary school
+123(39.5)
+97(39.0)
+26(41.9)
+High Schools and Junior Colleges
+77(24.8)
+57(22.9)
+20(32.3)
+College and above
+28(9.0)
+23(9.2)
+5(8.1)
+Average Personal Income(monthly)
+[n(%)]
+<1000
+16(5.1)
+12(4.8)
+4(6.5)
+0.568
+c
+0.917
+1001–3000
+33(10.6)
+26(10.4)
+7(11.3)
+3001–4999
+180(57.9)
+145(58.2)
+35(56.5)
+≥ 5000
+82(26.4)
+66(26.5)
+16(25.8)
+Number of Children
+[n(%)]
+None
+15(4.8)
+12(4.8)
+3(4.8)
+0.247
+c
+0.930
+1
+65(20.9)
+51(20.5)
+14(22.6)
+≥ 2
+231(74.3)
+186(74.7)
+45(72.6)
+Residence Time
+[n(%)]
+<1year
+80(25.7)
+58(23.3)
+22(35.5)
+5.377
+b
+0.146
+1-3year
+134(43.1)
+109(43.8)
+25(40.3)
+4-5year
+46(14.8)
+41(16.5)
+5(8.1)
+>5year
+51(16.4)
+41(16.5)
+10(16.1)
+Number of Family Visits
+[n(%)]
+1-2times/week
+237(76.2)
+187(75.0)
+50(80.6)
+2.620
+c
+0.441
+1-2times/month
+54(17.4)
+47(18.9)
+7(11.3)
+1-2times/semester
+13(4.2)
+10(4.0)
+3(4.8)
+1-2times/year
+7(2.3)
+5(2.0)
+2(3.2)
+Smoking History
+[n(%)]
+Yes
+271(87.1)
+215(86.3)
+56(90.3)
+0.701
+b
+0.403
+No
+40(12.9)
+34(13.7)
+6(9.7)
+Drinking History
+[n(%)]
+Yes
+278(89.4)
+222(89.2)
+56(90.3)
+0.071
+b
+0.790
+No
+33(10.6)
+27(10.8)
+6(9.7)
+Physical Exercise(weekly)
+[n(%)]
+No
+76(24.4)
+58(23.3)
+18(29.0)
+2.962
+b
+0.227
+1–2
+125(40.2)
+106(42.6)
+19(30.6)
+≥ 3
+110(35.4)
+85(34.1)
+25(40.3)
+Intellectual Activities
+[n(%)]
+No
+127(40.8)
+102(41.0)
+25(40.3)
+0.008
+b
+0.927
+Yes
+184(59.2)
+147(59.0)
+37(59.7)
+Self-assessed Sleep Quality
+[n(%)]
+Good
+105(33.8)
+81(32.5)
+24(38.7)
+4.084
+b
+0.130
+Fair
+135(43.4)
+115(46.2)
+20(32.3)
+Poor
+71(22.8)
+53(21.3)
+15(29.0)
+Nighttime Sleep Duration(hourly)
+[n(%)]
+≤ 5
+75(24.1)
+57(22.9)
+18(29.0)
+1.023
+b
+0.312
+>5
+236(75.9)
+192(77.1)
+44(71.0)
+Self-assessment of Daytime Mental State
+[n(%)]
+Good
+113(36.3)
+88(35.3)
+25(40.3)
+1.390
+b
+0.499
+Fair
+136(43.7)
+113(45.4)
+23(37.1)
+Poor
+62(19.9)
+48(19.3)
+14(22.6)
+Chronic Pain
+[n(%)]
+No
+141(45.3)
+107(43.0)
+34(54.8)
+2.821
+b
+0.093
+Yes
+170(54.7)
+142(57.0)
+28(45.2)
+Number of Chronic Diseases (types)
+[n(%)]
+0–1
+144(46.3)
+116(46.6)
+28(45.2)
+1.071
+b
+0.585
+2–3
+101(32.5)
+83(33.3)
+18(29.0)
+≥ 4
+66(21.2)
+50(20.1)
+16(25.8)
+Medication Usage
+[n(%)]
+<3
+191(61.4)
+157(63.1)
+34(54.8)
+1.413
+b
+0.235
+≥ 3
+120(38.6)
+92(36.9)
+28(45.2)
+Depression
+[n(%)]
+No
+170(54.7)
+138(55.4)
+32(51.6)
+0.291
+b
+0.590
+Yes
+141(45.3)
+111(44.6)
+30(48.4)
+B- APQ
+[(
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\:\overline{\mathrm{x}}$$\end{document}
+±s)]
+54.59 ± 12.11
+54.23 ± 12.11
+56.05 ± 12.12
+-1.059
+a
+0.291
+BI
+[M(P25,P75)]
+85(90,100)
+90(85,100)
+80(90,100)
+-0.732
+d
+0.464
+n, frequency; (%), percentage; a, t test; b, Chi-square tests; c, Fisher’s test; d, Mann-Whitney U tests
+Among the 311 older adults included in this study, 203 (65.3%) were classified as pre-frail, 65 (20.9%) as frail based on physical frailty criteria; 92 (29.6%) had mild cognitive impairment (MCI), and 154 (49.5%) had normal cognitive function. Regarding subjective cognitive decline (SCD), 244 participants (78.4%) endorsed at least one SCD item. Based on the predefined criteria for Reversible Cognitive Frailty (RCF), a total of 86 participants (27.7%) were identified as having RCF, including 73 (29.3%) in the modeling group and 13 (21.0%) in the validation group. The prevalence of RCF did not differ significantly between the modeling and validation groups (χ²= 1.730,
+P
+= 0.188). Detailed data are presented in Table
+2
+.
+Table 2
+Prevalence of reversible cognitive frailty among older adults in nursing homes (
+n
+= 311)​
+​​Item
+​​Category​​
+n
+​Percentage(%) ​
+FRAIL scale
+Physical frailty stage
+65
+20.9
+Pre-frailty stage
+203
+65.3
+Non-frail
+43
+13.8
+RCS Scale
+Mild cognitive impairment
+157
+50.5
+Normal cognitive function
+154
+49.5
+SCD Item
+SCD
+244
+78.4
+Non-SCD
+67
+21.6
+Reversible cognitive frailty​
+Yes
+86
+27.7
+No
+225
+72.3
+Prevalence of RCF and related variables
+The results of the univariate analysis showed statistically significant differences between groups for a total of 11 factors: age, physical activity, intellectual activity, self-rated sleep quality, nighttime sleep duration, daytime mental status, number of chronic diseases, number of medications, depression, self-perceived aging score, and BI, as shown in Table
+3
+.
+Table 3
+Univariate analysis of reversible cognitive frailty in older people in nursing homes in the modelling group (
+n
+= 249)
+Characteristics
+Non-RCF(
+n
+= 176)
+RCF
+(
+n
+= 73)
+Statistic
+P
+-
+value
+Gender
+[n(%)]
+Male
+71(40.3)
+35(47.9)
+1.220
+b
+0.269
+Female
+105(58.9)
+38(52.1)
+Age (years old)
+[n(%)]
+60–69
+54(30.7)
+7(9.6)
+13.012
+b
+0.001
+70–79
+53(30.1)
+25(34.2)
+≥ 80
+69(39.2)
+41(56.2)
+Marital Status
+[n(%)]
+Married
+169(96.0)
+70(95.9)
+0.924
+c
+1.000
+Single
+2(1.1)
+1(1.4)
+Divorced
+1(0.6)
+0(0.0)
+Remarry
+4(2.3)
+2(2.7)
+Spouse’s Situation
+[n(%)]
+alive
+43(24.4)
+21(28.8)
+0.508
+b
+0.476
+Widow
+133(75.6)
+52(71.2)
+Educational Level
+[n(%)]
+Primary school or less
+46(26.1)
+26(35.6)
+2.895
+b
+0.408
+Secondary school
+69(39.2)
+28(38.4)
+High Schools and Junior Colleges
+44(25.0)
+13(17.8)
+College and above
+17(9.7)
+6(8.2)
+Average Personal Income(monthly)
+[n(%)]
+<1000
+10(5.7)
+2(2.7)
+4.959
+c
+0.169
+1001–3000
+18(10.2)
+8(11.0)
+3001–4999
+108(61.4)
+37(50.7)
+≥ 5000
+40(22.7)
+26(35.6)
+Number of Children
+[n(%)]
+None
+6(3.4)
+6(8.2)
+2.781
+c
+0.252
+1
+38(21.6)
+13(17.8)
+≥ 2
+132(75.0)
+54(74.0)
+Residence Time
+[n(%)]
+<1year
+38(21.6)
+20(27.4)
+7.019
+b
+0.071
+1-3year
+80(45.5)
+29(39.7)
+4-5year
+24(13.6)
+17(23.3)
+>5year
+34(19.3)
+7(9.6)
+Number of Family Visits
+[n(%)]
+1-2times/week
+129(73.3)
+58(79.5)
+0.970
+c
+0.816
+1-2times/month
+35(19.9)
+12(16.4)
+1-2times/semester
+8(4.5)
+2(2.7)
+1-2times/year
+4(2.3)
+1(1.4)
+Smoking History
+[n(%)]
+Yes
+151(85.8)
+64(87.7)
+0.154
+b
+0.695
+No
+25(14.2)
+9(12.3)
+Drinking History
+[n(%)]
+Yes
+156(88.6)
+66(90.4)
+0.168
+b
+0.682
+No
+20(11.4)
+7(9.6)
+Physical Exercise(weekly)
+[n(%)]
+No
+26(14.8)
+32(43.8)
+27.208
+b
+<0.001
+1–2
+78(44.3)
+28(38.4)
+≥ 3
+72(40.9)
+13(17.8)
+Intellectual Activities
+[n(%)]
+No
+64(36.4)
+38(52.1)
+5.253
+b
+0.022
+Yes
+112(63.6)
+35(47.9)
+Self-assessed Sleep Quality
+[n(%)]
+Good
+62(35.2)
+19(26.0)
+15.196
+b
+0.001
+Fair
+88(50.0)
+27(37.0)
+Poor
+26(14.8)
+27(37.0)
+Nighttime Sleep Duration(hourly)
+[n(%)]
+≤ 5
+28(15.9)
+29(39.7)
+16.582
+b
+<0.001
+>5
+148(84.1)
+44(60.3)
+Self-assessment of Daytime Mental State
+[n(%)]
+Good
+70(39.8)
+18(24.7)
+18.367
+b
+<0.001
+Fair
+84(47.7)
+29(39.7)
+Poor
+22(12.5)
+26(35.6)
+Chronic Pain
+[n(%)]
+No
+79(44.9)
+38(38.4)
+0.898
+b
+0.343
+Yes
+97(55.1)
+45(61.6)
+Number of Chronic Diseases (types)
+[n(%)]
+0–1
+99(56.3)
+17(23.3)
+23.116
+b
+<0.001
+2–3
+50(28.4)
+33(45.2)
+≥ 4
+27(15.3)
+23(31.5)
+Medication Usage
+[n(%)]
+<3
+121(68.8)
+36(49.3)
+8.366
+b
+0.004
+≥ 3
+55(31.3)
+38(50.7)
+Depression
+[n(%)]
+No
+110(62.5)
+28(38.4)
+12.174
+b
+<0.001
+Yes
+66(37.5)
+45(61.5)
+C- APQ
+[(
+\documentclass[12pt]{minimal}
+				\usepackage{amsmath}
+				\usepackage{wasysym} 
+				\usepackage{amsfonts} 
+				\usepackage{amssymb} 
+				\usepackage{amsbsy}
+				\usepackage{mathrsfs}
+				\usepackage{upgreek}
+				\setlength{\oddsidemargin}{-69pt}
+				\begin{document}$$\:\overline{\mathrm{x}}$$\end{document}
+±s)]
+51.38 ± 11.611
+61.11 ± 10.456
+6.195
+a
+<0.001
+BI
+[M(P25,P75)]
+95(85,100)
+85(80,95)
+-4.496
+d
+<0.001
+n, frequency; (%), percentage; a, t test; b, Chi-square tests; c, Fisher’s test༛d, Mann-Whitney U tests
+Results of logistic regression analysis
+Using RCF as the dependent variable, 11 variables with statistical significance in the univariate analysis were used as independent variables in the binary logistic regression analysis, and the values assigned to the independent variables are shown in Table
+4
+. The independent influences were screened out using the Backward LR method. The results showed that a total of six variables, namely, age, exercise exercise, night sleep duration, number of chronic diseases, self-perceived aging score, and BI score, were independent influencing factors for RCF in older adults in nursing homes of which age, number of chronic diseases, and self-perceived aging score were risk factors for RCF. Exercise, sleep duration, and BI score were reversible cognitive protective factors for frailty, as detailed in Table
+5
+.
+Table 4
+Table of independent variable assignments
+Variable type
+Variable name
+Assignment method
+independent variable
+Age
+60–69 years = 1; 70–79 years = 2; ≥80 years = 3
+Physical Exercise
+Inactive = 1; 1 to 2 times/week = 2; ≥3 times/week = 3
+Intellectual Activities
+No = 1;Yes = 2
+Self-assessed Sleep Quality
+Good = 1;Fair = 2;Poor = 3
+Nighttime Sleep Duration
+≤ 5 h/day = 1; >5 h/day = 2
+Self-assessment of Daytime
+Good = 1;Fair = 2;Poor = 3
+Number of Chronic Diseases
+0–1 species = 1; 2–3 species = 2; ≥4 species = 3
+Medication Usage
+< 3 species = 1; ≥3 species = 2
+Depression
+No = 1;Yes = 2
+APQ score
+Input as original value
+BI score
+Input as original value
+implicit variable
+RCF
+Non-RCF = 0;RCF = 2
+Table 5
+Binary logistic regression analysis of reversible cognitive frailty in older adults in nursing homes (
+n
+= 249)
+Variable
+β
+standard error
+Wald
+χ² value
+P
+-value
+OR
+value
+95%CI
+Age
+-
+-
+8.826
+0.012
+-
+-
+70-79years
+1.415
+0.587
+5.807
+0.016
+4.115
+[1.302,13.003]
+≥ 80years
+1.703
+0.574
+8.787
+0.003
+5.490
+[1.781,16.928]
+Physical Exercise
+10.383
+0.006
+-
+1–2 times/week
+−1.144
+0.415
+7.580
+0.006
+0.319
+[0.141,0.719]
+≥ 3times/week
+−1.351
+0.471
+8.210
+0.004
+0.259
+[0.103,0.653]
+Nighttime Sleep Duration
+> 5 h/day
+−0.964
+0.391
+6.078
+0.014
+0.381
+[0.177,0.821]
+Number of Chronic Diseases
+-
+-
+12.993
+0.002
+-
+-
+2ཞ3species
+1.238
+0.420
+8.684
+0.003
+3.447
+[1.514,7.851]
+≥ 4species
+1.491
+0.454
+10.791
+0.001
+4.442
+[1.825,10.812]
+B-APQ score
+0.076
+0.017
+19.285
+<0.001
+1.078
+[1.043,1.115]
+BI score
+−0.037
+0.018
+4.209
+0.040
+0.963
+[0.930,0.998]
+constant
+−1.434
+2.149
+0.445
+0.505
+0.238
+-
+Predictive model development
+Based on the results of the aforementioned binary logistic regression analysis, we developed a predictive nomogram for reversible cognitive frailty (RCF) using R software and the rms package, as illustrated in Figure
+1
+. This nomogram comprises three integral components: (1) the names of the predictive model variables, (2) the corresponding score allocations on the nomogram, and (3) the predicted probability of RCF risk. For each elderly individual, by aligning the actual value of each variable vertically upward to the "Points" axis, the specific score attributable to that variable can be obtained. The scores for all six variables are then summed to calculate the total score. Subsequently, by projecting this total score vertically onto the "Total Points" axis and subsequently downward to the "Predicted Value" axis, the estimated probability of RCF occurrence for that individual can be determined. This quantified risk assessment facilitates clinical decision-making and targeted intervention strategies for high-risk individuals in nursing home settings.（For specific information, please refer to the supplementary materials).
+Fig. 1
+RCF column-line graph prediction model for older adults in nursing homes
+Discrimination and calibration verification
+The column-line graph prediction model was evaluated using the subject’s receiver operating characteristic (ROC) curve and the H-L test. The results showed that the model had an AUC of 0.852 (95% CI: 0.808–0.906), a correct prediction rate of 79.9%, a maximum Yoden index of 0.599, an optimal cut-off value of 0.317, a sensitivity of 0.833, and a specificity of 0.766, which indicated that the model was able to better differentiate between older adults with non-RCF and RCF, as detailed in Fig.
+2
+.The HL and calibration curve were used to evaluate the calibration of the logistic regression prediction model, and the results of the HL of the model showed that
+χ²
+=7.221,
+P
+= 0.513, and at the same time, the calibration curve was closer to the ideal curve with slope 1, indicating that the model predicted older adults in nursing homes. Close to the perfect curve with a slope of 1, the model’s prediction of the probability of RCF in older adults in nursing facilities agrees with the actual likelihood of RCF, as detailed in Fig.
+3
+. The prediction model was validated at external periods using data from the validation group of 62 cases. The results showed that the model had a sensitivity of 0.769, a specificity of 0.694, and an AUC of 0.805 (95% CI: 0.592 to 0.900), indicating good model differentiation, as detailed in Fig.
+4
+. The HL showed
+χ²
+=4.636,
+P
+= 0.796, and the calibration plots showed that the calibration curves with an ideal curve with a slope of 1 are closer, indicating that the predictive model’s risk of reversible cognitive decline occurrence is in good agreement with the actual situation and has good calibration, see Fig.
+5
+for details.
+Fig. 2
+ROC plot of risk prediction model for modelling group
+Fig. 3
+Calibration diagram for internal validation of risk prediction models for modelling groups
+Fig. 4
+External validation ROC curve of the risk prediction model for the validation group
+Fig. 5
+External validation calibration plot of the risk prediction model for the validation group
+The fully a priori model confirmed the robustness of the six predictors identified in the primary analysis: age, physical exercise, nighttime sleep duration, number of chronic diseases, self-perceived aging (B-APQ score), and Barthel Index (BI) score. All six variables remained statistically significant (
+p
+< 0.05), with effect sizes and directions consistent with those in the primary model. The AUC of the a priori model was 0.848 (95% CI: 0.802–0.894), comparable to the primary model’s AUC of 0.852. The Hosmer-Lemeshow test indicated good calibration (
+χ²
+=7.221,
+P
+= 0.513), and the calibration curve closely aligned with the ideal slope. These results suggest that the primary model is robust and not substantially influenced by variable selection bias.
+Discussion
+In this study, the first attempt was made to develop an RCF prediction model using Logistic stepwise regression analysis with older adults in nursing homes as the research object, which finally incorporated six significance predictors, such as age, motor exercise, nighttime sleep duration, number of chronic diseases, self-perceived aging scores, and BI scores, In addition, the prediction model constructed in this study is simpler and more practical in terms of the assessment methods and scales used, more applicable to older adults living in nursing homes, and externally validated to obtain good differentiation and calibration compared to the prediction model constructed by Liu et al. [
+22
+]. In this study, we assessed the discrimination and calibration of the predictive model using ROC curves and the HL. The results showed an area under the ROC curve of 0.852, a sensitivity of 0.801, and a specificity of 0.833. These findings showed good discriminatory power and accuracy, which helped to identify individuals at risk for RCF. During internal validation, the AUC value was 0.805, greater than 0.7, indicating good model resolution. The calibration plot showed that the model predicted the probability of RCF occurrence in older adults in nursing homes in good agreement with the actual likelihood of occurrence, indicating that the column-line plot exhibited a high calibration accuracy. And finally, the model was visualized. Therefore, the column-line diagram model constructed in this study can help to identify the potential high-risk group of people who suffer from RCF, thus reducing their prevalence rate, the psychological burden of older adults, and the workload of healthcare workers.
+The results of this study show that age and number of chronic diseases are risk factors for RCF. With age, muscle mass and strength decrease, and various tissues and organs of the body gradually age to varying degrees, resulting in somatic and cognitive functions also being affected, all of which changes accelerate the onset of RCF [
+13
+,
+38
+]. In the nursing homes surveyed in this study, 43.4% of older people were 80 and older. Studies have shown that the average age of older adults in nursing homes is generally higher than that of older adults in the community [
+39
+]. Therefore, it is crucial to prioritize screening for RCF and implement preventive interventions among institutionalized older adults. An individualized healthcare plan should be developed based on screening results to enhance physical function and reduce the risk of RCF.​​.
+Regarding the number of chronic diseases, older adults with 2–3 or more chronic diseases are at greater risk of developing RCF. According to relevant data, the global prevalence of multimorbidity in the elderly population aged 65 years and older ranges from 40% to 56%, while 53.7% of older people with multimorbidity in this study [
+40
+]. Studies have shown that multimorbidity coexistence can lead to brain tissue damage and decreased physiological reserves in older adults, as well as long-term overloading of chronic stressors, impairing neurological function, physical and cognitive decline, and increasing the risk of RCF [
+41
+]. Therefore, institutional healthcare professionals should firstly provide health education and preventive interventions on chronic diseases for all older adults to prevent or delay the threshold time for the onset of chronic diseases and reduce the number of chronic disease co-morbidities in older adults and secondly, provide targeted health management measures and life guidance for older adults with chronic disease co-morbidities already, to delay the deterioration of the disease as well as the incidence of complications, to achieve the role of preventing RCF.
+Our model shows that exercise, night sleep duration, and BI score reduce the risk of RCF. Exercise helps to regulate bone metabolism, enhance the contractile function of skeletal muscles, and accelerate blood circulation to the brain, thus delaying the onset of frailty and cognitive function in the elderly and contributing positively to the reduction of RCF [
+42
+,
+43
+].One study has shown that older adults participating in sports and exercising are less likely to develop RCF than controls [
+12
+]. The prediction model constructed in this study highlights the significant effect of exercise frequency on RCF. However, the intensity and duration of exercise to prevent RCF need further exploration. Older adults who sleep for more than 5 h daily at night reduce the risk of RCF by 61.9% (OR = 0.381). Studies have shown that adequate sleep duration ensures that the brain has enough time for waste clearance and cellular repair to maintain the normal structure and function of the brain, which improves the cognitive function and physical state of the organism to reduce the risk of RCF [
+22
+,
+43
+]. The present study showed that older adults with higher BI scores had a lower risk of RCF (OR = 0.963). Most previous studies have explored the effect of daily living abilities on RCF [
+44
+]. Still, in the nursing homes investigated in this study, more attention was paid to the self-care skills of older adults, such as dressing, eating, and walking up and down stairs. Therefore, this study investigated the effect of self-care ability on RCF and found that older adults with good self-care ability in daily living also had a reduced risk of RCF. It has been shown that older adults with higher self-care ability for daily living have relatively slower brain atrophy and can maintain normal subjective brain activity, which can delay the onset and development of cognitive impairment [
+45
+]. It is suggested that healthcare professionals in institutions can provide targeted interventions according to the different self-care abilities and needs of older adults and encourage them to perform some activities of daily living that are within their capabilities.
+In addition, the prediction model in this study found that self-perception of aging was a risk factor for RCF, and the high SPA scores of older adults indicated that the number of older adults with negative SPA was high. Self-perception of aging (SPA), as an important psychological factor affecting health outcomes in older adults, refers to older adults’ subjective perceptions and emotional responses when faced with physical, psychological, and social threats of their own aging [
+46
+]. Studies have shown that negative SPA leads older adults to attribute their illnesses to aging, resulting in poor medication adherence and healthcare initiatives and significantly increasing the likelihood of future depression, frailty, and disability [
+47
+]. On the contrary, active SPA is positively associated with good physical health, psychological well-being, and behavioral patterns in older adults, contributing to improved quality of life in later life, a better understanding of aging, and the adoption of beneficial lifestyles [
+48
+]. Previous studies have mostly explored the relationship between SPA and depressed mood, and a longitudinal survey by Freema et al. [
+49
+] found that negative self-perceived aging is a risk factor for depressed mood. However, this study found that negative SPA increases the risk of RCF. Compared with the community environment, the living environment in nursing homes is relatively fixed, and older adults have a restricted range of activities and less contact with social communication, which, together with their special management mode, can feel more negative emotions [
+23
+]. Xu et al. [
+50
+] found that negative SPA could be improved by adopting positive cognitive behavioral interventions for older adults, and there were also good results in terms of physical functioning and mental health. Therefore, institutional healthcare workers can create a warm and friendly social environment for the elderly and help older adults carry out positive thinking and appropriate cognitive training to improve their memory and executive ability. At the same time, they focus on the psychological state of older adults and provide timely health education to those who develop negative SPA.
+The important strength of this study is the construction of a column-line diagram prediction model that is easy to use by institutional staff and helps to enhance disease prevention and management of RCF. The column-line diagram prediction model has the advantage of visualization and can quickly and accurately predict the risk of developing RCF based on individual data [
+51
+].This allows institutional staff to use the scoring tool to identify people at high risk of RCF at an early stage and to reduce the incidence of RCF by intervening in the relevant factors and instructing the elderly to participate in exercise, maintain good sleep habits, and manage chronic diseases.
+Limitations​​
+The sample came from only 5 nursing homes in Liaoning Province (Northeast China), lacking representation of other regions. Regional differences in climate, diet, healthcare, and eldercare models may affect RCF reversibility, limiting generalizability to national or southern/northern populations.
+As a cross-sectional study, we could only analyze associations, not causality, between predictors and RCF reversal. Longitudinal follow-up is needed to assess dynamic changes post-intervention.
+We did not include emerging biomarkers (e.g., inflammatory markers, neuroimaging, gut microbiota) that could provide deeper mechanistic insights into RCF reversal.
+Participants were required to have mild-to-moderate cognitive impairment (as assessed by the Rapid Cognitive Screen [RCS]) and to be capable of completing study assessments, thereby excluding residents with severe disability or aphasia. In describing cognitive levels, we refer to the Mini-Mental State Examination (MMSE) score of ≥ 10 as a widely recognized benchmark; however, the MMSE was not administered in this study and is cited here solely for descriptive context. Incorporating the MMSE at baseline in future research may help strengthen the robustness of predictive models. Consequently, the generalizability of the present model may be limited and should not be assumed to apply to all nursing home residents.
+The operational definition of non-RCF encompassed three heterogeneous subgroups: robust individuals, those with physical frailty/pre-frailty but no SCD, and those with both frailty and SCD but lower RCS scores (‘borderline’ cases). This classification may introduce spectrum effects and non-differential misclassification, potentially diluting effect estimates (e.g., odds ratios) and inflating the apparent discriminative ability (AUC) of the model. For instance, protective factors such as physical activity or high BI scores may primarily prevent transition from robustness to borderline states rather than directly mitigating RCF progression. Similarly, the model’s calibration and optimal cut-off value (0.317) may be influenced by this heterogeneity. Future studies should consider stratified analyses or homogeneous comparator groups to refine risk estimates.
+While our variable selection was theory-guided, the use of univariate screening may increase the risk of false positives. However, our sensitivity analysis using a full a priori approach confirmed the robustness of our primary predictors. Future studies should consider penalized regression or Bayesian methods to further optimize variable selection.
+Conclusion
+This study targeted several older adults in nursing homes in a city in Northeast China. Through literature analysis and theoretical research, the influencing factors of RCF were collected on a large scale, and the risk prediction model of RCF was constructed and visualized using scientific methods. The results showed that age, physical activity, nighttime sleep duration, number of chronic diseases, self-perceived aging, and BI were all significant influences on RCF in nursing homes and were successfully incorporated into the prediction model, which was validated to be well-differentiated and calibrated. They provided an effective and easy-to-use tool for the accurate prediction of RCF in the elderly, given the high prevalence of RCF in older adults in nursing homes. It is recommended that nursing home caregivers be able to incorporate RCF assessment and prediction into their routine work and make targeted preventive interventions to delay or even reverse the development of RCF effectively.
+Relevance for clinical practice
+The risk prediction model of reversible cognitive frailty for older adults in nursing homes constructed in this study can improve the awareness of the risk warning of reversible cognitive frailty among older adults and nursing home staff, provide a realistic basis for early preventive management of reversible cognitive frailty, and enrich the localized research results in this field.
+Through the constructed risk prediction model for older adults in nursing homes and the drawing of column line diagrams, this study visualizes the predicted risk probability of reversible cognitive frailty, which provides a reference for institutional healthcare staff to formulate a targeted intervention plan, to effectively reduce the incidence of reversible cognitive frailty, to reduce the occurrence of adverse outcomes, and to improve the quality of life of older people in nursing homes in their later years.
+Supplementary Information
+Supplementary Material 1.

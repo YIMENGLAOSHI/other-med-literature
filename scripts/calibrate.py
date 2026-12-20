@@ -161,6 +161,26 @@ SCHOOL = {
                         "Chengde Health School"],
         "broad": ["Chengde Nursing Vocational College", "Chengde Nursing College"],
     },
+    "中国医科大学": {
+        "unit_tokens": ["China Medical University", "First Hospital of China Medical University",
+                        "Shengjing Hospital of China Medical University"],
+        "broad": ["China Medical University"],
+    },
+    "大连医科大学": {
+        "unit_tokens": ["Dalian Medical University", "First Affiliated Hospital of Dalian Medical University",
+                        "Second Affiliated Hospital of Dalian Medical University"],
+        "broad": ["Dalian Medical University"],
+    },
+    "锦州医科大学": {
+        "unit_tokens": ["Jinzhou Medical University", "First Affiliated Hospital of Jinzhou Medical University"],
+        "broad": ["Jinzhou Medical University"],
+    },
+    "辽宁中医药大学": {
+        "unit_tokens": ["Liaoning University of Traditional Chinese Medicine",
+                        "Affiliated Hospital of Liaoning University of Traditional Chinese Medicine",
+                        "Liaoning Provincial Hospital of Traditional Chinese Medicine"],
+        "broad": ["Liaoning University of Traditional Chinese Medicine"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -246,6 +266,11 @@ HOSPITAL_TOKENS = {
     "长治医学院附属和济医院": ["Heji Hospital", "Affiliated Hospital of Changzhi Medical College"],
     "内蒙古医科大学附属医院": ["Affiliated Hospital of Inner Mongolia Medical University",
                       "Inner Mongolia Medical University Affiliated Hospital"],
+    # b10：辽宁四校
+    "中国医科大学附属第一医院": ["First Hospital of China Medical University",
+                       "First Affiliated Hospital of China Medical University"],
+    "辽宁中医药大学附属医院": ["Affiliated Hospital of Liaoning University of Traditional Chinese Medicine",
+                     "Liaoning University of Traditional Chinese Medicine Affiliated Hospital"],
 }
 
 
@@ -367,6 +392,28 @@ DEPT_TOKENS = {
     "康复医学科": ["Rehabilitation"],
     "健康管理科": ["Health Management"],
     "甲状腺乳腺疾病诊疗中心": ["Thyroid", "Breast"],
+    # b10：中国医大基础医学院教研室
+    "病理学教研室": ["Pathology"],
+    "病原生物学教研室": ["Microbiology", "Parasitology", "Pathogen"],
+    "干细胞与再生医学教研室": ["Stem Cell", "Regenerative Medicine"],
+    # b10：辽宁中医附院出诊表用「XX门诊」
+    "儿科门诊": ["Pediatrics"],
+    "妇产科门诊": ["Obstetrics", "Gynecology"],
+    "脑病科门诊": ["Neurology"],
+    "干诊科/老年病科门诊": ["Geriatrics"],
+    "风湿科门诊": ["Rheumatology"],
+    "骨一科门诊": ["Orthopedics", "Orthopaedics"],
+    "骨二科门诊": ["Orthopedics", "Orthopaedics"],
+    "皮肤科门诊": ["Dermatology"],
+    "内分泌科门诊": ["Endocrinology"],
+    "脾胃病科门诊": ["Gastroenterology"],
+    "肾内科门诊": ["Nephrology"],
+    "神经内科门诊": ["Neurology"],
+    "肿瘤科门诊": ["Oncology"],
+    "血液科门诊": ["Hematology"],
+    "心内1科门诊": ["Cardiology"],
+    "心内2科门诊": ["Cardiology"],
+    "呼吸内科门诊": ["Respiratory", "Pulmonary"],
 }
 
 
