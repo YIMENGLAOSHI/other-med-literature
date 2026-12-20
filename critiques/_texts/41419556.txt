@@ -1,0 +1,695 @@
+PID: 41419556
+TITLE: Development and validation of a risk prediction model for postoperative urinary retention after gynecologic abdominal-pe
+AUTHOR: 李红玉
+UNIT: 锦州医科大学 / 医学教育研究中心
+JOURNAL: Scientific reports
+DOI: 10.1038/s41598-025-32714-3
+SOURCE: xml
+
+pmc
+Sci Rep
+Sci Rep
+1579
+scirep
+101563288
+Scientific Reports
+2045-2322
+Nature Publishing Group
+PMC12827410
+PMC12827410.1
+12827410
+12827410
+41419556
+10.1038/s41598-025-32714-3
+32714
+1
+Article
+Development and validation of a risk prediction model for postoperative urinary retention after gynecologic abdominal-pelvic surgery
+Shi
+Jiahao
+1
+Lin
+Youbei
+1
+Qin
+Xiaojing
+2
+Gong
+Yinghui
+1
+Li
+Hongyu
+reda4673@sina.com
+1
+1
+https://ror.org/02yd1yr68
+grid.454145.5
+0000 0000 9860 0426
+Jinzhou Medical University,
+Jinzhou, China
+2
+https://ror.org/012sz4c50
+grid.412644.1
+0000 0004 5909 0696
+The Fourth Affiliated Hospital of China Medical University,
+Shenyang, China
+19
+12
+2025
+2026
+16
+503847
+2871
+30
+8
+2025
+11
+12
+2025
+19
+12
+2025
+24
+01
+2026
+24
+01
+2026
+© The Author(s) 2025
+2025
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+Open Access
+This article is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License, which permits any non-commercial use, sharing, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if you modified the licensed material. You do not have permission under this licence to share adapted material derived from this article or parts of it. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit
+http://creativecommons.org/licenses/by-nc-nd/4.0/
+.
+This study developed prediction models using 12 machine learning (ML) algorithms and, through comprehensive evaluation, selected the optimal model to predict postoperative urinary retention after gynecologic abdominal-pelvic surgery. An online calculator was created to provide reference for clinical decision-making and future research. The study included 1264 patients, with 436 from a temporal-spatial cohort. LASSO was used to select predictive factors, and SMOTENC oversampling and algorithm tuning were applied. The models were evaluated using AUC, accuracy, F1 score, specificity, recall, and DCA. The results showed that 161 out of 1264 patients (12.73%) developed urinary retention postoperatively. LASSO regression identified 8 key predictive factors: age, menopausal status, surgical method, postoperative analgesia, anesthesia type, POP-Q, surgical time, and intraoperative blood loss. The model based on the GBDT algorithm performed the best, with an AUC of 0.997 for the training set, 0.927 for the test set, and 0.710 and 0.676 for the external temporal-spatial validation. SHAP analysis of the GBDT model revealed that surgical time was the most significant factor for predicting urinary retention, followed by intraoperative blood loss, surgical method, and age. The study demonstrates that machine learning methods have significant advantages in predicting the risk of postoperative urinary retention after gynecologic abdominal-pelvic surgery. SHAP analysis and the online calculator can assist clinicians in assessing high-risk patients, providing valuable foundations for early screening and intervention.
+Supplementary Information
+The online version contains supplementary material available at 10.1038/s41598-025-32714-3.
+Keywords
+Urinary retention
+Gynecologic surgery
+Predictive modeling
+Machine learning
+Risk factors
+Subject terms
+Diseases
+Health care
+Medical research
+Risk factors
+Urology
+pmc-status-qastatus
+0
+pmc-status-live
+yes
+pmc-status-embargo
+no
+pmc-status-released
+yes
+pmc-prop-open-access
+yes
+pmc-prop-olf
+no
+pmc-prop-manuscript
+no
+pmc-prop-legally-suppressed
+no
+pmc-prop-has-pdf
+yes
+pmc-prop-has-supplement
+yes
+pmc-prop-pdf-only
+no
+pmc-prop-suppress-copyright
+no
+pmc-prop-is-real-version
+no
+pmc-prop-is-scanned-article
+no
+pmc-prop-preprint
+no
+pmc-prop-in-epmc
+yes
+pmc-license-ref
+CC BY-NC-ND
+issue-copyright-statement
+© Springer Nature Limited 2026
+Introduction
+Postoperative recovery is a critical phase in the surgical process, during which patients may experience various complications, such as postoperative fever, cerebrovascular accident, nausea and vomiting, ileus and urinary retention, anemia, and delirium
+1
+. Postoperative urinary retention (POUR) is defined as the inability to urinate despite a full bladder during the postoperative period. In gynecological surgery, the average incidence of POUR is 4%−15%
+2
+. Simultaneously, it is a common postoperative complication that is often difficult to detect, yet may cause significant patient distress. Its occurrence may be associated with perioperative use of analgesics/anesthetics suppressing parasympathetic activity (resulting in reduced bladder sensation) and inhibition of the micturition reflex due to surgical incisional pain, among other factors. According to reports
+1
+–
+5
+, POUR may lead to serious complications, including urinary tract infections, bladder overdistension, and autonomic responses such as vomiting, bradycardia, hypotension, hypertension, arrhythmias, and even cardiac arrest. Furthermore, it contributes to prolonged hospitalization, increased healthcare costs, and higher readmission rates, collectively compounding the burden on patients.
+This study learned from prior research about common risk factors for POUR after gynecological surgery, such as diabetes
+2
+, age
+6
+, POP-Q
+7
+, intraoperative fluid volume
+8
+, and prolonged operation time
+9
+, among others. Urinary catheterization is frequently employed as a therapeutic intervention for POUR. While it facilitates monitoring of disease progression, it equally increases the likelihood of potential complications such as urinary tract infections and trauma
+10
+. Therefore, identifying high-risk patients for urinary retention after gynecologic abdominal-pelvic surgery and establishing a risk prediction model are extremely important.
+Currently, in the prevention of POUR, ML (machine learning) has also found numerous applications. Kim MJ et al.
+9
+developed a model for predicting the optimal timing of catheter removal after prolapse surgery. Tian D et al.
+11
+developed a nomogram for predicting the risk of POUR. Although previous studies have constructed risk prediction models related to postoperative urinary retention, these investigations exhibit limitations including single-center design, small sample size, lack of external validation, and restricted generalizability, among other constraints. Therefore, this study aims to construct models using twelve machine learning algorithms, select the optimal model for predicting urinary retention after gynecologic abdominal-pelvic surgery based on comprehensive performance, and develop a web-based calculator, thereby providing a reference for future research and clinical applications.
+Methods
+Study design and participants
+This study was a retrospective investigation based on electronic medical record systems from two Grade A tertiary hospitals in the Liaoxi region, The definition of postoperative urinary retention (POUR) is as follows: within 24 h after removal of the urinary catheter, the patient experiences a desire to void but is unable to urinate or can only pass a small amount of urine. Physical examination reveals a distended or bulging lower abdomen, with a palpable spherical mass above the pubic symphysis that is tender on pressure, requiring re-catheterization for bladder drainage. This study was conducted in strict adherence to the Transparent Reporting of a multivariable prediction model for Individual Prognosis Or Diagnosis (TRIPOD) guidelines
+12
+. Further details are provided in the Supplementary Material. Inclusion Criteria: (1) Abdominal hysterectomy: Laparoscopic hysterectomy; Extraperitoneal hysterectomy; Lower abdominal laparoscopic uterine lesion resection; (2) Tubal Surgery: Laparotomy for salpingectomy; Laparoscopic salpingectomy; (3) Ovarian surgery: Laparoscopic oophorectomy; ovarian repair; ovarian lesion resection; ovarian cyst enucleation (4) Uterine Fibroid Surgery: Laparoscopic Myomectomy; (5) Hysterectomy with bilateral salpingo-oophorectomy; (6) Bilateral adnexa: Laparoscopic bilateral salpingo-oophorectomy. Exclusion criteria: (1) Neurogenic voiding dysfunction (stroke, poliomyelitis, cerebral palsy, multiple sclerosis, spinal lesions, etc.); (2) Pregnancy; (3) Urolithiasis; (4) Abdominal diseases such as peritonitis and peritoneal effusion; (5) Diagnosed with renal cyst and the cyst has involved the renal parenchyma/nephrons; (6) Diagnosed with endometrioma and the cyst has resulted in pelvic adhesions; (7) Medical records with missing data > 20%; (8) Medical records of patients receiving conservative treatment; (9) Age < 18 years. For detailed study design, refer to Fig.
+1
+.
+Fig. 1
+Research design flowchart.
+Data collection and preprocessing
+Characteristics of the study participants
+This study collected medical record data from 922 gynecological patients from a Grade A tertiary hospital in Shenyang between 2018 and 2023. After screening, 828 cases were included. Demographic and clinical data encompassed age, marital status, BMI, menopausal status, POP-Q, surgical duration, intraoperative blood loss, type of surgery, postoperative analgesia(oral analgesics/analgesia pumps), alcoholism, diabetes, hypertension, smoking, number of productions, type of anesthesia, intraoperative hydration, pessary, narcotic medications, and surgical modality
+13
+–
+19
+. All data in this study originated from the hospital medical record system. Medical records with missing values > 20% were excluded from the analysis.
+External validation
+Medical records of 222 patients treated in the Department of Gynecology from a Grade A tertiary hospital in Shenyang between January 2024 and December 2024 were collected as the temporal external validation set; concurrently, medical records of 214 patients treated in the Department of Gynecology from a Grade A tertiary hospital in Jinzhou between January 2024 and December 2024 were collected as the spatial external validation set. The inclusion and exclusion criteria for both validation sets were consistent with those of the modeling set, to evaluate the model’s generalization ability through the validation results.
+Data encoding
+In this study, predictors were coded as follows: Age (0 = 18–49 years, 1 = ≥ 50 years)
+8
+; BMI (0 = Underweight [< 18.5 kg/m²], 1 = Normal weight [18.5–24 kg/m²], 2 = Overweight [≥ 24 and < 28 kg/m²], 3 = Obese [≥ 28 kg/m²]); Smoking (0 = No, 1 = Yes); Alcoholism (0 = No, 1 = Yes); Marital status (0 = Unmarried, 1 = Married, 2 = Divorced, 3 = Widowed); Diabetes (0 = No, 1 = Yes); Hypertension (0 = No, 1 = Yes); Menopause (0 = No, 1 = Yes); Number of productions (0 = 0 deliveries, 1 = 1 delivery, 2 = 2 deliveries, 3 = 3 deliveries); POP-Q (0 = No prolapse/Stage 0, 1 = Stage I, 2 = Stage II, 3 = Stage III, 4 = Stage IV); Types of anesthesia (0 = General anesthesia, 1 = Neuraxial anesthesia); Surgical duration, Intraoperative hydration, and Intraoperative blood loss; Narcotic medications (0 = Opioid, 1 = Non-opioid); Surgical modality (0 = Laparotomy, 1 = celioscope); Pessary (0 = No, 1 = Yes); Type of surgery (0 = Hysterectomy, 1 = Ovarian surgery, 2 = Fallopian tube surgery, 3 = Myomectomy, 4 = Bilateral salpingo-oophorectomy, 5 = Hysterectomy with bilateral salpingo-oophorectomy); Postoperative analgesia (0 = None, 1 = Use of non-narcotic analgesics); Postoperative urinary retention (0 = No, 1 = Yes). Min-Max scaling was applied to continuous variables to normalize them to the 0–1 range
+20
+.
+Model selection
+This study considered twelve machine learning algorithms: Adaptive Boosting (AdaBoost), Categorical Boosting (CatBoost), Decision Tree (DT), Gradient Boosting Decision Tree (GBDT), K-Nearest Neighbor Algorithm (KNN), Light Gradient Boosting Machine (LGBM), Logistic Regression (LR), Multi-Layer Perceptron (MLP), Naive Bayes (NB), Random Forest (RF), Support Vector Machine (SVM), and Extreme Gradient Boosting (XGBoost). Logistic regression, also known as log-odds regression, is a common machine learning algorithm used to construct binary clinical prediction models; it is an extension of linear regression
+21
+; DT is a tree-like model used for decision-making and prediction. Its classification model is represented by a tree structure where each internal node denotes a test on a feature, each branch signifies a possible test outcome, and each leaf node indicates a classification
+22
+; RF is a commonly used ensemble algorithm for classification and regression. Its fundamental unit is the decision tree, and compared to a decision tree, it possesses the advantages of superior prediction accuracy and enhanced resistance to overfitting
+22
+; SVM is a supervised machine learning algorithm capable of handling both simple, linear and complex, nonlinear classification problems, which is widely adopted in the medical field
+22
+; XGBoost is a machine learning algorithm integrated from multiple classification and regression trees for addressing classification and regression problems, and it can not only optimally handle diverse variable types and imbalanced datasets but also resist outliers in predictor variables and potential multicollinearity among them
+23
+; The Adaboost algorithm is an ensemble learning algorithm derived from Boosting techniques, which combines multiple base and relatively weaker predictors
+24
+; The fundamental principle of the CatBoost algorithm is to improve the predictive performance of existing models by iteratively adding new decision trees; each new decision tree is grown in the negative gradient direction to minimize the value of the loss function
+25
+; GBDT is a decision tree ensemble learning algorithm based on the gradient boosting framework; it constructs multiple decision trees where each step attempts to modify residual errors from the preceding step, ultimately forming a powerful predictive model. Its advantage lies in effectively capturing complex nonlinear relationships among predictors and processing high-dimensional feature data
+26
+; KNN is a machine learning algorithm extensively applied in clinical prediction model construction; based on measuring distances between new samples and training samples, it predicts outcomes according to the categories or values of nearest neighbors
+20
+; LGBM is a method that utilizes first-order and second-order negative gradients to improve upon traditional gradient boosting decision trees. It employs a histogram-based decision tree algorithm to accelerate execution speed and adopts a leaf-wise growth strategy to enhance efficiency
+27
+; MLP is a feedforward neural network composed of an input layer, one or more hidden layers, and an output layer; it uses weighted connections and activation functions to perform nonlinear transformations
+20
+; NB is a class of machine learning algorithms based on Bayes’ theorem; its characteristic lies in employing a ‘naive’ assumption that presumes conditional independence between features
+28
+.
+Feature selection and model construction
+Using a computer program for random allocation (random seed number = 123), 828 screened patients were randomly divided into a training set (579 cases) and a testing set (249 cases) at a 7:3 ratio
+29
+. Within the training set, this study employed LASSO regression to screen predictors from 19 candidate factors. Subsequently, predictive models were constructed using twelve distinct machine learning algorithms, including AdaBoost, CatBoost, DT, GBDT, KNN, LGBM, LR, MLP, NB, RF, SVM, and XGBoost. Model performance was evaluated using AUC (Area Under the Receiver Operating Characteristic Curve), Accuracy, F1-score, Specificity, Recall, and DCA (Decision Curve Analysis). In the training and test sets, 5-fold cross-validation (CV) was utilized to assess generalization capability and prevent overfitting, with 80% of the data used for training and the remaining 20% for validating model performance in each round
+30
+. DCA evaluates predictive performance and potential clinical applicability of various models by incorporating actual decision risks and threshold selection of predicted probabilities
+31
+. The X-axis represents the decision threshold, while the Y-axis denotes net benefit. The dashed line assumes all patients are without POUR, and the solid black line assumes all patients have POUR.
+Model visualization and interpretation
+This study employed the game theory-based SHAP (SHapley Additive exPlanations) visualization algorithm. Its core concept involves calculating features’ marginal contributions to model outputs, interpreting each predictor’s contribution to the model to enhance interpretability and transparency
+32
+,
+33
+. Furthermore, this study utilized Streamlit to develop a web-based calculator.
+Statistical methods
+All statistical analyses were performed using Python 3.10.6 and R 4.2.3 on a cloud-based statistical computing platform
+34
+, employing the Kolmogorov-Smirnov test to assess conformity with a normal distribution. Categorical variables are expressed as counts/percentages. For continuous variables conforming to normal distribution, mean ± standard deviation is used; inter-group comparisons employ independent-samples t-test. For continuous variables not conforming to normal distribution, median and interquartile range are reported; inter-group comparisons utilize Wilcoxon rank-sum test. Statistical significance was defined as
+P
+<.05. The working principle of SMOTE involves creating synthetic data using the k-NN algorithm. First, the feature vectors and their nearest neighbors are identified, and the distance between two sample points is calculated. Then, the difference between a sample and its nearest neighbor is multiplied by a random number between 0 and 1. A new point along the line segment is identified based on this computed distance
+35
+. This study employed the SMOTENC oversampling technique to address class imbalance, applying this technique exclusively to the training set after 7:3 data partitioning.
+Results
+Descriptive analysis
+This study included 1264 patients total, among whom 161 developed postoperative urinary retention, accounting for 12.73%. The modeling set comprised 828 patients, of whom 137 developed postoperative urinary retention, accounting for 16.54%. The external validation set contained 436 patients, among whom 24 developed urinary retention, accounting for 5.5%. Through univariate analysis comparing baseline characteristics between the training and test sets, age, marital status, BMI, menopause, POP-Q, surgical duration, intraoperative blood loss, type of surgery, postoperative analgesia (oral analgesics/analgesia pumps), alcoholism, diabetes, hypertension, smoking, number of productions, type of anesthesia, Intraoperative hydration, pessary, narcotic medications, and surgical modality all showed no statistically significant differences. This indicates good homogeneity between the two datasets after randomization. Detailed dataset characteristics are presented in Table
+1
+.
+Table 1
+Comparison of baseline data.
+Variable
+Train
+Test
+P
+-value
+External validation of space
+External validation
+of time
+N = 579
+N = 249
+N = 214
+N = 222
+Urinary retention, N (%)
+0.87
+no
+484.00 (83.59%)
+207.00 (83.13%)
+201.00 (93.93%)
+211.00 (95.05%)
+yes
+95.00(16.41%)
+42.00(16.87%)
+13.00(6.07%)
+11.00(4.95%)
+Age, N (%)
+0.166
+18–49 years
+396.00 (68.39%)
+158.00 (63.45%)
+116.00 (54.21%)
+158.00 (71.17%)
+≥ 50 years
+183.00 (31.61%)
+91.00 (36.55%)
+98.00 (45.79%)
+64.00 (28.83%)
+Smoke, N (%)
+0.948
+yes
+25.00 (4.32%)
+11.00 (4.42%)
+5.00 (2.34%)
+16.00 (7.21%)
+no
+554.00 (95.68%)
+238.00 (95.58%)
+209.00 (97.66%)
+206.00 (92.79%)
+Alcoholism, N (%)
+0.384
+yes
+2.00 (0.35%)
+2.00 (0.80%)
+0.00 (0.00%)
+3.00 (1.35%)
+no
+577.00 (99.65%)
+247.00 (99.20%)
+214.00 (100.00%)
+219.00 (98.65%)
+Diabetes, N (%)
+0.295
+yes
+27.00 (4.66%)
+16.00 (6.43%)
+17.00 (7.94%)
+12.00 (5.41%)
+no
+552.00 (95.34%)
+233.00 (93.57%)
+197.00 (92.06%)
+210.00 (94.59%)
+Hypertension, N (%)
+0.816
+yes
+66.00 (11.40%)
+27.00 (10.84%)
+27.00 (12.62%)
+24.00 (10.81%)
+no
+513.00 (88.60%)
+222.00 (89.16%)
+187.00 (87.38%)
+198.00 (89.19%)
+Menopause, N (%)
+0.44
+yes
+112.00 (19.34%)
+54.00 (21.69%)
+84.00 (39.25%)
+43.00 (19.37%)
+no
+467.00 (80.66%)
+195.00 (78.31%)
+130.00 (60.75%)
+179.00 (80.63%)
+Narcotic medications, N (%)
+0.91
+opium
+543.00 (93.78%)
+233.00 (93.57%)
+211.00 (98.60%)
+173.00 (77.93%)
+non-opioids
+36.00 (6.22%)
+16.00 (6.43%)
+3.00 (1.40%)
+49.00 (22.07%)
+Surgical modality, N (%)
+0.984
+laparotomy
+98.00 (16.93%)
+42.00 (16.87%)
+66.00 (30.84%)
+29.00 (13.06%)
+celioscope
+481.00 (83.07%)
+207.00 (83.13%)
+148.00 (69.16%)
+193.00 (86.94%)
+Pessary, N (%)
+0.319
+yes
+13.00 (2.25%)
+3.00 (1.20%)
+1.00 (0.47%)
+0.00 (0.00%)
+no
+566.00 (97.75%)
+246.00 (98.80%)
+213.00 (99.53%)
+222.00 (100.00%)
+Postoperative analgesia, N (%)
+0.415
+Use of non-narcotic analgesics
+72.00 (12.44%)
+26.00 (10.44%)
+19.00 (8.88%)
+30.00 (13.51%)
+no
+507.00 (87.56%)
+223.00 (89.56%)
+195.00 (91.12%)
+192.00 (86.49%)
+Types of anesthesia, N (%)
+0.392
+general anesthesia
+542.00 (93.61%)
+229.00 (91.97%)
+211.00 (98.60%)
+219.00 (98.65%)
+neuraxial anesthesia
+37.00 (6.39%)
+20.00 (8.03%)
+3.00 (1.40%)
+3.00 (1.35%)
+BMI, N (%)
+0.393
+thin
+27.00 (4.66%)
+9.00 (3.61%)
+0.00 (0.00%)
+10.00 (4.50%)
+normal
+202.00 (34.89%)
+101.00 (40.56%)
+101.00 (47.20%)
+95.00 (42.79%)
+overweight
+221.00 (38.17%)
+92.00 (36.95%)
+100.00 (46.73%)
+80.00 (36.04%)
+obesity
+129.00 (22.28%)
+47.00 (18.88%)
+13.00 (6.07%)
+37.00 (16.67%)
+Marital status, N (%)
+0.671
+unmarried
+64.00 (11.05%)
+22.00 (8.84%)
+16.00 (7.48%)
+26.00 (11.71%)
+married
+500.00 (86.36%)
+218.00 (87.55%)
+195.00 (91.12%)
+191.00 (86.04%)
+divorce
+11.00 (1.90%)
+7.00 (2.81%)
+3.00 (1.40%)
+2.00 (0.90%)
+widowed
+4.00 (0.69%)
+2.00 (0.80%)
+0.00 (0.00%)
+3.00 (1.35%)
+Number of productions, N (%)
+0.065
+0
+376.00 (64.94%)
+148.00 (59.44%)
+132.00 (61.68%)
+145.00 (65.32%)
+1
+69.00 (11.92%)
+47.00 (18.88%)
+45.00 (21.03%)
+29.00 (13.06%)
+2
+12.00 (2.07%)
+6.00 (2.41%)
+3.00 (1.40%)
+2.00 (0.90%)
+3
+122.00 (21.07%)
+48.00 (19.28%)
+34.00 (15.89%)
+46.00 (20.72%)
+Pelvic organ prolapse quantification, N (%)
+0.349
+0
+567.00 (97.93%)
+239.00 (95.98%)
+204.00 (95.33%)
+222.00 (100.00%)
+1
+5.00 (0.86%)
+3.00 (1.20%)
+1.00 (0.47%)
+0.00 (0.00%)
+2
+4.00 (0.69%)
+5.00 (2.01%)
+5.00 (2.34%)
+0.00 (0.00%)
+3
+3.00 (0.52%)
+2.00 (0.80%)
+4.00 (1.87%)
+0.00 (0.00%)
+Type of surgery, N (%)
+0.564
+womb
+143.00 (24.70%)
+62.00 (24.90%)
+32.00 (14.95%)
+61.00 (27.48%)
+ovary
+107.00 (18.48%)
+45.00 (18.07%)
+31.00 (14.49%)
+29.00 (13.06%)
+oviduct
+82.00 (14.16%)
+33.00 (13.25%)
+6.00 (2.80%)
+18.00 (8.11%)
+myomectomy
+33.00 (5.70%)
+7.00 (2.81%)
+7.00 (3.27%)
+4.00 (1.80%)
+bilateral adnexectomy
+38.00 (6.56%)
+19.00 (7.63%)
+24.00 (11.21%)
+20.00 (9.01%)
+hysterectomy with Bilateral Salpingo-oophorectomy
+176.00 (30.40%)
+83.00 (33.33%)
+114.00 (53.27%)
+90.00 (40.54%)
+Surgical duration, median (Q1,Q3)(hour)
+2.00(1.50–3.00)
+2.00(2.00–3.00)
+0.708
+1.50(1.00–2.00)
+2.00(2.00–3.00)
+Intraoperative hydration, median (Q1,Q3)(ml)
+800.00(700.00–1,400.00)
+800.00 (700.00–1,400.00)
+0.716
+500.00 (100.00 –
+1,275.00 (1,000.00–1,500.00)
+1,000.00)
+Intraoperative blood loss, median (Q1,Q3) (ml)
+100.00 (50.00–200.00)
+100.00 (30.00–200.00)
+0.289
+20.00 (15.00–50.00)
+50.00 (20.00–200.00)
+Feature selection
+Multicollinearity was assessed by calculating VIF (variance inflation factor) and tolerance, with VIF < 5 and tolerance > 0.1 indicating no significant multicollinearity
+36
+. Specific VIF values are provided in Supplementary Table
+1
+. In this study, LASSO regression identified key predictors to enhance the accuracy of machine learning models and avoid overfitting
+37
+. Figure
+2
+A, the LASSO cross-validation plot, shows that at lambda.1se = 0.0395, 8 out of 19 features were selected as optimal features for the machine learning model. These features include age, menopause, surgical modality, postoperative analgesia, type of anesthesia, POP-Q, surgical duration, and intraoperative blood loss.
+Fig. 2
+Predictor selection for the model using LASSO regression. (
+A
+) LASSO cross-validation plot; (
+B
+) LASSO coefficient path plot. Abbreviations: PA, postoperative analgesia; TOA, type of anesthesia; PQ, POP-Q; SD, surgical duration; IBL, intraoperative blood loss; NM, narcotic medications; MS, marital status; NOP, number of productions; TOS, type of surgery; IH, intraoperative hydration; SM, surgical modality.
+Model development and validation
+This study compared 12 machine learning models and selected the optimal model for predicting postoperative urinary retention after gynecologic abdominal-pelvic surgery based on comprehensive performance. In the test set, the GBDT model achieved the highest AUC of 0.927. Figure
+3
+B1 showed AUC values for other models: DT 0.817; RF 0.875; AdaBoost 0.901; CatBoost 0.906; KNN 0.871; LGBM 0.852; Logistic 0.743; MLP 0.797; NB 0.711; SVM 0.742; XGB 0.864. Detailed parameter tuning specifications are provided in Supplementary Material
+2
+. This study used Accuracy, F1-score, Recall, Specificity, ROC, and DCA to evaluate model performance. For the 12 machine learning algorithms in the test set: Accuracy ranged from 0.682 to 0.899; F1-score from 0.396 to 0.719; Recall from 0.5 to 0.785; Specificity from 0.695 to 0.927; and ROC from 0.711 to 0.927. Detailed performance comparisons of the 12 machine learning algorithms are provided in Supplementary Material
+3
+. DCA showed predicted probabilities ranging from 3% to 100% in the training set (Fig.
+3
+A2) and from 5% to 70% in the test set (Fig.
+3
+B2), demonstrating the clinical value of this model for predicting p.
+ostoperative urinary retention after gynecologic abdominal-pelvic surgery. These findings provide a reference for future research and clinical applications.
+Fig. 3
+(
+A1
+) ROC curves of 12 machine learning algorithms in the training set. (
+A2
+) DCA curves of 12 machine learning algorithms in the training set. (
+A3
+) Five-fold cross-validation of the GBDT algorithm in the training set. (
+B1
+) ROC curves of 12 machine learning algorithms in the test set. (
+B2
+) DCA curves of 12 machine learning algorithms in the test set. (
+B3
+) Five-fold cross-validation of the GBDT algorithm in the test set. (
+C1
+) ROC curve of the GBDT model in the temporal external validation set. (
+C2
+) ROC curve of the GBDT model in the spatial external validation set. (
+D
+) Radar chart comparing performance of 12 ML algorithms in the test set. (
+E
+) Heatmap comparing performance of 12 ML algorithms in the test set. Abbreviations: DT: Decision Tree; RF: Random Forest; AdaBoost: Adaptive Boosting; CatBoost: Categorical Boosting; GBDT: Gradient Boosting Decision Tree; KNN: K-Nearest Neighbors; LGBM: Light Gradient Boosting Machine; Logistic: Logistic Regression; MLP: Multilayer Perceptron; NB: Naïve Bayes; SVM: Support Vector Machine; XGB: XGBoost; ROC: Receiver Operating Characteristic; DCA: Decision Curve Analysis.
+Analysis of the interpretability of the best model
+SHAP, as a method for interpreting machine learning model predictions, partially elucidates the prediction process and feature contributions
+38
+. As demonstrated in Fig.
+4
+A, the variable importance ranking identifies surgical duration as the key predictor of postoperative urinary retention following gynecologic abdominal-pelvic surgery, followed by intraoperative blood loss, surgical modality, and age. Figure
+4
+B summary plot demonstrates the impact of individual predictors on model output, where each point represents a Shapley value for aspecific feature-instance pair. The dispersion of points reflects feature influence magnitude. For instance, surgical approach exhibits an inhibitory effect on predictions, whereas surgical duration, intraoperative blood loss, and age demonstrate risk-enhancing effects. As illustrated in Fig.
+4
+C and D, the waterfall plots visualize SHAP values for randomly selected negative and positive cases, respectively, with features ranked in descending order of importance. The length of each feature bar corresponds to its contribution weight in the prediction, where longer bars indicate greater impact magnitude on the final outcome. As depicted in Fig.
+4
+D for a randomly selected positive case, the x-axis displays Shapley values while the y-axis lists feature names. The baseline value E[f(X)] = 0.0328 represents the mean predicted value across the dataset. Red bars indicate features with positive contributions to the prediction, whereas blue bars denote negative contributions. The annotated numeric value on each bar quantifies the deviation of the feature parameter value from the model’s baseline reference.
+Fig. 4
+SHAP interpretation of the GBDT model. (
+A
+) Predictive feature importance ranking based on the GBDT model; (
+B
+) Summary plot based on the GBDT model; (
+C
+) Waterfall plot based on the GBDT model, demonstrating an exemplar of interpretability analysis for a negative case; (
+D
+) Waterfall plot based on the GBDT model, demonstrating an exemplar of interpretability analysis for a positive case.
+External validation of the mode
+This study further evaluated the generalizability of the GBDT model using a temporal external validation set (222 gynecological cases from a Grade A tertiary hospital in Shenyang in 2024) and a geographical external validation set (214 gynecological cases from a Grade A tertiary hospital in Jinzhou in 2024). The AUC values for these validation sets were 0.710 and 0.676, respectively, demonstrating good generalizability.
+Network deployment tools
+This study developed a web-based online calculator using the GBDT model, accessible via the URL detailed in Supplementary Material
+4
+. As shown in Fig.
+5
+, healthcare providers can input patient-specific features on the website, which performs real-time analysis and delivers predictive probabilities.
+Fig. 5
+Web-based calculator for predicting postoperative urinary retention after gynecologic abdominal-pelvic surgery.
+Discussion
+Main findings
+Currently, prediction methods for urinary retention following gynecologic abdominal-pelvic surgery remain relatively scarce. This study developed a machine learning model based on the GBDT algorithm, utilizing LASSO regression to identify eight key predictors: age, menopause, surgical modality, postoperative analgesia, type of anesthesia, POP-Q, surgical duration, and intraoperative blood loss. Among these, surgical duration, age, and intraoperative blood loss demonstrated the highest feature importance in the model. This study constructed models using twelve machine learning algorithms and selected GBDT as the optimal model based on comprehensive performance evaluation. A web-based calculator was subsequently developed. The model achieved AUC values of 0.997, 0.927, 0.710, and 0.676 in the training set, test set, and two external validation cohorts, respectively. These results robustly demonstrate the model’s strong generalizability and consistent predictive performance across diverse datasets.
+Interpretation
+Patients aged over 50 years demonstrated a higher incidence of postoperative urinary retention. This phenomenon may be associated with progressive neuronal degeneration in micturition control pathways, increased urethral rigidity, impaired detrusor contractility, and prolonged bed rest during recovery in elderly populations
+10
+,
+39
+–
+41
+. Postmenopausal patients similarly demonstrated increased susceptibility to postoperative urinary retention. This may be attributed to declining estrogen levels in aging women, which attenuates inhibition of fibroblast proliferation. Such endocrine changes promote tissue adhesions, ultimately leading to genital adhesions or labial fusion
+42
+,
+43
+. Urinary retention occurs mechanistically when the cranial positioning of the labial fusion orifice causes urine accumulation within the vaginal vestibule
+44
+. Celiotomy was confirmed as a strong risk factor for postoperative urinary retention, demonstrating robust association with established evidence
+45
+. Postoperative analgesia may precipitate urinary retention: Opioid administration for postoperative pain control inhibits detrusor contraction while reducing bladder contractility and urinary urgency, consequently increasing bladder capacity and postvoid residual volume to induce urinary retention
+46
+,
+47
+. Non-opioid analgesics operate through distinct mechanisms, facilitating the Valsalva voiding reflex while suppressing or attenuating detrusor contraction, thereby producing urinary retention
+48
+,
+49
+. Neuraxial anesthesia readily induces urinary retention because the anesthetic acts on sacral and lumbar nerve fibers, blocking both afferent and efferent neural impulses transmitting bladder signals to the brain,
+while the sensation of urinary urgency persists
+, resulting in urinary retention
+50
+. This may be related to POP, which can cause bladder outlet obstruction, leading to detrusor overactivity or impaired contractility
+51
+, consistent with previous studies
+52
+. Patients with prolonged surgical duration and greater intraoperative blood loss are at higher risk for postoperative urinary retention,
+which may be attributable to
+increased administration of fluids and anesthetic agents during the procedure
+15
+,
+53
+.
+ML algorithms have been extensively applied to the prediction of postoperative complications, and postoperative urinary retention prediction models represent an instance of ML algorithm implementation in this field. Currently, several machine learning (ML) models have been employed for postoperative urinary retention prediction. In these studies, the majority of investigators have focused on comparing different algorithms to select optimal modeling approaches,
+with less emphasis on
+the clinical implementation of ML models
+9
+,
+11
+,
+54
+,
+55
+The AUC values of these prediction models
+range from
+0.663
+to
+0.854. This study employed the GBDT algorithm to develop a prediction model for postoperative urinary retention following gynecologic abdominal-pelvic surgery, and created a web-based calculator. Furthermore, the research demonstrated the model’s good generalization capability through validation in two external cohorts. Despite implementing SMOTENC and hyperparameter tuning to optimize model performance, the AUC in external validation cohorts decreased by approximately 0.2, which may be attributable to the influence of institutional heterogeneity and other factors including class distribution imbalance in these datasets. As evidenced by the SHAP summary plot in Fig.
+4
+B, the variable ' menopause ' functions as a bidirectional feature with predominantly promotive effects alongside localized inhibitory contributions in overall prediction, suggesting potential nonlinear relationships or individual variability with the outcome. In the two illustrative cases presented in Fig.
+5
+, ‘menopausal status’ served as an inhibitory factor in Case A, whereas it acted as a promotive factor in Case B. This phenomenon indicates that the model developed in this study not only successfully captured the nonlinear relationships between predictors and outcomes, but may also reveal directional variations in feature impact across different samples—a capability difficult to achieve with traditional linear models (logistic regression). These findings provide reference basis for subsequent individualized interventions. This demonstrates the model’s effective capacity in handling complex data and confirms its good generalization ability to adapt to varying data distributions.
+Strengths
+This study has the following strengths: First, the clinical prediction model was developed using data from Liaoning Province, China, enhancing its applicability for patients in this specific region. Second, this constitutes a large-sample (
+n
+= 1264), dual-center investigation. Third, all eight predictors used for model construction are routinely available clinical indicators, rendering them easily obtainable and facilitating clinical implementation and broader dissemination. Fourth, the application of the SHAP method enhanced the model’s transparency and interpretability. By explaining each feature’s impact on model output through summary plots and ranking predictors by variable importance for postoperative urinary retention in gynecologic abdominal-pelvic surgery, this approach enables healthcare providers to prioritize risk factors and provides reference for subsequent individualized interventions. Fifth, a GBDT algorithm-based web-based assessment tool has been developed to assist health professionals in accurately identifying high-risk populations.
+Limitations
+Although this study incorporated a multicenter external validation with high credibility and developed a web-based calculator as a tool for healthcare professionals, certain limitations remain. First, this was a retrospective study. Compared to prospective studies, retrospective research is methodologically associated with lower evidence strength. Second, the clinical prediction model was established based on data from Liaoning Province, China, which may limit its scope of application. Third, all patients included in this study were of Chinese ethnicity, which may result in limited applicability of the model to other racial groups. Despite these limitations, this study provides valuable insights for future research. Subsequent investigations may enhance the generalization capability of the prediction model by expanding sample sizes and incorporating additional potential risk factors.
+Conclusion
+This study constructed models using twelve machine learning algorithms, selected GBDT as the optimal model for predicting postoperative urinary retention after gynecological abdominal-pelvic surgery based on comprehensive performance evaluation, and validated it through two external datasets. LASSO regression identified eight factors: age, menopause, surgical modality, postoperative analgesia (oral analgesics/analgesia pumps), type of anesthesia, POP-Q, surgical duration, and intraoperative blood loss. The SHAP algorithm explained the GBDT model, identifying surgical duration as the primary predictor of postoperative urinary retention following gynecologic abdominal-pelvic surgery, followed by intraoperative blood loss volume, surgical modality, and age. An online calculator was developed via Streamlit, providing a reference for risk assessment.
+Supplementary Information
+Below is the link to the electronic supplementary material.
+Supplementary Material 1
+Supplementary Material 2
+Supplementary Material 3
+Supplementary Material 4
+Supplementary Material 5
