@@ -89,6 +89,12 @@ SCHOOL = {
                         "Second Affiliated Hospital of Tianjin University of Traditional Chinese Medicine"],
         "broad": ["Tianjin University of Traditional Chinese Medicine"],
     },
+    "天津医科大学": {
+        "unit_tokens": ["Tianjin Medical University", "Tianjin Medical University General Hospital",
+                        "General Hospital of Tianjin Medical University",
+                        "Second Hospital of Tianjin Medical University", "Airport Hospital"],
+        "broad": ["Tianjin Medical University"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -142,6 +148,13 @@ HOSPITAL_TOKENS = {
     "天津中医药大学第二附属医院": [
         "Second Teaching Hospital of Tianjin University of Traditional Chinese Medicine",
         "Second Affiliated Hospital of Tianjin University of Traditional Chinese Medicine"],
+    # b05
+    "天津医科大学总医院": ["Tianjin Medical University General Hospital",
+                    "General Hospital of Tianjin Medical University"],
+    "天津医科大学第二医院": ["Second Hospital of Tianjin Medical University"],
+    "天津医科大学总医院空港医院": ["Airport Hospital", "Tianjin Medical University General Hospital Airport",
+                         "Tianjin Medical University General Hospital",
+                         "General Hospital of Tianjin Medical University"],
 }
 
 
