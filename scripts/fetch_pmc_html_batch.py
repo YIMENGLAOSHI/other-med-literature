@@ -25,7 +25,7 @@ from html import escape as html_escape
 from bs4 import BeautifulSoup
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCHOOLS = ("北医", "中山医", "河北医科")
+SCHOOLS = ("北医", "中山医", "河北医科", "同济大学")
 UA = "Mozilla/5.0 (compatible; other-med-literature/1.0; research use)"
 DOIRE = re.compile(r"10\.\d{4,9}/[0-9a-z.\-_/]+", re.I)
 CHECKED = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
