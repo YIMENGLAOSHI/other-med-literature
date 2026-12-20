@@ -94,6 +94,17 @@ def main():
             unmarked = [f for f in FILES if "非全文批判" not in txt[f]]
             if unmarked:
                 problems.append(f"{pid}: 仅摘要但未标注非全文批判 {unmarked}")
+        elif os.path.exists(tf):
+            # 文本头写 fulltext 但正文实际只有摘要（付费墙页只剩摘要+参考文献题名）时，
+            # 抽取脚本按长度判据仍会标 fulltext，这里按「参考文献前正文规模」再兜一层。
+            body = open(tf, encoding="utf-8").read().split("\n\n", 1)[-1]
+            cut = re.search(r"\n#{0,3}\s*(References|REFERENCES|参考文献)\s*\n", body)
+            core = len(re.sub(r"\s", "", body[:cut.start()] if cut else body))
+            if core < 1500:
+                not_flagged = [f for f in FILES if "非全文批判" not in txt[f]]
+                if not_flagged:
+                    problems.append(f"{pid}: 参考文献前正文仅 {core} 字（疑似只有摘要），"
+                                    f"未标注非全文批判 {not_flagged}")
         # 本批合同：同行评审状态小节
         p = meta.get(pid) or {}
         if p.get("peer_reviewed") is not True and "版本与同行评审状态" not in txt["pass3.md"]:
