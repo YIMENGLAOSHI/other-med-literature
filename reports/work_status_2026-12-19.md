@@ -22,7 +22,7 @@
 | 有文件且未批判 | 0 | 三校均无 |
 | 全文级 / 摘要级 | 425 / 30 | `critiques/_texts/*.txt` 首部标注 |
 | 全局三档画像 | 3 单位 / 49 科室 / 87 署名 | `profile/profile_report.md` |
-| 评级分布 | 高 36 / 中偏高 1 / 中 260 / 中偏低 14 / 低 144 | `profile/unit_summary.csv` 逐档对账 |
+| 评级分布 | 高 6 / 中偏高 11 / 中 284 / 中偏低 41 / 低 153（495 篇口径；本节原「高 36」表述作废） | `profile/unit_summary.csv` 逐档对账 |
 | 提示词泄漏事件 | 5 组 20 个批判文件已重写，检测已入 `critique_check.py` | — |
 | 重抓队列（等 EBI 恢复） | 63 条（other-med 24 + njmu 39） | `reports/oa_channel_ceiling.md` |
 | 全国医药类本科名录 | 126 所，已分批 20 所（b01、b02），其余 106 所未动 | `roster/schools.csv` |
@@ -259,3 +259,5 @@ cat profile/profile_report.md | head -20
 ```
 
 复算结果：manifest 455 / 有实体文件 455 / PDF 106 / XML 29 / HTML 320；批判 455，`problems: []`；缺口 29；评级高 36 / 中偏高 1 / 中 260 / 中偏低 14 / 低 144。
+
+> **作废说明（2026-12-20）**：上句评级分布为第二版口径，其中的「高 36」因 `parse_rating` 回退行未剥关键词而偏高，现作废。现行 495 篇口径为 高 6 / 中偏高 11 / 中 284 / 中偏低 41 / 低 153，见 `profile/README.md` §3.1 与 `profile/test_parse_rating.py`。
