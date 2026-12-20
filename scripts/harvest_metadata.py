@@ -49,7 +49,9 @@ def epmc_oa(s, pmid):
 def main():
     key = sys.argv[1]
     inst = {"北医": "北京大学医学部", "中山医": "中山大学中山医学院",
-            "河北医科": "河北医科大学", "同济": "同济大学", "同济大学": "同济大学"}[key]
+            "河北医科": "河北医科大学", "同济": "同济大学", "同济大学": "同济大学",
+            "复旦大学": "复旦大学", "上海交通大学": "上海交通大学",
+            "上海中医药大学": "上海中医药大学"}[key]
     cal = load(f"metadata/calibration_v2_{key}.jsonl")
     ok = {r["name"]: r for r in cal if r.get("usable")}
     rows = []
@@ -62,7 +64,18 @@ def main():
     school = C.SCHOOL[inst]
     s = C.sess()
     papers, reps = {}, []
+    # 断点续采：已落盘的论文先读回，已有论文的教师跳过
+    pf = os.path.join(ROOT, f"metadata/papers_{key}.jsonl")
+    if os.path.exists(pf):
+        for line in open(pf, encoding="utf-8"):
+            if line.strip():
+                r = json.loads(line)
+                papers[r["pid"]] = r
+    done_names = {r["name"] for r in papers.values()}
+    print("续采：已有论文", len(papers), "篇 /", len(done_names), "人", flush=True)
     for name, c in ok.items():
+        if name in done_names:
+            continue
         p = by.get(name)
         if not p:
             continue
@@ -92,6 +105,9 @@ def main():
                 prim = affs[0]
                 if not any(t.lower() in prim.lower() for t in school["unit_tokens"]):
                     continue
+                # 附属医院人员：主要单位必须出现该院英文串，避免同名跨院
+                if C.hospital_hit(p.get("unit") or "", [prim])[0] == "miss":
+                    continue
                 dept_ok = any(t.lower() in prim.lower() for t in mine) if mine else False
                 got.append({"pmid": a["pmid"], "title": a["title"], "aff": prim[:200], "dept_ok": dept_ok})
             if got:
@@ -112,6 +128,10 @@ def main():
                 "source": "pubmed+europepmc", "accessed_date": "2026-12-19",
             }
         print(f'{name:6} {len(got):3} 篇', flush=True)
+        # 逐人落盘，长跑被中断也不丢已采结果
+        with open(os.path.join(ROOT, f"metadata/papers_{key}.jsonl"), "w", encoding="utf-8") as f:
+            for r in sorted(papers.values(), key=lambda x: (-x["cites"], x["pid"])):
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
     pl = sorted(papers.values(), key=lambda x: (-x["cites"], x["pid"]))
     with open(os.path.join(ROOT, f"metadata/papers_{key}.jsonl"), "w", encoding="utf-8") as f:
         for r in pl:
