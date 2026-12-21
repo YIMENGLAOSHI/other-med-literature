@@ -234,6 +234,24 @@ SCHOOL = {
         "broad": ["Shaanxi University of Chinese Medicine",
                   "Shaanxi University of Traditional Chinese Medicine"],
     },
+    # b13：可枚举规模排序后的三校
+    "山东第一医科大学": {
+        "unit_tokens": ["Shandong First Medical University", "Shandong Provincial Hospital",
+                        "Shandong Provincial Hospital Affiliated to Shandong First Medical University"],
+        "broad": ["Shandong First Medical University", "Shandong Provincial Hospital"],
+    },
+    "山东医药大学": {
+        "unit_tokens": ["Shandong Medical University", "Binzhou Medical University",
+                        "Affiliated Hospital of Binzhou Medical University",
+                        "Affiliated Hospital of Shandong Medical University"],
+        "broad": ["Shandong Medical University", "Binzhou Medical University"],
+    },
+    "河南医药大学": {
+        "unit_tokens": ["Henan Medical University", "Xinxiang Medical University",
+                        "First Affiliated Hospital of Xinxiang Medical University",
+                        "First Affiliated Hospital of Henan Medical University"],
+        "broad": ["Henan Medical University", "Xinxiang Medical University"],
+    },
 }
 
 # 附属医院 → PMID 作者单位里的英文串（用于医院级核对，避免同名跨院误配）
@@ -348,6 +366,18 @@ HOSPITAL_TOKENS = {
         "Affiliated Hospital of Shaanxi University of Chinese Medicine",
         "Shaanxi University of Chinese Medicine Affiliated Hospital",
         "Affiliated Hospital of Shaanxi University of Traditional Chinese Medicine"],
+    # b13
+    "山东第一医科大学附属省立医院": [
+        "Shandong Provincial Hospital",
+        "Shandong Provincial Hospital Affiliated to Shandong First Medical University",
+        "Shandong Provincial Hospital Affiliated to Shandong University"],
+    "山东医药大学附属医院": [
+        "Affiliated Hospital of Binzhou Medical University",
+        "Binzhou Medical University Hospital",
+        "Affiliated Hospital of Shandong Medical University"],
+    "河南医药大学第一附属医院": [
+        "First Affiliated Hospital of Xinxiang Medical University",
+        "First Affiliated Hospital of Henan Medical University"],
 }
 
 
@@ -536,6 +566,32 @@ DEPT_TOKENS = {
     "中医骨伤科": ["Traditional Chinese Medicine", "Orthopedics", "Traumatology"],
     "中西医结合内科": ["Integrative Medicine", "Internal Medicine"],
     "中西医结合妇产科": ["Integrative Medicine", "Obstetrics", "Gynecology"],
+    # b13 常见科室
+    "呼吸与危重症医学科": ["Respiratory", "Pulmonary", "Critical Care"],
+    "风湿免疫科": ["Rheumatology", "Immunology"],
+    "老年医学科": ["Geriatrics", "Geriatric"],
+    "感染性疾病科": ["Infectious Diseases"],
+    "全科医学科": ["General Practice", "Family Medicine"],
+    "胃肠外科": ["Gastrointestinal Surgery", "Gastrointestinal"],
+    "关节外科": ["Joint Surgery", "Orthopedics"],
+    "脊柱外科": ["Spine Surgery", "Spine"],
+    "创伤外科": ["Trauma"],
+    "神经外科": ["Neurosurgery"],
+    "胸外科": ["Thoracic Surgery"],
+    "血管外科": ["Vascular Surgery"],
+    "肝胆外科": ["Hepatobiliary Surgery", "Hepatobiliary"],
+    "心脏大血管外科": ["Cardiac Surgery", "Cardiovascular Surgery"],
+    "产科": ["Obstetrics"],
+    "生殖医学科": ["Reproductive Medicine", "Reproductive"],
+    "儿外科": ["Pediatric Surgery"],
+    "放射科": ["Radiology"],
+    "超声医学科": ["Ultrasound"],
+    "核医学科": ["Nuclear Medicine"],
+    "检验科": ["Clinical Laboratory", "Laboratory Medicine"],
+    "病理科": ["Pathology"],
+    "输血科": ["Blood Transfusion", "Transfusion"],
+    "临床营养科": ["Clinical Nutrition", "Nutrition"],
+    "口腔医学中心": ["Stomatology", "Oral"],
 }
 
 
