@@ -1,0 +1,6 @@
+#!/bin/sh
+# 推送前门禁：拒绝把未解决的冲突标记推上去。
+# 安装：git config core.hooksPath scripts/git-hooks
+# 说明：scripts/git-hooks/README.md
+ROOT=$(git rev-parse --show-toplevel) || exit 1
+exec python3 "$ROOT/scripts/check_conflict_markers.py" --base origin/main
