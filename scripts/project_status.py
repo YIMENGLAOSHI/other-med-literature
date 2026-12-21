@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALIAS = {"北医": "北京大学医学部", "中山医": "中山大学中山医学院", "河北医科": "河北医科大学"}
 # 可用入口数：b03–b08 为当时报告的定性回填（b11 报告表一注†‡），b09–b12 为实测
 ENTRIES = {"b03": "3.0†", "b04": "3.0†", "b05": "0.5‡", "b06": "2.0‡", "b07": "0.75‡",
-           "b08": "0.75‡", "b09": "1.0", "b10": "1.5", "b11": "1.0", "b12": "1.0", "b13": "1.0", "b14": "1.0", "b15": "1.0", "b16": "1.0"}
+           "b08": "0.75‡", "b09": "1.0", "b10": "1.5", "b11": "1.0", "b12": "1.0", "b13": "1.0", "b14": "1.0", "b15": "1.0", "b16": "1.0", "b17": "1.0"}
 
 
 def load(p):
@@ -48,7 +48,7 @@ def main():
 
     out = {"date": "2026-12-21", "batches": [], "cumulative": {}}
     seen = set()
-    done = [b for b in sorted(batches) if "b03" <= b <= "b16"]
+    done = [b for b in sorted(batches) if "b03" <= b <= "b17"]
     for b in done:
         schools = batches[b]
         seen.update(schools)
