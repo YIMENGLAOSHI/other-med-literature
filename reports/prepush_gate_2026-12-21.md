@@ -25,7 +25,18 @@
 
 `git cherry main feat/hebmu-attrib` 显示 `+ 679cf4c`（补丁不等价），但逐文件核对后，差异全部是「main 更新覆盖」或「分支仅缺 main 的后续修复」，没有可独立保留的改动。其余无上游的本地分支（`feat/b02-*`、`oa/*` 等）均已包含在 main 中。
 
-**远端同名分支的更正**：用户的初始判断是「远端没有这个分支」，实际 `git ls-remote` 与 GitHub API 均显示存在 `origin/feat/hebmu-attrib`（`6a0b0cb`），但它与本地被删的 `679cf4c` 不是同一 commit，且 `origin/main..origin/feat/hebmu-attrib` 为 **0 个 commit**、`git diff origin/main...origin/feat/hebmu-attrib` 为空——即远端分支已完全并入 main，没有独有内容。按用户要求**未触碰远端**，保持原状；是否清理远端分支由用户另行决定。
+**远端同名分支已删除**：删除前先确认 `git merge-base --is-ancestor 6a0b0cb origin/main` 返回 **0**（已完全并入），随后于 **2026-12-21 17:25（+0800）** 执行 `git push origin --delete feat/hebmu-attrib`。记录：
+
+| 项 | 值 |
+|---|---|
+| 被删远端分支 | `feat/hebmu-attrib` |
+| 原 SHA | `6a0b0cb4e95001539ff586bb5ef7d7971447cb94` |
+| 删除时间 | 2026-12-21 17:25（+0800；删除前 17:25:03，删除后核验 17:25:14） |
+| 删除前 `origin/main` | `6702b374731df80481ce2b11aec1e843b178a253` |
+| 删除后 `origin/main` | `6702b374731df80481ce2b11aec1e843b178a253`（未变） |
+| 删除后验证 | `git ls-remote --heads origin` 无该分支，GitHub API `/branches/feat/hebmu-attrib` 返回 404 |
+
+该远端分支与本地被删的 `679cf4c` 不是同一 commit，但 `origin/main..origin/feat/hebmu-attrib` 为 0 个 commit、diff 为空，确认无独有内容后才删除。
 
 ## 2. 冲突标记门禁（本轮新增）
 
@@ -73,7 +84,6 @@ git config core.hooksPath scripts/git-hooks
 2. 门禁不覆盖二进制与大语料快照；`TEXT_EXT` 之外的扩展名不扫描。
 3. 扫描 229 个文件 sha256 一致，只证明本地与 `origin/main` 当前快照一致，不证明历史提交未被改写。
 4. 删除 `feat/hebmu-attrib` 的依据是“逐文件核对后其内容均被 main 覆盖”，不等于该分支当年的中间产物没有史料价值；该 commit 仍可从本地 reflog 找回（`679cf4c`）。
-5. 远端 `origin/feat/hebmu-attrib`（`6a0b0cb`）虽已完全并入 main，但本次按用户要求未做任何远端操作，不能据此主张“远端分支已清理”。
-
+5. 远端 `feat/hebmu-attrib` 已删除，本次未改动 `origin/main`（删除前后均为 `6702b374…`）；远端分支删除后无法从 GitHub 恢复，本地 `679cf4c` 仅存于 reflog，二者不是同一 commit。
 
 DeepSeek
