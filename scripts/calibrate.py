@@ -246,6 +246,11 @@ SCHOOL = {
                         "Affiliated Hospital of Shandong Medical University"],
         "broad": ["Shandong Medical University", "Binzhou Medical University"],
     },
+    "厦门医学院": {
+        "unit_tokens": ["Xiamen Medical College",
+                        "Second Affiliated Hospital of Xiamen Medical College"],
+        "broad": ["Xiamen Medical College"],
+    },
     "安徽中医药大学": {
         "unit_tokens": ["Anhui University of Chinese Medicine",
                         "First Affiliated Hospital of Anhui University of Chinese Medicine",
@@ -414,6 +419,8 @@ HOSPITAL_TOKENS = {
         "Affiliated Hospital of Binzhou Medical University",
         "Binzhou Medical University Hospital",
         "Affiliated Hospital of Shandong Medical University"],
+    "厦门医学院附属第二医院": [
+        "Second Affiliated Hospital of Xiamen Medical College"],
     "安徽中医药大学第一附属医院（安徽省中医院）": [
         "First Affiliated Hospital of Anhui University of Chinese Medicine",
         "Anhui Provincial Hospital of Chinese Medicine"],
