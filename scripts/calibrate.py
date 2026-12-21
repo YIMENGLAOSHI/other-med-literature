@@ -246,6 +246,16 @@ SCHOOL = {
                         "Affiliated Hospital of Shandong Medical University"],
         "broad": ["Shandong Medical University", "Binzhou Medical University"],
     },
+    "广州中医药大学": {
+        "unit_tokens": ["Guangzhou University of Chinese Medicine",
+                        "Guangzhou University of Traditional Chinese Medicine",
+                        "Guangdong Provincial Hospital of Chinese Medicine",
+                        "Guangdong Provincial Hospital of Traditional Chinese Medicine",
+                        "Second Affiliated Hospital of Guangzhou University of Chinese Medicine",
+                        "Third Affiliated Hospital of Guangzhou University of Chinese Medicine"],
+        "broad": ["Guangzhou University of Chinese Medicine",
+                  "Guangzhou University of Traditional Chinese Medicine"],
+    },
     "河南医药大学": {
         "unit_tokens": ["Henan Medical University", "Xinxiang Medical University",
                         "First Affiliated Hospital of Xinxiang Medical University",
@@ -375,6 +385,14 @@ HOSPITAL_TOKENS = {
         "Affiliated Hospital of Binzhou Medical University",
         "Binzhou Medical University Hospital",
         "Affiliated Hospital of Shandong Medical University"],
+    "广东省中医院": [
+        "Guangdong Provincial Hospital of Chinese Medicine",
+        "Guangdong Provincial Hospital of Traditional Chinese Medicine",
+        "Second Affiliated Hospital of Guangzhou University of Chinese Medicine",
+        "Guangzhou University of Chinese Medicine Second Affiliated Hospital"],
+    "广州中医药大学第三附属医院": [
+        "Third Affiliated Hospital of Guangzhou University of Chinese Medicine",
+        "Guangzhou University of Chinese Medicine Third Affiliated Hospital"],
     "河南医药大学第一附属医院": [
         "First Affiliated Hospital of Xinxiang Medical University",
         "First Affiliated Hospital of Henan Medical University"],
@@ -592,6 +610,17 @@ DEPT_TOKENS = {
     "输血科": ["Blood Transfusion", "Transfusion"],
     "临床营养科": ["Clinical Nutrition", "Nutrition"],
     "口腔医学中心": ["Stomatology", "Oral"],
+    "脑病科": ["Neurology", "Encephalopathy"],
+    "脾胃病科": ["Gastroenterology", "Spleen and Stomach"],
+    "呼吸病科(PCCM)": ["Respiratory", "Pulmonary"],
+    "肿瘤科": ["Oncology", "Tumor"],
+    "乳腺科": ["Breast"],
+    "皮肤科": ["Dermatology"],
+    "耳鼻喉科": ["Otolaryngology", "Otorhinolaryngology"],
+    "心血管科": ["Cardiology", "Cardiovascular"],
+    "针灸科": ["Acupuncture"],
+    "康复科": ["Rehabilitation"],
+    "骨伤科": ["Orthopedics", "Traumatology"],
 }
 
 
