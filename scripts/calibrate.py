@@ -246,6 +246,22 @@ SCHOOL = {
                         "Affiliated Hospital of Shandong Medical University"],
         "broad": ["Shandong Medical University", "Binzhou Medical University"],
     },
+    "南京中医药大学": {
+        "unit_tokens": ["Nanjing University of Chinese Medicine",
+                        "Jiangsu Province Hospital of Integrated Chinese and Western Medicine",
+                        "Jiangsu Provincial Hospital of Integrated Chinese and Western Medicine",
+                        "Affiliated Hospital of Integrated Traditional Chinese and Western Medicine, Nanjing University of Chinese Medicine"],
+        "broad": ["Nanjing University of Chinese Medicine",
+                  "Jiangsu Province Hospital of Integrated Chinese and Western Medicine",
+                  "Jiangsu Provincial Hospital of Integrated Chinese and Western Medicine"],
+    },
+    "湖北中医药大学": {
+        "unit_tokens": ["Hubei University of Chinese Medicine",
+                        "Hubei Provincial Hospital of Integrated Chinese and Western Medicine",
+                        "Hubei Provincial Hospital of Traditional Chinese and Western Medicine"],
+        "broad": ["Hubei University of Chinese Medicine",
+                  "Hubei Provincial Hospital of Integrated Chinese and Western Medicine"],
+    },
     "广州中医药大学": {
         "unit_tokens": ["Guangzhou University of Chinese Medicine",
                         "Guangzhou University of Traditional Chinese Medicine",
@@ -254,7 +270,8 @@ SCHOOL = {
                         "Second Affiliated Hospital of Guangzhou University of Chinese Medicine",
                         "Third Affiliated Hospital of Guangzhou University of Chinese Medicine"],
         "broad": ["Guangzhou University of Chinese Medicine",
-                  "Guangzhou University of Traditional Chinese Medicine"],
+                  "Guangzhou University of Traditional Chinese Medicine",
+                  "Guangdong Provincial Hospital of Chinese Medicine"],
     },
     "河南医药大学": {
         "unit_tokens": ["Henan Medical University", "Xinxiang Medical University",
@@ -385,6 +402,13 @@ HOSPITAL_TOKENS = {
         "Affiliated Hospital of Binzhou Medical University",
         "Binzhou Medical University Hospital",
         "Affiliated Hospital of Shandong Medical University"],
+    "江苏省中西医结合医院": [
+        "Jiangsu Province Hospital of Integrated Chinese and Western Medicine",
+        "Jiangsu Provincial Hospital of Integrated Chinese and Western Medicine",
+        "Affiliated Hospital of Integrated Traditional Chinese and Western Medicine, Nanjing University of Chinese Medicine"],
+    "湖北省中西医结合医院": [
+        "Hubei Provincial Hospital of Integrated Chinese and Western Medicine",
+        "Hubei Provincial Hospital of Traditional Chinese and Western Medicine"],
     "广东省中医院": [
         "Guangdong Provincial Hospital of Chinese Medicine",
         "Guangdong Provincial Hospital of Traditional Chinese Medicine",
@@ -621,6 +645,12 @@ DEPT_TOKENS = {
     "针灸科": ["Acupuncture"],
     "康复科": ["Rehabilitation"],
     "骨伤科": ["Orthopedics", "Traumatology"],
+    "普外科": ["General Surgery"],
+    "肛肠科": ["Anorectal", "Proctology"],
+    "推拿科": ["Tuina", "Massage"],
+    "治未病科": ["Preventive Treatment", "Preventive Medicine"],
+    "针刀科": ["Acupotomy"],
+    "肠癌专病门诊": ["Colorectal"],
 }
 
 
