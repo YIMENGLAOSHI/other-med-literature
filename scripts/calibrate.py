@@ -246,6 +246,18 @@ SCHOOL = {
                         "Affiliated Hospital of Shandong Medical University"],
         "broad": ["Shandong Medical University", "Binzhou Medical University"],
     },
+    "安徽中医药大学": {
+        "unit_tokens": ["Anhui University of Chinese Medicine",
+                        "First Affiliated Hospital of Anhui University of Chinese Medicine",
+                        "Anhui Provincial Hospital of Chinese Medicine"],
+        "broad": ["Anhui University of Chinese Medicine",
+                  "Anhui Provincial Hospital of Chinese Medicine"],
+    },
+    "安徽医科大学": {
+        "unit_tokens": ["Anhui Medical University",
+                        "First Affiliated Hospital of Anhui Medical University"],
+        "broad": ["Anhui Medical University"],
+    },
     "南京中医药大学": {
         "unit_tokens": ["Nanjing University of Chinese Medicine",
                         "Jiangsu Province Hospital of Integrated Chinese and Western Medicine",
@@ -402,6 +414,11 @@ HOSPITAL_TOKENS = {
         "Affiliated Hospital of Binzhou Medical University",
         "Binzhou Medical University Hospital",
         "Affiliated Hospital of Shandong Medical University"],
+    "安徽中医药大学第一附属医院（安徽省中医院）": [
+        "First Affiliated Hospital of Anhui University of Chinese Medicine",
+        "Anhui Provincial Hospital of Chinese Medicine"],
+    "安徽医科大学第一附属医院": [
+        "First Affiliated Hospital of Anhui Medical University"],
     "江苏省中西医结合医院": [
         "Jiangsu Province Hospital of Integrated Chinese and Western Medicine",
         "Jiangsu Provincial Hospital of Integrated Chinese and Western Medicine",
