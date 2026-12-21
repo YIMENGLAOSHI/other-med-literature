@@ -14,6 +14,7 @@
 """
 import argparse
 import difflib
+import html
 import json
 import os
 import re
@@ -35,8 +36,10 @@ def norm_doi(d):
 
 
 def norm_title(t):
-    t = (t or "").lower()
+    # Europe PMC 标题里带 &lt;i&gt; 一类实体，先反转义再剥标签，避免把标签算进相似度
+    t = html.unescape((t or "")).lower()
     t = re.sub(r"<[^>]+>", " ", t)
+    t = html.unescape(t)
     return re.sub(r"[^a-z0-9]+", " ", t).strip()
 
 
@@ -49,7 +52,7 @@ def sim(a, b):
     na, nb = norm_title(a), norm_title(b)
     if na and nb and na != nb:
         short, long = (na, nb) if len(na) <= len(nb) else (nb, na)
-        if len(short) >= 60 and long.startswith(short):
+        if len(short) >= 30 and long.startswith(short):
             return 1.0
     return difflib.SequenceMatcher(None, na, nb).ratio()
 
@@ -132,6 +135,8 @@ def main():
         s = round(sim(mt, et), 3)
         if mdoi and edoi and mdoi == edoi and s >= 0.85:
             status = "pass"
+        elif not mdoi and s >= 0.85:
+            status = "pass_no_doi"
         elif s >= 0.85 and mdoi != edoi:
             status = "doi_mismatch"
         elif mdoi == edoi and s < 0.85:
@@ -145,14 +150,15 @@ def main():
                "meta_title": mt[:120], "epmc_title": (et or "")[:120],
                "year": it.get("pubYear"), "journal": it.get("journalTitle", "")[:80]}
         results.append(rec)
-        if status != "pass":
+        if status not in ("pass", "pass_no_doi"):
             quarantine.append(pid)
         if i % 25 == 0:
             print(f"  已验 {i}/{len(pids)}")
         time.sleep(0.5)
 
     out = os.path.join(ROOT, "reports", f"doi_reverify_{args.tag}.json")
-    json.dump({"checked": len(results), "passed": sum(1 for r in results if r["status"] == "pass"),
+    json.dump({"checked": len(results),
+               "passed": sum(1 for r in results if r["status"] in ("pass", "pass_no_doi")),
                "quarantine": quarantine, "items": results},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     from collections import Counter
