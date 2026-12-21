@@ -14,7 +14,7 @@
 
 比对方法：对 `git ls-tree -r --name-only origin/main reports roster` 的每个文件，取 `git cat-file blob origin/main:<path>` 与工作树文件各自 sha256；两侧都先做 `tr -d '\r'`，以排除 CRLF/LF 差异（本仓库里该差异只出现在 `PROVENANCE.csv`，去掉行尾 CR 后 sha256 相同：`a06e8d02…69ae9`，10,899 行对 10,899 行）。
 
-**已处置的本地分支**：`feat/hebmu-attrib`（`679cf4c`，2026-12-19，b02 期北医 DOI 回验）不属于本采集线，经复核确认无 main 缺失的独立改动后，已按用户决定删除（`git branch -D`）。远端从未有该分支，未触碰远端。复核证据：
+**已处置的本地分支**：`feat/hebmu-attrib`（`679cf4c`，2026-12-19，b02 期北医 DOI 回验）不属于本采集线，经复核确认无 main 缺失的独立改动后，已按用户决定删除（`git branch -D`）。复核证据：
 
 | 文件 | 分支侧状态 | 与 main 的关系 |
 |---|---|---|
@@ -24,6 +24,8 @@
 | `reports/oa_integrity_audit.md` | 多 12 行「重判（权威位置取 DOI）」4 篇表格 | main 已有更晚的「复核更正（PR #21 合并后）」章节，覆盖同一批 24 篇并纠正了早期判定口径；12 行属过期阶段性快照 |
 
 `git cherry main feat/hebmu-attrib` 显示 `+ 679cf4c`（补丁不等价），但逐文件核对后，差异全部是「main 更新覆盖」或「分支仅缺 main 的后续修复」，没有可独立保留的改动。其余无上游的本地分支（`feat/b02-*`、`oa/*` 等）均已包含在 main 中。
+
+**远端同名分支的更正**：用户的初始判断是「远端没有这个分支」，实际 `git ls-remote` 与 GitHub API 均显示存在 `origin/feat/hebmu-attrib`（`6a0b0cb`），但它与本地被删的 `679cf4c` 不是同一 commit，且 `origin/main..origin/feat/hebmu-attrib` 为 **0 个 commit**、`git diff origin/main...origin/feat/hebmu-attrib` 为空——即远端分支已完全并入 main，没有独有内容。按用户要求**未触碰远端**，保持原状；是否清理远端分支由用户另行决定。
 
 ## 2. 冲突标记门禁（本轮新增）
 
@@ -70,7 +72,8 @@ git config core.hooksPath scripts/git-hooks
 1. 门禁只查行首字面标记，不判断语义层面的冲突（如两段内容互相矛盾但没有标记）。
 2. 门禁不覆盖二进制与大语料快照；`TEXT_EXT` 之外的扩展名不扫描。
 3. 扫描 229 个文件 sha256 一致，只证明本地与 `origin/main` 当前快照一致，不证明历史提交未被改写。
-4. 删除 `feat/hebmu-attrib` 的依据是“逐文件核对后其内容均被 main 覆盖”，不等于该分支当年的中间产物没有史料价值；该 commit 仍可从本地 reflog 找回（GitHub 上从未存在）。
+4. 删除 `feat/hebmu-attrib` 的依据是“逐文件核对后其内容均被 main 覆盖”，不等于该分支当年的中间产物没有史料价值；该 commit 仍可从本地 reflog 找回（`679cf4c`）。
+5. 远端 `origin/feat/hebmu-attrib`（`6a0b0cb`）虽已完全并入 main，但本次按用户要求未做任何远端操作，不能据此主张“远端分支已清理”。
 
 
 DeepSeek
