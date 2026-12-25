@@ -1,0 +1,46 @@
+name: ci
+
+# 本仓是文献归档（工作树约 1.2GB，一万余文件），整仓检出没有意义：
+# 这里只稀疏检出代码与 README，做语法与结构检查，不跑测试
+# （测试依赖归档内的数据文件，检出裁剪后无法给出可信结果）。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sanity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            **/*.py
+            README.md
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 语法检查（compileall，仅检出到的 .py）
+        run: |
+          set -euo pipefail
+          mapfile -t files < <(find . -name '*.py' -not -path './.git/*')
+          if [ ${#files[@]} -eq 0 ]; then echo "未检出 Python 文件"; exit 0; fi
+          echo "检查 ${#files[@]} 个文件"
+          python -m compileall -q "${files[@]}"
+
+      - name: README 存在性
+        run: |
+          set -euo pipefail
+          test -f README.md || { echo "缺少 README.md"; exit 1; }
+          echo "README.md 存在"
